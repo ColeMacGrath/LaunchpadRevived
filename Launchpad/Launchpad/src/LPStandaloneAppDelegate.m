@@ -140,6 +140,13 @@ static BOOL LPReplaceExistingInstance(int lockFD, pid_t existingPID) {
     return flock(lockFD, LOCK_EX | LOCK_NB) == 0;
 }
 
+static BOOL LPWasLaunchedAsLoginItem(void) {
+    NSAppleEventDescriptor *event = [[NSAppleEventManager sharedAppleEventManager] currentAppleEvent];
+    if (!event || event.eventID != kAEOpenApplication) return NO;
+    NSAppleEventDescriptor *prop = [event paramDescriptorForKeyword:keyAEPropData];
+    return (prop != nil && prop.enumCodeValue == keyAELaunchedAsLogInItem);
+}
+
 @implementation LPStandaloneAppDelegate {
     int _lockFD;
     NSString *_launchedExecPath;
@@ -151,6 +158,8 @@ static BOOL LPReplaceExistingInstance(int lockFD, pid_t existingPID) {
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
+    (void)notification;
+    BOOL launchedAsLoginItem = LPWasLaunchedAsLoginItem();
     NSArray<NSString *> *launchArgs = [[NSProcessInfo processInfo] arguments];
     BOOL isTestMode = [launchArgs containsObject:@"--verify-dump"] ||
                       [launchArgs containsObject:@"--test-interactions"] ||
@@ -269,11 +278,11 @@ static BOOL LPReplaceExistingInstance(int lockFD, pid_t existingPID) {
         }
     }
 
-    // If launched interactively (not --background), show Launchpad after initial scan/layout,
-    // UNLESS a legacy Dock-replacement Launchpad install is detected — in that case, prompt
-    // cleanly first without flashing the fullscreen Launchpad overlay above the alert!
+    // If launched interactively (not --background and not auto-started as a Login Item),
+    // show Launchpad after initial scan/layout — UNLESS a legacy Dock-replacement Launchpad
+    // install is detected, in which case prompt cleanly first without flashing the overlay!
     NSArray<NSString *> *args = [[NSProcessInfo processInfo] arguments];
-    BOOL startHidden = [args containsObject:@"--background"];
+    BOOL startHidden = [args containsObject:@"--background"] || launchedAsLoginItem;
     if ([args containsObject:@"--test-legacy-uninstall"]) {
         BOOL detectedBefore = [self _hasLegacyDockReplacementInstall];
         NSLog(@"[LEGACY TEST] detectedBefore=%d", detectedBefore);

@@ -3,7 +3,7 @@ name: Build Launchpad Revived
 on:
   push:
     branches: ["**"]
-    tags: ["v*"]
+    tags: ["[0-9]*", "v*"]
   pull_request:
   workflow_dispatch:
 
@@ -65,22 +65,22 @@ jobs:
                   patch = int(m.group(3)) if m.group(3) is not None else 0
                   existing.append(((major, minor, patch), tag_name))
 
-          if ref.startswith("refs/tags/v"):
+          if ref.startswith("refs/tags/") and ver_re.match(ref[len("refs/tags/"):]):
               tag = ref[len("refs/tags/"):]
-              version = tag[1:]
+              version = tag[1:] if tag.startswith("v") else tag
               other_releases = [t for _, t in existing if t != tag]
               is_initial = len(other_releases) == 0
               build_number = len(other_releases) + 1
           elif not existing:
               version = "1.0"
-              tag = "v1.0"
+              tag = "1.0"
               is_initial = True
               build_number = 1
           else:
               existing.sort(key=lambda item: item[0])
               major, minor, patch = existing[-1][0]
               version = f"{major}.{minor}.{patch + 1}"
-              tag = f"v{version}"
+              tag = version
               is_initial = False
               build_number = len(existing) + 1
 
@@ -175,7 +175,7 @@ jobs:
           path: ${{ runner.temp }}/Launchpad.zip
 
       - name: Publish GitHub Release
-        if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main')
+        if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}

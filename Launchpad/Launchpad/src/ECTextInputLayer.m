@@ -617,17 +617,12 @@ static char kECTextInputLocalStateKey;
 
         id bgImg = [cache imageWithName:@"ectl_search_background" andScaleFactor:_scaleFactor removingOtherScaleFactors:YES];
         self.contentsScale = (double)_scaleFactor;
+        self.contents = bgImg;
         if (bgImg) {
-            self.contents = bgImg;
-        } else {
-            self.cornerRadius = 5.0;
-            self.borderWidth = 1.0;
-            CGColorRef border = CGColorCreateGenericGray(1.0, 0.35);
-            CGColorRef bg = CGColorCreateGenericGray(1.0, 0.08);
-            self.borderColor = border;
-            self.backgroundColor = bg;
-            CGColorRelease(border);
-            CGColorRelease(bg);
+            self.cornerRadius = 0.0;
+            self.borderWidth = 0.0;
+            self.borderColor = NULL;
+            self.backgroundColor = NULL;
         }
 
         NSString *loupeName = _layoutRTL ? @"ectl_search_loupe_rtl" : @"ectl_search_loupe";
@@ -686,21 +681,12 @@ static char kECTextInputLocalStateKey;
 
 - (void)_setupSearchLayers {
     ECMultiScaleImageCache *cache = [ECMultiScaleImageCache sharedCache];
-    id bgImg = [cache imageWithName:@"ectl_search_background" andScaleFactor:_scaleFactor removingOtherScaleFactors:YES];
+    id bgImg = (_scaleFactor > 0.0f)
+        ? [cache imageWithName:@"ectl_search_background" andScaleFactor:_scaleFactor removingOtherScaleFactors:YES]
+        : nil;
     self.contentsScale = (double)_scaleFactor;
     self.contentsCenter = CGRectMake(0.5, 0.0, 0.0, 1.0);
-    if (bgImg) {
-        self.contents = bgImg;
-    } else {
-        self.cornerRadius = 5.0;
-        self.borderWidth = 1.0;
-        CGColorRef border = CGColorCreateGenericGray(1.0, 0.35);
-        CGColorRef bg = CGColorCreateGenericGray(1.0, 0.08);
-        self.borderColor = border;
-        self.backgroundColor = bg;
-        CGColorRelease(border);
-        CGColorRelease(bg);
-    }
+    self.contents = bgImg;
 
     _magnifyLayer = [CALayer new];
     _cancelSearchLayer = [CALayer new];
