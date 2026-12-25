@@ -28,6 +28,7 @@
 }
 - (id)initWithGroup:(id)group groupPager:(id)groupPager layoutRTL:(BOOL)layoutRTL;
 - (id)pager;
+- (double)preferredHeightForRowHeight:(double)rowHeight width:(double)width;
 - (void)layout;
 - (void)_showPagerElements:(BOOL)show;
 - (void)_showItemElements:(BOOL)show;

@@ -134,6 +134,103 @@
     return _pager;
 }
 
+- (void)_computeVerticalMetricsForRowHeight:(double)rowHeight
+                                  pageWidth:(double)pageWidth
+                                  pageCount:(NSUInteger)pageCount
+                               outAdjBottom:(double *)outAdjBottom
+                            outTopAbovePage:(double *)outTopAbovePage {
+    double bottomMargin = _bottomMargin;
+    if (_pagerControlVisibility == 1 || (_pagerControlVisibility == 3 && pageCount == 1)) {
+        bottomMargin -= 15.0;
+    }
+    // Cap bottom padding below the grid so tall displays (16" MBP, 5K, 6K) don't inflate
+    // single-row folders or leave excessive empty space below the last row's labels.
+    double adjBottom = bottomMargin - 10.0;
+    if (adjBottom > 40.0) {
+        adjBottom = 40.0;
+    }
+    if (adjBottom < 20.0) {
+        adjBottom = 20.0;
+    }
+
+    // Mirror ECSBItemLayer's bottom-aligned cell layout to measure the empty dead air above
+    // Row 0's icon (which grows large on high-resolution displays where iconDim caps at 128pt).
+    double colW = (_numberOfColumns > 0) ? (double)(int)(pageWidth / (double)_numberOfColumns) : rowHeight;
+    double bottomPad = ceil(rowHeight * 0.125);
+    if (bottomPad >= 20.0) {
+        bottomPad = 20.0;
+    }
+    double labelHeight = 17.0;
+    double minDim = (colW <= rowHeight) ? colW : rowHeight;
+    double avail = minDim - (labelHeight + 24.0);
+    unsigned int raw = (unsigned int)(long long)avail;
+    unsigned int aligned = raw & 0x7ffffff8u;
+    if (aligned > 0x7fu) {
+        aligned = 0x80u;
+    }
+    unsigned int iconSz = ((int)raw > 7) ? aligned : 1u;
+    double iconDim = (20.0 <= (double)iconSz) ? (double)iconSz : 20.0;
+
+    double cellTopDead = rowHeight - (bottomPad + labelHeight + iconDim);
+    if (cellTopDead < 0.0) {
+        cellTopDead = 0.0;
+    }
+    // Account for macOS squircle transparent top margin (~8.6% of icon canvas) and label baseline padding.
+    double iconTopInset = iconDim * 0.086;
+    double labelBottomInset = 7.5;
+
+    // Balance the backdrop so visual top padding (backdrop top -> Row 0 icon) matches visual bottom
+    // padding (last row label -> backdrop bottom) across all display resolutions and row counts.
+    double topAbovePage = round((adjBottom + bottomPad + labelBottomInset) - (cellTopDead + iconTopInset));
+
+    if (outAdjBottom) {
+        *outAdjBottom = adjBottom;
+    }
+    if (outTopAbovePage) {
+        *outTopAbovePage = topAbovePage;
+    }
+}
+
+- (double)preferredHeightForRowHeight:(double)rowHeight width:(double)width {
+    ECSBGroup *group = _group;
+    ECSBGroupPager *groupPager = [group groupPager];
+    id pagerSource = [groupPager pagerSource];
+    NSUInteger pageCount = pagerSource ? [pagerSource numberOfPagesForPager:groupPager] : 1;
+    double pageWidth = width - (_leftMargin + _rightMargin);
+    double adjBottom = 0.0;
+    double topAbovePage = 0.0;
+    [self _computeVerticalMetricsForRowHeight:rowHeight
+                                    pageWidth:pageWidth
+                                    pageCount:pageCount
+                                 outAdjBottom:&adjBottom
+                              outTopAbovePage:&topAbovePage];
+    double bgHeight = (double)_numberOfRows * rowHeight + adjBottom + topAbovePage;
+    return bgHeight + _topMargin + 30.0;
+}
+
+- (CALayer *)hitTest:(CGPoint)p {
+    CALayer *hit = [super hitTest:p];
+    if (hit && hit != self && hit != _labelLayer && hit != _labelEditLayer) {
+        CALayer *cur = hit;
+        BOOL inMaskContainer = NO;
+        while (cur && cur != self) {
+            if (cur == _maskContainerLayer) {
+                inMaskContainer = YES;
+                break;
+            }
+            cur = [cur superlayer];
+        }
+        if (inMaskContainer && _backdropLayer) {
+            CGPoint localPt = [self convertPoint:p fromLayer:[self superlayer]];
+            CGPoint maskPt = [_maskContainerLayer convertPoint:localPt fromLayer:self];
+            if (!CGRectContainsPoint([_backdropLayer frame], maskPt)) {
+                return self;
+            }
+        }
+    }
+    return hit;
+}
+
 - (void)layout {
     ECSBGroup *group = _group;
     ECSBGroupPager *groupPager = [group groupPager];
@@ -145,14 +242,23 @@
     NSInteger existingCount = (NSInteger)[pages count];
     NSUInteger pageCount = [pagerSource numberOfPagesForPager:groupPager];
 
-    double bottomMargin = _bottomMargin;
-    if (_pagerControlVisibility == 1 || (_pagerControlVisibility == 3 && pageCount == 1)) {
-        bottomMargin -= 15.0;
-    }
     double adjLeft = _leftMargin;
     double adjRight = _rightMargin;
-    double adjTop = _topMargin + 40.0;
-    double adjBottom = bottomMargin - 10.0;
+    double pageWidth = bounds.size.width - (adjRight + adjLeft);
+
+    ECSBGridLayer *parentGrid = (ECSBGridLayer *)[[group page] layer];
+    double refRowHeight = parentGrid ? (double)[parentGrid rowHeight] : 0.0;
+    if (refRowHeight <= 0.0 && _numberOfRows > 0) {
+        refRowHeight = (bounds.size.height - (_topMargin + _bottomMargin + 60.0)) / (double)_numberOfRows;
+    }
+
+    double adjBottom = 0.0;
+    double topAbovePage = 0.0;
+    [self _computeVerticalMetricsForRowHeight:refRowHeight
+                                    pageWidth:pageWidth
+                                    pageCount:pageCount
+                                 outAdjBottom:&adjBottom
+                              outTopAbovePage:&topAbovePage];
 
     if (existingCount < (NSInteger)pageCount) {
         NSUInteger idx = 0;
@@ -184,11 +290,13 @@
     }
 
     double availHeight = bounds.size.height - 30.0;
-    [_maskContainerLayer setFrame:bounds];
-    [_scrollLayer setFrame:CGRectMake(bounds.origin.x, adjBottom, bounds.size.width, availHeight)];
+    double bgHeight = availHeight - _topMargin;
+    double pageHeight = bgHeight - (adjBottom + topAbovePage);
+    double scrollHeight = (availHeight > pageHeight) ? availHeight : pageHeight;
 
-    double pageWidth = bounds.size.width - (adjRight + adjLeft);
-    double pageHeight = availHeight - (adjBottom + adjTop);
+    [_maskContainerLayer setFrame:bounds];
+    [_scrollLayer setFrame:CGRectMake(bounds.origin.x, adjBottom, bounds.size.width, scrollHeight)];
+
     double pageX = rtl ? ((double)pageCount * bounds.size.width - (adjRight + pageWidth)) : adjLeft;
     double pageStep = rtl ? -bounds.size.width : bounds.size.width;
 
@@ -201,7 +309,6 @@
     NSUInteger scrollIdx = rtl ? (pageCount - 1 - _currentPageIndex) : _currentPageIndex;
     [_scrollLayer scrollToPoint:CGPointMake((double)scrollIdx * bounds.size.width, 0.0)];
 
-    double bgHeight = availHeight - _topMargin;
     double bgX = _leftMargin - 20.0;
     double bgW = (bounds.size.width - (_leftMargin + _rightMargin)) + 40.0;
     CGRect bgFrame = CGRectMake(bgX, 0.0, bgW, bgHeight);
@@ -227,7 +334,7 @@
         hideControl = [groupPager groupShown];
     }
     [_controlLayer setHidden:hideControl];
-    double ctrlY = floor(_bottomMargin * 0.5 - 7.5);
+    double ctrlY = floor((adjBottom + 10.0) * 0.5 - 7.5);
     if (ctrlY < 0.0) {
         ctrlY = 0.0;
     }

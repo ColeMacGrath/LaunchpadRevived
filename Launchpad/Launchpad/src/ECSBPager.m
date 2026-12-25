@@ -238,7 +238,7 @@
 
     NSUInteger numRows = [groupLayer numberOfRows];
     double rowHeight = (double)[pageGrid rowHeight];
-    double totalHeight = (double)numRows * rowHeight + [groupLayer bottomMargin] + [groupLayer topMargin] + 30.0;
+    double h = [groupLayer preferredHeightForRowHeight:rowHeight width:sbFrame.size.width];
     CGRect sbBounds = _layer ? [_layer bounds] : CGRectZero;
 
     double notchHeight = 0.0;
@@ -252,11 +252,9 @@
         }
     }
 
-    double y = (double)(int)(((sbBounds.size.height - totalHeight) - notchHeight) * 0.5) + sbFrame.origin.y;
-    double h = totalHeight;
-    if (y > 30.0) {
-        h += 30.0;
-        y -= 30.0;
+    double y = (double)(int)(((sbBounds.size.height - h) - notchHeight) * 0.5) + sbFrame.origin.y;
+    if (y < 10.0) {
+        y = 10.0;
     }
 
     ECSBGroupItemLayer *shownItemLayer = _shownGroupItemLayer;
