@@ -1,0 +1,91 @@
+// ============================================================================
+// CLASS: SBSearchPage : NSObject (size=16)
+// ============================================================================
+// Ivars:
+//   +0x8: _items (@"NSArray", size=8)
+
+// --- -[SBSearchPage initWithItems:]  types=@24@0:8@16  addr=0x10009a0e8 ---
+// Address: 0x10009a0e8
+// Namespace: SBSearchPage
+// Name: initWithItems:
+// Signature: ID initWithItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID SBSearchPage::initWithItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  objc_super local_30;
+  
+  uVar1 = objc_retain(param_3);
+  local_30.super_class = &objc::class_t::SBSearchPage;
+  local_30.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_30,"init");
+  if (IVar2 != 0) {
+    _objc_storeStrong(IVar2 + 8,param_3);
+  }
+  objc_release(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[SBSearchPage items]  types=@16@0:8  addr=0x10009a153 ---
+// Address: 0x10009a153
+// Namespace: SBSearchPage
+// Name: items
+// Signature: ID items(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID SBSearchPage::items(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_items (@"NSArray") */);
+}
+
+
+
+
+// --- -[SBSearchPage setItems:]  types=v24@0:8@16  addr=0x10009a15d ---
+// Address: 0x10009a15d
+// Namespace: SBSearchPage
+// Name: setItems:
+// Signature: void setItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void SBSearchPage::setItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_items (@"NSArray") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[SBSearchPage .cxx_destruct]  types=v16@0:8  addr=0x10009a16e ---
+// Address: 0x10009a16e
+// Namespace: SBSearchPage
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void SBSearchPage::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_items (@"NSArray") */,0);
+  return;
+}
+
+
+

@@ -1,0 +1,417 @@
+// ============================================================================
+// CLASS: ECSizedIconImageCacheRenderObject : NSObject (size=36)
+// ============================================================================
+// Ivars:
+//   +0x8: _icon (@, size=8)
+//   +0x10: _size (S, size=2)
+//   +0x14: _scaleFactor (f, size=4)
+//   +0x18: _image (^{_CARenderImage=}, size=8)
+//   +0x20: _count (I, size=4)
+
+// --- -[ECSizedIconImageCacheRenderObject initWithIcon:andSize:usingScaleFactor:]  types=@32@0:8@16i24f28  addr=0x1000d372e ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7070 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000d372e
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: initWithIcon:andSize:usingScaleFactor:
+// Signature: ID initWithIcon:andSize:usingScaleFactor:(ID param_1, SEL param_2, ID param_3, int param_4, float param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECSizedIconImageCacheRenderObject::initWithIcon_andSize_usingScaleFactor_
+             (ID param_1,SEL param_2,ID param_3,int param_4,float param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID IVar6;
+  ulong uVar7;
+  ulong uVar8;
+  float fVar9;
+  undefined *local_98;
+  undefined8 local_90;
+  code *local_88;
+  undefined *local_80;
+  undefined8 local_78;
+  ulong local_70;
+  ulong local_68;
+  float local_60;
+  objc_super local_58;
+  ID local_48;
+  int local_3c;
+  undefined1 local_35;
+  float local_34;
+  
+  local_34 = param_5;
+  uVar2 = objc_retain(param_3);
+  local_58.super_class = &objc::class_t::ECSizedIconImageCacheRenderObject;
+  local_58.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_58,"init");
+  if (IVar3 == 0) {
+LAB_1000d38a9:
+    IVar6 = objc_retain(IVar3);
+  }
+  else {
+    uVar8 = (ulong)(int)param_4;
+    local_35 = 0;
+    uVar4 = FUN_100069e0c(local_34,uVar2,0,uVar8);
+    lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+    if (lVar5 != 0) {
+      if ((long)uVar8 < 0) {
+        fVar9 = (float)((ulong)(param_4 & 1) | uVar8 >> 1);
+        fVar9 = fVar9 + fVar9;
+      }
+      else {
+        fVar9 = (float)(int)param_4;
+      }
+      uVar7 = (ulong)(fVar9 * local_34);
+      uVar7 = (long)(fVar9 * local_34 - 9.223372e+18) & (long)uVar7 >> 0x3f | uVar7;
+      local_98 = PTR___NSConcreteStackBlock_1003f0278;
+      local_90 = 0xc2000000;
+      local_88 = FUN_1000d38ef;
+      local_80 = &DAT_1003f7070 /* d=0 */;
+      local_60 = local_34;
+      local_70 = uVar8;
+      local_68 = uVar8;
+      local_48 = param_3;
+      local_3c = param_4;
+      uVar4 = objc_retain(lVar5);
+      local_78 = uVar4;
+      lVar5 = FUN_100010c20(uVar7,uVar7,0xf8,&local_98);
+      *(long *)(IVar3 + 0x18) = lVar5;
+      puVar1 = PTR__objc_release_1003f1188;
+      if (lVar5 != 0) {
+        *(short *)(IVar3 + 0x10) = (short)local_3c;
+        _objc_storeStrong(IVar3 + 8,local_48);
+        *(float *)(IVar3 + 0x14) = local_34;
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(local_78);
+        (*(code *)puVar1)(uVar4);
+        goto LAB_1000d38a9;
+      }
+      objc_release(local_78);
+      (*(code *)puVar1)(uVar4);
+    }
+    IVar6 = 0;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(IVar3);
+  return IVar6;
+}
+
+
+
+
+// --- -[ECSizedIconImageCacheRenderObject dealloc]  types=v16@0:8  addr=0x1000192a6 ---
+// Address: 0x1000192a6
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSizedIconImageCacheRenderObject::dealloc(ID param_1,SEL param_2)
+
+{
+  ID local_20;
+  class_t *local_18;
+  
+  if (*(long *)(param_1 + 0x18 /* self->_image (^{_CARenderImage=}) */) != 0) {
+    _CARenderRelease();
+  }
+  local_18 = &objc::class_t::ECSizedIconImageCacheRenderObject;
+  local_20 = param_1;
+  NSObject::dealloc((ID)&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[ECSizedIconImageCacheRenderObject entry]  types=@16@0:8  addr=0x100010e03 ---
+// Address: 0x100010e03
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: entry
+// Signature: ID entry(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSizedIconImageCacheRenderObject::entry(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  *(int *)(param_1 + 0x20 /* self->_count (I) */) = *(int *)(param_1 + 0x20 /* self->_count (I) */) + 1;
+  IVar1 = _objc_alloc(&objc::class_t::ECSizedIconImageCacheEntry);
+  IVar1 = ECSizedIconImageCacheEntry::initWithRenderObject_(IVar1,"initWithRenderObject:",param_1);
+  IVar1 = _objc_autoreleaseReturnValue(IVar1);
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSizedIconImageCacheRenderObject removeEntry]  types=v16@0:8  addr=0x100019243 ---
+// Address: 0x100019243
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: removeEntry
+// Signature: void removeEntry(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSizedIconImageCacheRenderObject::removeEntry(ID param_1,SEL param_2)
+
+{
+  int iVar1;
+  
+  if ((*(int *)(param_1 + 0x20 /* self->_count (I) */) != 0) &&
+     (iVar1 = *(int *)(param_1 + 0x20 /* self->_count (I) */) + -1, *(int *)(param_1 + 0x20 /* self->_count (I) */) = iVar1, iVar1 == 0)) {
+                    /* WARNING: Could not recover jumptable at 0x000100019276. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    objc_msgSend
+              (*(undefined4 *)(param_1 + 0x14 /* self->_scaleFactor (f) */),&objc::class_t::ECSizedIconImageCache,
+               "removeEntryForIcon:withSize:andScaleFactor:",*(undefined8 *)(param_1 + 8 /* self->_icon (@) */),
+               *(undefined2 *)(param_1 + 0x10 /* self->_size (S) */));
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSizedIconImageCacheRenderObject image]  types=^{_CARenderImage=}16@0:8  addr=0x1000113c3 ---
+// Address: 0x1000113c3
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: image
+// Signature: _CARenderImage * image(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+_CARenderImage * ECSizedIconImageCacheRenderObject::image(ID param_1,SEL param_2)
+
+{
+  return *(_CARenderImage **)(param_1 + 0x18 /* self->_image (^{_CARenderImage=}) */);
+}
+
+
+
+
+// --- -[ECSizedIconImageCacheRenderObject .cxx_destruct]  types=v16@0:8  addr=0x1000d3998 ---
+// Address: 0x1000d3998
+// Namespace: ECSizedIconImageCacheRenderObject
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSizedIconImageCacheRenderObject::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_icon (@) */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100069e0c ===
+// Address: 0x100069e0c
+// Namespace: Global
+// Name: FUN_100069e0c
+// Signature: undefined FUN_100069e0c(void)
+
+
+void FUN_100069e0c(float param_1,undefined8 param_2,int param_3,undefined8 param_4,
+                  undefined8 param_5)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  long lVar10;
+  undefined **ppuVar11;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar5 = objc_retain();
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar6 = objc_msgSend(gDockGlobals,"iconAppearance");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  ppuVar11 = &PTR_s_mitigatedIconDescription_1004602b8;
+  if (param_3 != 0) {
+    ppuVar11 = &PTR_s_iconDescription_1004602b0;
+  }
+  uVar7 = (*(code *)puVar1)(uVar6,*ppuVar11);
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  uVar6 = (*(code *)puVar1)(uVar7,"copy");
+  (*(code *)puVar1)(uVar6,"setSize:");
+  (*(code *)puVar1)((double)param_1,uVar6,"setScale:");
+  uVar8 = _objc_alloc(ISIcon);
+  uVar8 = (*(code *)puVar1)(uVar8,"initWithBinding:",uVar5);
+  local_40 = uVar6;
+  uVar9 = (*(code *)puVar1)(NSArray,"arrayWithObjects:count:",&local_40,
+                            1);
+  uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+  (*(code *)puVar1)(uVar8,"prepareImagesForImageDescriptors:",uVar9);
+  (*(code *)puVar2)(uVar9);
+  uVar9 = (*(code *)puVar1)(uVar8,"imageForImageDescriptor:",uVar6);
+  uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+  cVar3 = (*(code *)puVar1)(uVar9,"placeholder");
+  if (cVar3 != '\0') {
+    cVar4 = _os_log_type_enabled(PTR___os_log_default_1003f0330,0x10);
+    if (cVar4 != '\0') {
+      FUN_10034dd9d();
+    }
+  }
+  *(bool *)param_5 = cVar3 != '\0';
+  lVar10 = objc_msgSend(uVar9,"CGImage");
+  if (lVar10 == 0) {
+    cVar3 = _os_log_type_enabled(PTR___os_log_default_1003f0330,0x10);
+    if (cVar3 != '\0') {
+      FUN_10034ddd5();
+    }
+  }
+  else {
+    _CGImageRetain(lVar10);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar9);
+  (*(code *)puVar1)(uVar8);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar7);
+  (*(code *)puVar1)(uVar5);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    _objc_autoreleaseReturnValue(lVar10);
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000d38ef ===
+// Address: 0x1000d38ef
+// Namespace: Global
+// Name: FUN_1000d38ef
+// Signature: undefined FUN_1000d38ef(void)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_1000d38ef(long param_1,undefined8 param_2)
+
+{
+  pblendw((undefined1  [16])0x0,*(undefined1 (*) [16])(param_1 + 0x28),0x33);
+  _CGContextSaveGState(param_2);
+  _CGContextSetCompositeOperation(param_2,1);
+  _CGContextScaleCTM(param_2);
+  _CGContextDrawImage(param_2,*(undefined8 *)(param_1 + 0x20));
+  _CGContextRestoreGState(param_2);
+  _CGContextFlush(param_2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100010c20 ===
+// Address: 0x100010c20
+// Namespace: Global
+// Name: FUN_100010c20
+// Signature: undefined FUN_100010c20(void)
+
+
+long FUN_100010c20(ulong param_1,ulong param_2,int param_3,undefined8 param_4)
+
+{
+  ulong uVar1;
+  char cVar2;
+  vm_address_t address;
+  undefined8 uVar3;
+  void *pvVar4;
+  long lVar5;
+  ulong uVar6;
+  ulong local_68;
+  ulong local_60;
+  ulong local_58;
+  vm_address_t local_50;
+  long local_48;
+  ulong local_40;
+  undefined8 local_38;
+  
+  local_48 = objc_retain(param_4);
+  if (DAT_10048bab0 != -1) {
+    FUN_100350274();
+  }
+  uVar1 = param_1 * 8 + 0xf;
+  uVar6 = uVar1 & 0xfffffffffffffff0;
+  local_40 = (ulong)(((uint)uVar1 & 0xfffffff0) * (int)param_2);
+  address = _mmap(0,local_40,3,0x1002,param_3 << 0x18,0);
+  uVar3 = _CGColorSpaceCreateWithName(*(undefined8 *)PTR__kCGColorSpaceExtendedDisplayP3_1003f24d8);
+  pvVar4 = _pthread_getspecific(DAT_10048baa0);
+  if (pvVar4 == (void *)0x0) {
+    local_60 = param_2;
+    local_58 = param_1;
+    local_50 = address;
+    pvVar4 = (void *)_CGBitmapContextCreate(address,param_1,param_2,0x10,uVar6,uVar3,0x1101);
+    if (pvVar4 == (void *)0x0) {
+      lVar5 = 0;
+      goto LAB_100010dd5;
+    }
+    local_38 = uVar3;
+    _pthread_setspecific(DAT_10048baa0,pvVar4);
+    param_2 = local_60;
+    param_1 = local_58;
+    address = local_50;
+  }
+  else {
+    local_38 = uVar3;
+    cVar2 = _CGBitmapContextSetData(pvVar4,0,0,param_1,param_2,address,0x10,0x40,uVar6);
+    if (cVar2 == '\0') {
+      _munmap(address,local_40);
+      lVar5 = 0;
+      uVar3 = local_38;
+      goto LAB_100010dd5;
+    }
+  }
+  (**(code **)(local_48 + 0x10))(local_48,pvVar4);
+  uVar1 = local_40;
+  _vm_protect(*(vm_map_t *)PTR__mach_task_self__1003f0618,address,local_40,1,1);
+  uVar3 = local_38;
+  local_68 = uVar6;
+  lVar5 = _CARenderImageNewMipmapped
+                    (0xd,param_1 & 0xffffffff,param_2 & 0xffffffff,1,local_38,address,&local_68,
+                     FUN_1000192e5,uVar1);
+  if (lVar5 == 0) {
+    _munmap(address,uVar1);
+  }
+LAB_100010dd5:
+  _CFRelease(uVar3);
+  objc_release(local_48);
+  return lVar5;
+}
+
+

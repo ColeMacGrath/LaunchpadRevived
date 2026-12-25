@@ -1,0 +1,180 @@
+// ============================================================================
+// CLASS: LPDatabaseException : NSException (size=72)
+// ============================================================================
+// Ivars:
+//   +0x28: _method (@"NSString", size=8)
+//   +0x30: _line (q, size=8)
+//   +0x38: _dbError (q, size=8)
+//   +0x40: _dbErrorStr (@"NSString", size=8)
+
+// --- -[LPDatabaseException initExceptionInMethod:lineNumber:database:ret:]  types=@44@0:8r*16q24^{sqlite3=}32i40  addr=0x1000d6330 ---
+// Address: 0x1000d6330
+// Namespace: LPDatabaseException
+// Name: initExceptionInMethod:lineNumber:database:ret:
+// Signature: ID initExceptionInMethod:lineNumber:database:ret:(ID param_1, SEL param_2, const char * param_3, long long param_4, sqlite3 * param_5, int param_6)
+
+
+/* Function Stack Size: 0x2c bytes */
+
+ID LPDatabaseException::initExceptionInMethod_lineNumber_database_ret_
+             (ID param_1,SEL param_2,const_char__ param_3,long_long param_4,sqlite3 *param_5,
+             int param_6)
+
+{
+  ID IVar1;
+  char *pcVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  objc_super local_40;
+  
+  local_40.super_class = &objc::class_t::LPDatabaseException;
+  local_40.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_40,"initWithName:reason:userInfo:",@"LPDatabaseException",
+                              @"Database Corruption",0);
+  if (IVar1 != 0) {
+    pcVar2 = _sqlite3_errmsg((sqlite3 *)param_5);
+    if (pcVar2 != (char *)0x0) {
+      uVar3 = _objc_alloc(NSString);
+      uVar4 = objc_msgSend(uVar3,"initWithUTF8String:",pcVar2);
+      uVar3 = *(undefined8 *)(IVar1 + _dbErrorStr);
+      *(undefined8 *)(IVar1 + _dbErrorStr) = uVar4;
+      objc_release(uVar3);
+    }
+    *(long *)(IVar1 + _dbError) = (long)(int)param_6;
+    if (param_3 != (const_char__)0x0) {
+      uVar3 = _objc_alloc(NSString);
+      uVar4 = objc_msgSend(uVar3,"initWithUTF8String:",param_3);
+      uVar3 = *(undefined8 *)(IVar1 + _method);
+      *(undefined8 *)(IVar1 + _method) = uVar4;
+      objc_release(uVar3);
+    }
+    *(long_long *)(IVar1 + _line) = param_4;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[LPDatabaseException description]  types=@16@0:8  addr=0x1000d6433 ---
+// Address: 0x1000d6433
+// Namespace: LPDatabaseException
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPDatabaseException::description(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = objc_msgSend
+                    (0,NSString,"stringWithFormat:",
+                     &cf_LPDatabaseException_____ld____ld_,*(undefined8 *)(param_1 + _method),
+                     *(undefined8 *)(param_1 + _line),*(undefined8 *)(param_1 + _dbErrorStr),
+                     *(undefined8 *)(param_1 + _dbError));
+  return IVar1;
+}
+
+
+
+
+// --- -[LPDatabaseException method]  types=@16@0:8  addr=0x1000d6491 ---
+// Address: 0x1000d6491
+// Namespace: LPDatabaseException
+// Name: method
+// Signature: ID method(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPDatabaseException::method(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = _objc_getProperty(param_1,param_2,_method,1);
+  return IVar1;
+}
+
+
+
+
+// --- -[LPDatabaseException line]  types=q16@0:8  addr=0x1000d64a7 ---
+// Address: 0x1000d64a7
+// Namespace: LPDatabaseException
+// Name: line
+// Signature: long long line(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long LPDatabaseException::line(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _line);
+}
+
+
+
+
+// --- -[LPDatabaseException dbError]  types=q16@0:8  addr=0x1000d64b8 ---
+// Address: 0x1000d64b8
+// Namespace: LPDatabaseException
+// Name: dbError
+// Signature: long long dbError(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long LPDatabaseException::dbError(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _dbError);
+}
+
+
+
+
+// --- -[LPDatabaseException dbErrorStr]  types=@16@0:8  addr=0x1000d64c9 ---
+// Address: 0x1000d64c9
+// Namespace: LPDatabaseException
+// Name: dbErrorStr
+// Signature: ID dbErrorStr(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPDatabaseException::dbErrorStr(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = _objc_getProperty(param_1,param_2,_dbErrorStr,1);
+  return IVar1;
+}
+
+
+
+
+// --- -[LPDatabaseException .cxx_destruct]  types=v16@0:8  addr=0x1000d64df ---
+// Address: 0x1000d64df
+// Namespace: LPDatabaseException
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPDatabaseException::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_dbErrorStr + param_1,0);
+  _objc_storeStrong(param_1 + _method,0);
+  return;
+}
+
+
+

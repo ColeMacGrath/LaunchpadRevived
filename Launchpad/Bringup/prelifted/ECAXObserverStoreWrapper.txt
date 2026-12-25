@@ -1,0 +1,71 @@
+// ============================================================================
+// CLASS: ECAXObserverStoreWrapper : NSObject (size=16)
+// ============================================================================
+// Ivars:
+//   +0x8: _observerStore (, size=8)
+
+// --- -[ECAXObserverStoreWrapper init]  types=@16@0:8  addr=0x100197f56 ---
+// Address: 0x100197f56
+// Namespace: ECAXObserverStoreWrapper
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAXObserverStoreWrapper::init(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = FUN_100197ef4();
+  return IVar1;
+}
+
+
+
+
+// --- -[ECAXObserverStoreWrapper .cxx_destruct]  types=v16@0:8  addr=0x100197f6d ---
+// Address: 0x100197f6d
+// Namespace: ECAXObserverStoreWrapper
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAXObserverStoreWrapper::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _swift_release(*(undefined8 *)(param_1 + _observerStore));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100197ef4 ===
+// Address: 0x100197ef4
+// Namespace: Global
+// Name: FUN_100197ef4
+// Signature: undefined FUN_100197ef4(void)
+
+
+void FUN_100197ef4(void)
+
+{
+  long lVar1;
+  long lVar2;
+  undefined8 uVar3;
+  long unaff_R13;
+  
+  lVar1 = ECAXObserverStoreWrapper::_observerStore;
+  lVar2 = FUN_10031fc61(0);
+  _swift_allocObject(lVar2,*(undefined4 *)(lVar2 + 0x30),*(undefined2 *)(lVar2 + 0x34));
+  uVar3 = FUN_10031d6ab();
+  *(undefined8 *)(unaff_R13 + lVar1) = uVar3;
+  _objc_msgSendSuper2((objc_super *)&stack0xffffffffffffffd0,"init");
+  return;
+}
+
+

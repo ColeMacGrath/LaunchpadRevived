@@ -1,0 +1,294 @@
+// ============================================================================
+// CLASS: LPLayoutExcludeList : NSObject (size=32)
+// ============================================================================
+// Ivars:
+//   +0x8: _bundleIDExcludeList (@"NSSet", size=8)
+//   +0x10: _version (Q, size=8)
+//   +0x18: _rulesBasedExcludeList (@"NSArray", size=8)
+
+// --- -[LPLayoutExcludeList initWithDictionary:]  types=@24@0:8@16  addr=0x1000d39a8 ---
+// Address: 0x1000d39a8
+// Namespace: LPLayoutExcludeList
+// Name: initWithDictionary:
+// Signature: ID initWithDictionary:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPLayoutExcludeList::initWithDictionary_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  long lVar9;
+  long lVar10;
+  objc_super local_138;
+  undefined8 local_128;
+  long lStack_120;
+  long *local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  ID local_e0;
+  long local_d8;
+  undefined8 local_d0;
+  char *local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar4 = objc_retain(param_3);
+  local_138.super_class = &objc::class_t::LPLayoutExcludeList;
+  local_138.receiver = param_1;
+  IVar5 = _objc_msgSendSuper2(&local_138,"init");
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (IVar5 != 0) {
+    uVar6 = objc_msgSend(uVar4,"objectForKeyedSubscript:",@"bundleids");
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+    local_e8 = uVar4;
+    uVar4 = (*(code *)puVar2)(uVar4,"objectForKeyedSubscript:",@"rules");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    if (lVar7 != 0) {
+      uVar6 = _objc_alloc(NSSet);
+      uVar8 = objc_msgSend(uVar6,"initWithArray:",lVar7);
+      uVar6 = *(undefined8 *)(IVar5 + 8);
+      *(undefined8 *)(IVar5 + 8) = uVar8;
+      objc_release(uVar6);
+    }
+    puVar3 = NSMutableArray;
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    local_e0 = IVar5;
+    local_d8 = lVar7;
+    uVar6 = objc_msgSend(uVar4,"count");
+    uVar6 = (*(code *)puVar2)(puVar3,"arrayWithCapacity:",uVar6);
+    local_d0 = _objc_retainAutoreleasedReturnValue(uVar6);
+    local_128 = 0;
+    lStack_120 = 0;
+    local_118 = (long *)0x0;
+    uStack_110 = 0;
+    local_108 = 0;
+    uStack_100 = 0;
+    local_f8 = 0;
+    uStack_f0 = 0;
+    local_c0 = objc_retain(uVar4);
+    lVar7 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_128,
+                              local_b8,0x10);
+    if (lVar7 != 0) {
+      lVar1 = *local_118;
+      do {
+        local_c8 = "addObject:";
+        lVar10 = 0;
+        do {
+          if (*local_118 != lVar1) {
+            _objc_enumerationMutation(local_c0);
+          }
+          uVar4 = objc_msgSend
+                            (&objc::class_t::_LPLayoutRule,"rule:",
+                             *(undefined8 *)(lStack_120 + lVar10 * 8));
+          lVar9 = _objc_retainAutoreleasedReturnValue(uVar4);
+          if (lVar9 != 0) {
+            objc_msgSend(local_d0,local_c8,lVar9);
+          }
+          objc_release(lVar9);
+          lVar10 = lVar10 + 1;
+        } while (lVar7 != lVar10);
+        lVar7 = objc_msgSend
+                          (local_c0,"countByEnumeratingWithState:objects:count:",&local_128,local_b8
+                           ,0x10);
+      } while (lVar7 != 0);
+    }
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(local_c0);
+    IVar5 = local_e0;
+    uVar4 = *(undefined8 *)(local_e0 + 0x18);
+    *(undefined8 *)(local_e0 + 0x18) = local_d0;
+    local_c8 = (char *)objc_retain();
+    (*(code *)puVar3)(uVar4);
+    uVar4 = local_e8;
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    uVar6 = objc_msgSend(local_e8,"objectForKeyedSubscript:",@"version");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar8 = (*(code *)puVar2)(uVar6,"integerValue");
+    (*(code *)puVar3)(local_c8);
+    *(undefined8 *)(IVar5 + 0x10) = uVar8;
+    (*(code *)puVar3)(uVar6);
+    (*(code *)puVar3)(local_c0);
+    (*(code *)puVar3)(local_d8);
+  }
+  objc_release(uVar4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return IVar5;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPLayoutExcludeList itemExcluded:]  types=B24@0:8@16  addr=0x1000d3cb6 ---
+// Address: 0x1000d3cb6
+// Namespace: LPLayoutExcludeList
+// Name: itemExcluded:
+// Signature: bool itemExcluded:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPLayoutExcludeList::itemExcluded_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  bool bVar9;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar5 = objc_retain(param_3);
+  cVar4 = objc_msgSend(uVar5,"isStoreApp");
+  if (cVar4 == '\0') {
+    cVar4 = objc_msgSend(uVar5,"addedByUser");
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (cVar4 == '\0') {
+      uVar1 = *(undefined8 *)(param_1 + 8 /* self->_bundleIDExcludeList (@"NSSet") */);
+      uVar6 = objc_msgSend(uVar5,"bundleIdentifier");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      cVar4 = (*(code *)puVar3)(uVar1,"containsObject:",uVar6);
+      objc_release(uVar6);
+      bVar9 = (bool)CONCAT71((int7)((ulong)uVar1 >> 8),1);
+      if (cVar4 == '\0') {
+        local_d8 = 0;
+        uStack_d0 = 0;
+        local_e8 = 0;
+        uStack_e0 = 0;
+        local_f8 = (long *)0x0;
+        uStack_f0 = 0;
+        local_108 = 0;
+        lStack_100 = 0;
+        local_c0 = objc_retain(*(undefined8 *)(param_1 + 0x18 /* self->_rulesBasedExcludeList (@"NSArray") */));
+        lVar7 = objc_msgSend
+                          (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8
+                           ,0x10);
+        if (lVar7 != 0) {
+          lVar2 = *local_f8;
+          do {
+            lVar8 = 0;
+            do {
+              if (*local_f8 != lVar2) {
+                _objc_enumerationMutation(local_c0);
+              }
+              cVar4 = objc_msgSend
+                                (*(undefined8 *)(lStack_100 + lVar8 * 8),"matchItem:",uVar5);
+              if (cVar4 != '\0') {
+                bVar9 = (bool)CONCAT71((int7)((ulong)lVar2 >> 8),1);
+                goto LAB_1000d3e74;
+              }
+              lVar8 = lVar8 + 1;
+            } while (lVar7 != lVar8);
+            lVar7 = objc_msgSend
+                              (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,
+                               local_b8,0x10);
+          } while (lVar7 != 0);
+        }
+        bVar9 = 0;
+LAB_1000d3e74:
+        objc_release(local_c0);
+      }
+      goto LAB_1000d3d12;
+    }
+  }
+  bVar9 = 0;
+LAB_1000d3d12:
+  objc_release(uVar5);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return bVar9;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPLayoutExcludeList version]  types=Q16@0:8  addr=0x1000d3e8b ---
+// Address: 0x1000d3e8b
+// Namespace: LPLayoutExcludeList
+// Name: version
+// Signature: unsigned long long version(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long LPLayoutExcludeList::version(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x10 /* self->_version (Q) */);
+}
+
+
+
+
+// --- -[LPLayoutExcludeList setVersion:]  types=v24@0:8Q16  addr=0x1000d3e95 ---
+// Address: 0x1000d3e95
+// Namespace: LPLayoutExcludeList
+// Name: setVersion:
+// Signature: void setVersion:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPLayoutExcludeList::setVersion_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + 0x10 /* self->_version (Q) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[LPLayoutExcludeList .cxx_destruct]  types=v16@0:8  addr=0x1000d3e9f ---
+// Address: 0x1000d3e9f
+// Namespace: LPLayoutExcludeList
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPLayoutExcludeList::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_rulesBasedExcludeList (@"NSArray") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_bundleIDExcludeList (@"NSSet") */,0);
+  return;
+}
+
+
+

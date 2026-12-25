@@ -1,0 +1,3368 @@
+// ============================================================================
+// CLASS: LPSpringboard : Springboard (size=408)
+// ============================================================================
+// Ivars:
+//   +0x138: _dragWindow (@"WALayerKitWindow", size=8)
+//   +0x140: _runningProcessLabels (@"NSMutableDictionary", size=8)
+//   +0x148: _pushLabels (@"NSMutableDictionary", size=8)
+//   +0x150: _dragAcceptanceMap (@"NSMapTable", size=8)
+//   +0x158: _notificationTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x160: _animationTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x168: _lastAnimateTime (d, size=8)
+//   +0x170: _velocity (d, size=8)
+//   +0x178: _startVisibility (d, size=8)
+//   +0x180: _allowBounce (B, size=1)
+//   +0x181: _animateShow (B, size=1)
+//   +0x182: _showLaunchpadGestureEnabled (B, size=1)
+//   +0x188: _environment (@"Environment", size=8)
+//   +0x190: _connection (@"LPSpringboardConnection", size=8)
+
+// --- -[LPSpringboard initWithEnvironment:]  types=@24@0:8@16  addr=0x1000c87fc ---
+// Address: 0x1000c87fc
+// Namespace: LPSpringboard
+// Name: initWithEnvironment:
+// Signature: ID initWithEnvironment:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPSpringboard::initWithEnvironment_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  byte bVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  undefined8 uVar7;
+  objc_super local_48;
+  undefined8 local_38;
+  
+  uVar5 = objc_retain(param_3);
+  local_48.super_class = &objc::class_t::LPSpringboard;
+  local_48.receiver = param_1;
+  IVar6 = _objc_msgSendSuper2(&local_48,"init");
+  if (IVar6 != 0) {
+    local_38 = uVar5;
+    _objc_storeStrong(IVar6 + _environment,param_3);
+    uVar5 = _objc_alloc(NSMutableDictionary);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    bVar4 = 0;
+    uVar7 = objc_msgSend(uVar5,"initWithCapacity:",0);
+    uVar5 = *(undefined8 *)(IVar6 + _runningProcessLabels);
+    *(undefined8 *)(IVar6 + _runningProcessLabels) = uVar7;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = _objc_alloc(NSMutableDictionary);
+    uVar7 = (*(code *)puVar1)(uVar5,"initWithCapacity:",0);
+    uVar5 = *(undefined8 *)(IVar6 + _pushLabels);
+    *(undefined8 *)(IVar6 + _pushLabels) = uVar7;
+    (*(code *)puVar2)(uVar5);
+    cVar3 = LPDockPrefBool(@"showLaunchpadGestureEnabled",1);
+    if (cVar3 != '\0') {
+      bVar4 = LPIsSpotlightPlusEnabled();
+      bVar4 = bVar4 ^ 1;
+    }
+    *(byte *)(IVar6 + _showLaunchpadGestureEnabled) = bVar4;
+    *(undefined4 *)(IVar6 + ::Springboard::_visibility) = 0;
+    uVar5 = _objc_alloc(&objc::class_t::LPSpringboardConnection);
+    uVar7 = objc_msgSend(uVar5,"initWithSpringboard:",IVar6);
+    uVar5 = *(undefined8 *)(IVar6 + _connection);
+    *(undefined8 *)(IVar6 + _connection) = uVar7;
+    objc_release(uVar5);
+    uVar5 = local_38;
+  }
+  objc_release(uVar5);
+  return IVar6;
+}
+
+
+
+
+// --- -[LPSpringboard dealloc]  types=v16@0:8  addr=0x1000c8958 ---
+// Address: 0x1000c8958
+// Namespace: LPSpringboard
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  objc_super local_28;
+  
+  lVar2 = ::Springboard::_purgeItemsTimer;
+  if (*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer));
+  }
+  uVar1 = *(undefined8 *)(param_1 + lVar2);
+  *(undefined8 *)(param_1 + lVar2) = 0;
+  objc_release(uVar1);
+  lVar2 = _notificationTimer;
+  if (*(dispatch_source_t *)(param_1 + _notificationTimer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + _notificationTimer));
+  }
+  uVar1 = *(undefined8 *)(param_1 + lVar2);
+  *(undefined8 *)(param_1 + lVar2) = 0;
+  objc_release(uVar1);
+  local_28.super_class = &objc::class_t::LPSpringboard;
+  local_28.receiver = param_1;
+  _objc_msgSendSuper2(&local_28,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard activate]  types=v16@0:8  addr=0x1000c89de ---
+// --- Resolved Constants/Strings ---
+//   gGestures = (u64=0)
+// --------------------------------
+// Address: 0x1000c89de
+// Namespace: LPSpringboard
+// Name: activate
+// Signature: void activate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::activate(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  objc_super local_38;
+  
+  local_38.super_class = &objc::class_t::LPSpringboard;
+  local_38.receiver = param_1;
+  _objc_msgSendSuper2(&local_38,"activate");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSNotificationCenter,"defaultCenter");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(uVar2,"addObserver:selector:name:object:",param_1,"_appExtraPluginStateChanged:"
+                    ,@"LPAppDockPluginChangedNotification",0);
+  objc_release(uVar2);
+  if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+    objc_msgSend(gGestures,"addHandler:forGesture:",param_1,6);
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + _connection),"activate");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard showsDock]  types=B16@0:8  addr=0x100017cc2 ---
+// Address: 0x100017cc2
+// Namespace: LPSpringboard
+// Name: showsDock
+// Signature: bool showsDock(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPSpringboard::showsDock(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+
+
+// --- -[LPSpringboard setVisible:slow:reason:]  types=v32@0:8B16B20@24  addr=0x1000c8aae ---
+// --- Resolved Constants/Strings ---
+//   gSpaces = (u64=0)
+//   gGestures = (u64=0)
+//   gProcessUIModeManager = (u64=0)
+//   gDockGlobals = (u64=0)
+//   gDockBar = (u64=0)
+// --------------------------------
+// Address: 0x1000c8aae
+// Namespace: LPSpringboard
+// Name: setVisible:slow:reason:
+// Signature: void setVisible:slow:reason:(ID param_1, SEL param_2, bool param_3, bool param_4, ID param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::setVisible_slow_reason_
+               (ID param_1,SEL param_2,bool param_3,bool param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined4 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  uint uVar9;
+  char cVar10;
+  undefined local_70 [32];
+  objc_super local_50;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  uVar6 = objc_retain(param_5);
+  cVar3 = objc_msgSend(gSpaces,"anySwitchingOccurring");
+  if (cVar3 != '\0') goto LAB_1000c8edd;
+  cVar3 = objc_msgSend(gGestures,"isFluidGesturing");
+  if (cVar3 != '\0') goto LAB_1000c8edd;
+  cVar3 = objc_msgSend(param_1,"visible");
+  lVar2 = _animationTimer;
+  cVar10 = (char)param_3;
+  if (cVar3 == cVar10) goto LAB_1000c8edd;
+  local_40 = CONCAT44(local_40._4_4_,param_4);
+  if (*(dispatch_source_t *)(param_1 + _animationTimer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + _animationTimer));
+  }
+  uVar7 = *(undefined8 *)(param_1 + lVar2);
+  *(undefined8 *)(param_1 + lVar2) = 0;
+  objc_release(uVar7);
+  if (cVar10 == '\0') {
+    if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+      objc_msgSend(gGestures,"removeHandler:forGesture:",param_1,5);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(CATransaction,"begin");
+    (*(code *)puVar1)(CATransaction,"setCompletionBlock:");
+    local_38 = (ulong)local_38._4_4_ << 0x20;
+    uVar9 = (uint)local_40;
+  }
+  else {
+    cVar3 = objc_msgSend(gProcessUIModeManager,"processSwitchEnabled");
+    uVar9 = (uint)local_40;
+    if (cVar3 == '\0') goto LAB_1000c8edd;
+    cVar3 = objc_msgSend(gDockGlobals,"inAcceleratedTwoUp");
+    if (cVar3 != '\0') goto LAB_1000c8edd;
+    cVar3 = objc_msgSend(gDockGlobals,"reorderingTilesInFullscreen");
+    if (cVar3 != '\0') goto LAB_1000c8edd;
+    _objc_msgSend_stret(local_70,param_1,"totalScreenBounds");
+    objc_msgSend
+              (*(undefined8 *)(param_1 + ::Springboard::_window),"setFrame:");
+    objc_msgSend(param_1,"orderWindowOn:",1);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if ((*(byte *)(param_1 + ::Springboard::_desktopStale) & 8) == 0) {
+      local_38 = *(undefined8 *)(param_1 + ::Springboard::_desktopLastUUID);
+      uVar5 = objc_msgSend(param_1,"display");
+      uVar7 = (*(code *)puVar1)(gSpaces,"currentSpaceForDisplay:",uVar5);
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+      uVar8 = (*(code *)puVar1)(uVar7,"uuid");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      uVar4 = (*(code *)puVar1)(local_38,"isEqualToString:",uVar8);
+      local_38 = CONCAT71(local_38._1_7_,uVar4);
+      objc_release(uVar8);
+      objc_release(uVar7);
+      uVar9 = (uint)local_40;
+      if ((char)local_38 == '\0') goto LAB_1000c8cbb;
+    }
+    else {
+LAB_1000c8cbb:
+      objc_msgSend(param_1,"updateDesktopImages");
+    }
+    cVar3 = objc_msgSend(param_1,"showsDock");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      uVar7 = objc_msgSend(gDockBar,"visibilityController");
+      local_40 = _objc_retainAutoreleasedReturnValue(uVar7);
+      (*(code *)puVar1)(local_40,"setOverrideShowType:",1);
+      objc_release(local_40);
+    }
+    cVar3 = objc_msgSend(param_1,"groupShown");
+    if (cVar3 != '\0') {
+      cVar3 = objc_msgSend(param_1,"showsDock");
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      if (cVar3 != '\0') {
+        uVar7 = objc_msgSend(gDockBar,"visibilityController");
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        (*(code *)puVar1)(uVar7,"forceDockHiddenWithReason:",&cf_LaunchPad_ShowGroup);
+        objc_release(uVar7);
+        *(byte *)(param_1 + ::Springboard::_forcedDockHidden) =
+             *(byte *)(param_1 + ::Springboard::_forcedDockHidden) | 0x80;
+      }
+    }
+    if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+      objc_msgSend(gGestures,"addHandler:forGesture:",param_1,5);
+    }
+    uVar7 = FUN_1002930c2();
+    FUN_100293097(uVar7);
+    local_38 = CONCAT44(local_38._4_4_,0x3f800000);
+  }
+  local_50.super_class = &objc::class_t::LPSpringboard;
+  local_50.receiver = param_1;
+  _objc_msgSendSuper2(&local_50,"setVisible:slow:reason:",(ulong)(param_3 & 0xff),
+                      (ulong)(uVar9 & 0xff),uVar6);
+  *(undefined4 *)(param_1 + ::Springboard::_visibility) = (undefined4)local_38;
+  if (cVar10 == '\0') {
+    objc_msgSend(CATransaction,"commit");
+  }
+LAB_1000c8edd:
+  objc_release(uVar6);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard rootLayerForDragging]  types=@16@0:8  addr=0x1000c8ff7 ---
+// Address: 0x1000c8ff7
+// Namespace: LPSpringboard
+// Name: rootLayerForDragging
+// Signature: ID rootLayerForDragging(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPSpringboard::rootLayerForDragging(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + _dragWindow) == 0) {
+    uVar2 = objc_msgSend(param_1,"containerWindow");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+    uVar2 = (*(code *)puVar1)(uVar3,"layer");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    objc_release(uVar3);
+  }
+  else {
+    uVar2 = objc_msgSend(*(long *)(param_1 + _dragWindow),"layer");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  }
+  IVar4 = _objc_autoreleaseReturnValue(uVar2);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPSpringboard filtersWithExcludeList]  types=B16@0:8  addr=0x1000c9072 ---
+// Address: 0x1000c9072
+// Namespace: LPSpringboard
+// Name: filtersWithExcludeList
+// Signature: bool filtersWithExcludeList(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPSpringboard::filtersWithExcludeList(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+
+
+// --- -[LPSpringboard setShowLaunchpadGestureEnabled:]  types=v20@0:8B16  addr=0x1000c907a ---
+// --- Resolved Constants/Strings ---
+//   gGestures = (u64=0)
+// --------------------------------
+// Address: 0x1000c907a
+// Namespace: LPSpringboard
+// Name: setShowLaunchpadGestureEnabled:
+// Signature: void setShowLaunchpadGestureEnabled:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPSpringboard::setShowLaunchpadGestureEnabled_(ID param_1,SEL param_2,bool param_3)
+
+{
+  byte bVar1;
+  undefined **ppuVar2;
+  
+  if (param_3 == 0) {
+    if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\0') {
+      return;
+    }
+    *(undefined1 *)(param_1 + _showLaunchpadGestureEnabled) = 0;
+  }
+  else {
+    bVar1 = LPIsSpotlightPlusEnabled();
+    if (*(byte *)(param_1 + _showLaunchpadGestureEnabled) == (bVar1 ^ 1)) {
+      return;
+    }
+    *(byte *)(param_1 + _showLaunchpadGestureEnabled) = bVar1 ^ 1;
+    if (bVar1 == 0) {
+      ppuVar2 = &PTR_s_addHandler_forGesture__1004621d0;
+      goto LAB_1000c90c5;
+    }
+  }
+  ppuVar2 = &PTR_s_removeHandler_forGesture__1004621d8;
+LAB_1000c90c5:
+                    /* WARNING: Could not recover jumptable at 0x0001000c90e0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(gGestures,*ppuVar2,param_1,6);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard observeValueForKeyPath:ofObject:change:context:]  types=v48@0:8@16@24@32^v40  addr=0x1000c90ed ---
+// Address: 0x1000c90ed
+// Namespace: LPSpringboard
+// Name: observeValueForKeyPath:ofObject:change:context:
+// Signature: void observeValueForKeyPath:ofObject:change:context:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5, void * param_6)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+void LPSpringboard::observeValueForKeyPath_ofObject_change_context_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5,void *param_6)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  void *pvVar7;
+  cfstringStruct *pcVar8;
+  objc_super local_78;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined4 local_44;
+  void *local_40;
+  char local_31;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_40 = param_6;
+  uVar4 = objc_retain(param_3);
+  lVar5 = (*(code *)puVar1)(param_4);
+  uVar6 = (*(code *)puVar1)(param_5);
+  lVar2 = ::Springboard::_rootPage;
+  if ((*(long *)(param_1 + ::Springboard::_rootPage) != lVar5) ||
+     (cVar3 = objc_msgSend(uVar4,"isEqualToString:",@"progress"),
+     cVar3 == '\0')) {
+    local_78.super_class = &objc::class_t::LPSpringboard;
+    local_78.receiver = param_1;
+    _objc_msgSendSuper2(&local_78,"observeValueForKeyPath:ofObject:change:context:",uVar4,lVar5,
+                        uVar6,local_40);
+    goto LAB_1000c9412;
+  }
+  local_68 = uVar6;
+  local_60 = uVar4;
+  uVar6 = FUN_1000c945c();
+  pvVar7 = (void *)_objc_retainAutoreleasedReturnValue(uVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (pvVar7 == (void *)0x0) goto LAB_1000c9401;
+  local_44 = objc_msgSend(*(undefined8 *)(param_1 + lVar2),"progress");
+  uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"progressState");
+  local_40 = pvVar7;
+  local_58 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"progressTotalBytes");
+  local_50 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"progressDownloadedBytes");
+  local_31 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"progressHasPostProcessing");
+  _pthread_mutex_lock((pthread_mutex_t *)&DAT_10047c7d8);
+  (*(code *)puVar1)(local_44,local_40,"setProgress:");
+  _pthread_mutex_unlock((pthread_mutex_t *)&DAT_10047c7d8);
+  pvVar7 = local_40;
+  uVar4 = 0;
+  switch(uVar6) {
+  case 1:
+    uVar6 = objc_msgSend
+                      (NSBundle,"mainBundle");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (local_31 == '\0') {
+      pcVar8 = @"APP_STORE_TITLE_STATUS_WAITING";
+    }
+    else {
+LAB_1000c9368:
+      pcVar8 = @"APP_STORE_TITLE_STATUS_LOADING";
+    }
+    break;
+  case 2:
+  case 8:
+    uVar6 = (*(code *)puVar1)(NSBundle,"mainBundle");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar6 = (*(code *)puVar1)(uVar4,"localizedStringForKey:value:table:",&cf_Loading___of__,&cf___,0
+                             );
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    pvVar7 = local_40;
+    objc_release(uVar4);
+    uVar4 = FUN_1000695c0(local_58,local_50,uVar6);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    goto LAB_1000c93d9;
+  case 3:
+    uVar6 = objc_msgSend
+                      (NSBundle,"mainBundle");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (local_31 != '\0') goto LAB_1000c9368;
+    pcVar8 = @"APP_STORE_TITLE_STATUS_WAITING_TO_INSTALL";
+    break;
+  case 4:
+    uVar6 = objc_msgSend
+                      (NSBundle,"mainBundle");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (local_31 != '\0') goto LAB_1000c9368;
+    pcVar8 = @"APP_STORE_TITLE_STATUS_INSTALLING";
+    break;
+  case 5:
+    uVar6 = (*(code *)puVar1)(NSBundle,"mainBundle");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar4 = (*(code *)puVar1)(uVar6,"localizedStringForKey:value:table:",
+                              @"APP_STORE_TITLE_STATUS_PAUSED",&cf___,0);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    goto LAB_1000c93d9;
+  default:
+    goto switchD_1000c925b_caseD_6;
+  }
+  uVar4 = objc_msgSend
+                    (uVar6,"localizedStringForKey:value:table:",pcVar8,&cf___,0);
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+LAB_1000c93d9:
+  objc_release(uVar6);
+switchD_1000c925b_caseD_6:
+  objc_msgSend(pvVar7,"setSecondaryLabel:",uVar4);
+  objc_release(uVar4);
+LAB_1000c9401:
+  objc_release(pvVar7);
+  uVar6 = local_68;
+  uVar4 = local_60;
+LAB_1000c9412:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(lVar5);
+  (*(code *)puVar1)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard importURLs:]  types=v24@0:8@16  addr=0x1000c949f ---
+// Address: 0x1000c949f
+// Namespace: LPSpringboard
+// Name: importURLs:
+// Signature: void importURLs:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::importURLs_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char *pcVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 local_158;
+  long lStack_150;
+  long *local_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
+  undefined8 local_110;
+  char *local_108;
+  char *local_100;
+  long local_f8;
+  long local_f0;
+  char *local_e8;
+  ID local_e0;
+  char *local_d8;
+  long local_d0;
+  ulong local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_e0 = param_1;
+  local_c0 = objc_retain(param_3);
+  local_158 = 0;
+  lStack_150 = 0;
+  local_148 = (long *)0x0;
+  uStack_140 = 0;
+  local_138 = 0;
+  uStack_130 = 0;
+  local_128 = 0;
+  uStack_120 = 0;
+  local_d0 = objc_msgSend
+                       (local_c0,"countByEnumeratingWithState:objects:count:",&local_158,local_b8,
+                        0x10);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (local_d0 != 0) {
+    local_f8 = *local_148;
+    local_c8 = 0;
+    do {
+      local_108 = "pathExtension";
+      local_100 = "isEqualToString:";
+      local_f0 = ::Springboard::_appManager;
+      local_e8 = "scanForApplicationsAtPath:fromSource:options:completion:";
+      lVar7 = 0;
+      local_d8 = "path";
+      do {
+        pcVar3 = local_d8;
+        if (*local_148 != local_f8) {
+          _objc_enumerationMutation(local_c0);
+        }
+        local_110 = *(undefined8 *)(lStack_150 + lVar7 * 8);
+        uVar5 = (*(code *)puVar1)(local_110,pcVar3);
+        uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+        uVar6 = (*(code *)puVar1)(uVar5,local_108);
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        cVar4 = (*(code *)puVar1)(uVar6,local_100,@"app");
+        puVar2 = PTR__objc_release_1003f1188;
+        objc_release(uVar6);
+        (*(code *)puVar2)(uVar5);
+        if (cVar4 != '\0') {
+          uVar5 = *(undefined8 *)(local_e0 + local_f0);
+          uVar6 = (*(code *)puVar1)(local_110,local_d8);
+          uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+          (*(code *)puVar1)(uVar5,local_e8,uVar6,0,0x12,0);
+          uVar5 = (*(code *)puVar2)(uVar6);
+          local_c8 = CONCAT71((int7)((ulong)uVar5 >> 8),1);
+        }
+        lVar7 = lVar7 + 1;
+      } while (local_d0 != lVar7);
+      local_d0 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_158,
+                                   local_b8,0x10);
+    } while (local_d0 != 0);
+    if ((local_c8 & 1) != 0) {
+      FUN_1002931c1();
+    }
+  }
+  objc_release(local_c0);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard clearDragAcceptanceMap]  types=v16@0:8  addr=0x10002c125 ---
+// Address: 0x10002c125
+// Namespace: LPSpringboard
+// Name: clearDragAcceptanceMap
+// Signature: void clearDragAcceptanceMap(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::clearDragAcceptanceMap(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = *(undefined8 *)(param_1 + _dragAcceptanceMap);
+  *(undefined8 *)(param_1 + _dragAcceptanceMap) = 0;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard beginDragOfItem:withEvent:andLayer:]  types=v40@0:8@16@24@32  addr=0x1000c9702 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1000c9702
+// Namespace: LPSpringboard
+// Name: beginDragOfItem:withEvent:andLayer:
+// Signature: void beginDragOfItem:withEvent:andLayer:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void LPSpringboard::beginDragOfItem_withEvent_andLayer_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined4 local_50 [2];
+  undefined4 uStack_48;
+  undefined4 local_40;
+  undefined4 uStack_38;
+  
+  lVar2 = _dragWindow;
+  if (*(long *)(param_1 + _dragWindow) == 0) {
+    _objc_msgSend_stret((undefined *)local_50,param_1,"totalScreenBounds");
+    uVar5 = _objc_alloc(&objc::class_t::WALayerKitWindow);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(gDockGlobals,"dockConnection");
+    uVar4 = (*(code *)puVar1)(param_1,"display");
+    uVar6 = (*(code *)puVar1)(uVar5,"initWithFrame:connection:display:tags:level:",uVar3,uVar4,0,500
+                              ,local_50[0],uStack_48,local_40,uStack_38);
+    uVar5 = *(undefined8 *)(param_1 + lVar2);
+    *(undefined8 *)(param_1 + lVar2) = uVar6;
+    objc_release(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"setFrame:");
+    uVar3 = (*(code *)puVar1)(gDockGlobals,"dockConnection");
+    uVar5 = _SLSTransactionCreate(uVar3);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"orderImmediate:otherWindow:with:",1,0,uVar5)
+    ;
+    _SLSTransactionCommit(uVar5,0);
+    _CFRelease(uVar5);
+  }
+  else {
+    _NSLog(0,&cf_ERROR__dragWindowshouldbenilatthispoint);
+  }
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard endDragOfItem:withEvent:andLayer:]  types=v40@0:8@16@24@32  addr=0x1000c983a ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1000c983a
+// Namespace: LPSpringboard
+// Name: endDragOfItem:withEvent:andLayer:
+// Signature: void endDragOfItem:withEvent:andLayer:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void LPSpringboard::endDragOfItem_withEvent_andLayer_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  
+  lVar2 = _dragWindow;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + _dragWindow) != 0) {
+    uVar3 = objc_msgSend(gDockGlobals,"dockConnection");
+    uVar4 = _SLSTransactionCreate(uVar3);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"orderImmediate:otherWindow:with:",0,0,uVar4)
+    ;
+    _SLSTransactionCommit(uVar4,0);
+    _CFRelease(uVar4);
+    uVar4 = *(undefined8 *)(param_1 + lVar2);
+    *(undefined8 *)(param_1 + lVar2) = 0;
+    objc_release(uVar4);
+    return;
+  }
+  _NSLog(0,&cf_ERROR__dragWindowshouldnotbenilatthispoint);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard isStoreAppForThisLaunchpad:]  types=B24@0:8@16  addr=0x1000c98d3 ---
+// Address: 0x1000c98d3
+// Namespace: LPSpringboard
+// Name: isStoreAppForThisLaunchpad:
+// Signature: bool isStoreAppForThisLaunchpad:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPSpringboard::isStoreAppForThisLaunchpad_(ID param_1,SEL param_2,ID param_3)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x0001000c98e2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(param_3,"isApplication");
+  return bVar1;
+}
+
+
+
+
+// --- -[LPSpringboard markAppAsLaunched:]  types=v24@0:8@16  addr=0x1000c98e8 ---
+// Address: 0x1000c98e8
+// Namespace: LPSpringboard
+// Name: markAppAsLaunched:
+// Signature: void markAppAsLaunched:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::markAppAsLaunched_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  long lVar4;
+  long lVar5;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_108 = 0;
+  lStack_100 = 0;
+  local_f8 = (long *)0x0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  uVar3 = objc_msgSend
+                    (*(undefined8 *)(param_1 + ::Springboard::_appManager),"appsMatchingBundleID:");
+  local_c0 = _objc_retainAutoreleasedReturnValue(uVar3);
+  lVar4 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_108,
+                            local_b8,0x10);
+  if (lVar4 != 0) {
+    lVar1 = *local_f8;
+    do {
+      lVar5 = 0;
+      do {
+        if (*local_f8 != lVar1) {
+          _objc_enumerationMutation(local_c0);
+        }
+        (*(code *)puVar2)(*(undefined8 *)(lStack_100 + lVar5 * 8),"setRecentlyAdded:",0);
+        lVar5 = lVar5 + 1;
+      } while (lVar4 != lVar5);
+      lVar4 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_108,
+                                local_b8,0x10);
+    } while (lVar4 != 0);
+  }
+  objc_release(local_c0);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard fluidGestureStart:]  types=B24@0:8@16  addr=0x1000c9a27 ---
+// --- Resolved Constants/Strings ---
+//   gExpose = (u64=0)
+//   gProcessUIModeManager = (u64=0)
+//   gDockGlobals = (u64=0)
+//   gSpaces = (u64=0)
+//   gDragController = (u64=0)
+//   gNotificationCenter = (u64=0)
+// --------------------------------
+// Address: 0x1000c9a27
+// Namespace: LPSpringboard
+// Name: fluidGestureStart:
+// Signature: bool fluidGestureStart:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPSpringboard::fluidGestureStart_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  char cVar4;
+  byte bVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  ulong uVar9;
+  bool bVar10;
+  
+  uVar6 = objc_retain(param_3);
+  lVar3 = ::Springboard::_visible;
+  if (((((*(byte *)(param_1 + ::Springboard::_visible) & 1) != 0) ||
+       ((cVar4 = objc_msgSend
+                           (gExpose,"windowManagerIsShowingDesktop"), cVar4 == '\0' &&
+        (cVar4 = objc_msgSend
+                           (gExpose,"windowManagerIsShowingAllWindows"), cVar4 == '\0')))) &&
+      (*(long *)(param_1 + _animationTimer) == 0)) &&
+     (((cVar4 = objc_msgSend(gProcessUIModeManager,"processSwitchEnabled"),
+       cVar4 != '\0' &&
+       (cVar4 = objc_msgSend(gDockGlobals,"inAcceleratedTwoUp"),
+       cVar4 == '\0')) &&
+      (cVar4 = objc_msgSend(gDockGlobals,"reorderingTilesInFullscreen"),
+      cVar4 == '\0')))) {
+    bVar5 = *(byte *)(param_1 + lVar3);
+    if ((bVar5 & 1) == 0) {
+      cVar4 = objc_msgSend(gSpaces,"anySwitchingOccurring");
+      if (cVar4 != '\0') goto LAB_1000c9c24;
+      bVar5 = *(byte *)(param_1 + lVar3);
+    }
+    if ((bVar5 & 1) != 0) {
+      cVar4 = objc_msgSend
+                        (*(undefined8 *)(param_1 + ::Springboard::_springboard),"dragging");
+      if (cVar4 != '\0') goto LAB_1000c9c24;
+      bVar5 = *(byte *)(param_1 + lVar3);
+    }
+    if (((bVar5 & 1) != 0) ||
+       ((cVar4 = objc_msgSend
+                           (*(undefined8 *)(param_1 + ::Springboard::_springboard),"dragging"),
+        cVar4 == '\0' &&
+        (uVar9 = objc_msgSend(gDragController,"currentDragContents"),
+        (uVar9 & 0x10) == 0)))) {
+      lVar3 = ::Springboard::_gesturing;
+      *(undefined1 *)(param_1 + ::Springboard::_gesturing) = 0;
+      lVar7 = objc_msgSend(uVar6,"gesture");
+      *(long *)(param_1 + ::Springboard::_gestureType) = lVar7;
+      if (lVar7 == 6) {
+        cVar4 = objc_msgSend(param_1,"visible");
+        lVar7 = ::Springboard::_purgeItemsTimer;
+        if (cVar4 == '\0') {
+          if (*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer) !=
+              (dispatch_source_t)0x0) {
+            _dispatch_source_cancel
+                      (*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer));
+          }
+          uVar8 = *(undefined8 *)(param_1 + lVar7);
+          *(undefined8 *)(param_1 + lVar7) = 0;
+          objc_release(uVar8);
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          objc_msgSend
+                    (param_1,"_setVisible:reason:",1,@"fluid collapse gesture start");
+          (*(code *)puVar1)(*(undefined8 *)(param_1 + ::Springboard::_springboard),"setVisible:",1);
+          *(undefined4 *)(param_1 + ::Springboard::_visibility) = 0;
+          *(undefined1 *)(param_1 + lVar3) = 1;
+          (*(code *)puVar1)(param_1,"processPendingUpdates");
+          (*(code *)puVar1)(gNotificationCenter,"closeIfNecessaryAndDoWorkAfter:",0);
+          (*(code *)puVar1)(gExpose,"exitAndDoWork:");
+        }
+      }
+      else if ((lVar7 == 5) &&
+              (cVar4 = objc_msgSend(param_1,"visible"), cVar4 != '\0')) {
+        uVar8 = objc_msgSend
+                          (&objc::class_t::ECAlertPanel,"activeAlertPanel");
+        lVar7 = _objc_retainAutoreleasedReturnValue(uVar8);
+        if (lVar7 != 0) {
+          objc_msgSend(lVar7,"dismiss");
+        }
+        lVar2 = ::Springboard::_purgeItemsTimer;
+        if (*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer) !=
+            (dispatch_source_t)0x0) {
+          _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + ::Springboard::_purgeItemsTimer))
+          ;
+        }
+        uVar8 = *(undefined8 *)(param_1 + lVar2);
+        *(undefined8 *)(param_1 + lVar2) = 0;
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(uVar8);
+        *(undefined1 *)(param_1 + lVar3) = 1;
+        (*(code *)puVar1)(lVar7);
+      }
+      bVar10 = (bool)CONCAT71((int7)(param_1 >> 8),*(undefined1 *)(param_1 + lVar3));
+      goto LAB_1000c9c27;
+    }
+  }
+LAB_1000c9c24:
+  bVar10 = 0;
+LAB_1000c9c27:
+  objc_release(uVar6);
+  return bVar10;
+}
+
+
+
+
+// --- -[LPSpringboard fluidGestureEnd:]  types=v24@0:8@16  addr=0x1000ca011 ---
+// --- Resolved Constants/Strings ---
+//   gGestures = (u64=0)
+//   gDockGlobals = (u64=0)
+//   gDockBar = (u64=0)
+// --------------------------------
+// Address: 0x1000ca011
+// Namespace: LPSpringboard
+// Name: fluidGestureEnd:
+// Signature: void fluidGestureEnd:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::fluidGestureEnd_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  float fVar7;
+  
+  uVar5 = objc_retain(param_3);
+  if (*(long *)(param_1 + ::Springboard::_gestureType) == 6) {
+    cVar3 = objc_msgSend(uVar5,"canceled");
+    if (cVar3 == '\0') {
+      fVar7 = (float)objc_msgSend(uVar5,"intendedProgress");
+      if (0.0 <= fVar7) {
+        if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+          objc_msgSend(gGestures,"addHandler:forGesture:",param_1,5);
+        }
+        *(int *)(param_1 + ::Springboard::_axGenerationCount) =
+             *(int *)(param_1 + ::Springboard::_axGenerationCount) + 1;
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        uVar4 = objc_msgSend(gDockGlobals,"dockConnection");
+        _CoreCursorSet(uVar4,0);
+        fVar7 = (float)(*(code *)puVar1)(uVar5,"velocity");
+        (*(code *)puVar1)(SUB84((double)fVar7,0),param_1,"_gestureEndedShow:velocity:",1);
+        goto LAB_1000ca504;
+      }
+    }
+    if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+      objc_msgSend(gGestures,"removeHandler:forGesture:",param_1,5);
+    }
+    cVar3 = objc_msgSend(param_1,"showsDock");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      uVar6 = objc_msgSend(gDockBar,"visibilityController");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*(code *)puVar1)(uVar6,"removeOverrideShowType:",1);
+      objc_release(uVar6);
+    }
+    cVar3 = objc_msgSend(param_1,"groupShown");
+    lVar2 = ::Springboard::_forcedDockHidden;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      if (*(char *)(param_1 + ::Springboard::_forcedDockHidden) < '\0') {
+        uVar6 = objc_msgSend(gDockBar,"visibilityController");
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        (*(code *)puVar1)(uVar6,"removeForceDockHiddenWithReason:",&cf_LaunchPad_ShowGroup);
+        objc_release(uVar6);
+        *(byte *)(param_1 + lVar2) = *(byte *)(param_1 + lVar2) & 0x7f;
+      }
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(CATransaction,"begin");
+    (*(code *)puVar1)(CATransaction,"setCompletionBlock:");
+    (*(code *)puVar1)(param_1,"performExitAnimation:",0);
+    (*(code *)puVar1)(param_1,"purgeItemContentsLater");
+    *(byte *)(param_1 + ::Springboard::_resumedDownloadingApp) =
+         *(byte *)(param_1 + ::Springboard::_resumedDownloadingApp) & 0xef;
+    (*(code *)puVar1)(param_1,"_setVisible:reason:",0,@"fluid collapse gesture end");
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + ::Springboard::_springboard),"setVisible:",0);
+    *(undefined4 *)(param_1 + ::Springboard::_visibility) = 0;
+    (*(code *)puVar1)(CATransaction,"commit");
+  }
+  else if (*(long *)(param_1 + ::Springboard::_gestureType) == 5) {
+    cVar3 = objc_msgSend(uVar5,"canceled");
+    if (cVar3 == '\0') {
+      fVar7 = (float)objc_msgSend(uVar5,"intendedProgress");
+      if (fVar7 <= 0.0) {
+        if (*(char *)(param_1 + _showLaunchpadGestureEnabled) == '\x01') {
+          objc_msgSend
+                    (gGestures,"removeHandler:forGesture:",param_1,5);
+        }
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        objc_msgSend(param_1,"cleanupBeforeExitAnimation");
+        fVar7 = (float)(*(code *)puVar1)(uVar5,"velocity");
+        (*(code *)puVar1)(SUB84((double)fVar7,0),param_1,"_gestureEndedShow:velocity:",0);
+        uVar6 = (*(code *)puVar1)(gDockBar,"visibilityController");
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        (*(code *)puVar1)(uVar6,"removeOverrideShowType:",1);
+        objc_release(uVar6);
+        cVar3 = (*(code *)puVar1)(param_1,"groupShown");
+        lVar2 = ::Springboard::_forcedDockHidden;
+        if (cVar3 != '\0') {
+          if (*(char *)(param_1 + ::Springboard::_forcedDockHidden) < '\0') {
+            uVar6 = (*(code *)puVar1)(gDockBar,"visibilityController");
+            uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+            (*(code *)puVar1)(uVar6,"removeForceDockHiddenWithReason:",&cf_LaunchPad_ShowGroup);
+            objc_release(uVar6);
+            *(byte *)(param_1 + lVar2) = *(byte *)(param_1 + lVar2) & 0x7f;
+          }
+        }
+        (*(code *)puVar1)(param_1,"purgeItemContentsLater");
+        *(byte *)(param_1 + ::Springboard::_resumedDownloadingApp) =
+             *(byte *)(param_1 + ::Springboard::_resumedDownloadingApp) & 0xef;
+        (*(code *)puVar1)(param_1,"_setVisible:reason:",0,@"fluid expand gesture end");
+        (*(code *)puVar1)(*(undefined8 *)(param_1 + ::Springboard::_springboard),"setVisible:",0);
+        *(int *)(param_1 + ::Springboard::_axGenerationCount) =
+             *(int *)(param_1 + ::Springboard::_axGenerationCount) + 1;
+        goto LAB_1000ca504;
+      }
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend
+              (0x3f800000,*(undefined8 *)(param_1 + ::Springboard::_layer),"setOpacity:");
+    uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + ::Springboard::_springboard),"layer");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    (*(code *)puVar1)(uVar6,"setTransform:");
+    objc_release(uVar6);
+  }
+LAB_1000ca504:
+  *(undefined1 *)(param_1 + ::Springboard::_gesturing) = 0;
+  objc_release(uVar5);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard fluidGestureProgress:]  types=v24@0:8@16  addr=0x1000ca56b ---
+// Address: 0x1000ca56b
+// Namespace: LPSpringboard
+// Name: fluidGestureProgress:
+// Signature: void fluidGestureProgress:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::fluidGestureProgress_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  float fVar4;
+  float fVar5;
+  
+  uVar3 = objc_retain(param_3);
+  if (*(long *)(param_1 + ::Springboard::_gestureType) == 6) {
+    cVar2 = objc_msgSend(param_1,"visible");
+    if (cVar2 == '\0') goto LAB_1000ca640;
+    fVar4 = (float)objc_msgSend(uVar3,"intendedProgress");
+  }
+  else {
+    if (*(long *)(param_1 + ::Springboard::_gestureType) != 5) goto LAB_1000ca640;
+    cVar2 = objc_msgSend(param_1,"visible");
+    if (cVar2 == '\0') goto LAB_1000ca640;
+    fVar4 = (float)objc_msgSend(uVar3,"intendedProgress");
+    fVar4 = fVar4 + 1.0;
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  fVar5 = 1.0;
+  if (fVar4 <= 1.0) {
+    fVar5 = fVar4;
+  }
+  objc_msgSend
+            (~-(uint)(fVar4 < 0.0) & (uint)fVar5,param_1,"setVisibility:");
+  (*(code *)puVar1)(*(undefined4 *)(param_1 + ::Springboard::_visibility),param_1,
+                    "_animateToVisibility:");
+LAB_1000ca640:
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard isFluidGesturing]  types=B16@0:8  addr=0x1000ca653 ---
+// Address: 0x1000ca653
+// Namespace: LPSpringboard
+// Name: isFluidGesturing
+// Signature: bool isFluidGesturing(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPSpringboard::isFluidGesturing(ID param_1,SEL param_2)
+
+{
+  return (bool)CONCAT71((int7)((ulong)::Springboard::_gesturing >> 8),
+                        *(undefined1 *)(param_1 + ::Springboard::_gesturing));
+}
+
+
+
+
+// --- -[LPSpringboard _gestureEndedShow:velocity:]  types=v28@0:8B16d20  addr=0x1000ca666 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1000ca666
+// Namespace: LPSpringboard
+// Name: _gestureEndedShow:velocity:
+// Signature: void _gestureEndedShow:velocity:(ID param_1, SEL param_2, bool param_3, double param_4)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x1c bytes */
+
+void LPSpringboard::_gestureEndedShow_velocity_(ID param_1,SEL param_2,bool param_3,double param_4)
+
+{
+  float fVar1;
+  undefined *puVar2;
+  char cVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  cfstringStruct *pcVar9;
+  char *pcVar10;
+  char cVar11;
+  double dVar12;
+  
+  lVar7 = _velocity;
+  if (*(long *)(param_1 + _animationTimer) != 0) {
+    return;
+  }
+  *(double *)(param_1 + _velocity) = param_4;
+  fVar1 = *(float *)(param_1 + ::Springboard::_visibility);
+  if ((fVar1 <= 0.0) || (1.0 < fVar1)) {
+    *(double *)(param_1 + lVar7) = param_4 * 0.25;
+  }
+  cVar11 = (char)param_3;
+  *(char *)(param_1 + _animateShow) = cVar11;
+  *(undefined1 *)(param_1 + _allowBounce) = 0;
+  *(double *)(param_1 + _startVisibility) = (double)fVar1;
+  dVar12 = (double)_CACurrentMediaTime();
+  pcVar9 = @"Close";
+  if (cVar11 != '\0') {
+    pcVar9 = @"Open";
+  }
+  *(double *)(param_1 + _lastAnimateTime) = dVar12 + -0.016666666666666666;
+  uVar6 = gDockGlobals;
+  uVar5 = objc_retain(pcVar9);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  cVar3 = objc_msgSend(uVar6,"perfLogLaunchPad");
+  cVar4 = (*(code *)puVar2)(gDockGlobals,"perfLogWithPerfAnalysisFW");
+  uVar6 = FUN_100057a98(cVar3 != '\0',cVar4 != '\0',"LaunchPad",uVar5);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  objc_release(uVar5);
+  if (cVar11 == '\0') {
+    pcVar10 = "Close";
+  }
+  else {
+    pcVar10 = "Open";
+  }
+  lVar7 = FUN_1000ca8d5(pcVar10);
+  FUN_1000ca93d(0);
+  if (lVar7 == 0) {
+    FUN_1000ca9f9();
+    lVar7 = _DAT_00000010;
+  }
+  else {
+    lVar7 = *(long *)(lVar7 + 0x10);
+  }
+  if (lVar7 != 0) {
+    FUN_1000ca93d(0);
+  }
+  uVar8 = objc_retain(uVar6);
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+  _dispatch_source_set_event_handler();
+  start = _dispatch_time(0,0);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,0xfe502a,0);
+  _dispatch_resume(object);
+  uVar5 = *(undefined8 *)(param_1 + _animationTimer);
+  ((dispatch_object_t *)(param_1 + _animationTimer))->_os_obj = (_os_object_s *)object;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar2)(uVar8);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard _animateFluidToDone:]  types=d24@0:8^B16  addr=0x1000cae3b ---
+// Address: 0x1000cae3b
+// Namespace: LPSpringboard
+// Name: _animateFluidToDone:
+// Signature: double _animateFluidToDone:(ID param_1, SEL param_2, bool * param_3)
+
+
+/* WARNING: Type propagation algorithm not settling */
+/* Function Stack Size: 0x18 bytes */
+
+double LPSpringboard::_animateFluidToDone_(ID param_1,SEL param_2,bool *param_3)
+
+{
+  char cVar1;
+  long lVar2;
+  long lVar3;
+  uint uVar4;
+  ulong uVar5;
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  double dVar10;
+  
+  dVar6 = (double)_CACurrentMediaTime();
+  lVar2 = _lastAnimateTime;
+  dVar7 = dVar6 - *(double *)(param_1 + _lastAnimateTime);
+  uVar5 = (ulong)(dVar7 * 60.0);
+  *(undefined1 *)param_3 = 0;
+  *(double *)(param_1 + lVar2) = (double)(uVar5 & 0xffffffff) / 60.0 + (dVar6 - dVar7);
+  lVar3 = _startVisibility;
+  lVar2 = _velocity;
+  dVar6 = (double)*(float *)(param_1 + ::Springboard::_visibility);
+  if ((int)uVar5 != 0) {
+    dVar8 = (double)(int)*(char *)(param_1 + _animateShow);
+    cVar1 = *(char *)(param_1 + _allowBounce);
+    dVar7 = *(double *)(param_1 + _velocity);
+    do {
+      dVar7 = (dVar8 - dVar6) + (dVar8 - dVar6) + dVar7 * 0.695;
+      *(double *)(param_1 + lVar2) = dVar7;
+      dVar6 = dVar7 / 60.0 + dVar6;
+      dVar9 = dVar8;
+      if ((cVar1 == '\0') &&
+         (((*(double *)(param_1 + lVar3) <= dVar8 && (dVar8 < dVar6)) ||
+          ((dVar8 <= *(double *)(param_1 + lVar3) && (dVar6 < dVar8)))))) goto LAB_1000cb05d;
+      if (dVar6 < 0.0) {
+        dVar10 = 0.0 - dVar6;
+        dVar7 = dVar10 * 0.8 + dVar7 * 0.85;
+        *(double *)(param_1 + lVar2) = dVar7;
+        dVar9 = 0.0;
+joined_r0x0001000cafc7:
+        if (ABS(dVar7) < 0.01) {
+joined_r0x0001000cafd2:
+          if (dVar10 < 1e-05) {
+LAB_1000cb05d:
+            *(undefined8 *)(param_1 + lVar2) = 0;
+            *(undefined1 *)param_3 = 1;
+            return dVar9;
+          }
+        }
+      }
+      else {
+        if (1.0 < dVar6) {
+          dVar10 = dVar6 + -1.0;
+          dVar7 = dVar10 * -0.8 + dVar7 * 0.85;
+          *(double *)(param_1 + lVar2) = dVar7;
+          goto joined_r0x0001000cafc7;
+        }
+        if (ABS(dVar7) < 0.01) {
+          dVar10 = ABS(dVar6 - dVar8);
+          goto joined_r0x0001000cafd2;
+        }
+      }
+      uVar4 = (int)uVar5 - 1;
+      uVar5 = (ulong)uVar4;
+    } while (uVar4 != 0);
+  }
+  return dVar6;
+}
+
+
+
+
+// --- -[LPSpringboard _animateToVisibility:]  types=v20@0:8f16  addr=0x1000cb072 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1000cb072
+// Namespace: LPSpringboard
+// Name: _animateToVisibility:
+// Signature: void _animateToVisibility:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPSpringboard::_animateToVisibility_(ID param_1,SEL param_2,float param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  char cVar3;
+  undefined8 uVar4;
+  double dVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  undefined4 uVar9;
+  undefined1 local_c0 [128];
+  double local_40;
+  double local_38;
+  
+  local_40 = 0.0;
+  if ((0.0 <= param_3) && (local_40 = 1.0, (double)(param_3 + 0.0) <= 1.0)) {
+    local_40 = (double)(param_3 + 0.0);
+  }
+  local_38 = (double)CONCAT44(local_38._4_4_,param_3);
+  cVar2 = ECDisableActionsBegin();
+  cVar3 = objc_msgSend(gDockGlobals,"axReduceMotion");
+  if (cVar3 == '\0') {
+    uVar9 = SUB84((double)(local_38._0_4_ * -0.049999952 + 1.05),0);
+    _CATransform3DMakeScale(uVar9,uVar9,0,local_c0);
+    lVar8 = ::Springboard::_springboard;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar4 = objc_msgSend
+                      (*(undefined8 *)(param_1 + ::Springboard::_springboard),"layer");
+    dVar5 = (double)_objc_retainAutoreleasedReturnValue(uVar4);
+    cVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar8),"groupShown");
+    if (cVar3 == '\0') {
+      objc_msgSend(dVar5,"setTransform:");
+    }
+    else {
+      local_38 = dVar5;
+      uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar8),"pager");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar6 = (*(code *)puVar1)(uVar4,"shownGroup");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      uVar7 = (*(code *)puVar1)(uVar6,"layer");
+      lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+      objc_release(uVar6);
+      objc_release(uVar4);
+      if (lVar8 != 0) {
+        objc_msgSend(lVar8,"setTransform:");
+      }
+      objc_release(lVar8);
+      dVar5 = local_38;
+    }
+    objc_release(dVar5);
+  }
+  objc_msgSend
+            ((float)local_40,*(undefined8 *)(param_1 + ::Springboard::_layer),"setOpacity:");
+  if (cVar2 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  local_38 = (double)ECGetAnimationDuration();
+  ECSetAnimationDuration(0);
+  objc_msgSend
+            (SUB84(1.0 - local_40,0),&objc::class_t::WAWindow,"setSafeApertureOverride:force:",0);
+  if ((local_38 != 0.0) || (NAN(local_38))) {
+    ECSetAnimationDuration();
+  }
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard dockExtraSetBadgeLabel:withContext:]  types=v32@0:8@16@24  addr=0x1000cb335 ---
+// Address: 0x1000cb335
+// Namespace: LPSpringboard
+// Name: dockExtraSetBadgeLabel:withContext:
+// Signature: void dockExtraSetBadgeLabel:withContext:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::dockExtraSetBadgeLabel_withContext_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  if (param_3 != 0) {
+                    /* WARNING: Could not recover jumptable at 0x0001000cb34e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    objc_msgSend(param_4,"setStatusLabel:forType:",param_3,1);
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001000cb361. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_4,"removeStatusLabelForType:",1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard dockExtraSetCustomIconImage:usesIconServices:withContext:]  types=v36@0:8@16B24@28  addr=0x1000cb367 ---
+// Address: 0x1000cb367
+// Namespace: LPSpringboard
+// Name: dockExtraSetCustomIconImage:usesIconServices:withContext:
+// Signature: void dockExtraSetCustomIconImage:usesIconServices:withContext:(ID param_1, SEL param_2, ID param_3, bool param_4, ID param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void LPSpringboard::dockExtraSetCustomIconImage_usesIconServices_withContext_
+               (ID param_1,SEL param_2,ID param_3,bool param_4,ID param_5)
+
+{
+  if (param_3 != 0) {
+                    /* WARNING: Could not recover jumptable at 0x0001000cb37b. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    objc_msgSend(param_5,"setCustomIcon:");
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001000cb389. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_5,"clearCustomIcon");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard setStatusLabel:forProcessWithBundleIdentifier:]  types=v32@0:8@16@24  addr=0x1000cb38f ---
+// Address: 0x1000cb38f
+// Namespace: LPSpringboard
+// Name: setStatusLabel:forProcessWithBundleIdentifier:
+// Signature: void setStatusLabel:forProcessWithBundleIdentifier:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::setStatusLabel_forProcessWithBundleIdentifier_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  long lVar5;
+  undefined8 local_128;
+  long lStack_120;
+  long *local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  char *local_e0;
+  long local_d8;
+  long local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (param_4 != 0) {
+    local_f8 = 0;
+    uStack_f0 = 0;
+    local_108 = 0;
+    uStack_100 = 0;
+    local_118 = (long *)0x0;
+    uStack_110 = 0;
+    local_128 = 0;
+    lStack_120 = 0;
+    local_c8 = uVar2;
+    uVar2 = objc_msgSend
+                      (*(undefined8 *)(param_1 + ::Springboard::_appManager),"appsMatchingBundleID:"
+                       ,param_4);
+    local_c0 = _objc_retainAutoreleasedReturnValue(uVar2);
+    local_d0 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_128,
+                                 local_b8,0x10);
+    if (local_d0 != 0) {
+      local_d8 = *local_118;
+      do {
+        local_e0 = "statusLabelForType:";
+        lVar5 = 0;
+        do {
+          if (*local_118 != local_d8) {
+            _objc_enumerationMutation(local_c0);
+          }
+          uVar2 = *(undefined8 *)(lStack_120 + lVar5 * 8);
+          uVar3 = (*(code *)puVar1)(uVar2,local_e0,2);
+          lVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+          objc_release(lVar4);
+          uVar3 = local_c8;
+          local_e8 = uVar2;
+          (*(code *)puVar1)(uVar2,"setStatusLabel:forType:",local_c8,0);
+          if (lVar4 != 0) {
+            (*(code *)puVar1)(local_e8,"setStatusLabel:forType:",uVar3,2);
+          }
+          lVar5 = lVar5 + 1;
+        } while (local_d0 != lVar5);
+        local_d0 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",
+                                     &local_128,local_b8,0x10);
+      } while (local_d0 != 0);
+    }
+    objc_release(local_c0);
+    uVar2 = local_c8;
+  }
+  objc_release(uVar2);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard setStatusLabel:forRunningProcess:]  types=v32@0:8@16{CPSProcessSerNum=II}24  addr=0x1000cb58c ---
+// Address: 0x1000cb58c
+// Namespace: LPSpringboard
+// Name: setStatusLabel:forRunningProcess:
+// Signature: void setStatusLabel:forRunningProcess:(ID param_1, SEL param_2, ID param_3, CPSProcessSerNum param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::setStatusLabel_forRunningProcess_
+               (ID param_1,SEL param_2,ID param_3,CPSProcessSerNum param_4)
+
+{
+  ID IVar1;
+  undefined *puVar2;
+  long lVar3;
+  long lVar4;
+  long lVar5;
+  char *pcVar6;
+  
+  lVar3 = objc_retain(param_3);
+  lVar4 = __LSASNCreate(0,(ulong)param_4 & 0xffffffff,(ulong)param_4 >> 0x20);
+  if (lVar4 == 0) {
+    if (*(long *)(param_1 + _runningProcessLabels) != 0) goto LAB_1000cb632;
+    lVar5 = 0;
+LAB_1000cb613:
+    pcVar6 = "setStatusLabel:forProcessWithBundleIdentifier:";
+LAB_1000cb61d:
+    objc_msgSend(param_1,pcVar6,lVar3,lVar5);
+  }
+  else {
+    lVar5 = __LSCopyApplicationInformationItem
+                      (0xfffffffe,lVar4,*(undefined8 *)PTR__kCFBundleIdentifierKey_1003f19d8);
+    IVar1 = *(ID *)(param_1 + _runningProcessLabels);
+    if (IVar1 == 0) goto LAB_1000cb613;
+    if (lVar5 == 0) goto LAB_1000cb632;
+    if (lVar3 != 0) {
+      pcVar6 = "setObject:forKeyedSubscript:";
+      param_1 = IVar1;
+      goto LAB_1000cb61d;
+    }
+    objc_msgSend(IVar1,"removeObjectForKey:",lVar5);
+  }
+  objc_release(lVar5);
+LAB_1000cb632:
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(lVar4);
+  (*(code *)puVar2)(puVar2,lVar3);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard setStatusLabel:forPushNotificationWithBundleID:]  types=v32@0:8@16@24  addr=0x1000cb661 ---
+// Address: 0x1000cb661
+// Namespace: LPSpringboard
+// Name: setStatusLabel:forPushNotificationWithBundleID:
+// Signature: void setStatusLabel:forPushNotificationWithBundleID:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::setStatusLabel_forPushNotificationWithBundleID_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_retain(param_3);
+  local_c8 = (*(code *)puVar2)(param_4);
+  if (*(long *)(param_1 + _pushLabels) != 0) {
+    objc_msgSend
+              (*(long *)(param_1 + _pushLabels),"setObject:forKeyedSubscript:",uVar3,local_c8);
+  }
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_f8 = (long *)0x0;
+  uStack_f0 = 0;
+  local_108 = 0;
+  lStack_100 = 0;
+  uVar4 = objc_msgSend
+                    (*(undefined8 *)(param_1 + ::Springboard::_appManager),"appsMatchingBundleID:",
+                     local_c8);
+  local_c0 = _objc_retainAutoreleasedReturnValue(uVar4);
+  lVar5 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_108,
+                            local_b8,0x10);
+  if (lVar5 != 0) {
+    lVar1 = *local_f8;
+    do {
+      lVar6 = 0;
+      do {
+        if (*local_f8 != lVar1) {
+          _objc_enumerationMutation(local_c0);
+        }
+        objc_msgSend
+                  (*(undefined8 *)(lStack_100 + lVar6 * 8),"setStatusLabel:forType:",uVar3,2);
+        lVar6 = lVar6 + 1;
+      } while (lVar5 != lVar6);
+      lVar5 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,
+                         0x10);
+    } while (lVar5 != 0);
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar2)(local_c8);
+  (*(code *)puVar2)(uVar3);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard _addAppDockExtra:]  types=v24@0:8@16  addr=0x1000cb813 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bb70 = (u64=0)
+//   DAT_10048bb68 = (u64=0)
+//   DAT_1003f6868 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cb813
+// Namespace: LPSpringboard
+// Name: _addAppDockExtra:
+// Signature: void _addAppDockExtra:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::_addAppDockExtra_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  ID local_30;
+  undefined8 local_28;
+  
+  uVar1 = objc_retain(param_3);
+  if (DAT_10048bb70 != -1) {
+    FUN_1003502c0();
+  }
+  if (DAT_10048bb68 == '\0') {
+    local_50 = PTR___NSConcreteStackBlock_1003f0278;
+    local_48 = 0xc2000000;
+    local_40 = FUN_1000cb8da;
+    local_38 = &DAT_1003f6868 /* d=0 */;
+    local_30 = param_1;
+    local_28 = objc_retain(uVar1);
+    objc_msgSend(local_28,"resolveURLFromBookMark:url:",1,&local_50);
+    objc_release(local_28);
+  }
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard _removeAppDockExtra:]  types=v24@0:8@16  addr=0x1000cb9fc ---
+// Address: 0x1000cb9fc
+// Namespace: LPSpringboard
+// Name: _removeAppDockExtra:
+// Signature: void _removeAppDockExtra:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::_removeAppDockExtra_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long lVar6;
+  
+  uVar3 = objc_retain(param_3);
+  lVar2 = ::Springboard::_itemToExtra;
+  uVar4 = objc_msgSend
+                    (*(undefined8 *)(param_1 + ::Springboard::_itemToExtra),"objectForKey:",uVar3);
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar5 != 0) {
+    objc_msgSend(uVar3,"clearCustomIcon");
+    (*(code *)puVar1)(uVar3,"removeStatusLabelForType:",1);
+    uVar4 = (*(code *)puVar1)(&objc::class_t::DockExtraManager,"sharedExtraManager");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_msgSend(uVar4,"discardExtra:",lVar5);
+    objc_release(uVar4);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend
+              (*(undefined8 *)(param_1 + lVar2),"removeObjectForKey:",uVar3);
+    lVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"count");
+    if (lVar6 == 0) {
+      uVar4 = *(undefined8 *)(param_1 + lVar2);
+      *(undefined8 *)(param_1 + lVar2) = 0;
+      objc_release(uVar4);
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard _appExtraPluginStateChanged:]  types=v24@0:8@16  addr=0x1000cbb09 ---
+// Address: 0x1000cbb09
+// Namespace: LPSpringboard
+// Name: _appExtraPluginStateChanged:
+// Signature: void _appExtraPluginStateChanged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::_appExtraPluginStateChanged_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined **ppuVar4;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(param_3,"object");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(*(undefined8 *)(param_1 + ::Springboard::_observedItems),
+                            "containsObject:",uVar3);
+  if (cVar2 != '\0') {
+    cVar2 = (*(code *)puVar1)(uVar3,"hasExtraPlugin");
+    ppuVar4 = &PTR_s__removeAppDockExtra__100462298;
+    if (cVar2 != '\0') {
+      ppuVar4 = &PTR_s__addAppDockExtra__100462290;
+    }
+    (*(code *)puVar1)(param_1,*ppuVar4,uVar3);
+  }
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard _launchRunnable:withImageRect:withEvent:]  types=v64@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24@56  addr=0x1000cbb94 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+//   DAT_1003f6f40 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cbb94
+// Namespace: LPSpringboard
+// Name: _launchRunnable:withImageRect:withEvent:
+// Signature: void _launchRunnable:withImageRect:withEvent:(ID param_1, SEL param_2, ID param_3, CGRect param_4, ID param_5)
+
+
+/* Function Stack Size: 0x40 bytes */
+
+void LPSpringboard::_launchRunnable_withImageRect_withEvent_
+               (ID param_1,SEL param_2,ID param_3,CGRect param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID self;
+  undefined *local_a8;
+  undefined8 local_a0;
+  code *local_98;
+  undefined *local_90;
+  ID local_88;
+  undefined8 local_80;
+  undefined4 local_78;
+  undefined4 uStack_74;
+  undefined8 uStack_70;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  
+  lVar3 = objc_retain(param_3);
+  if (lVar3 != 0) {
+    uVar4 = objc_msgSend(lVar3,"icon");
+    lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+    if (lVar5 != 0) {
+      cVar2 = objc_msgSend(gDockGlobals,"axReduceMotion");
+      if (cVar2 == '\0') {
+        uVar4 = objc_msgSend(param_1,"containerWindow");
+        self = _objc_retainAutoreleasedReturnValue(uVar4);
+        if (self == 0) {
+          local_48 = 0;
+          uStack_40 = 0;
+          local_58 = 0;
+          uStack_50 = 0;
+        }
+        else {
+          _objc_msgSend_stret((undefined *)&local_58,self,"convertRectFromGlobal:");
+        }
+        objc_msgSend
+                  (param_1,"performOpenAnimationForRunnable:withImage:atFrame:toFrame:",lVar3,lVar5)
+        ;
+        objc_release(self);
+      }
+    }
+    objc_msgSend(param_1,"dismissForReason:",7);
+    local_a8 = PTR___NSConcreteStackBlock_1003f0278;
+    local_a0 = 0xc2000000;
+    local_98 = FUN_1000cbd5c;
+    local_90 = &DAT_1003f6f40 /* d=0 */;
+    local_88 = param_1;
+    local_80 = objc_retain(lVar3);
+    local_78 = param_4.field1_0x10.field1_0x8._0_4_;
+    uStack_74 = param_4.field1_0x10.field1_0x8._4_4_;
+    uStack_70 = param_5;
+    objc_msgSend(local_80,"resolveURLFromBookMark:url:",1,&local_a8);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(local_80);
+    (*(code *)puVar1)(lVar5);
+  }
+  objc_release(lVar3);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard handleRunnableOpen:atURL:fromFrame:toFrame:]  types=B72@0:8@16@24{CGRect={CGPoint=dd}{CGSize=dd}}32^{CGRect={CGPoint=dd}{CGSize=dd}}64  addr=0x1000cbf01 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4f50 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cbf01
+// Namespace: LPSpringboard
+// Name: handleRunnableOpen:atURL:fromFrame:toFrame:
+// Signature: bool handleRunnableOpen:atURL:fromFrame:toFrame:(ID param_1, SEL param_2, ID param_3, ID param_4, CGRect param_5, CGRect * param_6)
+
+
+/* Function Stack Size: 0x48 bytes */
+
+bool LPSpringboard::handleRunnableOpen_atURL_fromFrame_toFrame_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,CGRect param_5,CGRect *param_6)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined1 uVar3;
+  undefined8 uVar4;
+  dispatch_queue_t pdVar5;
+  undefined8 uVar6;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38;
+  
+  uVar4 = objc_retain(param_4);
+  cVar2 = objc_msgSend();
+  if (cVar2 == '\0') {
+    local_38 = 0;
+  }
+  else {
+    local_38 = objc_msgSend();
+  }
+  pdVar5 = _dispatch_get_global_queue(0,0);
+  uVar6 = _objc_retainAutoreleasedReturnValue(pdVar5);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000cc007;
+  local_48 = &DAT_1003f4f50 /* d=0 */;
+  local_40 = uVar4;
+  uVar4 = objc_retain(uVar4);
+  _dispatch_async(uVar6,&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  FUN_1002c0586(@"Launchpad");
+  uVar3 = objc_msgSend(param_1,"searching");
+  FUN_1002932ad(uVar3);
+  (*(code *)puVar1)(local_40);
+  uVar4 = (*(code *)puVar1)(uVar4);
+  return (bool)CONCAT71((int7)((ulong)uVar4 >> 8),1);
+}
+
+
+
+
+// --- -[LPSpringboard registerObservationOfItem:]  types=B24@0:8@16  addr=0x1000cc06e ---
+// Address: 0x1000cc06e
+// Namespace: LPSpringboard
+// Name: registerObservationOfItem:
+// Signature: bool registerObservationOfItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPSpringboard::registerObservationOfItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  objc_super local_38;
+  
+  uVar2 = objc_retain(param_3);
+  local_38.super_class = &objc::class_t::LPSpringboard;
+  local_38.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_38,"registerObservationOfItem:",uVar2);
+  if ((char)IVar3 != '\0') {
+    uVar4 = _objc_opt_class(&objc::class_t::LPApp);
+    cVar1 = _objc_opt_isKindOfClass(uVar2,uVar4);
+    if (cVar1 != '\0') {
+      uVar4 = objc_retain(uVar2);
+      cVar1 = objc_msgSend(uVar4,"hasExtraPlugin");
+      if (cVar1 != '\0') {
+        objc_msgSend(param_1,"_addAppDockExtra:",uVar4);
+      }
+      objc_release(uVar4);
+    }
+  }
+  objc_release(uVar2);
+  return (bool)IVar3;
+}
+
+
+
+
+// --- -[LPSpringboard unregisterObservationOfItem:]  types=B24@0:8@16  addr=0x1000cc124 ---
+// Address: 0x1000cc124
+// Namespace: LPSpringboard
+// Name: unregisterObservationOfItem:
+// Signature: bool unregisterObservationOfItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPSpringboard::unregisterObservationOfItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  objc_super local_30;
+  
+  uVar2 = objc_retain(param_3);
+  local_30.super_class = &objc::class_t::LPSpringboard;
+  local_30.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_30,"unregisterObservationOfItem:",uVar2);
+  if ((char)IVar3 != '\0') {
+    uVar4 = _objc_opt_class(&objc::class_t::LPApp);
+    cVar1 = _objc_opt_isKindOfClass(uVar2,uVar4);
+    if (cVar1 != '\0') {
+      objc_msgSend(param_1,"_removeAppDockExtra:",uVar2);
+    }
+  }
+  objc_release(uVar2);
+  return (bool)IVar3;
+}
+
+
+
+
+// --- -[LPSpringboard iconSizesChanged]  types=v16@0:8  addr=0x100018e51 ---
+// Address: 0x100018e51
+// Namespace: LPSpringboard
+// Name: iconSizesChanged
+// Signature: void iconSizesChanged(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::iconSizesChanged(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 local_158;
+  long lStack_150;
+  long *local_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
+  undefined8 local_110;
+  char *local_108;
+  char *local_100;
+  long local_f8;
+  long local_f0;
+  long local_e8;
+  long local_e0;
+  char *local_d8;
+  char *local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  lVar5 = ::Springboard::_itemToExtra;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  lVar2 = objc_msgSend
+                    (*(undefined8 *)(param_1 + ::Springboard::_itemToExtra),"count");
+  if (lVar2 != 0) {
+    local_128 = 0;
+    uStack_120 = 0;
+    local_138 = 0;
+    uStack_130 = 0;
+    local_148 = (long *)0x0;
+    uStack_140 = 0;
+    local_158 = 0;
+    lStack_150 = 0;
+    uVar3 = _NSAllMapTableKeys(*(undefined8 *)(param_1 + lVar5));
+    local_c0 = _objc_retainAutoreleasedReturnValue(uVar3);
+    local_c8 = objc_msgSend
+                         (local_c0,"countByEnumeratingWithState:objects:count:",&local_158,local_b8,
+                          0x10);
+    if (local_c8 != 0) {
+      local_f0 = *local_148;
+      local_f8 = lVar5;
+      do {
+        local_108 = "objectForKey:";
+        local_100 = "customIcon";
+        local_e8 = ::Springboard::_iconSize;
+        local_e0 = ::Springboard::_miniIconSize;
+        local_d8 = "retrieveImageOfLargeSize:andMiniSize:";
+        local_d0 = "setCustomIcon:";
+        lVar2 = 0;
+        do {
+          if (*local_148 != local_f0) {
+            _objc_enumerationMutation(local_c0);
+          }
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          uVar3 = *(undefined8 *)(lStack_150 + lVar2 * 8);
+          uVar4 = objc_msgSend
+                            (*(undefined8 *)(param_1 + lVar5),local_108,uVar3);
+          local_110 = _objc_retainAutoreleasedReturnValue(uVar4);
+          uVar4 = (*(code *)puVar1)(local_110,local_100);
+          lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+          if (lVar5 != 0) {
+            (*(code *)puVar1)(uVar3,local_d8,*(undefined8 *)(param_1 + local_e8),
+                              *(undefined8 *)(param_1 + local_e0));
+            (*(code *)puVar1)(uVar3,local_d0,lVar5);
+          }
+          puVar1 = PTR__objc_release_1003f1188;
+          objc_release(lVar5);
+          (*(code *)puVar1)(local_110);
+          lVar5 = local_f8;
+          lVar2 = lVar2 + 1;
+        } while (local_c8 != lVar2);
+        local_c8 = objc_msgSend
+                             (local_c0,"countByEnumeratingWithState:objects:count:",&local_158,
+                              local_b8,0x10);
+      } while (local_c8 != 0);
+    }
+    objc_release(local_c0);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard regionOrHiddenAppEligibilityChanged:]  types=v24@0:8@16  addr=0x1000cc1af ---
+// Address: 0x1000cc1af
+// Namespace: LPSpringboard
+// Name: regionOrHiddenAppEligibilityChanged:
+// Signature: void regionOrHiddenAppEligibilityChanged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboard::regionOrHiddenAppEligibilityChanged_(ID param_1,SEL param_2,ID param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001000cc1c9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + ::Springboard::_appManager),
+             "regionOrHiddenAppEligibilityChanged:");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard zoomFactorsPrefKey]  types=@16@0:8  addr=0x1000cc1cf ---
+// Address: 0x1000cc1cf
+// Namespace: LPSpringboard
+// Name: zoomFactorsPrefKey
+// Signature: ID zoomFactorsPrefKey(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPSpringboard::zoomFactorsPrefKey(ID param_1,SEL param_2)
+
+{
+  return 0x100415400;
+}
+
+
+
+
+// --- -[LPSpringboard bounceDockIcon]  types=v16@0:8  addr=0x1000cc1dc ---
+// --- Resolved Constants/Strings ---
+//   gDockBar = (u64=0)
+//   DAT_1003f6310 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cc1dc
+// Namespace: LPSpringboard
+// Name: bounceDockIcon
+// Signature: void bounceDockIcon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::bounceDockIcon(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  undefined *local_48;
+  undefined8 local_40;
+  code *local_38;
+  undefined *local_30;
+  undefined8 local_28;
+  
+  uVar1 = FUN_1000c945c();
+  lVar2 = _objc_retainAutoreleasedReturnValue(uVar1);
+  uVar1 = gDockBar;
+  if (lVar2 != 0) {
+    local_48 = PTR___NSConcreteStackBlock_1003f0278;
+    local_40 = 0xc2000000;
+    local_38 = FUN_1000cc277;
+    local_30 = &DAT_1003f6310 /* d=0 */;
+    local_28 = objc_retain(lVar2);
+    objc_msgSend(uVar1,"accessingLockedEventQueue:",&local_48);
+    FUN_100019ea3();
+    objc_release(local_28);
+  }
+  objc_release(lVar2);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard initialSetupComplete]  types=v16@0:8  addr=0x100018787 ---
+// Address: 0x100018787
+// Namespace: LPSpringboard
+// Name: initialSetupComplete
+// Signature: void initialSetupComplete(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::initialSetupComplete(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  lVar3 = _runningProcessLabels;
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend
+                    (*(undefined8 *)(param_1 + _runningProcessLabels),"copy");
+  lVar4 = _pushLabels;
+  uVar6 = (*(code *)puVar2)(*(undefined8 *)(param_1 + _pushLabels),"copy");
+  uVar1 = *(undefined8 *)(param_1 + lVar3);
+  *(undefined8 *)(param_1 + lVar3) = 0;
+  objc_release(uVar1);
+  uVar1 = *(undefined8 *)(param_1 + lVar4);
+  *(undefined8 *)(param_1 + lVar4) = 0;
+  objc_release(uVar1);
+  objc_msgSend(uVar5,"enumerateKeysAndObjectsUsingBlock:");
+  objc_msgSend(uVar6,"enumerateKeysAndObjectsUsingBlock:");
+  objc_release(uVar6);
+  objc_release(PTR__objc_release_1003f1188,uVar5);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard _postChangedNotification]  types=v16@0:8  addr=0x1000cc2c5 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4ce0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cc2c5
+// Namespace: LPSpringboard
+// Name: _postChangedNotification
+// Signature: void _postChangedNotification(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::_postChangedNotification(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  long lVar3;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  ID local_38;
+  
+  lVar3 = _notificationTimer;
+  if (*(dispatch_source_t *)(param_1 + _notificationTimer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + _notificationTimer));
+  }
+  uVar1 = *(undefined8 *)(param_1 + lVar3);
+  *(undefined8 *)(param_1 + lVar3) = 0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  local_58 = PTR___NSConcreteStackBlock_1003f0278;
+  local_50 = 0xc2000000;
+  local_48 = FUN_1000cc39a;
+  local_40 = &DAT_1003f4ce0 /* d=0 */;
+  local_38 = param_1;
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+  _dispatch_source_set_event_handler(object._os_obj,&local_58);
+  start = _dispatch_time(0,1000000000);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,1000000000,0);
+  _dispatch_resume(object);
+  uVar1 = *(undefined8 *)(param_1 + lVar3);
+  ((dispatch_object_t *)(param_1 + lVar3))->_os_obj = (_os_object_s *)object;
+  (*(code *)puVar2)(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard debugDump]  types=@16@0:8  addr=0x1000cc449 ---
+// Address: 0x1000cc449
+// Namespace: LPSpringboard
+// Name: debugDump
+// Signature: ID debugDump(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPSpringboard::debugDump(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  char *pcVar6;
+  char *pcVar7;
+  char *pcVar8;
+  objc_super local_38;
+  
+  puVar1 = NSMutableString;
+  local_38.super_class = &objc::class_t::LPSpringboard;
+  local_38.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_38,"debugDump");
+  uVar4 = _objc_retainAutoreleasedReturnValue(IVar3);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(puVar1,"stringWithString:",uVar4);
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(uVar4);
+  pcVar8 = "false";
+  pcVar6 = "false";
+  if (*(char *)(param_1 + _allowBounce) != '\0') {
+    pcVar6 = "true";
+  }
+  pcVar7 = "false";
+  if (*(char *)(param_1 + _animateShow) != '\0') {
+    pcVar7 = "true";
+  }
+  if (*(char *)(param_1 + _showLaunchpadGestureEnabled) != '\0') {
+    pcVar8 = "true";
+  }
+  (*(code *)puVar2)(0,uVar5,"appendFormat:",
+                    &cf_allowBounce__sanimateShow__sshowLaunchpadGestureEnabled__s,pcVar6,pcVar7,
+                    pcVar8);
+  IVar3 = _objc_autoreleaseReturnValue(uVar5);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPSpringboard canAcceptDropForItem:withEvent:sender:]  types=B40@0:8@16@24@32  addr=0x1000cc521 ---
+// Address: 0x1000cc521
+// Namespace: LPSpringboard
+// Name: canAcceptDropForItem:withEvent:sender:
+// Signature: bool canAcceptDropForItem:withEvent:sender:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+bool LPSpringboard::canAcceptDropForItem_withEvent_sender_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined1 uVar4;
+  bool bVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  undefined8 uVar10;
+  long lVar11;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar6 = objc_retain(param_3);
+  uVar7 = (*(code *)puVar1)(param_4);
+  uVar8 = _objc_opt_class(&objc::class_t::LPRunnable);
+  cVar3 = _objc_opt_isKindOfClass(uVar6,uVar8);
+  if (cVar3 == '\0') {
+    bVar5 = 0;
+  }
+  else {
+    uVar8 = objc_msgSend
+                      (*(undefined8 *)(param_1 + _dragAcceptanceMap),"objectForKey:",uVar6);
+    lVar9 = _objc_retainAutoreleasedReturnValue(uVar8);
+    if (lVar9 == 0) {
+      uVar8 = _objc_alloc(&objc::class_t::SpringboardDragCacheItem);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar10 = objc_msgSend(uVar7,"drag");
+      uVar4 = (*(code *)puVar1)(uVar7,"commandKeyDown");
+      lVar9 = (*(code *)puVar1)(uVar8,"initWithRunnable:drag:forceAcceptance:",uVar6,uVar10,uVar4);
+      lVar2 = _dragAcceptanceMap;
+      if (lVar9 == 0) {
+        lVar9 = 0;
+      }
+      else {
+        lVar11 = *(long *)(param_1 + _dragAcceptanceMap);
+        if (lVar11 == 0) {
+          uVar8 = _objc_alloc(NSMapTable);
+          uVar10 = objc_msgSend
+                             (uVar8,"initWithKeyOptions:valueOptions:capacity:",0,0,0);
+          uVar8 = *(undefined8 *)(param_1 + lVar2);
+          *(undefined8 *)(param_1 + lVar2) = uVar10;
+          objc_release(uVar8);
+          lVar11 = *(long *)(param_1 + lVar2);
+        }
+        objc_msgSend(lVar11,"setObject:forKey:",lVar9,uVar6);
+      }
+    }
+    else {
+      cVar3 = objc_msgSend(uVar7,"commandKeyDown");
+      if (cVar3 != '\0') {
+        objc_msgSend(lVar9,"setAccepts:",1);
+      }
+    }
+    bVar5 = objc_msgSend(lVar9,"accepts");
+    objc_release(lVar9);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar1)(uVar6);
+  return bVar5;
+}
+
+
+
+
+// --- -[LPSpringboard performDropForItem:withEvent:sender:]  types=B40@0:8@16@24@32  addr=0x1000cc6c0 ---
+// Address: 0x1000cc6c0
+// Namespace: LPSpringboard
+// Name: performDropForItem:withEvent:sender:
+// Signature: bool performDropForItem:withEvent:sender:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+bool LPSpringboard::performDropForItem_withEvent_sender_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  int iVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  bool bVar8;
+  undefined8 unaff_R13;
+  undefined8 local_90;
+  undefined8 local_88;
+  long local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined *local_58;
+  undefined *local_50;
+  undefined *local_48;
+  undefined **local_40;
+  long local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar4 = objc_retain(param_3);
+  uVar5 = (*(code *)puVar1)(param_4);
+  uVar6 = _objc_opt_class(&objc::class_t::LPRunnable);
+  cVar2 = _objc_opt_isKindOfClass(uVar4,uVar6);
+  if (cVar2 == '\0') {
+    bVar8 = 0;
+    goto LAB_1000cc862;
+  }
+  uVar6 = objc_msgSend
+                    (*(undefined8 *)(param_1 + _dragAcceptanceMap),"objectForKey:",uVar4);
+  lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+  if (lVar7 == 0) {
+LAB_1000cc767:
+    bVar8 = 0;
+  }
+  else {
+    uVar6 = objc_msgSend(uVar5,"drag");
+    iVar3 = _CoreDragGetPasteboard(uVar6,&local_90);
+    if (iVar3 != 0) goto LAB_1000cc767;
+    uVar6 = objc_msgSend(lVar7,"fileURL");
+    local_80 = _objc_retainAutoreleasedReturnValue(uVar6);
+    bVar8 = (bool)CONCAT71((int7)((ulong)unaff_R13 >> 8),local_80 != 0);
+    if (local_80 != 0) {
+      local_88 = local_90;
+      local_78 = *(undefined8 *)PTR___kLSOpenOptionAllowLoginUIKey_1003ef498;
+      local_58 = PTR____kCFBooleanTrue_1003f1978;
+      local_70 = *(undefined8 *)PTR___kLSOpenOptionAllowErrorUIKey_1003ef490;
+      local_50 = PTR____kCFBooleanTrue_1003f1978;
+      local_68 = *(undefined8 *)PTR___kLSOpenOptionAlwaysOpenPasteboardContentsKey_1003ef4a0;
+      local_48 = PTR____kCFBooleanTrue_1003f1978;
+      local_60 = *(undefined8 *)PTR___kLSOpenOptionPreferRunningInstanceKey_1003ef4a8;
+      local_40 = &NSConstantIntegerNumber;
+      uVar6 = objc_msgSend
+                        (NSDictionary,
+                         "dictionaryWithObjects:forKeys:count:",&local_58,&local_78,4);
+      __LSOpenContentsOfPasteboardWithCompletionHandler(local_88,local_80,uVar6,0);
+    }
+    objc_msgSend(param_1,"dismissForReason:",8);
+    objc_release(local_80);
+  }
+  objc_release(lVar7);
+LAB_1000cc862:
+  uVar6 = *(undefined8 *)(param_1 + _dragAcceptanceMap);
+  *(undefined8 *)(param_1 + _dragAcceptanceMap) = 0;
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return bVar8;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPSpringboard uninstallRunnable:withResult:]  types=v32@0:8@16@?24  addr=0x1000cc8ab ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f6fa0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000cc8ab
+// Namespace: LPSpringboard
+// Name: uninstallRunnable:withResult:
+// Signature: void uninstallRunnable:withResult:(ID param_1, SEL param_2, ID param_3, ID param_4, undefined4 param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPSpringboard::uninstallRunnable_withResult_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,undefined4 param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  ID local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_3);
+  local_38 = (*(code *)puVar1)(param_4);
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_1000cc96b;
+  local_50 = &DAT_1003f6fa0 /* d=0 */;
+  local_48 = uVar2;
+  local_40 = param_1;
+  uVar3 = (*(code *)puVar1)(local_38);
+  uVar2 = (*(code *)puVar1)(uVar2);
+  objc_msgSend(uVar2,"resolveURLFromBookMark:url:",0,&local_68);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_38);
+  (*(code *)puVar1)(local_48);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboard showLaunchpadGestureEnabled]  types=B16@0:8  addr=0x1000ccaac ---
+// Address: 0x1000ccaac
+// Namespace: LPSpringboard
+// Name: showLaunchpadGestureEnabled
+// Signature: bool showLaunchpadGestureEnabled(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPSpringboard::showLaunchpadGestureEnabled(ID param_1,SEL param_2)
+
+{
+  return (bool)CONCAT71((int7)((ulong)_showLaunchpadGestureEnabled >> 8),
+                        *(undefined1 *)(param_1 + _showLaunchpadGestureEnabled));
+}
+
+
+
+
+// --- -[LPSpringboard .cxx_destruct]  types=v16@0:8  addr=0x1000ccabc ---
+// Address: 0x1000ccabc
+// Namespace: LPSpringboard
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboard::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_connection + param_1,0);
+  _objc_storeStrong(_environment + param_1,0);
+  _objc_storeStrong(_animationTimer + param_1,0);
+  _objc_storeStrong(_notificationTimer + param_1,0);
+  _objc_storeStrong(_dragAcceptanceMap + param_1,0);
+  _objc_storeStrong(_pushLabels + param_1,0);
+  _objc_storeStrong(_runningProcessLabels + param_1,0);
+  _objc_storeStrong(param_1 + _dragWindow,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002930c2 ===
+// Address: 0x1002930c2
+// Namespace: Global
+// Name: FUN_1002930c2
+// Signature: undefined FUN_1002930c2(void)
+
+
+void FUN_1002930c2(void)
+
+{
+  FUN_1002930cc();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100293097 ===
+// Address: 0x100293097
+// Namespace: Global
+// Name: FUN_100293097
+// Signature: undefined FUN_100293097(void)
+
+
+void FUN_100293097(void)
+
+{
+  FUN_1002930a1();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000c945c ===
+// Address: 0x1000c945c
+// Namespace: Global
+// Name: FUN_1000c945c
+// Signature: undefined FUN_1000c945c(void)
+
+
+void FUN_1000c945c(void)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  
+  cVar1 = LPIsSpotlightPlusEnabled();
+  if (cVar1 == '\0') {
+    uVar2 = _objc_loadWeakRetained(&DAT_10048b340);
+  }
+  else {
+    uVar2 = objc_msgSend(gDockBar,"appsDockletTile");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  }
+  _objc_autoreleaseReturnValue(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000695c0 ===
+// Address: 0x1000695c0
+// Namespace: Global
+// Name: FUN_1000695c0
+// Signature: undefined FUN_1000695c0(void)
+
+
+void FUN_1000695c0(double param_1,double param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
+  puVar1 = NSByteCountFormatter;
+  uVar3 = objc_retain();
+  uVar4 = _objc_opt_new(puVar1);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(uVar4,"setCountStyle:",0);
+  (*(code *)puVar2)(uVar4,"setZeroPadsFractionDigits:",1);
+  puVar1 = NSString;
+  uVar5 = (*(code *)puVar2)(uVar4,"stringFromByteCount:",(long)param_2);
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar2)(uVar4,"stringFromByteCount:",(long)param_1);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar7 = (*(code *)puVar2)(0,puVar1,"stringWithFormat:",uVar3,uVar5,uVar6);
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  _objc_autoreleaseReturnValue(uVar7);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002931c1 ===
+// Address: 0x1002931c1
+// Namespace: Global
+// Name: FUN_1002931c1
+// Signature: undefined FUN_1002931c1(void)
+
+
+void FUN_1002931c1(void)
+
+{
+  FUN_1002931cb();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100057a98 ===
+// Address: 0x100057a98
+// Namespace: Global
+// Name: FUN_100057a98
+// Signature: undefined FUN_100057a98(void)
+
+
+void FUN_100057a98(int param_1,char param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  uVar2 = objc_retain(param_4);
+  if (param_1 == 0) {
+    if (param_2 == '\0') {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = objc_msgSend
+                        (NSString,"stringWithUTF8String:",param_3);
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      _PAMarkOperationStart(uVar3,uVar2);
+      puVar1 = PTR__objc_retain_1003f1190;
+      local_60 = PTR___NSConcreteStackBlock_1003f0278;
+      local_58 = 0xc2000000;
+      local_50 = FUN_100057bf2;
+      local_48 = &DAT_1003f5430 /* d=0 */;
+      local_40 = uVar3;
+      local_38 = objc_retain(uVar2);
+      uVar4 = (*(code *)puVar1)(uVar3);
+      uVar3 = _objc_retainBlock(&local_60);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(local_38);
+      (*(code *)puVar1)(local_40);
+      (*(code *)puVar1)(uVar4);
+    }
+  }
+  else {
+    uVar3 = objc_msgSend
+                      (0,NSString,"stringWithFormat:",&cf__s___,param_3,
+                       uVar2);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = FUN_1000207ca(uVar4);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    objc_release(uVar4);
+  }
+  uVar4 = _objc_retainBlock(uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(uVar2);
+  _objc_autoreleaseReturnValue(uVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000ca8d5 ===
+// Address: 0x1000ca8d5
+// Namespace: Global
+// Name: FUN_1000ca8d5
+// Signature: undefined FUN_1000ca8d5(void)
+
+
+undefined8 * FUN_1000ca8d5(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  undefined8 *puVar3;
+  
+  uVar1 = FUN_1000ca9f9();
+  lVar2 = _objc_retainAutoreleasedReturnValue(uVar1);
+  if (lVar2 == 0) {
+    puVar3 = (undefined8 *)0x0;
+  }
+  else {
+    puVar3 = (undefined8 *)_malloc_type_malloc(0x18,0x10d0040da4f562d);
+    uVar1 = _os_signpost_id_generate(lVar2);
+    *puVar3 = uVar1;
+    puVar3[1] = param_1;
+    puVar3[2] = lVar2;
+  }
+  objc_release(lVar2);
+  return puVar3;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000ca93d ===
+// Address: 0x1000ca93d
+// Namespace: Global
+// Name: FUN_1000ca93d
+// Signature: undefined FUN_1000ca93d(void)
+
+
+void FUN_1000ca93d(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+                  undefined8 param_9,undefined8 *param_10,undefined4 param_11,undefined8 param_12,
+                  undefined8 param_13,undefined8 param_14)
+
+{
+  char in_AL;
+  undefined8 unaff_retaddr;
+  undefined1 local_d8 [32];
+  undefined8 local_b8;
+  undefined8 local_b0;
+  undefined8 local_a8;
+  undefined8 local_98;
+  undefined8 local_88;
+  undefined8 local_78;
+  undefined8 local_68;
+  undefined8 local_58;
+  undefined8 local_48;
+  undefined8 local_38;
+  undefined8 local_28;
+  undefined1 *local_20;
+  undefined1 *local_18;
+  long local_10;
+  
+  local_18 = local_d8;
+  if (in_AL != '\0') {
+    local_a8 = param_1;
+    local_98 = param_2;
+    local_88 = param_3;
+    local_78 = param_4;
+    local_68 = param_5;
+    local_58 = param_6;
+    local_48 = param_7;
+    local_38 = param_8;
+  }
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_20 = &stack0x00000008;
+  local_28 = 0x3000000020;
+  local_b8 = param_13;
+  local_b0 = param_14;
+  __swift_os_signpost_with_format
+            (0x100000000,unaff_retaddr,param_10[2],param_11,param_10[1],*param_10,"gesture = %d",
+             &local_28);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000ca9f9 ===
+// Address: 0x1000ca9f9
+// Namespace: Global
+// Name: FUN_1000ca9f9
+// Signature: undefined FUN_1000ca9f9(void)
+
+
+void FUN_1000ca9f9(void)
+
+{
+  undefined8 uVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  if (DAT_10048bb80 != -1) {
+    FUN_1003502a8();
+  }
+  uVar1 = DAT_10048bb78;
+  cVar2 = _os_signpost_enabled(DAT_10048bb78);
+  uVar3 = 0;
+  if (cVar2 != '\0') {
+    uVar3 = uVar1;
+  }
+  _objc_retainAutoreleaseReturnValue(uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1003502c0 ===
+// Address: 0x1003502c0
+// Namespace: Global
+// Name: FUN_1003502c0
+// Signature: undefined FUN_1003502c0(void)
+
+
+void FUN_1003502c0(void)
+
+{
+  _dispatch_once(&DAT_10048bb70,&PTR___NSConcreteGlobalBlock_1003f6ef0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cb8da ===
+// Address: 0x1000cb8da
+// Namespace: Global
+// Name: FUN_1000cb8da
+// Signature: undefined FUN_1000cb8da(void)
+
+
+void FUN_1000cb8da(long param_1,undefined8 param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  
+  uVar4 = objc_retain(param_2);
+  cVar3 = objc_msgSend
+                    (*(undefined8 *)(*(long *)(param_1 + 0x20) + Springboard::_observedItems),
+                     "containsObject:",*(undefined8 *)(param_1 + 0x28));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (cVar3 != '\0') {
+    uVar5 = objc_msgSend
+                      (&objc::class_t::DockExtraManager,"sharedExtraManager");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar6 = (*(code *)puVar1)(uVar5,"dockExtraForEnvironment:url:context:delegate:",
+                              *(undefined8 *)
+                               (*(long *)(param_1 + 0x20) + LPSpringboard::_environment),uVar4,
+                              *(undefined8 *)(param_1 + 0x28));
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    objc_release(uVar5);
+    lVar2 = Springboard::_itemToExtra;
+    lVar8 = *(long *)(*(long *)(param_1 + 0x20) + Springboard::_itemToExtra);
+    if (lVar8 == 0) {
+      uVar5 = objc_msgSend
+                        (NSMapTable,
+                         "mapTableWithKeyOptions:valueOptions:",5,0);
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+      uVar5 = *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar2);
+      *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar2) = uVar7;
+      objc_release(uVar5);
+      lVar8 = *(long *)(*(long *)(param_1 + 0x20) + lVar2);
+    }
+    objc_msgSend
+              (lVar8,"setObject:forKey:",uVar6,*(undefined8 *)(param_1 + 0x28));
+    objc_release(uVar6);
+  }
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cbd5c ===
+// Address: 0x1000cbd5c
+// Namespace: Global
+// Name: FUN_1000cbd5c
+// Signature: undefined FUN_1000cbd5c(void)
+
+
+void FUN_1000cbd5c(long param_1,undefined8 param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  undefined8 local_60;
+  undefined4 local_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_2);
+  local_90 = PTR___NSConcreteStackBlock_1003f0278;
+  local_88 = 0xc2000000;
+  local_80 = FUN_1000cbe1c;
+  local_78 = &DAT_1003f6f10 /* d=0 */;
+  local_38 = *(undefined4 *)(param_1 + 0x20);
+  uStack_34 = *(undefined4 *)(param_1 + 0x24);
+  uStack_30 = *(undefined4 *)(param_1 + 0x28);
+  uStack_2c = *(undefined4 *)(param_1 + 0x2c);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28));
+  local_70 = CONCAT44(uStack_34,local_38);
+  uStack_68 = CONCAT44(uStack_2c,uStack_30);
+  local_58 = *(undefined4 *)(param_1 + 0x30);
+  uStack_54 = *(undefined4 *)(param_1 + 0x34);
+  uStack_50 = *(undefined4 *)(param_1 + 0x38);
+  uStack_4c = *(undefined4 *)(param_1 + 0x3c);
+  local_48 = *(undefined4 *)(param_1 + 0x40);
+  uStack_44 = *(undefined4 *)(param_1 + 0x44);
+  uStack_40 = *(undefined4 *)(param_1 + 0x48);
+  uStack_3c = *(undefined4 *)(param_1 + 0x4c);
+  local_60 = uVar2;
+  uVar2 = (*(code *)puVar1)(uVar2);
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_90);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_60);
+  (*(code *)puVar1)(uStack_68);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cc007 ===
+// Address: 0x1000cc007
+// Namespace: Global
+// Name: FUN_1000cc007
+// Signature: undefined FUN_1000cc007(void)
+
+
+void FUN_1000cc007(long param_1)
+
+{
+  undefined1 uVar1;
+  undefined8 uVar2;
+  undefined *puVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  uVar2 = *(undefined8 *)(param_1 + 0x20);
+  uVar1 = *(undefined1 *)(param_1 + 0x28);
+  uVar5 = objc_msgSend(gDockBar,"display");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar4 = (*(code *)puVar3)(uVar5,"identifier");
+  FUN_10009283e(uVar2,0,uVar1,uVar4);
+  objc_release(uVar5);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002c0586 ===
+// Address: 0x1002c0586
+// Namespace: Global
+// Name: FUN_1002c0586
+// Signature: undefined FUN_1002c0586(void)
+
+
+void FUN_1002c0586(undefined8 param_1)
+
+{
+  FUN_1002c05bd(param_1,FUN_1002c0597);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002932ad ===
+// Address: 0x1002932ad
+// Namespace: Global
+// Name: FUN_1002932ad
+// Signature: undefined FUN_1002932ad(void)
+
+
+void FUN_1002932ad(void)
+
+{
+  FUN_1002932b7();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cc277 ===
+// Address: 0x1000cc277
+// Namespace: Global
+// Name: FUN_1000cc277
+// Signature: undefined FUN_1000cc277(void)
+
+
+void FUN_1000cc277(long param_1,undefined8 param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001000cc28d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (param_2,"addBounceForTile:",*(undefined8 *)(param_1 + 0x20));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100019ea3 ===
+// Address: 0x100019ea3
+// Namespace: Global
+// Name: FUN_100019ea3
+// Signature: undefined FUN_100019ea3(void)
+
+
+void FUN_100019ea3(void)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(gDockBar,"animationThread");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(uVar2,"wakeup");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cc39a ===
+// Address: 0x1000cc39a
+// Namespace: Global
+// Name: FUN_1000cc39a
+// Signature: undefined FUN_1000cc39a(void)
+
+
+void FUN_1000cc39a(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  lVar3 = LPSpringboard::_notificationTimer;
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + LPSpringboard::_notificationTimer);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar4 = *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar3);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar3) = 0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend
+                    (NSDistributedNotificationCenter,"defaultCenter");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar1)(NSNotification,
+                            "notificationWithName:object:",&cf_com_apple_launchpad_changed,0);
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  (*(code *)puVar1)(uVar4,"postNotification:",uVar5);
+  (*(code *)puVar2)(uVar5);
+  (*(code *)puVar2)(puVar2,uVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cc96b ===
+// Address: 0x1000cc96b
+// Namespace: Global
+// Name: FUN_1000cc96b
+// Signature: undefined FUN_1000cc96b(void)
+
+
+void FUN_1000cc96b(long param_1,undefined8 param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  undefined8 local_30;
+  
+  lVar3 = objc_retain(param_2);
+  if (lVar3 != 0) {
+    cVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"notFound");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar2 == '\0') {
+      uVar4 = objc_msgSend
+                        (*(undefined8 *)(*(long *)(param_1 + 0x28) + LPSpringboard::_environment),
+                         "applicationUninstaller");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      (*(code *)puVar1)(uVar4,"uninstallBundleAtURL:handler:",lVar3,*(undefined8 *)(param_1 + 0x30))
+      ;
+      goto LAB_1000cca35;
+    }
+  }
+  local_50 = PTR___NSConcreteStackBlock_1003f0278;
+  local_48 = 0xc2000000;
+  local_40 = FUN_1000cca51;
+  local_38 = &DAT_1003f5250 /* d=0 */;
+  local_30 = objc_retain(*(undefined8 *)(param_1 + 0x30));
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_50);
+  uVar4 = local_30;
+LAB_1000cca35:
+  objc_release(uVar4);
+  objc_release(lVar3);
+  return;
+}
+
+

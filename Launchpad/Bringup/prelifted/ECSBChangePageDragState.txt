@@ -1,0 +1,651 @@
+// ============================================================================
+// CLASS: ECSBChangePageDragState : ECSBMoveItemDragState (size=128)
+// ============================================================================
+// Ivars:
+//   +0x70: _fromPage (@"ECSBPage", size=8)
+//   +0x78: _value (q, size=8)
+
+// --- -[ECSBChangePageDragState type]  types=q16@0:8  addr=0x1000454db ---
+// Address: 0x1000454db
+// Namespace: ECSBChangePageDragState
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBChangePageDragState::type(ID param_1,SEL param_2)
+
+{
+  return 2;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState isSimilarToState:]  types=B24@0:8@16  addr=0x1000454e6 ---
+// Address: 0x1000454e6
+// Namespace: ECSBChangePageDragState
+// Name: isSimilarToState:
+// Signature: bool isSimilarToState:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBChangePageDragState::isSimilarToState_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  ID local_38;
+  class_t *local_30;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  IVar3 = objc_retain(param_3);
+  local_30 = &objc::class_t::ECSBChangePageDragState;
+  local_38 = param_1;
+  bVar2 = ECSBDragState::isSimilarToState_((ID)&local_38,"isSimilarToState:",IVar3);
+  uVar4 = (*(code *)puVar1)(IVar3);
+  if ((char)bVar2 == '\0') {
+    bVar2 = 0;
+  }
+  else {
+    lVar8 = param_1 + _fromPage;
+    lVar5 = _objc_loadWeakRetained(lVar8);
+    uVar6 = objc_msgSend(uVar4,"fromPage");
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+    puVar1 = PTR__objc_release_1003f1188;
+    bVar2 = (bool)CONCAT71((int7)((ulong)lVar8 >> 8),lVar5 == lVar7);
+    objc_release(lVar7);
+    (*(code *)puVar1)(lVar5);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(uVar4);
+  return bVar2;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState beginTransition]  types=v16@0:8  addr=0x1000455a6 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4f80 /* d=0 */ = (u64=0)
+//   DAT_1003f4fb0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000455a6
+// Namespace: ECSBChangePageDragState
+// Name: beginTransition
+// Signature: void beginTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBChangePageDragState::beginTransition(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  long lVar7;
+  long lVar8;
+  int64_t delta;
+  uint64_t interval;
+  undefined *local_140;
+  undefined8 local_138;
+  code *local_130;
+  undefined *local_128;
+  undefined8 local_120;
+  long local_118;
+  long local_110;
+  undefined8 local_108;
+  undefined8 *local_100;
+  long local_f8;
+  undefined1 local_f0;
+  undefined1 local_ef;
+  undefined *local_e8;
+  undefined8 local_e0;
+  code *local_d8;
+  undefined *local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8;
+  undefined8 local_b0;
+  long local_a8;
+  undefined8 local_a0;
+  undefined8 *local_98;
+  undefined8 local_90;
+  undefined1 local_88;
+  undefined8 local_80;
+  long local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  long local_40;
+  char local_31;
+  
+  uVar4 = _objc_loadWeakRetained(ECSBDragState::_pager + param_1);
+  uVar5 = _objc_loadWeakRetained(ECSBDragState::_page + param_1);
+  local_68 = _objc_loadWeakRetained(ECSBDragState::_item + param_1);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar6 = objc_msgSend(local_68,"itemLayer");
+  local_60 = _objc_retainAutoreleasedReturnValue(uVar6);
+  lVar7 = _fromPage + param_1;
+  _objc_storeWeak(lVar7,uVar5);
+  local_48 = uVar4;
+  cVar2 = (*(code *)puVar1)(uVar4,"layoutRTL");
+  uVar4 = _objc_loadWeakRetained(lVar7);
+  local_40 = (*(code *)puVar1)(uVar4,"index");
+  objc_release(uVar4);
+  uVar4 = local_48;
+  lVar8 = _value;
+  lVar7 = *(long *)(param_1 + _value);
+  local_50 = CONCAT71(local_50._1_7_,cVar2);
+  local_58 = uVar5;
+  if (cVar2 == '\0') {
+    if (lVar7 < 0) {
+      lVar7 = objc_msgSend(local_48,"currentPageIndex");
+      if (lVar7 != 0) {
+        lVar8 = local_40 + -1;
+        uVar4 = local_48;
+        goto LAB_100045732;
+      }
+      lVar7 = *(long *)(param_1 + lVar8);
+    }
+    lVar8 = local_40;
+    uVar4 = local_48;
+    if (lVar7 < 1) goto LAB_100045732;
+  }
+  else if (-1 < lVar7) {
+    lVar8 = local_40;
+    if (lVar7 != 0) {
+      lVar7 = objc_msgSend(local_48,"currentPageIndex");
+      lVar8 = local_40 + -1 + (ulong)(lVar7 == 0);
+    }
+    goto LAB_100045732;
+  }
+  uVar4 = local_48;
+  (*(code *)puVar1)(local_48,"currentPageIndex");
+  uVar5 = (*(code *)puVar1)(uVar4,"pages");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  (*(code *)puVar1)(uVar6,"count");
+  uVar5 = local_58;
+  objc_release(uVar6);
+  lVar8 = local_40 + 1;
+LAB_100045732:
+  lVar7 = objc_msgSend(uVar4,"currentPageIndex");
+  puVar1 = PTR__objc_retain_1003f1190;
+  if (lVar8 != lVar7) {
+    local_40 = lVar8;
+    uVar5 = objc_retain(param_1);
+    local_e8 = PTR___NSConcreteStackBlock_1003f0278;
+    local_e0 = 0xc2000000;
+    local_d8 = FUN_1000459fb;
+    local_d0 = &DAT_1003f4f80 /* d=0 */;
+    lVar7 = (*(code *)puVar1)(uVar5);
+    local_c8 = lVar7;
+    local_c0 = (*(code *)puVar1)(uVar4);
+    local_70 = local_c0;
+    local_b8 = (*(code *)puVar1)(local_68);
+    local_b0 = (*(code *)puVar1)(local_60);
+    local_a8 = lVar7;
+    local_80 = _objc_retainBlock(&local_e8);
+    local_78 = ECSBDragState::_timer;
+    local_98 = &local_a0;
+    local_a0 = 0;
+    local_90 = 0x2020000000;
+    local_88 = 1;
+    if (*(dispatch_source_t *)(lVar7 + ECSBDragState::_timer) != (dispatch_source_t)0x0) {
+      _dispatch_source_cancel(*(dispatch_source_t *)(lVar7 + ECSBDragState::_timer));
+    }
+    uVar5 = *(undefined8 *)(lVar7 + local_78);
+    *(undefined8 *)(lVar7 + local_78) = 0;
+    objc_release(uVar5);
+    bVar3 = ECModalEventController::shiftKeyDown(0x100469660,"shiftKeyDown");
+    local_31 = (char)bVar3;
+    bVar3 = ECModalEventController::shiftKeyDown(0x100469660,"shiftKeyDown");
+    uVar5 = local_80;
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_140 = PTR___NSConcreteStackBlock_1003f0278;
+    local_138 = 0xc2000000;
+    local_130 = FUN_100045db6;
+    local_128 = &DAT_1003f4fb0 /* d=0 */;
+    local_100 = &local_a0;
+    local_108 = local_80;
+    local_f8 = local_40;
+    local_f0 = 0;
+    local_120 = objc_retain(local_70);
+    local_ef = (undefined1)local_50;
+    interval = 750000000;
+    if ((char)bVar3 != '\0') {
+      interval = 3750000000;
+    }
+    local_118 = lVar7;
+    local_110 = lVar7;
+    local_40 = (*(code *)puVar1)(lVar7);
+    local_50 = (*(code *)puVar1)(uVar5);
+    object._os_obj =
+         (_os_object_s *)
+         _dispatch_source_create
+                   ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                    (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+    _dispatch_source_set_event_handler(object._os_obj,&local_140);
+    delta = 700000000;
+    if (local_31 != '\0') {
+      delta = 3500000000;
+    }
+    start = _dispatch_time(0,delta);
+    _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,interval,0);
+    _dispatch_resume(object);
+    uVar5 = *(undefined8 *)(lVar7 + local_78);
+    ((dispatch_object_t *)(lVar7 + local_78))->_os_obj = (_os_object_s *)object;
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    (*(code *)puVar1)(local_110);
+    (*(code *)puVar1)(local_120);
+    (*(code *)puVar1)(local_108);
+    (*(code *)puVar1)(local_50);
+    __Block_object_dispose(&local_a0,8);
+    (*(code *)puVar1)(local_b0);
+    (*(code *)puVar1)(local_b8);
+    (*(code *)puVar1)(local_c0);
+    (*(code *)puVar1)(local_c8);
+    (*(code *)puVar1)(local_40);
+    uVar5 = local_58;
+    uVar4 = local_48;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_60);
+  (*(code *)puVar1)(local_68);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState endTransition]  types=v16@0:8  addr=0x10004609c ---
+// Address: 0x10004609c
+// Namespace: ECSBChangePageDragState
+// Name: endTransition
+// Signature: void endTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBChangePageDragState::endTransition(ID param_1,SEL param_2)
+
+{
+  ID local_18;
+  class_t *local_10;
+  
+  local_10 = &objc::class_t::ECSBChangePageDragState;
+  local_18 = param_1;
+  ECSBDragState::endTransition((ID)&local_18,"endTransition");
+  return;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState description]  types=@16@0:8  addr=0x1000460cb ---
+// Address: 0x1000460cb
+// Namespace: ECSBChangePageDragState
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBChangePageDragState::description(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID local_38;
+  class_t *local_30;
+  
+  puVar1 = NSString;
+  local_30 = &objc::class_t::ECSBChangePageDragState;
+  local_38 = param_1;
+  IVar2 = ECSBDragState::description((ID)&local_38,"description");
+  uVar3 = _objc_retainAutoreleasedReturnValue(IVar2);
+  uVar4 = _objc_loadWeakRetained(_fromPage + param_1);
+  uVar5 = objc_msgSend
+                    (0,puVar1,"stringWithFormat:",&cf_____fromPage_____value__ld,uVar3,uVar4,
+                     *(undefined8 *)(param_1 + _value));
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(uVar3);
+  IVar2 = _objc_autoreleaseReturnValue(uVar5);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState fromPage]  types=@16@0:8  addr=0x10004617b ---
+// Address: 0x10004617b
+// Namespace: ECSBChangePageDragState
+// Name: fromPage
+// Signature: ID fromPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBChangePageDragState::fromPage(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + _fromPage);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState setFromPage:]  types=v24@0:8@16  addr=0x100046194 ---
+// Address: 0x100046194
+// Namespace: ECSBChangePageDragState
+// Name: setFromPage:
+// Signature: void setFromPage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBChangePageDragState::setFromPage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + _fromPage,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState value]  types=q16@0:8  addr=0x1000461a8 ---
+// Address: 0x1000461a8
+// Namespace: ECSBChangePageDragState
+// Name: value
+// Signature: long long value(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBChangePageDragState::value(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _value);
+}
+
+
+
+
+// --- -[ECSBChangePageDragState setValue:]  types=v24@0:8q16  addr=0x1000461b9 ---
+// Address: 0x1000461b9
+// Namespace: ECSBChangePageDragState
+// Name: setValue:
+// Signature: void setValue:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBChangePageDragState::setValue_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  *(long_long *)(param_1 + _value) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBChangePageDragState .cxx_destruct]  types=v16@0:8  addr=0x1000461ca ---
+// Address: 0x1000461ca
+// Namespace: ECSBChangePageDragState
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBChangePageDragState::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + _fromPage);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000459fb ===
+// Address: 0x1000459fb
+// Namespace: Global
+// Name: FUN_1000459fb
+// Signature: undefined FUN_1000459fb(void)
+
+
+void FUN_1000459fb(long param_1,undefined8 param_2,int param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"setTransitioning:",1);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (param_3 != 0) {
+    uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x28),"pagerSource");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar5,"addPageForPager:",*(undefined8 *)(param_1 + 0x28));
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    cVar3 = ECDisableActionsBegin();
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"layer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar5,"layout");
+    (*(code *)puVar2)(uVar5);
+    if (cVar3 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(uVar5,"layer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  objc_release(uVar5);
+  uVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setCurrentPageIndex:",param_2);
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"currentPage");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"setPage:",uVar7);
+  objc_release(uVar7);
+  uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"deleting");
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(uVar7,"setDeleting:",uVar4);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar1)(uVar5,"removeItem:",*(undefined8 *)(param_1 + 0x30));
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(uVar7,"addItem:",*(undefined8 *)(param_1 + 0x30));
+  (*(code *)puVar2)(uVar7);
+  (*(code *)puVar1)(uVar6,"removeItemLayer:",*(undefined8 *)(param_1 + 0x38));
+  (*(code *)puVar1)(uVar6,"layout");
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar8 = (*(code *)puVar1)(uVar7,"layer");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  objc_release(uVar7);
+  cVar3 = ECDisableActionsBegin();
+  (*(code *)puVar1)(uVar8,"addItemLayer:",*(undefined8 *)(param_1 + 0x38));
+  if (cVar3 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  (*(code *)puVar1)(uVar8,"layout");
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38),"setEventDelegate:",uVar7);
+  objc_release(uVar7);
+  uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"page");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar9 = (*(code *)puVar1)(uVar7,"item");
+  uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+  uVar10 = (*(code *)puVar1)(uVar9,"items");
+  uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+  uVar11 = (*(code *)puVar1)(uVar10,"indexOfObject:",*(undefined8 *)(param_1 + 0x30));
+  *(undefined8 *)(*(long *)(param_1 + 0x40) + ECSBDragState::_itemIndex) = uVar11;
+  objc_release(uVar10);
+  objc_release(uVar9);
+  objc_release(uVar7);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"setTransitioning:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"setHasTransitioned:",1);
+  objc_release(uVar8);
+  objc_release(uVar5);
+  objc_release(PTR__objc_release_1003f1188,uVar6);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100045db6 ===
+// Address: 0x100045db6
+// Namespace: Global
+// Name: FUN_100045db6
+// Signature: undefined FUN_100045db6(void)
+
+
+void FUN_100045db6(long param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  long lVar4;
+  ulong uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
+  if (*(char *)(*(long *)(*(long *)(param_1 + 0x40) + 8) + 0x18) == '\x01') {
+    (**(code **)(*(long *)(param_1 + 0x38) + 0x10))
+              (*(long *)(param_1 + 0x38),*(undefined8 *)(param_1 + 0x48),
+               *(undefined1 *)(param_1 + 0x50));
+    *(undefined1 *)(*(long *)(*(long *)(param_1 + 0x40) + 8) + 0x18) = 0;
+    return;
+  }
+  lVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"currentPageIndex")
+  ;
+  lVar2 = ECSBChangePageDragState::_value;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  lVar4 = *(long *)(*(long *)(param_1 + 0x28) + ECSBChangePageDragState::_value);
+  if (*(char *)(param_1 + 0x51) == '\x01') {
+    if (-1 < lVar4) {
+      if (lVar4 != 0) {
+        lVar4 = objc_msgSend
+                          (*(undefined8 *)(param_1 + 0x20),"currentPageIndex");
+        lVar3 = lVar3 + -1 + (ulong)(lVar4 == 0);
+      }
+LAB_100045fae:
+      uVar5 = 0;
+      goto LAB_100045fb1;
+    }
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 0x20),"currentPageIndex");
+    uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"pages");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    lVar4 = (*(code *)puVar1)(uVar6,"count");
+    objc_release(uVar6);
+    if (uVar5 < lVar4 - 1U) {
+LAB_100045eaf:
+      lVar3 = lVar3 + 1;
+      uVar5 = 0;
+      goto LAB_100045fb1;
+    }
+  }
+  else {
+    if (lVar4 < 0) {
+      lVar4 = objc_msgSend
+                        (*(undefined8 *)(param_1 + 0x20),"currentPageIndex");
+      if (lVar4 != 0) {
+        lVar3 = lVar3 + -1;
+        goto LAB_100045fae;
+      }
+      lVar4 = *(long *)(*(long *)(param_1 + 0x28) + lVar2);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (lVar4 < 1) goto LAB_100045fae;
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 0x20),"currentPageIndex");
+    uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"pages");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    lVar4 = (*(code *)puVar1)(uVar6,"count");
+    objc_release(uVar6);
+    if (uVar5 < lVar4 - 1U) goto LAB_100045eaf;
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar6 = objc_msgSend(*(undefined8 *)(param_1 + 0x30),"page");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar7 = (*(code *)puVar1)(uVar6,"item");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar8 = (*(code *)puVar1)(uVar7,"items");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  uVar5 = (*(code *)puVar1)(uVar8,"count");
+  puVar1 = PTR__objc_release_1003f1188;
+  uVar5 = (ulong)(1 < uVar5);
+  objc_release(uVar8);
+  (*(code *)puVar1)(uVar7);
+  (*(code *)puVar1)(uVar6);
+  lVar3 = lVar3 + uVar5;
+LAB_100045fb1:
+  lVar4 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"currentPageIndex")
+  ;
+  if (lVar3 == lVar4) {
+    return;
+  }
+  UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(param_1 + 0x38) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x000100045fef. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(UNRECOVERED_JUMPTABLE,*(long *)(param_1 + 0x38),lVar3,uVar5);
+  return;
+}
+
+

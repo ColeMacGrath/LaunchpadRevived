@@ -1,0 +1,92 @@
+[
+  {
+    "name": "DockStaging",
+    "class": "ext_0x0",
+    "instanceMethods": [
+      {
+        "name": "dock_setAllowsFilteredLuma:",
+        "types": "v20@0:8c16",
+        "imp": "0x10007c85c"
+      },
+      {
+        "name": "dock_allowsFilteredLuma",
+        "types": "c16@0:8",
+        "imp": "0x10007c8a4"
+      }
+    ],
+    "classMethods": []
+  },
+  {
+    "name": "ECModalEventDelegate",
+    "class": "ext_0x0",
+    "instanceMethods": [
+      {
+        "name": "setMaterialControl:appearance:",
+        "types": "v32@0:8Q16Q24",
+        "imp": "0x10014c9e5"
+      },
+      {
+        "name": "setMaterialBorderControl:appearance:",
+        "types": "v32@0:8Q16Q24",
+        "imp": "0x10014ca5b"
+      },
+      {
+        "name": "setImageMaterialControl:appearance:",
+        "types": "v32@0:8Q16Q24",
+        "imp": "0x10014cad1"
+      },
+      {
+        "name": "imageFromLayerWithScaleFactor:",
+        "types": "@24@0:8d16",
+        "imp": "0x10011663f"
+      },
+      {
+        "name": "eventDelegate",
+        "types": "@16@0:8",
+        "imp": "0x100020e66"
+      },
+      {
+        "name": "setEventDelegate:",
+        "types": "v24@0:8@16",
+        "imp": "0x10009026d"
+      }
+    ],
+    "classMethods": []
+  },
+  {
+    "name": "LPLayoutArrayExtension",
+    "class": "ext_0x0",
+    "instanceMethods": [
+      {
+        "name": "insertObject:afterObjectIdenticalTo:",
+        "types": "v32@0:8@16@24",
+        "imp": "0x1000f648f"
+      }
+    ],
+    "classMethods": []
+  },
+  {
+    "name": "ECDirectoryArrayExtensions",
+    "class": "ext_0x0",
+    "instanceMethods": [
+      {
+        "name": "indexesOfArray:",
+        "types": "@24@0:8@16",
+        "imp": "0x10011128f"
+      }
+    ],
+    "classMethods": []
+  },
+  {
+    "name": "ECMaterial",
+    "class": "ext_0x0",
+    "instanceMethods": [
+      {
+        "name": "setMaterialControl:appearance:",
+        "types": "v32@0:8Q16Q24",
+        "imp": "0x10014cbee"
+      }
+    ],
+    "classMethods": []
+  }
+]

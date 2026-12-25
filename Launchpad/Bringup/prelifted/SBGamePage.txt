@@ -1,0 +1,91 @@
+// ============================================================================
+// CLASS: SBGamePage : NSObject (size=16)
+// ============================================================================
+// Ivars:
+//   +0x8: _items (@"NSArray", size=8)
+
+// --- -[SBGamePage initWithItems:]  types=@24@0:8@16  addr=0x10009a17e ---
+// Address: 0x10009a17e
+// Namespace: SBGamePage
+// Name: initWithItems:
+// Signature: ID initWithItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID SBGamePage::initWithItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  objc_super local_30;
+  
+  uVar1 = objc_retain(param_3);
+  local_30.super_class = &objc::class_t::SBGamePage;
+  local_30.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_30,"init");
+  if (IVar2 != 0) {
+    _objc_storeStrong(IVar2 + 8,param_3);
+  }
+  objc_release(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[SBGamePage items]  types=@16@0:8  addr=0x10009a1e9 ---
+// Address: 0x10009a1e9
+// Namespace: SBGamePage
+// Name: items
+// Signature: ID items(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID SBGamePage::items(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_items (@"NSArray") */);
+}
+
+
+
+
+// --- -[SBGamePage setItems:]  types=v24@0:8@16  addr=0x10009a1f3 ---
+// Address: 0x10009a1f3
+// Namespace: SBGamePage
+// Name: setItems:
+// Signature: void setItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void SBGamePage::setItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_items (@"NSArray") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[SBGamePage .cxx_destruct]  types=v16@0:8  addr=0x10009a204 ---
+// Address: 0x10009a204
+// Namespace: SBGamePage
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void SBGamePage::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_items (@"NSArray") */,0);
+  return;
+}
+
+
+

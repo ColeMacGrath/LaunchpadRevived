@@ -1,0 +1,1783 @@
+// ============================================================================
+// CLASS: ECSBOpenGroupDragState : ECSBMoveItemDragState (size=112)
+// ============================================================================
+
+// --- -[ECSBOpenGroupDragState type]  types=q16@0:8  addr=0x10008a76b ---
+// Address: 0x10008a76b
+// Namespace: ECSBOpenGroupDragState
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBOpenGroupDragState::type(ID param_1,SEL param_2)
+
+{
+  return 4;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState _minimizeLayer:toGroupItemLayer:atMiniImageLayer:]  types=v40@0:8@16@24@32  addr=0x10008a776 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5550 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008a776
+// Namespace: ECSBOpenGroupDragState
+// Name: _minimizeLayer:toGroupItemLayer:atMiniImageLayer:
+// Signature: void _minimizeLayer:toGroupItemLayer:atMiniImageLayer:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECSBOpenGroupDragState::_minimizeLayer_toGroupItemLayer_atMiniImageLayer_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  double dVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  long lVar8;
+  code *pcVar9;
+  undefined4 uVar10;
+  undefined4 uVar11;
+  undefined1 local_158 [128];
+  undefined *local_d8;
+  undefined8 local_d0;
+  code *local_c8;
+  undefined *local_c0;
+  undefined8 local_b8;
+  undefined8 local_b0;
+  double local_a8;
+  undefined8 local_a0;
+  undefined local_98 [16];
+  double local_88;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  double local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  ID local_50;
+  ID local_48;
+  undefined8 local_40;
+  double local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  uVar4 = objc_retain(param_4);
+  local_50 = (*(code *)puVar2)(param_5);
+  lVar8 = ECSBDragState::_dragCapture + param_1;
+  local_38 = (double)param_1;
+  uVar5 = (*(code *)puVar2)(param_3);
+  uVar6 = _objc_loadWeakRetained(lVar8);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(uVar6,"setMinimizedItemLayer:",uVar5);
+  pcVar9 = (code *)PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  uVar6 = (*(code *)puVar2)(uVar5,"imageLayer");
+  IVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+  (*pcVar9)(uVar5);
+  if (IVar7 != 0) {
+    local_48 = IVar7;
+    _objc_msgSend_stret(local_98,IVar7,"frame");
+    IVar7 = local_50;
+    if (local_50 == 0) {
+      uStack_60 = 0;
+      local_78 = 0;
+      uStack_70 = 0;
+      local_68 = -3.0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_78,local_50,"frame");
+      local_68 = local_68 + -3.0;
+    }
+    objc_msgSend(CATransaction,"begin");
+    puVar3 = PTR__objc_retain_1003f1190;
+    puVar2 = CATransaction;
+    local_d8 = PTR___NSConcreteStackBlock_1003f0278;
+    local_d0 = 0xc2000000;
+    local_c8 = FUN_10008aadb;
+    local_c0 = &DAT_1003f5550 /* d=0 */;
+    local_b8 = objc_retain(uVar4);
+    uVar5 = (*(code *)puVar3)(local_48);
+    local_a8 = local_38;
+    local_b0 = uVar5;
+    local_58 = uVar4;
+    uVar4 = (*(code *)puVar3)(IVar7);
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    local_a0 = uVar4;
+    objc_msgSend(puVar2,"setCompletionBlock:");
+    uVar10 = SUB84(local_68 / local_88,0);
+    _CATransform3DMakeScale(uVar10,uVar10,0,local_158);
+    (*(code *)puVar3)(uVar5,"setTransform:");
+    uVar10 = 0;
+    uVar11 = 0xc0080000;
+    (*(code *)puVar3)(0,uVar5,"setShadowOffset:");
+    (*(code *)puVar3)(0,uVar5,"setShadowRadius:");
+    (*(code *)puVar3)(0x3f800000,uVar5,"setShadowOpacity:");
+    uVar6 = (*(code *)puVar3)(uVar4,"superlayer");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    local_38 = (double)(*(code *)puVar3)(uVar4,"position");
+    local_40._0_4_ = uVar10;
+    local_40._4_4_ = uVar11;
+    uVar4 = (*(code *)puVar3)(uVar5,"superlayer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    dVar1 = (double)(*(code *)puVar3)(SUB84(local_38,0),uVar6,"convertPoint:toLayer:",uVar4);
+    pcVar9 = (code *)PTR__objc_release_1003f1188;
+    local_38 = (double)CONCAT44(local_40._4_4_,(undefined4)local_40);
+    local_40 = dVar1;
+    objc_release(uVar4);
+    (*pcVar9)(uVar6);
+    uVar4 = local_58;
+    (*(code *)puVar3)(SUB84(local_40 + -1.0,0),SUB84(local_38 + 1.0,0),uVar5,"setPosition:");
+    (*(code *)puVar3)(CATransaction,"commit");
+    (*pcVar9)(local_a0);
+    (*pcVar9)(local_b0);
+    (*pcVar9)(local_b8);
+    IVar7 = local_48;
+  }
+  (*pcVar9)(IVar7);
+  (*pcVar9)(local_50);
+  (*pcVar9)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState _beginOpenGroupTransition]  types=v16@0:8  addr=0x10008ac59 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f6068 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008ac59
+// Namespace: ECSBOpenGroupDragState
+// Name: _beginOpenGroupTransition
+// Signature: void _beginOpenGroupTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBOpenGroupDragState::_beginOpenGroupTransition(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  char cVar4;
+  undefined1 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  undefined *local_b0;
+  undefined8 local_a8;
+  code *local_a0;
+  undefined *local_98;
+  undefined8 local_90;
+  undefined8 local_88;
+  ID local_80;
+  undefined8 local_78;
+  ID local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = ECSBDragState::_pager + param_1;
+  local_58 = _objc_loadWeakRetained();
+  uVar6 = _objc_loadWeakRetained(ECSBDragState::_page + param_1);
+  lVar9 = ECSBDragState::_item + param_1;
+  local_40 = _objc_loadWeakRetained(lVar9);
+  local_48 = objc_retain
+                       (*(undefined8 *)(param_1 + ECSBMoveItemDragState::_targetItem));
+  uVar7 = _objc_loadWeakRetained(lVar9);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar8 = objc_msgSend(uVar7,"itemLayer");
+  local_68 = _objc_retainAutoreleasedReturnValue(uVar8);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  local_60 = uVar6;
+  uVar6 = (*(code *)puVar1)(uVar6,"gridLayer");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+  local_78 = _objc_loadWeakRetained(ECSBDragState::_rootLayer + param_1);
+  local_50 = *(undefined8 *)(param_1 + ECSBDragState::_itemIndex);
+  local_70 = param_1;
+  local_48 = objc_retain(local_48);
+  uVar6 = (*(code *)puVar1)(local_48,"itemLayer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar8 = _objc_loadWeakRetained(local_38);
+  (*(code *)puVar1)(uVar8,"setLastNewGroupItemLayer:",uVar6);
+  (*(code *)puVar2)(uVar8);
+  local_38 = uVar6;
+  (*(code *)puVar1)(uVar6,"setHighlighted:",0);
+  uVar6 = local_68;
+  uVar8 = (*(code *)puVar1)(local_68,"labelLayer");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  (*(code *)puVar1)(0x3f800000,uVar8,"setOpacity:");
+  (*(code *)puVar2)(uVar8);
+  (*(code *)puVar1)(uVar6,"setMagnified:",1);
+  cVar4 = (*(code *)puVar1)(local_58,"deleting");
+  if (cVar4 != '\0') {
+    (*(code *)puVar1)(uVar6,"setJittering:",1);
+    (*(code *)puVar1)(uVar6,"setCloseboxVisible:",1);
+  }
+  (*(code *)puVar1)(uVar7,"removeItemLayer:",uVar6);
+  uVar3 = local_40;
+  uVar8 = local_60;
+  (*(code *)puVar1)(local_60,"removeItem:",local_40);
+  (*(code *)puVar1)(uVar8,"setPlaceholderIndex:",local_50);
+  local_50 = uVar7;
+  (*(code *)puVar1)(uVar7,"layout");
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_b0 = PTR___NSConcreteStackBlock_1003f0278;
+  local_a8 = 0xc2000000;
+  local_a0 = FUN_10008afe1;
+  local_98 = &DAT_1003f6068 /* d=0 */;
+  local_90 = objc_retain(uVar3);
+  local_40 = local_90;
+  uVar7 = (*(code *)puVar2)(uVar6);
+  uVar6 = local_58;
+  local_80 = local_70;
+  local_88 = uVar7;
+  (*(code *)puVar1)(local_58,"addGroupOpenedBlock:",&local_b0);
+  uVar5 = (*(code *)puVar1)(uVar6,"deleting");
+  (*(code *)puVar1)(uVar6,"setDeleting:",0);
+  (*(code *)puVar1)(uVar6,"setEditing:",0);
+  (*(code *)puVar1)(uVar6,"showGroupForItemLayer:onPage:",local_38,uVar8);
+  (*(code *)puVar1)(uVar6,"setEditing:",1);
+  (*(code *)puVar1)(uVar6,"setDeleting:",uVar5);
+  cVar4 = ECDisableActionsBegin();
+  uVar6 = local_78;
+  (*(code *)puVar1)(local_78,"addSublayer:",uVar7);
+  if (cVar4 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_88);
+  (*(code *)puVar1)(local_90);
+  (*(code *)puVar1)(local_38);
+  uVar8 = local_48;
+  (*(code *)puVar1)(local_48);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(local_50);
+  (*(code *)puVar1)(uVar7);
+  (*(code *)puVar1)(uVar8);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(local_60);
+  (*(code *)puVar1)(local_58);
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState _beginNewGroupTransition]  types=v16@0:8  addr=0x10008b123 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+//   DAT_1003f6068 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008b123
+// Namespace: ECSBOpenGroupDragState
+// Name: _beginNewGroupTransition
+// Signature: void _beginNewGroupTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBOpenGroupDragState::_beginNewGroupTransition(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined1 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  ID IVar10;
+  long lVar11;
+  long lVar12;
+  ID self;
+  long lVar13;
+  code *pcVar14;
+  undefined4 uVar15;
+  undefined *local_150;
+  undefined8 local_148;
+  code *local_140;
+  undefined *local_138;
+  undefined8 local_130;
+  undefined8 local_128;
+  ID local_120;
+  undefined local_118 [32];
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  undefined8 uStack_c0;
+  undefined8 local_b0;
+  undefined8 local_a8;
+  undefined8 local_a0;
+  undefined8 local_98;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  ID local_78;
+  ID local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  ID local_40;
+  long local_38;
+  
+  local_58 = _objc_loadWeakRetained(ECSBDragState::_pager + param_1);
+  uVar6 = _objc_loadWeakRetained(ECSBDragState::_page + param_1);
+  lVar13 = ECSBDragState::_item + param_1;
+  local_80 = _objc_loadWeakRetained(lVar13);
+  uVar7 = objc_retain
+                    (*(undefined8 *)(param_1 + ECSBMoveItemDragState::_targetItem));
+  uVar8 = _objc_loadWeakRetained(lVar13);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar9 = objc_msgSend(uVar8,"itemLayer");
+  local_48 = _objc_retainAutoreleasedReturnValue(uVar9);
+  objc_release(uVar8);
+  local_b0 = uVar7;
+  uVar7 = (*(code *)puVar2)(uVar7,"itemLayer");
+  IVar10 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = (*(code *)puVar2)(uVar6,"gridLayer");
+  local_60 = _objc_retainAutoreleasedReturnValue(uVar7);
+  local_88 = _objc_loadWeakRetained(ECSBDragState::_rootLayer + param_1);
+  local_a8 = *(undefined8 *)(param_1 + ECSBDragState::_itemIndex);
+  IVar1 = *(ID *)(param_1 + ECSBMoveItemDragState::_targetItemIndex);
+  local_70 = param_1;
+  local_50 = uVar6;
+  uVar15 = (*(code *)puVar2)(uVar6,"scaleFactor");
+  local_38 = CONCAT44(local_38._4_4_,uVar15);
+  local_78 = IVar10;
+  (*(code *)puVar2)(IVar10,"setHighlighted:",0);
+  uVar6 = local_48;
+  uVar7 = (*(code *)puVar2)(local_48,"labelLayer");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar2)(0x3f800000,uVar7,"setOpacity:");
+  objc_release(uVar7);
+  (*(code *)puVar2)(uVar6,"setMagnified:",1);
+  cVar4 = (*(code *)puVar2)(local_58,"deleting");
+  uVar6 = local_48;
+  if (cVar4 != '\0') {
+    (*(code *)puVar2)(local_48,"setJittering:",1);
+    (*(code *)puVar2)(uVar6,"setCloseboxVisible:",1);
+  }
+  uVar6 = local_50;
+  uVar7 = (*(code *)puVar2)(local_50,"convertItemToGroupAtIndex:",IVar1);
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar2)(uVar6,"removeItem:",local_80);
+  uVar6 = (*(code *)puVar2)(uVar6,"item");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar8 = (*(code *)puVar2)(uVar6,"indexOfItem:",uVar7);
+  local_40 = IVar1;
+  uVar9 = _objc_loadWeakRetained(ECSBDragState::_dragCapture + local_70);
+  (*(code *)puVar2)(uVar9,"setNewGroupIndex:",uVar8);
+  pcVar14 = (code *)PTR__objc_release_1003f1188;
+  objc_release(uVar9);
+  (*pcVar14)(uVar6);
+  uVar6 = local_58;
+  uVar5 = (*(code *)puVar2)(local_58,"layoutRTL");
+  uVar8 = _objc_alloc(&objc::class_t::ECSBGroupItemLayer);
+  lVar13 = (*(code *)puVar2)((undefined4)local_38,uVar8,"initWithScaleFactor:layoutRTL:",uVar5);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (lVar13 != 0) {
+    objc_msgSend(uVar6,"setLastNewGroupItemLayer:",lVar13);
+    uVar8 = _objc_alloc(&objc::class_t::ECSBGroup);
+    uVar8 = (*(code *)puVar2)((undefined4)local_38,uVar8,
+                              "initWithPager:forItemLayer:withItem:scaleFactor:layoutRTL:",uVar6,
+                              lVar13,uVar7,uVar5);
+    (*(code *)puVar2)(lVar13,"setGroup:",uVar8);
+    (*(code *)puVar2)(lVar13,"setItem:",uVar7);
+    local_a0 = uVar7;
+    (*(code *)puVar2)(uVar7,"setItemLayer:",lVar13);
+    (*(code *)puVar2)((undefined4)local_38,uVar8,"setScaleFactor:");
+    (*(code *)puVar2)((undefined4)local_38,lVar13,"setScaleFactor:");
+    uVar7 = local_50;
+    (*(code *)puVar2)(lVar13,"setEventDelegate:",local_50);
+    uVar6 = local_60;
+    lVar11 = (*(code *)puVar2)(local_60,"rows");
+    lVar12 = objc_msgSend(uVar6,"columns");
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    local_98 = uVar8;
+    objc_msgSend(uVar8,"setMaxItemsPerPage:",lVar11 * lVar12);
+    uVar5 = ECDisableActionsBegin();
+    IVar10 = local_40;
+    local_68 = CONCAT71(local_68._1_7_,uVar5);
+    (*(code *)puVar2)(uVar6,"insertItemLayer:atIndex:",lVar13,local_40);
+    IVar1 = local_78;
+    (*(code *)puVar2)(uVar6,"removeItemLayer:",local_78);
+    local_38 = lVar13;
+    (*(code *)puVar2)(lVar13,"setContentFromDataSource:atIndex:withItemInfo:",uVar7,IVar10,0);
+    if (IVar1 == 0) {
+      local_e8 = 0;
+      uStack_e0 = 0;
+      local_f8 = 0;
+      uStack_f0 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_f8,IVar1,"frame");
+    }
+    lVar13 = local_38;
+    objc_msgSend(local_38,"setFrame:");
+    puVar3 = PTR__objc_release_1003f1188;
+    if ((char)local_68 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+    uVar6 = (*(code *)puVar2)(lVar13,"group");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar7 = (*(code *)puVar2)(lVar13,"group");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    (*(code *)puVar2)(uVar6,"layerSourceInvalidated:",uVar7);
+    (*(code *)puVar3)(uVar7);
+    (*(code *)puVar3)(uVar6);
+    cVar4 = (*(code *)puVar2)(local_58,"deleting");
+    if (cVar4 != '\0') {
+      objc_msgSend(lVar13,"setJittering:",1);
+    }
+    IVar1 = local_78;
+    uVar6 = objc_msgSend(local_78,"imageLayer");
+    local_40 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (local_40 != 0) {
+      uVar6 = (*(code *)puVar2)(lVar13,"miniGridLayer");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      lVar11 = (*(code *)puVar2)(uVar6,"numberOfItems");
+      local_68 = uVar6;
+      uVar6 = (*(code *)puVar2)(uVar6,"itemLayerAtIndex:",lVar11 + -1);
+      local_90 = _objc_retainAutoreleasedReturnValue(uVar6);
+      IVar10 = local_40;
+      uVar6 = (*(code *)puVar2)(local_40,"superlayer");
+      self = _objc_retainAutoreleasedReturnValue(uVar6);
+      _objc_msgSend_stret(local_118,IVar10,"frame");
+      if (self == 0) {
+        local_c8 = 0;
+        uStack_c0 = 0;
+        local_d8 = 0;
+        uStack_d0 = 0;
+      }
+      else {
+        _objc_msgSend_stret((undefined *)&local_d8,self,"convertRect:toLayer:",lVar13);
+      }
+      objc_release(self);
+      cVar4 = ECDisableActionsBegin();
+      IVar10 = local_40;
+      (*(code *)puVar2)(lVar13,"addSublayer:",local_40);
+      (*(code *)puVar2)(IVar10,"setFrame:");
+      uVar6 = local_90;
+      (*(code *)puVar2)(0,local_90,"setOpacity:");
+      if (cVar4 != '\0') {
+        objc_msgSend
+                  (CATransaction,"setDisableActions:",0);
+      }
+      (*(code *)puVar2)(CATransaction,"flush");
+      cVar4 = (*(code *)puVar2)(gDockGlobals,"slowMotionAllowed");
+      puVar3 = PTR__objc_release_1003f1188;
+      if (cVar4 != '\0') {
+        cVar4 = objc_msgSend
+                          (&objc::class_t::ECModalEventController,"shiftKeyDown");
+        if (cVar4 != '\0') {
+          objc_msgSend
+                    (0,CATransaction,"setAnimationDuration:");
+        }
+      }
+      objc_msgSend
+                (local_70,"_minimizeLayer:toGroupItemLayer:atMiniImageLayer:",IVar1,lVar13,uVar6);
+      (*(code *)puVar3)(uVar6);
+      (*(code *)puVar3)(local_68);
+    }
+    cVar4 = ECDisableActionsBegin();
+    (*(code *)puVar2)(local_60,"removeItemLayer:",local_48);
+    uVar6 = local_50;
+    (*(code *)puVar2)(local_50,"setPlaceholderIndex:",local_a8);
+    (*(code *)puVar2)(IVar1,"removeFromSuperlayer");
+    if (cVar4 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+    (*(code *)puVar2)(local_60,"layerSourceInvalidated:",uVar6);
+    puVar3 = PTR__objc_retain_1003f1190;
+    local_150 = PTR___NSConcreteStackBlock_1003f0278;
+    local_148 = 0xc2000000;
+    local_140 = FUN_10008b9e0;
+    local_138 = &DAT_1003f6068 /* d=0 */;
+    local_130 = objc_retain(local_80);
+    uVar7 = (*(code *)puVar3)(local_48);
+    uVar6 = local_58;
+    local_120 = local_70;
+    local_128 = uVar7;
+    (*(code *)puVar2)(local_58,"addGroupOpenedBlock:",&local_150);
+    uVar5 = (*(code *)puVar2)(uVar6,"deleting");
+    (*(code *)puVar2)(uVar6,"setDeleting:",0);
+    (*(code *)puVar2)(uVar6,"showGroupForItemLayer:onPage:",local_38,local_50);
+    (*(code *)puVar2)(uVar6,"setDeleting:",uVar5);
+    cVar4 = ECDisableActionsBegin();
+    (*(code *)puVar2)(local_88,"addSublayer:",uVar7);
+    if (cVar4 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+    pcVar14 = (code *)PTR__objc_release_1003f1188;
+    objc_release(local_128);
+    (*pcVar14)(local_130);
+    (*pcVar14)(local_40);
+    (*pcVar14)(local_98);
+    uVar6 = local_58;
+    lVar13 = local_38;
+    uVar7 = local_a0;
+  }
+  (*pcVar14)(lVar13);
+  (*pcVar14)(uVar7);
+  (*pcVar14)(local_88);
+  (*pcVar14)(local_60);
+  (*pcVar14)(local_78);
+  (*pcVar14)(local_48);
+  (*pcVar14)(local_b0);
+  (*pcVar14)(local_80);
+  (*pcVar14)(local_50);
+  (*pcVar14)(uVar6);
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState beginTransition]  types=v16@0:8  addr=0x10008bbf9 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5430 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008bbf9
+// Namespace: ECSBOpenGroupDragState
+// Name: beginTransition
+// Signature: void beginTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBOpenGroupDragState::beginTransition(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  int64_t delta;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  ID local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  long local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  char local_31;
+  
+  uVar5 = _objc_loadWeakRetained(ECSBDragState::_pager + param_1);
+  local_60 = objc_retain
+                       (*(undefined8 *)(param_1 + ECSBMoveItemDragState::_targetItem));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar6 = objc_msgSend(local_60,"itemLayer");
+  local_48 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar6 = _objc_loadWeakRetained(ECSBDragState::_item + param_1);
+  uVar7 = (*(code *)puVar1)(uVar6,"itemLayer");
+  local_58 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(uVar6);
+  local_50 = ECSBDragState::_transitioning;
+  *(byte *)(param_1 + ECSBDragState::_transitioning) =
+       *(byte *)(param_1 + ECSBDragState::_transitioning) | 2;
+  local_40 = uVar5;
+  (*(code *)puVar1)(uVar5,"setWillBeOpeningGroup:",1);
+  lVar3 = ECSBDragState::_timer;
+  if (*(dispatch_source_t *)(param_1 + ECSBDragState::_timer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + ECSBDragState::_timer));
+  }
+  uVar5 = *(undefined8 *)(param_1 + lVar3);
+  *(undefined8 *)(param_1 + lVar3) = 0;
+  objc_release(uVar5);
+  local_31 = (*(code *)puVar1)(&objc::class_t::ECModalEventController);
+  local_90 = PTR___NSConcreteStackBlock_1003f0278;
+  local_88 = 0xc2000000;
+  local_80 = FUN_10008bef1;
+  local_78 = &DAT_1003f5430 /* d=0 */;
+  local_70 = param_1;
+  uVar5 = objc_retain(local_48);
+  local_68 = uVar5;
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+  _dispatch_source_set_event_handler(object._os_obj,&local_90);
+  delta = 1000000000;
+  if (local_31 != '\0') {
+    delta = 5000000000;
+  }
+  start = _dispatch_time(0,delta);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,0xffffffffffffffff,0);
+  _dispatch_resume(object);
+  uVar6 = *(undefined8 *)(param_1 + lVar3);
+  ((dispatch_object_t *)(param_1 + lVar3))->_os_obj = (_os_object_s *)object;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(uVar5,"setDarkenedForDrop:",1);
+  uVar6 = (*(code *)puVar1)(uVar5,"labelLayer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  (*(code *)puVar1)(0,uVar6,"setOpacity:");
+  (*(code *)puVar2)(uVar6);
+  cVar4 = (*(code *)puVar1)(local_40,"deleting");
+  if (cVar4 != '\0') {
+    (*(code *)puVar1)(uVar5,"setJittering:",0);
+    (*(code *)puVar1)(uVar5,"setCloseboxVisible:",0);
+  }
+  uVar6 = local_58;
+  (*(code *)puVar1)(local_58,"setMagnified:",0);
+  uVar7 = (*(code *)puVar1)(uVar6,"labelLayer");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(0,uVar7,"setOpacity:");
+  objc_release(uVar7);
+  cVar4 = (*(code *)puVar1)(local_40,"deleting");
+  if (cVar4 != '\0') {
+    (*(code *)puVar1)(uVar6,"setJittering:",0);
+    (*(code *)puVar1)(uVar6,"setCloseboxVisible:",0);
+  }
+  objc_msgSend(uVar5,"setHighlighted:",1);
+  *(byte *)(param_1 + local_50) = *(byte *)(param_1 + local_50) & 0xfd;
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_68);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(local_60);
+  (*(code *)puVar1)(local_40);
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState endTransition]  types=v16@0:8  addr=0x10008bfc6 ---
+// Address: 0x10008bfc6
+// Namespace: ECSBOpenGroupDragState
+// Name: endTransition
+// Signature: void endTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBOpenGroupDragState::endTransition(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010008bfd2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"cancelTransition");
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState cancelTransition]  types=v16@0:8  addr=0x10008bfd8 ---
+// Address: 0x10008bfd8
+// Namespace: ECSBOpenGroupDragState
+// Name: cancelTransition
+// Signature: void cancelTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBOpenGroupDragState::cancelTransition(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  objc_super local_50;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  local_50.super_class = &objc::class_t::ECSBOpenGroupDragState;
+  local_50.receiver = param_1;
+  _objc_msgSendSuper2(&local_50,"cancelTransition");
+  uVar4 = _objc_loadWeakRetained(ECSBDragState::_pager + param_1);
+  local_40 = objc_retain
+                       (*(undefined8 *)(param_1 + ECSBMoveItemDragState::_targetItem));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(local_40,"itemLayer");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = _objc_loadWeakRetained(param_1 + ECSBDragState::_item);
+  uVar7 = (*(code *)puVar1)(uVar6,"itemLayer");
+  local_38 = _objc_retainAutoreleasedReturnValue(uVar7);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar5,"setDarkenedForDrop:",0);
+  uVar6 = (*(code *)puVar1)(uVar5,"labelLayer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  (*(code *)puVar1)(0x3f800000,uVar6,"setOpacity:");
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar1)(uVar4,"setWillBeOpeningGroup:",0);
+  cVar3 = (*(code *)puVar1)(uVar4,"deleting");
+  if (cVar3 != '\0') {
+    (*(code *)puVar1)(uVar5,"setJittering:",1);
+    (*(code *)puVar1)(uVar5,"setCloseboxVisible:",1);
+  }
+  uVar6 = local_38;
+  (*(code *)puVar1)(local_38,"setMagnified:",1);
+  uVar7 = (*(code *)puVar1)(uVar6,"labelLayer");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  (*(code *)puVar1)(0x3f800000,uVar7,"setOpacity:");
+  objc_release(uVar7);
+  cVar3 = (*(code *)puVar1)(uVar4,"deleting");
+  if (cVar3 != '\0') {
+    (*(code *)puVar1)(uVar6,"setJittering:",1);
+    (*(code *)puVar1)(uVar6,"setCloseboxVisible:",1);
+  }
+  objc_msgSend(uVar5,"setHighlighted:",0);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBOpenGroupDragState endDrag:withEvent:]  types=v32@0:8@16@24  addr=0x10008c1c8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5310 /* d=0 */ = (u64=0)
+//   gDockGlobals = (u64=0)
+//   DAT_1003f5550 /* d=0 */ = (u64=0)
+//   DAT_1003f6098 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008c1c8
+// Namespace: ECSBOpenGroupDragState
+// Name: endDrag:withEvent:
+// Signature: void endDrag:withEvent:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBOpenGroupDragState::endDrag_withEvent_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  ulong uVar2;
+  char cVar3;
+  undefined1 uVar4;
+  char cVar5;
+  uint uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  ID IVar10;
+  undefined *puVar11;
+  ID IVar12;
+  undefined8 uVar13;
+  long lVar14;
+  undefined8 uVar15;
+  undefined **ppuVar16;
+  char *pcVar17;
+  code *pcVar18;
+  undefined4 uVar19;
+  undefined *local_2a0;
+  undefined8 local_298;
+  code *local_290;
+  undefined *local_288;
+  ID local_280;
+  undefined8 local_278;
+  undefined8 local_270;
+  undefined8 local_268;
+  undefined *local_260;
+  undefined8 local_258;
+  code *local_250;
+  undefined *local_248;
+  undefined8 local_240;
+  undefined *local_238;
+  undefined8 local_230;
+  code *local_228;
+  undefined *local_220;
+  undefined8 local_218;
+  undefined *local_210;
+  undefined8 local_208;
+  code *local_200;
+  undefined *local_1f8;
+  ID local_1f0;
+  undefined8 local_1e8;
+  undefined8 local_1e0;
+  undefined *local_1d8;
+  undefined8 local_1d0;
+  code *local_1c8;
+  undefined *local_1c0;
+  ID local_1b8;
+  ID local_1b0;
+  long local_1a8;
+  undefined8 local_1a0;
+  undefined local_198 [32];
+  undefined8 local_178;
+  undefined8 uStack_170;
+  undefined8 local_168;
+  undefined8 uStack_160;
+  undefined8 local_158;
+  undefined8 uStack_150;
+  undefined8 local_148;
+  undefined8 uStack_140;
+  undefined local_138 [32];
+  undefined8 local_118;
+  long local_110;
+  ulong local_108;
+  undefined8 local_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  long local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8;
+  undefined8 local_b0;
+  ID local_a8;
+  undefined8 local_a0;
+  ID local_98;
+  ID local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  long local_50;
+  ID local_48;
+  char local_39;
+  undefined *local_38;
+  
+  puVar11 = PTR__objc_retain_1003f1190;
+  uVar7 = objc_retain(param_3);
+  uVar8 = (*(code *)puVar11)(param_4);
+  local_210 = PTR___NSConcreteStackBlock_1003f0278;
+  local_208 = 0xc2000000;
+  local_200 = FUN_10008d356;
+  local_1f8 = &DAT_1003f5310 /* d=0 */;
+  local_1f0 = param_1;
+  local_1e8 = (*(code *)puVar11)(uVar7);
+  local_c0 = local_1e8;
+  local_1e0 = (*(code *)puVar11)(uVar8);
+  local_b8 = local_1e0;
+  lVar9 = _objc_retainBlock(&local_210);
+  local_a8 = ECSBDragState::_dragCapture + param_1;
+  uVar8 = _objc_loadWeakRetained();
+  pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(uVar8,"mainPager");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(uVar8);
+  cVar3 = (*pcVar18)(uVar7,"openingGroup");
+  if (cVar3 == '\0') {
+    cVar3 = objc_msgSend(uVar7,"removingGroup");
+    if (cVar3 == '\0') {
+      if ((*(byte *)(param_1 + ECSBDragState::_hasTransitioned) & 1) == 0) {
+        local_38 = (undefined *)ECSBMoveItemDragState::_targetItemIndex;
+        if (*(long *)(param_1 + ECSBMoveItemDragState::_targetItemIndex) != 0x7fffffffffffffff) {
+          local_d8 = uVar7;
+          (*pcVar18)(param_1,"cancelTimer");
+          local_78 = _objc_loadWeakRetained(ECSBDragState::_pager + param_1);
+          uVar7 = _objc_loadWeakRetained(ECSBDragState::_page + param_1);
+          local_a0 = _objc_loadWeakRetained(ECSBDragState::_item + param_1);
+          uVar8 = (*pcVar18)(local_a0,"itemLayer");
+          local_58 = _objc_retainAutoreleasedReturnValue(uVar8);
+          local_60 = uVar7;
+          uVar7 = (*pcVar18)(uVar7,"layer");
+          local_70 = _objc_retainAutoreleasedReturnValue(uVar7);
+          local_118 = objc_retain
+                                (*(undefined8 *)(param_1 + ECSBMoveItemDragState::_targetItem));
+          uVar7 = local_78;
+          uVar8 = (*pcVar18)(local_118,"itemLayer");
+          IVar10 = _objc_retainAutoreleasedReturnValue(uVar8);
+          local_80 = *(undefined8 *)(param_1 + (long)local_38);
+          uVar8 = (*pcVar18)(uVar7,"handler");
+          local_68 = _objc_retainAutoreleasedReturnValue(uVar8);
+          cVar3 = (*pcVar18)(IVar10,"isGroupItem");
+          uVar8 = local_60;
+          local_110 = lVar9;
+          local_98 = IVar10;
+          local_90 = param_1;
+          if (cVar3 == '\0') {
+            uVar19 = (*pcVar18)(local_60,"scaleFactor");
+            local_48 = CONCAT44(local_48._4_4_,uVar19);
+            (*pcVar18)(IVar10,"setHighlighted:",0);
+            local_108 = (*pcVar18)(local_70,"itemIndexForLayer:",local_58);
+            local_d0 = ECSBDragState::_itemIndex;
+            *(undefined8 *)(param_1 + ECSBDragState::_itemIndex) =
+                 *(undefined8 *)(param_1 + (long)local_38);
+            uVar7 = (*pcVar18)(uVar8,"addItem:toItemAtIndex:",local_a0);
+            local_80 = _objc_retainAutoreleasedReturnValue(uVar7);
+            uVar6 = (*pcVar18)(local_78,"layoutRTL");
+            uVar7 = _objc_alloc(&objc::class_t::ECSBGroupItemLayer);
+            lVar9 = (*pcVar18)((undefined4)local_48,uVar7,"initWithScaleFactor:layoutRTL:",
+                               uVar6 & 0xff);
+            uVar8 = local_78;
+            uVar7 = local_d8;
+            puVar11 = PTR__objc_msgSend_1003f1148;
+            uVar15 = local_68;
+            local_50 = lVar9;
+            if (lVar9 != 0) {
+              local_88 = CONCAT44(local_88._4_4_,uVar6) & 0xffffffff000000ff;
+              objc_msgSend(local_78,"setLastNewGroupItemLayer:",lVar9);
+              uVar13 = _objc_alloc(&objc::class_t::ECSBGroup);
+              uVar15 = local_80;
+              local_88 = (*(code *)puVar11)((undefined4)local_48,uVar13,
+                                            "initWithPager:forItemLayer:withItem:scaleFactor:layoutRTL:"
+                                            ,uVar8,lVar9,local_80,local_88 & 0xffffffff);
+              (*(code *)puVar11)(lVar9,"setGroup:",local_88);
+              (*(code *)puVar11)(lVar9,"setItem:",uVar15);
+              (*(code *)puVar11)(uVar15,"setItemLayer:",lVar9);
+              (*(code *)puVar11)((undefined4)local_48,local_88,"setScaleFactor:");
+              (*(code *)puVar11)((undefined4)local_48,lVar9,"setScaleFactor:");
+              (*(code *)puVar11)(lVar9,"setEventDelegate:",local_60);
+              uVar8 = local_70;
+              lVar9 = (*(code *)puVar11)(local_70,"rows");
+              lVar14 = (*(code *)puVar11)(uVar8,"columns");
+              (*(code *)puVar11)(local_88,"setMaxItemsPerPage:",lVar9 * lVar14);
+              uVar4 = ECDisableActionsBegin();
+              puVar11 = local_38;
+              lVar9 = local_50;
+              IVar10 = local_90;
+              local_48 = CONCAT71(local_48._1_7_,uVar4);
+              objc_msgSend
+                        (uVar8,"insertItemLayer:atIndex:",local_50,
+                         *(undefined8 *)(local_90 + (long)local_38));
+              objc_msgSend
+                        (lVar9,"setContentFromDataSource:atIndex:withItemInfo:",local_60,
+                         *(undefined8 *)(IVar10 + (long)puVar11),0);
+              if (local_98 == 0) {
+                local_168 = 0;
+                uStack_160 = 0;
+                local_178 = 0;
+                uStack_170 = 0;
+              }
+              else {
+                _objc_msgSend_stret((undefined *)&local_178,local_98,"frame");
+              }
+              objc_msgSend(lVar9,"setFrame:");
+              if ((char)local_48 != '\0') {
+                objc_msgSend
+                          (CATransaction,"setDisableActions:",0);
+              }
+              puVar11 = PTR__objc_msgSend_1003f1148;
+              uVar8 = objc_msgSend(lVar9,"group");
+              uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+              uVar15 = (*(code *)puVar11)(lVar9,"group");
+              uVar15 = _objc_retainAutoreleasedReturnValue(uVar15);
+              (*(code *)puVar11)(uVar8,"layerSourceInvalidated:",uVar15);
+              puVar11 = PTR__objc_release_1003f1188;
+              objc_release(uVar15);
+              (*(code *)puVar11)(uVar8);
+              cVar3 = objc_msgSend(local_78,"deleting");
+              if (cVar3 != '\0') {
+                objc_msgSend(local_50,"setJittering:",1);
+              }
+              IVar10 = local_98;
+              puVar11 = PTR__objc_msgSend_1003f1148;
+              objc_msgSend(local_98,"setMagnified:",0);
+              (*(code *)puVar11)(IVar10,"setDarkened:",0);
+              uVar8 = (*(code *)puVar11)(local_58,"imageLayer");
+              IVar12 = _objc_retainAutoreleasedReturnValue(uVar8);
+              uVar8 = (*(code *)puVar11)(IVar10,"imageLayer");
+              IVar10 = _objc_retainAutoreleasedReturnValue(uVar8);
+              puVar11 = PTR__objc_msgSend_1003f1148;
+              local_38 = (undefined *)IVar12;
+              if ((IVar12 != 0) && (IVar10 != 0)) {
+                local_48 = IVar10;
+                uVar8 = objc_msgSend(local_50,"miniGridLayer");
+                uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+                lVar9 = (*(code *)puVar11)(uVar8,"numberOfItems");
+                uVar15 = (*(code *)puVar11)(uVar8,"itemLayerAtIndex:",lVar9 + -1);
+                local_c8 = _objc_retainAutoreleasedReturnValue(uVar15);
+                lVar9 = (*(code *)puVar11)(uVar8,"numberOfItems");
+                local_100 = uVar8;
+                uVar8 = (*(code *)puVar11)(uVar8,"itemLayerAtIndex:",lVar9 + -2);
+                local_b0 = _objc_retainAutoreleasedReturnValue(uVar8);
+                puVar1 = local_38;
+                uVar8 = (*(code *)puVar11)(local_38,"superlayer");
+                IVar10 = _objc_retainAutoreleasedReturnValue(uVar8);
+                _objc_msgSend_stret(local_138,(ID)puVar1,"frame");
+                lVar9 = local_50;
+                if (IVar10 == 0) {
+                  local_e8 = 0;
+                  uStack_e0 = 0;
+                  local_f8 = 0;
+                  uStack_f0 = 0;
+                }
+                else {
+                  _objc_msgSend_stret((undefined *)&local_f8,IVar10,"convertRect:toLayer:",local_50)
+                  ;
+                }
+                objc_release(IVar10);
+                IVar10 = local_48;
+                uVar8 = objc_msgSend(local_48,"superlayer");
+                IVar12 = _objc_retainAutoreleasedReturnValue(uVar8);
+                _objc_msgSend_stret(local_198,IVar10,"frame");
+                if (IVar12 == 0) {
+                  local_148 = 0;
+                  uStack_140 = 0;
+                  local_158 = 0;
+                  uStack_150 = 0;
+                }
+                else {
+                  _objc_msgSend_stret((undefined *)&local_158,IVar12,"convertRect:toLayer:",lVar9);
+                }
+                objc_release(IVar12);
+                local_39 = ECDisableActionsBegin();
+                puVar11 = PTR__objc_msgSend_1003f1148;
+                objc_msgSend(lVar9,"addSublayer:",local_48);
+                puVar1 = local_38;
+                (*(code *)puVar11)(lVar9,"addSublayer:",local_38);
+                (*(code *)puVar11)(puVar1,"setFrame:");
+                (*(code *)puVar11)(local_48,"setFrame:");
+                (*(code *)puVar11)(0,local_c8,"setOpacity:");
+                (*(code *)puVar11)(0,local_b0,"setOpacity:");
+                if (local_39 != '\0') {
+                  objc_msgSend
+                            (CATransaction,"setDisableActions:",0);
+                }
+                puVar11 = PTR__objc_msgSend_1003f1148;
+                objc_msgSend
+                          (CATransaction,"flush");
+                cVar3 = (*(code *)puVar11)(gDockGlobals,"slowMotionAllowed");
+                if (cVar3 != '\0') {
+                  cVar3 = objc_msgSend
+                                    (&objc::class_t::ECModalEventController,"shiftKeyDown");
+                  if (cVar3 != '\0') {
+                    objc_msgSend
+                              (0,CATransaction,"setAnimationDuration:");
+                  }
+                }
+                lVar9 = local_50;
+                IVar10 = local_90;
+                objc_msgSend
+                          (local_90,"_minimizeLayer:toGroupItemLayer:atMiniImageLayer:",local_98,
+                           local_50,local_b0);
+                puVar11 = PTR__objc_retain_1003f1190;
+                local_2a0 = PTR___NSConcreteStackBlock_1003f0278;
+                local_298 = 0xc2000000;
+                local_290 = FUN_10008d5bf;
+                local_288 = &DAT_1003f5550 /* d=0 */;
+                local_280 = IVar10;
+                local_278 = objc_retain(local_58);
+                local_270 = (*(code *)puVar11)(lVar9);
+                local_268 = local_c8;
+                uVar8 = (*(code *)puVar11)();
+                FUN_10008d579(0x9999999a,&local_2a0);
+                puVar11 = PTR__objc_release_1003f1188;
+                objc_release(local_268);
+                (*(code *)puVar11)(local_270);
+                (*(code *)puVar11)(local_278);
+                (*(code *)puVar11)(uVar8);
+                (*(code *)puVar11)(local_b0);
+                (*(code *)puVar11)(local_100);
+                IVar10 = local_48;
+              }
+              uVar15 = local_68;
+              puVar11 = PTR__objc_release_1003f1188;
+              objc_release(IVar10);
+              (*(code *)puVar11)(local_38);
+              (*(code *)puVar11)(local_88);
+            }
+            uVar4 = ECDisableActionsBegin();
+            local_38 = (undefined *)CONCAT71(local_38._1_7_,uVar4);
+            cVar3 = _objc_opt_respondsToSelector(uVar15,"endDragOfItem:withEvent:andLayer:");
+            uVar8 = local_58;
+            puVar11 = PTR__objc_msgSend_1003f1148;
+            if (cVar3 != '\0') {
+              uVar13 = objc_msgSend(local_a0,"clientItem");
+              uVar13 = _objc_retainAutoreleasedReturnValue(uVar13);
+              (*(code *)puVar11)(uVar15,"endDragOfItem:withEvent:andLayer:",uVar13,local_b8,uVar8);
+              objc_release(uVar13);
+            }
+            uVar15 = local_70;
+            (*(code *)puVar11)(local_70,"removeItemLayer:",uVar8);
+            IVar10 = local_98;
+            (*(code *)puVar11)(uVar15,"removeItemLayer:",local_98);
+            (*(code *)puVar11)(uVar8,"removeFromSuperlayer");
+            (*(code *)puVar11)(IVar10,"removeFromSuperlayer");
+            uVar2 = local_108;
+            (*(code *)puVar11)(local_60,"setPlaceholderIndex:",local_108);
+            if ((char)local_38 != '\0') {
+              objc_msgSend
+                        (CATransaction,"setDisableActions:",0);
+            }
+            uVar8 = local_78;
+            IVar10 = local_90;
+            if (uVar2 < *(ulong *)(local_90 + local_d0)) {
+              *(ulong *)(local_90 + local_d0) = *(ulong *)(local_90 + local_d0) - 1;
+            }
+            objc_msgSend
+                      (CATransaction,"begin");
+            puVar11 = PTR__objc_retain_1003f1190;
+            local_38 = CATransaction;
+            local_1d8 = PTR___NSConcreteStackBlock_1003f0278;
+            local_1d0 = 0xc2000000;
+            local_1c8 = FUN_10008d63a;
+            local_1c0 = &DAT_1003f5550 /* d=0 */;
+            local_1b8 = objc_retain(uVar8);
+            lVar9 = local_50;
+            local_1b0 = IVar10;
+            local_1a8 = local_50;
+            uVar8 = (*(code *)puVar11)(local_60);
+            local_1a0 = uVar8;
+            IVar12 = (*(code *)puVar11)(lVar9);
+            puVar11 = PTR__objc_msgSend_1003f1148;
+            objc_msgSend(local_38,"setCompletionBlock:",&local_1d8);
+            (*(code *)puVar11)(local_70,"layerSourceInvalidated:",uVar8);
+            local_38 = (undefined *)IVar12;
+            uVar8 = (*(code *)puVar11)(IVar12,"group");
+            uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+            _objc_storeWeak(ECSBDragState::_group + IVar10,uVar8);
+            objc_release(uVar8);
+            IVar12 = local_a8;
+            local_50 = *(undefined8 *)(IVar10 + local_d0);
+            uVar8 = _objc_loadWeakRetained(local_a8);
+            (*(code *)puVar11)(uVar8,"setNewGroupIndex:",local_50);
+            objc_release(uVar8);
+            (*(code *)puVar11)(IVar10,"updateDataSource:",local_c0);
+            uVar8 = _objc_loadWeakRetained(IVar12);
+            (*(code *)puVar11)(uVar8,"setMadeNewGroup:",0);
+            puVar1 = PTR__objc_release_1003f1188;
+            objc_release(uVar8);
+            (*(code *)puVar11)(CATransaction,"commit");
+            (*(code *)puVar1)(local_1a0);
+            (*(code *)puVar1)(local_1a8);
+            IVar10 = local_1b8;
+            uVar8 = local_80;
+          }
+          else {
+            uVar8 = _objc_loadWeakRetained(ECSBDragState::_group + param_1);
+            puVar11 = (undefined *)objc_retain(IVar10);
+            (*pcVar18)(uVar7,"setWillBeOpeningGroup:",0);
+            (*pcVar18)(puVar11,"setStatusVisible:",0);
+            (*pcVar18)(local_60,"addItem:toGroupAtIndex:",local_a0,local_80);
+            uVar7 = local_58;
+            (*pcVar18)(local_70,"removeItemLayer:",local_58);
+            local_80 = uVar8;
+            (*pcVar18)(uVar8,"layerSourceInvalidated:",uVar8);
+            (*pcVar18)(puVar11,"setMagnified:",0);
+            (*pcVar18)(puVar11,"setDarkened:",0);
+            uVar7 = (*pcVar18)(uVar7,"imageLayer");
+            local_a8 = _objc_retainAutoreleasedReturnValue(uVar7);
+            uVar7 = local_d8;
+            local_38 = puVar11;
+            if (local_a8 != 0) {
+              uVar8 = (*pcVar18)(puVar11,"miniGridLayer");
+              uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+              lVar9 = (*pcVar18)(uVar8,"numberOfItems");
+              local_50 = uVar8;
+              uVar8 = (*pcVar18)(uVar8,"itemLayerAtIndex:",lVar9 + -1);
+              local_48 = _objc_retainAutoreleasedReturnValue(uVar8);
+              IVar10 = local_a8;
+              uVar8 = (*pcVar18)(local_a8,"superlayer");
+              IVar12 = _objc_retainAutoreleasedReturnValue(uVar8);
+              _objc_msgSend_stret(local_138,IVar10,"frame");
+              if (IVar12 == 0) {
+                local_e8 = 0;
+                uStack_e0 = 0;
+                local_f8 = 0;
+                uStack_f0 = 0;
+              }
+              else {
+                _objc_msgSend_stret((undefined *)&local_f8,IVar12,"convertRect:toLayer:",puVar11);
+              }
+              objc_release(IVar12);
+              cVar3 = ECDisableActionsBegin();
+              IVar10 = local_a8;
+              puVar1 = PTR__objc_msgSend_1003f1148;
+              objc_msgSend(puVar11,"addSublayer:",local_a8);
+              (*(code *)puVar1)(IVar10,"setFrame:");
+              IVar10 = local_48;
+              (*(code *)puVar1)(0,local_48,"setOpacity:");
+              if (cVar3 != '\0') {
+                objc_msgSend
+                          (CATransaction,"setDisableActions:",0);
+              }
+              puVar11 = PTR__objc_msgSend_1003f1148;
+              objc_msgSend
+                        (CATransaction,"flush");
+              cVar3 = (*(code *)puVar11)(gDockGlobals,"slowMotionAllowed");
+              uVar8 = local_58;
+              IVar12 = local_90;
+              if (cVar3 != '\0') {
+                cVar3 = objc_msgSend
+                                  (&objc::class_t::ECModalEventController,"shiftKeyDown");
+                if (cVar3 != '\0') {
+                  objc_msgSend
+                            (0,CATransaction,"setAnimationDuration:");
+                }
+              }
+              puVar11 = local_38;
+              objc_msgSend
+                        (IVar12,"_minimizeLayer:toGroupItemLayer:atMiniImageLayer:",uVar8,local_38,
+                         IVar10);
+              puVar1 = PTR__objc_release_1003f1188;
+              objc_release(IVar10);
+              (*(code *)puVar1)(local_50);
+              pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+            }
+            (*pcVar18)(puVar11,"setHighlighted:",0);
+            cVar3 = (*pcVar18)(local_78,"deleting");
+            uVar8 = local_68;
+            if (cVar3 != '\0') {
+              objc_msgSend(puVar11,"setJittering:",1);
+            }
+            uVar15 = (*pcVar18)(puVar11,"labelLayer");
+            uVar15 = _objc_retainAutoreleasedReturnValue(uVar15);
+            (*pcVar18)(0x3f800000,uVar15,"setOpacity:");
+            objc_release(uVar15);
+            cVar3 = ECDisableActionsBegin();
+            cVar5 = _objc_opt_respondsToSelector(uVar8,"endDragOfItem:withEvent:andLayer:");
+            uVar8 = local_58;
+            if (cVar5 != '\0') {
+              uVar15 = (*pcVar18)(local_a0,"clientItem");
+              uVar15 = _objc_retainAutoreleasedReturnValue(uVar15);
+              local_50 = CONCAT71(local_50._1_7_,cVar3);
+              (*pcVar18)(local_68,"endDragOfItem:withEvent:andLayer:",uVar15,local_b8,uVar8);
+              cVar3 = (char)local_50;
+              objc_release(uVar15);
+            }
+            objc_msgSend(uVar8,"removeFromSuperlayer");
+            if (cVar3 != '\0') {
+              objc_msgSend
+                        (CATransaction,"setDisableActions:",0);
+            }
+            puVar11 = PTR__objc_msgSend_1003f1148;
+            objc_msgSend(local_70,"layerSourceInvalidated:",local_60);
+            uVar8 = local_80;
+            (*(code *)puVar11)(local_80,"cleanupOverflowFromPage:",0);
+            (*(code *)puVar11)(uVar8,"processOverflows");
+            (*(code *)puVar11)(local_90,"updateDataSource:",local_c0);
+            IVar10 = local_a8;
+          }
+          uVar13 = local_58;
+          uVar15 = local_68;
+          puVar11 = PTR__objc_release_1003f1188;
+          objc_release(IVar10);
+          (*(code *)puVar11)(local_38);
+          (*(code *)puVar11)(uVar8);
+          (*(code *)puVar11)(uVar15);
+          (*(code *)puVar11)(local_98);
+          (*(code *)puVar11)(local_118);
+          (*(code *)puVar11)(local_70);
+          (*(code *)puVar11)(uVar13);
+          (*(code *)puVar11)(local_a0);
+          (*(code *)puVar11)(local_60);
+          (*(code *)puVar11)(local_78);
+          lVar9 = local_110;
+        }
+      }
+      else {
+        (**(code **)(lVar9 + 0x10))(lVar9);
+      }
+      goto LAB_10008c376;
+    }
+    ppuVar16 = &local_238;
+    local_238 = PTR___NSConcreteStackBlock_1003f0278;
+    local_230 = 0xc2000000;
+    local_228 = FUN_10008d56d;
+    local_220 = &DAT_1003f6098 /* d=0 */;
+    local_218 = objc_retain(lVar9);
+    pcVar17 = "addGroupClosedBlock:";
+  }
+  else {
+    ppuVar16 = &local_260;
+    local_260 = PTR___NSConcreteStackBlock_1003f0278;
+    local_258 = 0xc2000000;
+    local_250 = FUN_10008d561;
+    local_248 = &DAT_1003f6098 /* d=0 */;
+    local_240 = objc_retain(lVar9);
+    pcVar17 = "addGroupOpenedBlock:";
+  }
+  objc_msgSend(uVar7,pcVar17,ppuVar16);
+  objc_release(ppuVar16[4]);
+LAB_10008c376:
+  puVar11 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar11)(lVar9);
+  (*(code *)puVar11)(local_1e0);
+  (*(code *)puVar11)(local_1e8);
+  (*(code *)puVar11)(local_b8);
+  (*(code *)puVar11)(local_c0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008aadb ===
+// Address: 0x10008aadb
+// Namespace: Global
+// Name: FUN_10008aadb
+// Signature: undefined FUN_10008aadb(void)
+
+
+void FUN_10008aadb(long param_1)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(CATransaction,"begin");
+  puVar3 = PTR__objc_retain_1003f1190;
+  puVar1 = CATransaction;
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_10008abbb;
+  local_50 = &DAT_1003f5310 /* d=0 */;
+  local_48 = objc_retain(*(undefined8 *)(param_1 + 0x20));
+  local_40 = (*(code *)puVar3)(*(undefined8 *)(param_1 + 0x28));
+  local_38 = *(undefined8 *)(param_1 + 0x30);
+  (*(code *)puVar2)(puVar1,"setCompletionBlock:",&local_68);
+  (*(code *)puVar2)(0x3f800000,*(undefined8 *)(param_1 + 0x38),"setOpacity:");
+  (*(code *)puVar2)(CATransaction,"commit");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_40);
+  (*(code *)puVar1)(local_48);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008afe1 ===
+// Address: 0x10008afe1
+// Namespace: Global
+// Name: FUN_10008afe1
+// Signature: undefined FUN_10008afe1(void)
+
+
+void FUN_10008afe1(long param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  byte *pbVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  
+  uVar4 = objc_retain(param_3);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(param_2,"groupPager");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar2)(uVar5,"currentPage");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar7 = (*(code *)puVar2)(uVar6,"gridLayer");
+  lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+  if (lVar8 != 0) {
+    cVar3 = ECDisableActionsBegin();
+    (*(code *)puVar2)(uVar6,"addItem:",*(undefined8 *)(param_1 + 0x20));
+    (*(code *)puVar2)(lVar8,"addItemLayer:",*(undefined8 *)(param_1 + 0x28));
+    if (cVar3 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+  }
+  (*(code *)puVar2)(lVar8,"layout");
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x28),"setEventDelegate:",uVar6);
+  (*(code *)puVar2)(uVar4,"setLastNewGroupItemLayer:",0);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  pbVar1 = (byte *)(*(long *)(param_1 + 0x30) + ECSBDragState::_hasTransitioned);
+  *pbVar1 = *pbVar1 | 1;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x30),"transitionFinished");
+  (*(code *)puVar2)(lVar8);
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar2)(puVar2,uVar5);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008b9e0 ===
+// Address: 0x10008b9e0
+// Namespace: Global
+// Name: FUN_10008b9e0
+// Signature: undefined FUN_10008b9e0(void)
+
+
+void FUN_10008b9e0(long param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  byte *pbVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  long lVar11;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  uVar5 = objc_retain(param_3);
+  uVar6 = (*(code *)puVar2)(param_2);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(uVar6,"groupPager");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar8 = (*(code *)puVar2)(uVar7,"currentPage");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  uVar9 = (*(code *)puVar2)(uVar8,"gridLayer");
+  uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+  cVar4 = ECDisableActionsBegin();
+  (*(code *)puVar2)(uVar8,"addItem:",*(undefined8 *)(param_1 + 0x20));
+  (*(code *)puVar2)(uVar9,"addItemLayer:",*(undefined8 *)(param_1 + 0x28));
+  uVar10 = (*(code *)puVar2)(uVar8,"item");
+  uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+  lVar11 = (*(code *)puVar2)(uVar10,"numberOfItems");
+  *(long *)(*(long *)(param_1 + 0x30) + ECSBDragState::_itemIndex) = lVar11 + -1;
+  objc_release(uVar10);
+  if (cVar4 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  (*(code *)puVar2)(uVar9,"layout");
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x28),"setEventDelegate:",uVar8);
+  (*(code *)puVar2)(uVar6,"setIsNewGroup:",1);
+  _objc_storeWeak(*(long *)(param_1 + 0x30) + ECSBDragState::_group,uVar6);
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  _objc_storeWeak(*(long *)(param_1 + 0x30) + ECSBDragState::_page,uVar8);
+  uVar6 = objc_msgSend(uVar5,"currentPage");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  _objc_storeWeak(*(long *)(param_1 + 0x30) + ECSBDragState::_groupPage,uVar6);
+  (*(code *)puVar3)(uVar6);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(uVar5,"setLastNewGroupItemLayer:",0);
+  (*(code *)puVar3)(uVar5);
+  pbVar1 = (byte *)(*(long *)(param_1 + 0x30) + ECSBDragState::_hasTransitioned);
+  *pbVar1 = *pbVar1 | 1;
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x30),"transitionFinished");
+  (*(code *)puVar3)(uVar9);
+  (*(code *)puVar3)(uVar8);
+  (*(code *)puVar3)(puVar3,uVar7);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008bef1 ===
+// Address: 0x10008bef1
+// Namespace: Global
+// Name: FUN_10008bef1
+// Signature: undefined FUN_10008bef1(void)
+
+
+void FUN_10008bef1(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  long lVar4;
+  char cVar5;
+  undefined **ppuVar6;
+  
+  lVar4 = ECSBDragState::_timer;
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + ECSBDragState::_timer);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar1 = *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar4);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + lVar4) = 0;
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28),"setMagnified:",0);
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x28),"setDarkened:",0);
+  cVar5 = (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x28),"isGroupItem");
+  ppuVar6 = &PTR_s__beginNewGroupTransition_100460d90;
+  if (cVar5 != '\0') {
+    ppuVar6 = &PTR_s__beginOpenGroupTransition_100460d88;
+  }
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x20),*ppuVar6);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + ECSBMoveItemDragState::_targetItemIndex) =
+       0x7fffffffffffffff;
+  uVar1 = *(undefined8 *)(*(long *)(param_1 + 0x20) + ECSBMoveItemDragState::_targetItem);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + ECSBMoveItemDragState::_targetItem) = 0;
+  (*(code *)puVar3)(puVar3,uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d356 ===
+// Address: 0x10008d356
+// Namespace: Global
+// Name: FUN_10008d356
+// Signature: undefined FUN_10008d356(void)
+
+
+void FUN_10008d356(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  objc_super local_50;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  uVar3 = _objc_loadWeakRetained(*(long *)(param_1 + 0x20) + ECSBDragState::_dragCapture);
+  uVar4 = objc_msgSend(uVar3,"pager");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  objc_release(uVar3);
+  uVar3 = _objc_opt_class(&objc::class_t::ECSBGroupPager);
+  cVar2 = _objc_opt_isKindOfClass(uVar4,uVar3);
+  if (cVar2 != '\0') {
+    local_38 = uVar4;
+    uVar4 = objc_retain(uVar4);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(uVar4,"group");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    local_40 = uVar4;
+    _objc_storeWeak(*(long *)(param_1 + 0x20) + ECSBDragState::_pager,uVar4);
+    _objc_storeWeak(*(long *)(param_1 + 0x20) + ECSBDragState::_group,uVar3);
+    uVar4 = (*(code *)puVar1)(uVar3,"item");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    lVar5 = (*(code *)puVar1)(uVar4,"numberOfItems");
+    objc_release(uVar4);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (lVar5 != 0) {
+      uVar4 = objc_msgSend(uVar3,"item");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar6 = (*(code *)puVar1)(uVar4,"itemAtIndex:",0);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar4);
+      uVar4 = objc_msgSend(uVar6,"page");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      _objc_storeWeak(*(long *)(param_1 + 0x20) + ECSBDragState::_page,uVar4);
+      lVar5 = objc_msgSend(uVar6,"numberOfItems");
+      *(long *)(*(long *)(param_1 + 0x20) + ECSBDragState::_itemIndex) = lVar5 + -1;
+      (*(code *)puVar1)(uVar4);
+      (*(code *)puVar1)(uVar6);
+    }
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar3);
+    (*(code *)puVar1)(local_40);
+    uVar4 = local_38;
+  }
+  local_50.receiver = *(ID *)(param_1 + 0x20);
+  local_50.super_class = &objc::class_t::ECSBOpenGroupDragState;
+  _objc_msgSendSuper2(&local_50,"endDrag:withEvent:",*(undefined8 *)(param_1 + 0x28),
+                      *(undefined8 *)(param_1 + 0x30));
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d5bf ===
+// Address: 0x10008d5bf
+// Namespace: Global
+// Name: FUN_10008d5bf
+// Signature: undefined FUN_10008d5bf(void)
+
+
+void FUN_10008d5bf(long param_1)
+
+{
+  char cVar1;
+  
+  cVar1 = objc_msgSend(gDockGlobals,"slowMotionAllowed");
+  if (cVar1 != '\0') {
+    cVar1 = objc_msgSend
+                      (&objc::class_t::ECModalEventController,"shiftKeyDown");
+    if (cVar1 != '\0') {
+      objc_msgSend
+                (0x4014000000000000,CATransaction,
+                 "setAnimationDuration:");
+    }
+  }
+                    /* WARNING: Could not recover jumptable at 0x00010008d634. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x20),"_minimizeLayer:toGroupItemLayer:atMiniImageLayer:",
+             *(undefined8 *)(param_1 + 0x28),*(undefined8 *)(param_1 + 0x30),
+             *(undefined8 *)(param_1 + 0x38));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d579 ===
+// Address: 0x10008d579
+// Namespace: Global
+// Name: FUN_10008d579
+// Signature: undefined FUN_10008d579(void)
+
+
+void FUN_10008d579(double param_1)
+
+{
+  undefined8 uVar1;
+  dispatch_time_t dVar2;
+  
+  uVar1 = objc_retain();
+  dVar2 = _dispatch_time(0,(long)(param_1 * 1000000000.0));
+  _dispatch_after(dVar2,PTR___dispatch_main_q_1003f02f0,uVar1);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d63a ===
+// Address: 0x10008d63a
+// Namespace: Global
+// Name: FUN_10008d63a
+// Signature: undefined FUN_10008d63a(void)
+
+
+void FUN_10008d63a(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  dispatch_time_t dVar3;
+  undefined *local_78;
+  undefined8 local_70;
+  code *local_68;
+  undefined *local_60;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined8 local_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  cVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"groupShown");
+  if (cVar2 == '\0') {
+    objc_msgSend
+              (*(undefined8 *)(param_1 + 0x20),"setWillBeOpeningGroup:",1);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_78 = PTR___NSConcreteStackBlock_1003f0278;
+    local_70 = 0xc2000000;
+    local_68 = FUN_10008d720;
+    local_60 = &DAT_1003f5550 /* d=0 */;
+    local_58 = objc_retain(*(undefined8 *)(param_1 + 0x20));
+    local_38 = *(undefined4 *)(param_1 + 0x28);
+    uStack_34 = *(undefined4 *)(param_1 + 0x2c);
+    uStack_30 = *(undefined4 *)(param_1 + 0x30);
+    uStack_2c = *(undefined4 *)(param_1 + 0x34);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x30));
+    local_50 = local_38;
+    uStack_4c = uStack_34;
+    uStack_48 = uStack_30;
+    uStack_44 = uStack_2c;
+    local_40 = (*(code *)puVar1)();
+    dVar3 = _dispatch_time(0,750000000);
+    _dispatch_after(dVar3,PTR___dispatch_main_q_1003f02f0,&local_78);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(local_40);
+    (*(code *)puVar1)(CONCAT44(uStack_44,uStack_48));
+    (*(code *)puVar1)(local_58);
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d56d ===
+// Address: 0x10008d56d
+// Namespace: Global
+// Name: FUN_10008d56d
+// Signature: undefined FUN_10008d56d(void)
+
+
+void FUN_10008d56d(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010008d576. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008d561 ===
+// Address: 0x10008d561
+// Namespace: Global
+// Name: FUN_10008d561
+// Signature: undefined FUN_10008d561(void)
+
+
+void FUN_10008d561(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010008d56a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+

@@ -1,0 +1,69 @@
+// ============================================================================
+// CLASS: ECSBPageItem : ECSBContainerItem (size=16)
+// ============================================================================
+// Ivars:
+//   +0x8: _page (@"ECSBPage", size=8)
+
+// --- -[ECSBPageItem page]  types=@16@0:8  addr=0x100015c75 ---
+// Address: 0x100015c75
+// Namespace: ECSBPageItem
+// Name: page
+// Signature: ID page(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBPageItem::page(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + __page);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBPageItem setPage:]  types=v24@0:8@16  addr=0x1001555f4 ---
+// Address: 0x1001555f4
+// Namespace: ECSBPageItem
+// Name: setPage:
+// Signature: void setPage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBPageItem::setPage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + __page,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBPageItem .cxx_destruct]  types=v16@0:8  addr=0x100155608 ---
+// Address: 0x100155608
+// Namespace: ECSBPageItem
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBPageItem::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + __page);
+  return;
+}
+
+
+

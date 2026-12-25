@@ -1,0 +1,2004 @@
+// ============================================================================
+// CLASS: ECModalEventController : NSObject (size=33)
+// ============================================================================
+// Ivars:
+//   +0x8: _cid (I, size=4)
+//   +0x10: _source (^{__CFRunLoopSource=}, size=8)
+//   +0x18: _eventHandlers (@"NSMutableArray", size=8)
+//   +0x20: _dragging (B, size=1)
+
+// --- +[ECModalEventController sharedController]  types=@16@0:8  addr=0x100020670 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9e0 = (u64=0)
+// --------------------------------
+// Address: 0x100020670
+// Namespace: ECModalEventController
+// Name: sharedController
+// Signature: ID sharedController(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECModalEventController::sharedController(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  
+  if (DAT_10048b9e0 == 0) {
+    uVar2 = _objc_opt_new(&objc::class_t::ECModalEventController);
+    lVar1 = DAT_10048b9e0;
+    DAT_10048b9e0 = uVar2;
+    objc_release(lVar1);
+    IVar3 = _objc_retainAutoreleaseReturnValue(DAT_10048b9e0);
+    return IVar3;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001003565f0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar3 = (*(code *)PTR__objc_retainAutoreleaseReturnValue_1003f11a0)();
+  return IVar3;
+}
+
+
+
+
+// --- +[ECModalEventController shiftKeyDown]  types=B16@0:8  addr=0x100019295 ---
+// Address: 0x100019295
+// Namespace: ECModalEventController
+// Name: shiftKeyDown
+// Signature: bool shiftKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECModalEventController::shiftKeyDown(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+  bVar1 = _CGSInputModifierKeyState(0,1);
+  return bVar1;
+}
+
+
+
+
+// --- +[ECModalEventController optionKeyDown]  types=B16@0:8  addr=0x10008db16 ---
+// Address: 0x10008db16
+// Namespace: ECModalEventController
+// Name: optionKeyDown
+// Signature: bool optionKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECModalEventController::optionKeyDown(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+  bVar1 = _CGSInputModifierKeyState(0,3);
+  return bVar1;
+}
+
+
+
+
+// --- +[ECModalEventController modifierKeyState]  types=Q16@0:8  addr=0x10008db27 ---
+// Address: 0x10008db27
+// Namespace: ECModalEventController
+// Name: modifierKeyState
+// Signature: unsigned long long modifierKeyState(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECModalEventController::modifierKeyState(ID param_1,SEL param_2)
+
+{
+  char cVar1;
+  uint uVar2;
+  ulong uVar3;
+  ulong uVar4;
+  
+  uVar2 = _CGSInputModifierKeyState(0,1);
+  uVar4 = (ulong)((uVar2 & 0xff) << 0x11);
+  cVar1 = _CGSInputModifierKeyState(0,3);
+  uVar3 = uVar4 + 0x80000;
+  if (cVar1 == '\0') {
+    uVar3 = uVar4;
+  }
+  cVar1 = _CGSInputModifierKeyState(0,2);
+  uVar4 = uVar3 + 0x40000;
+  if (cVar1 == '\0') {
+    uVar4 = uVar3;
+  }
+  cVar1 = _CGSInputModifierKeyState(0,4);
+  uVar3 = uVar4 | 0x100000;
+  if (cVar1 == '\0') {
+    uVar3 = uVar4;
+  }
+  return uVar3;
+}
+
+
+
+
+// --- -[ECModalEventController init]  types=@16@0:8  addr=0x1000206b1 ---
+// Address: 0x1000206b1
+// Namespace: ECModalEventController
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECModalEventController::init(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  ID IVar3;
+  ID local_20;
+  class_t *local_18;
+  
+  local_18 = &objc::class_t::ECModalEventController;
+  local_20 = param_1;
+  IVar2 = NSObject::init((ID)&local_20,"init");
+  if (IVar2 != 0) {
+    IVar3 = _objc_alloc(NSMutableArray);
+    IVar3 = NSMutableArray::initWithCapacity_(IVar3,"initWithCapacity:",0);
+    uVar1 = *(undefined8 *)(IVar2 + 0x18);
+    *(ID *)(IVar2 + 0x18) = IVar3;
+    objc_release(uVar1);
+  }
+  return IVar2;
+}
+
+
+
+
+// --- -[ECModalEventController setSuppressDraggedEnterExits:]  types=v20@0:8B16  addr=0x10008da09 ---
+// Address: 0x10008da09
+// Namespace: ECModalEventController
+// Name: setSuppressDraggedEnterExits:
+// Signature: void setSuppressDraggedEnterExits:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECModalEventController::setSuppressDraggedEnterExits_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(uVar2,"setSuppressDraggedEnterExits:",param_3);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController suppressDraggedEnterExits]  types=B16@0:8  addr=0x10008da57 ---
+// Address: 0x10008da57
+// Namespace: ECModalEventController
+// Name: suppressDraggedEnterExits
+// Signature: bool suppressDraggedEnterExits(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECModalEventController::suppressDraggedEnterExits(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  bVar2 = (*(code *)puVar1)(uVar3,"suppressDraggedEnterExits");
+  objc_release(uVar3);
+  return bVar2;
+}
+
+
+
+
+// --- -[ECModalEventController currentHandler]  types=@16@0:8  addr=0x10008da9f ---
+// Address: 0x10008da9f
+// Namespace: ECModalEventController
+// Name: currentHandler
+// Signature: ID currentHandler(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECModalEventController::currentHandler(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(uVar2,"handler");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  objc_release(uVar2);
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECModalEventController coreDragging]  types=B16@0:8  addr=0x10008daf3 ---
+// --- Resolved Constants/Strings ---
+//   gDragController = (u64=0)
+// --------------------------------
+// Address: 0x10008daf3
+// Namespace: ECModalEventController
+// Name: coreDragging
+// Signature: bool coreDragging(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECModalEventController::coreDragging(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_msgSend(gDragController,"coreDragIsDragging");
+  return (bool)CONCAT71((int7)((ulong)uVar1 >> 8),(char)uVar1 != '\0');
+}
+
+
+
+
+// --- -[ECModalEventController addHandler:externalEventSource:usingMouseHysteresis:]  types=v32@0:8@16B24B28  addr=0x10008db96 ---
+// Address: 0x10008db96
+// Namespace: ECModalEventController
+// Name: addHandler:externalEventSource:usingMouseHysteresis:
+// Signature: void addHandler:externalEventSource:usingMouseHysteresis:(ID param_1, SEL param_2, ID param_3, bool param_4, bool param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECModalEventController::addHandler_externalEventSource_usingMouseHysteresis_
+               (ID param_1,SEL param_2,ID param_3,bool param_4,bool param_5)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  char cVar3;
+  int iVar4;
+  undefined4 in_register_00000004;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined4 local_34;
+  
+  local_34 = in_register_00000004;
+  uVar1 = objc_retain(param_3);
+  if ((param_4 == 0) && (*(int *)(param_1 + 8 /* self->_cid (I) */) == 0)) {
+    _CGSNewConnection(0,(undefined4 *)(param_1 + 8 /* self->_cid (I) */));
+    iVar4 = _CGSGetEventPort(*(undefined4 *)(param_1 + 8 /* self->_cid (I) */),&local_34);
+    if (iVar4 == 0) {
+      lVar5 = _MSHCreateMachServerSource(0,0,FUN_100027a8d,1,local_34,0);
+      *(long *)(param_1 + 0x10 /* self->_source (^{__CFRunLoopSource=}) */) = lVar5;
+      if (lVar5 != 0) {
+        uVar7 = _CFRunLoopGetCurrent();
+        _CFRunLoopAddSource(uVar7,*(undefined8 *)(param_1 + 0x10 /* self->_source (^{__CFRunLoopSource=}) */),
+                            *(undefined8 *)PTR__kCFRunLoopDefaultMode_1003f1a20);
+        _CGSSetBackgroundEventMask(*(undefined4 *)(param_1 + 8 /* self->_cid (I) */),0xffc01cfe);
+        _CGSSetGestureEventSubmask(*(undefined4 *)(param_1 + 8 /* self->_cid (I) */),0xffffffffffffffff);
+        _CPSModifyConnectionNotifications(*(undefined4 *)(param_1 + 8 /* self->_cid (I) */),0xd000,0,0);
+        _CPSStealKeyFocusOnConnection(*(undefined4 *)(param_1 + 8 /* self->_cid (I) */),0x480);
+      }
+    }
+  }
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = *(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */);
+  uVar6 = _objc_alloc(&objc::class_t::ECModalEventControllerHandler);
+  uVar6 = (*(code *)puVar2)(uVar6,"initWithHandler:usingMouseHysteresis:",uVar1,param_5 & 0xff);
+  (*(code *)puVar2)(uVar7,"addObject:",uVar6);
+  objc_release(uVar6);
+  if (lVar5 != 0) {
+    uVar7 = objc_msgSend(lVar5,"handler");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    cVar3 = _objc_opt_respondsToSelector(uVar7,"lostKeyFocus:");
+    if (cVar3 != '\0') {
+      objc_msgSend(uVar7,"performSelector:withObject:","lostKeyFocus:",0);
+    }
+    (*(code *)puVar2)(lVar5,"performMouseUpBlocksWithEvent:",0);
+    (*(code *)puVar2)(lVar5,"setMouseDownCapture:",0);
+    (*(code *)puVar2)(lVar5,"setMouseDownHitLayer:",0);
+    (*(code *)puVar2)(lVar5,"setMouseMovedCapture:",0);
+    (*(code *)puVar2)(lVar5,"exitEnterCaptures");
+    objc_release(uVar7);
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar2)(uVar1);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController removeHandler:]  types=v24@0:8@16  addr=0x10008dd99 ---
+// Address: 0x10008dd99
+// Namespace: ECModalEventController
+// Name: removeHandler:
+// Signature: void removeHandler:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECModalEventController::removeHandler_(ID param_1,SEL param_2,ID param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  undefined *puVar3;
+  ID IVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  long lVar9;
+  undefined8 local_128;
+  long lStack_120;
+  long *local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  char *local_e8;
+  long local_e0;
+  long local_d8;
+  ID local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar3 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c8 = objc_retain(param_3);
+  local_128 = 0;
+  lStack_120 = 0;
+  local_118 = (long *)0x0;
+  uStack_110 = 0;
+  local_108 = 0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_d0 = param_1;
+  local_c0 = (*(code *)puVar3)(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */));
+  lVar5 = objc_msgSend
+                    (local_c0,"countByEnumeratingWithState:objects:count:",&local_128,local_b8,0x10)
+  ;
+  if (lVar5 != 0) {
+    local_e0 = *local_118;
+    local_d8 = 0;
+    do {
+      local_e8 = "handler";
+      lVar9 = 0;
+      lVar8 = local_d8;
+      local_d8 = local_d8 + lVar5;
+      do {
+        if (*local_118 != local_e0) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar2 = *(undefined8 *)(lStack_120 + lVar9 * 8);
+        uVar6 = objc_msgSend(uVar2,local_e8);
+        lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+        objc_release(lVar7);
+        if (lVar7 == local_c8) {
+          lVar5 = objc_retain(uVar2);
+          objc_release(local_c0);
+          IVar4 = local_d0;
+          puVar3 = PTR__objc_msgSend_1003f1148;
+          if (lVar5 == 0) goto LAB_10008e002;
+          objc_msgSend
+                    (*(undefined8 *)(local_d0 + 0x18),"removeObjectAtIndex:",lVar8);
+          lVar9 = (*(code *)puVar3)(*(undefined8 *)(IVar4 + 0x18),"count");
+          if ((lVar9 == 0) && (iVar1 = *(int *)(IVar4 + 8), iVar1 != 0)) {
+            if (*(long *)(IVar4 + 0x10) != 0) {
+              _CFRunLoopSourceInvalidate(*(long *)(IVar4 + 0x10));
+              _CFRelease(*(undefined8 *)(IVar4 + 0x10));
+              *(undefined8 *)(IVar4 + 0x10) = 0;
+              iVar1 = *(int *)(IVar4 + 8);
+            }
+            _CPSReleaseKeyFocusOnConnection(iVar1);
+            _CGSSetBackgroundEventMask(*(undefined4 *)(IVar4 + 8),0);
+            _CGSReleaseConnection(*(undefined4 *)(IVar4 + 8));
+            *(undefined4 *)(IVar4 + 8) = 0;
+          }
+          puVar3 = PTR__objc_msgSend_1003f1148;
+          if (lVar9 == lVar8) {
+            objc_msgSend(lVar5,"setMouseDownCapture:",0);
+            (*(code *)puVar3)(lVar5,"setMouseDownHitLayer:",0);
+            (*(code *)puVar3)(lVar5,"setMouseMovedCapture:",0);
+            (*(code *)puVar3)(lVar5,"exitEnterCaptures");
+            (*(code *)puVar3)(lVar5,"performMouseUpBlocksWithEvent:",0);
+          }
+          goto LAB_10008e005;
+        }
+        lVar8 = lVar8 + 1;
+        lVar9 = lVar9 + 1;
+      } while (lVar5 != lVar9);
+      lVar5 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_128,local_b8,
+                         0x10);
+    } while (lVar5 != 0);
+  }
+  objc_release(local_c0);
+LAB_10008e002:
+  lVar5 = 0;
+LAB_10008e005:
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar3)(local_c8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECModalEventController setLayerForCapture:]  types=v24@0:8@16  addr=0x10008e041 ---
+// Address: 0x10008e041
+// Namespace: ECModalEventController
+// Name: setLayerForCapture:
+// Signature: void setLayerForCapture:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECModalEventController::setLayerForCapture_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar3 = *(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */);
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(uVar3,"lastObject");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  (*(code *)puVar1)(uVar3,"setCaptureLayer:",uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController addCompletionBlockOnMouseUp:]  types=v24@0:8@?16  addr=0x10008e0ab ---
+// Address: 0x10008e0ab
+// Namespace: ECModalEventController
+// Name: addCompletionBlockOnMouseUp:
+// Signature: void addCompletionBlockOnMouseUp:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECModalEventController::addCompletionBlockOnMouseUp_
+               (ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  uVar3 = *(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */);
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(uVar3,"lastObject");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  (*(code *)puVar1)(uVar3,"addCompletionBlockOnMouseUp:",uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController observeEvent:atStage:usingSession:withBlock:]  types=@48@0:8q16Q24@32@?40  addr=0x10008e115 ---
+// Address: 0x10008e115
+// Namespace: ECModalEventController
+// Name: observeEvent:atStage:usingSession:withBlock:
+// Signature: ID observeEvent:atStage:usingSession:withBlock:(ID param_1, SEL param_2, long long param_3, unsigned long long param_4, ID param_5, ID param_6, undefined4 param_7)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECModalEventController::observeEvent_atStage_usingSession_withBlock_
+             (ID param_1,SEL param_2,long_long param_3,unsigned_long_long param_4,ID param_5,
+             ID param_6,undefined4 param_7)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  long lVar7;
+  undefined8 local_128;
+  long lStack_120;
+  long *local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  long local_e8;
+  unsigned_long_long local_e0;
+  long_long local_d8;
+  long local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_e0 = param_4;
+  local_d8 = param_3;
+  lVar2 = objc_retain(param_5);
+  local_c0 = (*(code *)puVar1)(param_6);
+  local_128 = 0;
+  lStack_120 = 0;
+  local_118 = (long *)0x0;
+  uStack_110 = 0;
+  local_108 = 0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_c8 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */));
+  local_d0 = objc_msgSend
+                       (local_c8,"countByEnumeratingWithState:objects:count:",&local_128,local_b8,
+                        0x10);
+  if (local_d0 == 0) {
+    uVar5 = 0;
+    uVar3 = local_c0;
+  }
+  else {
+    local_e8 = *local_118;
+    do {
+      lVar7 = 0;
+      do {
+        if (*local_118 != local_e8) {
+          _objc_enumerationMutation(local_c8);
+        }
+        uVar5 = *(undefined8 *)(lStack_120 + lVar7 * 8);
+        uVar3 = objc_msgSend(uVar5,"handler");
+        lVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+        objc_release(lVar4);
+        uVar3 = local_c0;
+        if (lVar4 == lVar2) {
+          uVar5 = objc_msgSend
+                            (uVar5,"observeEvent:atStage:usingSession:withBlock:",local_d8,local_e0,
+                             lVar2,local_c0);
+          uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+          goto LAB_10008e2bf;
+        }
+        lVar7 = lVar7 + 1;
+      } while (local_d0 != lVar7);
+      local_d0 = objc_msgSend
+                           (local_c8,"countByEnumeratingWithState:objects:count:",&local_128,
+                            local_b8,0x10);
+    } while (local_d0 != 0);
+    uVar5 = 0;
+    uVar3 = local_c0;
+  }
+LAB_10008e2bf:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_c8);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(lVar2);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar6 = _objc_autoreleaseReturnValue(uVar5);
+    return IVar6;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECModalEventController removeObserver:forSession:]  types=v32@0:8@16@24  addr=0x10008e307 ---
+// Address: 0x10008e307
+// Namespace: ECModalEventController
+// Name: removeObserver:forSession:
+// Signature: void removeObserver:forSession:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECModalEventController::removeObserver_forSession_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  long lVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  long local_d8;
+  long local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_retain(param_3);
+  local_d0 = (*(code *)puVar2)(param_4);
+  local_118 = 0;
+  lStack_110 = 0;
+  local_108 = (long *)0x0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_c0 = (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */));
+  lVar4 = objc_msgSend
+                    (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,0x10)
+  ;
+  if (lVar4 != 0) {
+    local_d8 = *local_108;
+    local_c8 = uVar3;
+    do {
+      lVar6 = 0;
+      do {
+        if (*local_108 != local_d8) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar1 = *(undefined8 *)(lStack_110 + lVar6 * 8);
+        uVar3 = objc_msgSend(uVar1,"handler");
+        lVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+        objc_release(lVar5);
+        uVar3 = local_c8;
+        if (lVar5 == local_d0) {
+          objc_msgSend(uVar1,"removeObserver:",local_c8);
+          goto LAB_10008e477;
+        }
+        lVar6 = lVar6 + 1;
+      } while (lVar4 != lVar6);
+      lVar4 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                         0x10);
+      uVar3 = local_c8;
+    } while (lVar4 != 0);
+  }
+LAB_10008e477:
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar2)(local_d0);
+  (*(code *)puVar2)(uVar3);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController test:count:]  types=v28@0:8^@16I24  addr=0x10008e4bc ---
+// Address: 0x10008e4bc
+// Namespace: ECModalEventController
+// Name: test:count:
+// Signature: void test:count:(ID param_1, SEL param_2, ID * param_3, unsigned int param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void ECModalEventController::test_count_(ID param_1,SEL param_2,ID *param_3,unsigned_int param_4)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController handleEvent:windows:topLayers:windowCount:]  types=v48@0:8@16r^@24r^@32Q40  addr=0x10008e4c2 ---
+// --- Resolved Constants/Strings ---
+//   gDragController = (u64=0)
+//   DAT_10048b9e8 = (u64=0)
+//   DAT_10048b9f0 = (u64=0)
+// --------------------------------
+// Address: 0x10008e4c2
+// Namespace: ECModalEventController
+// Name: handleEvent:windows:topLayers:windowCount:
+// Signature: void handleEvent:windows:topLayers:windowCount:(ID param_1, SEL param_2, ID param_3, const ID * param_4, const ID * param_5, unsigned long long param_6)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+void ECModalEventController::handleEvent_windows_topLayers_windowCount_
+               (ID param_1,SEL param_2,ID param_3,const_ID__ param_4,const_ID__ param_5,
+               unsigned_long_long param_6)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  short sVar3;
+  undefined4 uVar4;
+  int iVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ID IVar8;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  double dVar11;
+  double dVar12;
+  const_ID__ pIVar13;
+  double dVar14;
+  long lVar15;
+  long lVar16;
+  char *pcVar17;
+  code *pcVar18;
+  double in_XMM1_Qa;
+  undefined8 local_120;
+  undefined8 local_118;
+  ID local_110;
+  undefined8 local_108;
+  ID local_100;
+  undefined8 local_f8;
+  ID local_f0;
+  undefined8 local_e8;
+  ID local_e0;
+  undefined8 local_d8;
+  undefined8 local_d0;
+  ID local_c8;
+  undefined8 local_c0;
+  ID local_b8;
+  undefined8 local_b0;
+  ID local_a8;
+  ID local_a0;
+  ID local_98;
+  double local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 local_78;
+  ID local_70;
+  double local_68;
+  double local_60;
+  double local_58;
+  long local_50;
+  undefined8 local_48;
+  ID local_40;
+  const_ID__ local_38;
+  
+  local_38 = param_4;
+  uVar6 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  local_48 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = (*(code *)puVar1)(local_48,"handler");
+  local_50 = _objc_retainAutoreleasedReturnValue(uVar7);
+  if ((local_50 == 0) ||
+     ((*(char *)(param_1 + 0x20 /* self->_dragging (B) */) == '\x01' &&
+      (cVar2 = objc_msgSend(local_50,"handlesModalDragEvents"),
+      cVar2 == '\0')))) {
+    uVar7 = local_48;
+    lVar15 = local_50;
+    if (*(char *)(param_1 + 0x20 /* self->_dragging (B) */) != '\x01') goto LAB_10008f733;
+    uVar9 = _objc_alloc(&objc::class_t::ECEvent);
+    uVar9 = objc_msgSend
+                      (uVar9,"initWithEvent:hitLayer:hitWindow:session:",uVar6,0,0,lVar15);
+    iVar5 = _CGEventGetType(uVar6);
+    if (iVar5 == 6) {
+      FUN_10008f81c(uVar6);
+    }
+    else if (iVar5 == 10) {
+      sVar3 = objc_msgSend(uVar9,"charCode");
+      if (sVar3 == 0x2e) {
+        cVar2 = objc_msgSend(uVar9,"commandKeyDown");
+        if (cVar2 != '\0') goto LAB_10008e870;
+      }
+      else if (sVar3 == 0x1b) {
+LAB_10008e870:
+        objc_msgSend(gDragController,"setInternalDragCanceled:",1);
+        uVar10 = _CoreDragGetCurrentDrag();
+        _CoreDragCancelDrag(uVar10);
+      }
+    }
+    objc_release(uVar9);
+    goto LAB_10008f733;
+  }
+  local_68 = (double)param_1;
+  uVar7 = objc_msgSend(local_50,"modalEventLayer");
+  IVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+  if ((param_6 == 1) && (*param_5 == 0)) {
+    param_5 = &local_70;
+  }
+  local_70 = IVar8;
+  uVar4 = _CGEventGetType(uVar6);
+  lVar15 = local_50;
+  local_78 = uVar6;
+  switch(uVar4) {
+  case 1:
+    uVar7 = objc_msgSend(local_48,"mouseDownCapture");
+    lVar15 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(lVar15);
+    if (lVar15 == 0) {
+      local_58 = (double)_CGEventGetLocation(uVar6);
+      local_120 = 0;
+      local_a0 = IVar8;
+      local_90 = in_XMM1_Qa;
+      uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_120,&local_a0);
+      dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+      puVar1 = PTR__objc_retain_1003f1190;
+      local_60 = dVar12;
+      pIVar13 = (const_ID__)objc_retain(local_120);
+      local_40 = (*(code *)puVar1)(local_a0);
+      objc_release(local_70);
+      uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+      lVar15 = local_50;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      local_38 = pIVar13;
+      dVar14 = (double)objc_msgSend
+                                 (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                  pIVar13,local_50);
+      uVar7 = local_48;
+      (*pcVar18)(local_48,"setMouseDownHitLayer:",dVar12);
+      (*pcVar18)(uVar7,"handlePreEventObservers:",dVar14);
+      dVar12 = local_60;
+      uVar6 = (*pcVar18)(local_68,
+                         "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                         ,"leftMouseDown:","leftMouseDown:in:",dVar14,0,local_40,local_60,lVar15);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*pcVar18)(uVar7,"setMouseDownCapture:",uVar6);
+      objc_release(uVar6);
+      DAT_10048b9e8 = local_58;
+      DAT_10048b9f0 = local_90;
+    }
+    else {
+      local_38 = (const_ID__)0x0;
+      dVar12 = 0.0;
+      dVar14 = 0.0;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      uVar7 = local_48;
+      local_40 = IVar8;
+    }
+    objc_msgSend(uVar7,"setLastStage:",0);
+    break;
+  case 2:
+    uVar7 = objc_msgSend(local_48,"mouseDownCapture");
+    dVar14 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+    if ((dVar14 == 0.0) ||
+       (lVar15 = objc_msgSend(dVar14,"eventType"), lVar15 == 1)) {
+      local_90 = dVar14;
+      _CGEventGetLocation(uVar6);
+      local_118 = 0;
+      local_110 = IVar8;
+      uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_118,&local_110);
+      dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+      puVar1 = PTR__objc_retain_1003f1190;
+      pIVar13 = (const_ID__)objc_retain(local_118);
+      local_40 = (*(code *)puVar1)(local_110);
+      objc_release(local_70);
+      uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+      lVar15 = local_50;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      local_60 = dVar12;
+      local_38 = pIVar13;
+      dVar11 = (double)objc_msgSend
+                                 (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                  pIVar13,local_50);
+      uVar7 = local_48;
+      cVar2 = (*pcVar18)(local_48,"mouseWasDragged");
+      if (cVar2 != '\0') {
+        (*pcVar18)(local_88,local_80,uVar7,
+                   "mouseMovedAtPoint:withEvent:inLayer:topLayer:handler:window:",dVar11,local_60,
+                   local_40,lVar15,local_38);
+        (*pcVar18)(uVar7,"setMouseWasDragged:",0);
+      }
+      (*pcVar18)(uVar7,"handlePreEventObservers:",dVar11);
+      dVar12 = local_60;
+      dVar14 = local_90;
+      uVar6 = (*pcVar18)(local_68,
+                         "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                         ,"leftMouseUp:","leftMouseUp:in:",dVar11,local_90,local_40,local_60,lVar15)
+      ;
+      _objc_unsafeClaimAutoreleasedReturnValue(uVar6);
+      (*pcVar18)(uVar7,"setMouseDownCapture:",0);
+      (*pcVar18)(uVar7,"setMouseDownHitLayer:",0);
+      local_58 = dVar11;
+      (*pcVar18)(uVar7,"performMouseUpBlocksWithEvent:",dVar11);
+    }
+    else {
+      local_38 = (const_ID__)0x0;
+      dVar12 = 0.0;
+      local_58 = 0.0;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      uVar7 = local_48;
+      local_40 = IVar8;
+    }
+    objc_msgSend(uVar7,"setLastStage:",0);
+    goto LAB_10008f6d4;
+  case 3:
+    uVar7 = objc_msgSend(local_48,"mouseDownCapture");
+    lVar15 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(lVar15);
+    if (lVar15 == 0) {
+      _CGEventGetLocation(uVar6);
+      local_108 = 0;
+      local_100 = IVar8;
+      uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_108,&local_100);
+      dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+      puVar1 = PTR__objc_retain_1003f1190;
+      pIVar13 = (const_ID__)objc_retain(local_108);
+      local_40 = (*(code *)puVar1)(local_100);
+      objc_release(local_70);
+      uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+      lVar15 = local_50;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      local_38 = pIVar13;
+      dVar14 = (double)objc_msgSend
+                                 (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                  pIVar13,local_50);
+      uVar7 = local_48;
+      (*pcVar18)(local_48,"setMouseDownHitLayer:",dVar12);
+      (*pcVar18)(uVar7,"handlePreEventObservers:",dVar14);
+      uVar6 = (*pcVar18)(local_68,
+                         "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                         ,"rightMouseDown:","rightMouseDown:in:",dVar14,0,local_40,dVar12,lVar15);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*pcVar18)(uVar7,"setMouseDownCapture:",uVar6);
+      objc_release(uVar6);
+      break;
+    }
+    goto LAB_10008f4df;
+  case 4:
+    uVar7 = objc_msgSend(local_48,"mouseDownCapture");
+    dVar14 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+    if ((dVar14 == 0.0) ||
+       (lVar15 = objc_msgSend(dVar14,"eventType"), lVar15 == 3)) {
+      _CGEventGetLocation(uVar6);
+      local_f8 = 0;
+      local_f0 = IVar8;
+      uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_f8,&local_f0);
+      dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+      puVar1 = PTR__objc_retain_1003f1190;
+      local_60 = dVar14;
+      pIVar13 = (const_ID__)objc_retain(local_f8);
+      local_40 = (*(code *)puVar1)(local_f0);
+      objc_release(local_70);
+      uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+      lVar15 = local_50;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      local_38 = pIVar13;
+      dVar11 = (double)objc_msgSend
+                                 (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                  pIVar13,local_50);
+      uVar7 = local_48;
+      (*pcVar18)(local_48,"handlePreEventObservers:",dVar11);
+      dVar14 = local_60;
+      local_58 = dVar11;
+      uVar6 = (*pcVar18)(local_68,
+                         "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                         ,"rightMouseUp:","rightMouseUp:in:",dVar11,local_60,local_40,dVar12,lVar15)
+      ;
+      _objc_unsafeClaimAutoreleasedReturnValue(uVar6);
+      (*pcVar18)(uVar7,"setMouseDownCapture:",0);
+      (*pcVar18)(uVar7,"setMouseDownHitLayer:",0);
+    }
+    else {
+      local_38 = (const_ID__)0x0;
+      dVar12 = 0.0;
+      local_58 = 0.0;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      uVar7 = local_48;
+      local_40 = IVar8;
+    }
+LAB_10008f6d4:
+    objc_release(dVar14);
+    dVar14 = local_58;
+    break;
+  case 5:
+    _CGEventGetLocation(uVar6);
+    local_e8 = 0;
+    local_e0 = IVar8;
+    uVar6 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_e8,&local_e0);
+    dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar6);
+    puVar1 = PTR__objc_retain_1003f1190;
+    pIVar13 = (const_ID__)objc_retain(local_e8);
+    local_40 = (*(code *)puVar1)(local_e0);
+    objc_release(local_70);
+    uVar6 = _objc_alloc(&objc::class_t::ECEvent);
+    lVar15 = local_50;
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    local_60 = dVar12;
+    dVar14 = (double)objc_msgSend
+                               (uVar6,"initWithEvent:hitLayer:hitWindow:session:",local_78,dVar12,
+                                pIVar13,local_50);
+    uVar7 = local_48;
+    local_38 = pIVar13;
+    (*pcVar18)(local_88,local_80,local_48,
+               "mouseMovedAtPoint:withEvent:inLayer:topLayer:handler:window:",dVar14,dVar12,local_40
+               ,lVar15,pIVar13);
+    local_58 = dVar14;
+    (*pcVar18)(uVar7,"handlePreEventObservers:",dVar14);
+    uVar6 = (*pcVar18)(uVar7,"mouseMovedCapture");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    dVar12 = local_60;
+    uVar9 = (*pcVar18)(local_68,
+                       "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                       ,"mouseMoved:","mouseMoved:in:",dVar14,uVar6,local_40,local_60,lVar15);
+    uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+    (*pcVar18)(uVar7,"setMouseMovedCapture:",uVar9);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar9);
+    (*(code *)puVar1)(uVar6);
+    dVar14 = local_58;
+    break;
+  case 6:
+  case 7:
+    local_68 = (double)_CGEventGetLocation(uVar6);
+    local_68 = DAT_10048b9e8 - local_68;
+    local_58 = DAT_10048b9f0 - in_XMM1_Qa;
+    local_d8 = 0;
+    local_98 = IVar8;
+    uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_d8,&local_98);
+    dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_60 = dVar12;
+    pIVar13 = (const_ID__)objc_retain(local_d8);
+    local_40 = (*(code *)puVar1)(local_98);
+    objc_release(local_70);
+    uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+    lVar15 = local_50;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    dVar14 = (double)objc_msgSend
+                               (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                pIVar13,local_50);
+    (*(code *)puVar1)(local_68,local_58,dVar14,"setDraggedDelta:");
+    uVar7 = local_48;
+    (*(code *)puVar1)(local_48,"setMouseWasDragged:",1);
+    local_38 = pIVar13;
+    (*(code *)puVar1)(local_88,local_80,uVar7,
+                      "mouseDraggedAtPoint:withEvent:inLayer:topLayer:handler:window:",dVar14,
+                      local_60,local_40,lVar15,pIVar13);
+    cVar2 = (*(code *)puVar1)(gDragController,"coreDragIsDragging");
+    if (cVar2 == '\0') {
+      uVar6 = (*(code *)puVar1)(uVar7,"mouseDownHitLayer");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*(code *)puVar1)(dVar14,"setHitLayer:",uVar6);
+      objc_release(uVar6);
+    }
+    (*(code *)puVar1)(uVar7,"handlePreEventObservers:",dVar14);
+    uVar6 = (*(code *)puVar1)(uVar7,"mouseDownCapture");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    cVar2 = (*(code *)puVar1)(uVar6,"respondsToAction:delegateAction:","leftMouseDragged:",
+                              "leftMouseDragged:in:");
+    if (((cVar2 == '\0') ||
+        (cVar2 = objc_msgSend
+                           (uVar6,"performAction:delegateAction:withEvent:","leftMouseDragged:",
+                            "leftMouseDragged:in:",dVar14), cVar2 == '\0')) &&
+       (cVar2 = _objc_opt_respondsToSelector(local_50,"leftMouseDragged:"), cVar2 != '\0')) {
+      objc_msgSend
+                (local_50,"performSelector:withObject:","leftMouseDragged:",dVar14);
+    }
+    FUN_10008f81c(local_78);
+    objc_release(uVar6);
+    dVar12 = local_60;
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    break;
+  case 8:
+    pcVar17 = "mouseEntered:";
+    goto LAB_10008f464;
+  case 9:
+    pcVar17 = "mouseExited:";
+LAB_10008f464:
+    cVar2 = _objc_opt_respondsToSelector(local_50,pcVar17);
+    if (cVar2 != '\0') {
+      local_40 = IVar8;
+      uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      local_38 = (const_ID__)0x0;
+      dVar14 = (double)objc_msgSend
+                                 (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,0,0,lVar15
+                                 );
+      uVar7 = local_48;
+      (*pcVar18)(local_48,"handlePreEventObservers:",dVar14);
+LAB_10008f4d5:
+      (*pcVar18)(lVar15,"performSelector:withObject:",pcVar17,dVar14);
+LAB_10008f4d8:
+      dVar12 = 0.0;
+      break;
+    }
+LAB_10008f4df:
+    dVar14 = 0.0;
+    dVar12 = 0.0;
+    pIVar13 = (const_ID__)0x0;
+    uVar7 = local_48;
+    goto LAB_10008f713;
+  case 10:
+    uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    dVar14 = (double)objc_msgSend
+                               (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,0,0,local_50
+                               );
+    uVar7 = local_48;
+    (*pcVar18)(local_48,"handlePreEventObservers:",dVar14);
+    pcVar17 = "keyDown:";
+    goto LAB_10008f3ff;
+  case 0xb:
+    uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    dVar14 = (double)objc_msgSend
+                               (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,0,0,local_50
+                               );
+    uVar7 = local_48;
+    (*pcVar18)(local_48,"handlePreEventObservers:",dVar14);
+    pcVar17 = "keyUp:";
+LAB_10008f3ff:
+    local_40 = IVar8;
+    if ((((IVar8 == 0) || (cVar2 = _objc_opt_respondsToSelector(IVar8,pcVar17), cVar2 == '\0')) ||
+        (cVar2 = objc_msgSend(IVar8,pcVar17,dVar14), cVar2 == '\0')) &&
+       (lVar15 = local_50, cVar2 = _objc_opt_respondsToSelector(local_50,pcVar17), cVar2 != '\0')) {
+      objc_msgSend(lVar15,"performSelector:withObject:",pcVar17,dVar14);
+    }
+    local_38 = (const_ID__)0x0;
+    goto LAB_10008f4d8;
+  case 0xc:
+    _CGEventGetLocation(uVar6);
+    local_d0 = 0;
+    local_c8 = IVar8;
+    uVar6 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_d0,&local_c8);
+    dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar6);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_60 = dVar12;
+    pIVar13 = (const_ID__)objc_retain(local_d0);
+    local_40 = (*(code *)puVar1)(local_c8);
+    objc_release(local_70);
+    uVar6 = _objc_alloc(&objc::class_t::ECEvent);
+    lVar15 = local_50;
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    local_38 = pIVar13;
+    dVar14 = (double)objc_msgSend
+                               (uVar6,"initWithEvent:hitLayer:hitWindow:session:",local_78,dVar12,
+                                pIVar13,local_50);
+    uVar7 = local_48;
+    (*pcVar18)(local_48,"handlePreEventObservers:",dVar14);
+    uVar6 = (*pcVar18)(uVar7,"mouseDownCapture");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    dVar12 = local_60;
+    uVar9 = (*pcVar18)(local_68,
+                       "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                       ,"flagsChanged:","flagsChanged:in:",dVar14,uVar6,local_40,local_60,lVar15);
+    _objc_unsafeClaimAutoreleasedReturnValue(uVar9);
+    objc_release(uVar6);
+    break;
+  default:
+    dVar12 = 0.0;
+    dVar14 = 0.0;
+    pIVar13 = (const_ID__)0x0;
+    uVar7 = local_48;
+    goto LAB_10008f713;
+  case 0x15:
+    lVar16 = _CGEventGetIntegerValueField(uVar6,0x40);
+    lVar15 = local_50;
+    if (((lVar16 != 0x1000) && (lVar16 != 0xf102)) && (lVar16 != 0x4000)) goto LAB_10008f4df;
+    cVar2 = _objc_opt_respondsToSelector(local_50,"lostKeyFocus:");
+    uVar7 = local_48;
+    if (cVar2 == '\0') {
+      dVar14 = 0.0;
+      dVar12 = 0.0;
+      pIVar13 = (const_ID__)0x0;
+      goto LAB_10008f713;
+    }
+    local_40 = IVar8;
+    uVar6 = _objc_alloc(&objc::class_t::ECEvent);
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    local_38 = (const_ID__)0x0;
+    dVar14 = (double)objc_msgSend
+                               (uVar6,"initWithEvent:hitLayer:hitWindow:session:",local_78,0,0,
+                                lVar15);
+    pcVar17 = "lostKeyFocus:";
+    goto LAB_10008f4d5;
+  case 0x16:
+    _CGEventGetLocation(uVar6);
+    local_c0 = 0;
+    local_b8 = IVar8;
+    uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_c0,&local_b8);
+    dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+    puVar1 = PTR__objc_retain_1003f1190;
+    pIVar13 = (const_ID__)objc_retain(local_c0);
+    local_40 = (*(code *)puVar1)(local_b8);
+    objc_release(local_70);
+    uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+    lVar15 = local_50;
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    local_38 = pIVar13;
+    dVar14 = (double)objc_msgSend
+                               (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                pIVar13,local_50);
+    uVar7 = local_48;
+    (*pcVar18)(local_48,"handlePreEventObservers:",dVar14);
+    uVar6 = (*pcVar18)(local_68,
+                       "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                       ,"scrollWheel:","scrollWheel:in:",dVar14,0,local_40,dVar12,lVar15);
+    _objc_unsafeClaimAutoreleasedReturnValue(uVar6);
+    break;
+  case 0x1d:
+    _CGEventGetLocation(uVar6);
+    local_b0 = 0;
+    local_a8 = IVar8;
+    uVar7 = FUN_100020b74(local_38,param_5,param_6 & 0xffffffff,&local_88,&local_b0,&local_a8);
+    dVar12 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+    puVar1 = PTR__objc_retain_1003f1190;
+    pIVar13 = (const_ID__)objc_retain(local_b0);
+    local_40 = (*(code *)puVar1)(local_a8);
+    objc_release(local_70);
+    uVar7 = _objc_alloc(&objc::class_t::ECEvent);
+    lVar15 = local_50;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    local_38 = pIVar13;
+    dVar14 = (double)objc_msgSend
+                               (uVar7,"initWithEvent:hitLayer:hitWindow:session:",uVar6,dVar12,
+                                pIVar13,local_50);
+    uVar7 = local_48;
+    (*(code *)puVar1)(local_48,"handlePreEventObservers:",dVar14);
+    IVar8 = local_40;
+    uVar6 = (*(code *)puVar1)(local_68,
+                              "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                              ,"gesture:","gesture:in:",dVar14,0,local_40,dVar12,lVar15);
+    _objc_unsafeClaimAutoreleasedReturnValue(uVar6);
+    local_58 = dVar14;
+    lVar15 = (*(code *)puVar1)(dVar14,"gestureType");
+    uVar6 = local_78;
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    dVar14 = local_58;
+    if ((lVar15 == 0x20) &&
+       (lVar15 = _CGEventGetIntegerValueField(local_78,0x90),
+       pcVar18 = (code *)PTR__objc_msgSend_1003f1148, dVar14 = local_58, lVar15 == 5)) {
+      lVar15 = _CGEventGetIntegerValueField(uVar6,0x8f);
+      lVar16 = objc_msgSend(uVar7,"lastStage");
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      dVar14 = local_58;
+      if ((lVar15 != lVar16) &&
+         (objc_msgSend(uVar7,"setLastStage:",lVar15), dVar14 = local_58,
+         pcVar18 = (code *)PTR__objc_msgSend_1003f1148, lVar15 == 2)) {
+        uVar6 = objc_msgSend
+                          (local_68,
+                           "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                           ,"deepPress:","deepPress:in:",local_58,0,IVar8,dVar12,local_50);
+        _objc_unsafeClaimAutoreleasedReturnValue(uVar6);
+        pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      }
+    }
+  }
+  if (dVar14 == 0.0) {
+    dVar14 = 0.0;
+    pIVar13 = local_38;
+    IVar8 = local_40;
+  }
+  else {
+    (*pcVar18)(uVar7,"handlePostEventObservers:",dVar14);
+    (*pcVar18)(dVar14,"invalidate");
+    pIVar13 = local_38;
+    IVar8 = local_40;
+  }
+LAB_10008f713:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(pIVar13);
+  (*(code *)puVar1)(dVar12);
+  (*(code *)puVar1)(dVar14);
+  (*(code *)puVar1)(IVar8);
+  lVar15 = local_50;
+  uVar6 = local_78;
+LAB_10008f733:
+  cVar2 = _objc_opt_respondsToSelector(lVar15,"modalEventProcessed");
+  if (cVar2 != '\0') {
+    objc_msgSend(lVar15,"modalEventProcessed");
+  }
+  objc_msgSend(CATransaction,"flush");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar15);
+  (*(code *)puVar1)(uVar7);
+  (*(code *)puVar1)(puVar1,uVar6);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController handleDrag:type:windows:topLayers:windowCount:]  types=i52@0:8^{OpaqueCoreDrag=II{DragTarget=QiI}{DragTarget=QiI}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}III{AEDesc=I^^{OpaqueAEDataStorageType}}IIIIiIIII{CGPoint=dd}C^{CGSRegionObject}{CGPoint=dd}^v^v^v{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}ssss^{__CFRunLoopTimer}^{__CFRunLoopTimer}^{__CFRunLoopTimer}dfdiI{CGPoint=dd}^{__CFString}^{__CFDictionary}^{__CFDictionary}^v^?^?^vI^{OpaquePasteboardRef}^{OpaqueCoreDrag}^{__CFString}I^?^vq^{__CFDictionary}^{__CFDictionary}I{CGPoint=dd}^{__CFRunLoopTimer}^{__CFRunLoopTimer}ddq{CoreEnsembleInfo=^vi^{__CFRunLoop}III}{CoreWindowManagerInfo=^vI}^?^v^{__CFRunLoopTimer}d^?^v{CPSProcessSerNum=II}}16q24r^@32r^@40I48  addr=0x10008f911 ---
+// Address: 0x10008f911
+// Namespace: ECModalEventController
+// Name: handleDrag:type:windows:topLayers:windowCount:
+// Signature: int handleDrag:type:windows:topLayers:windowCount:(ID param_1, SEL param_2, OpaqueCoreDrag * param_3, long long param_4, const ID * param_5, const ID * param_6, unsigned int param_7)
+
+
+/* Function Stack Size: 0x34 bytes */
+
+int ECModalEventController::handleDrag_type_windows_topLayers_windowCount_
+              (ID param_1,SEL param_2,OpaqueCoreDrag *param_3,long_long param_4,const_ID__ param_5,
+              const_ID__ param_6,unsigned_int param_7)
+
+{
+  undefined *puVar1;
+  OpaqueCoreDrag *pOVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID IVar6;
+  undefined8 uVar7;
+  long lVar8;
+  long lVar9;
+  int iVar10;
+  undefined8 in_XMM1_Qa;
+  undefined8 local_b8;
+  ID local_b0;
+  undefined8 local_a8;
+  ID local_a0;
+  undefined8 local_98;
+  undefined8 local_90;
+  uint local_84;
+  long local_80;
+  ID local_78;
+  ID local_70;
+  undefined8 local_68;
+  ID local_60;
+  OpaqueCoreDrag *local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_70 = param_1;
+  local_58 = param_3;
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */),"lastObject");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  uVar4 = (*(code *)puVar1)(uVar3,"handler");
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+  if (lVar5 == 0) {
+    iVar10 = 0;
+    goto LAB_10008fe44;
+  }
+  local_38 = uVar3;
+  uVar3 = objc_msgSend(lVar5,"modalEventLayer");
+  IVar6 = _objc_retainAutoreleasedReturnValue(uVar3);
+  if ((param_7 == 1) && (*param_6 == 0)) {
+    param_6 = &local_60;
+  }
+  local_60 = IVar6;
+  uVar3 = _CGSCurrentInputPointerPosition();
+  local_80 = lVar5;
+  if (param_4 == 0xf4241) {
+    objc_msgSend(local_38,"exitDragEnterCaptures");
+LAB_10008fcce:
+    iVar10 = 0;
+    lVar8 = 0;
+    uVar3 = 0;
+    uVar4 = 0;
+  }
+  else {
+    local_48 = in_XMM1_Qa;
+    if (param_4 == 0xf4242) {
+      local_b8 = 0;
+      local_b0 = IVar6;
+      local_40 = uVar3;
+      uVar3 = FUN_100020b74(param_5,param_6,param_7,&local_98,&local_b8,&local_b0);
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+      local_68 = uVar4;
+      uVar7 = objc_retain(local_b8);
+      local_78 = local_b0;
+      _objc_storeStrong(&local_60);
+      uVar3 = _objc_alloc(&objc::class_t::ECDragManagerEvent);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      lVar8 = objc_msgSend
+                        (local_40,local_48,uVar3,
+                         "initWithDrag:type:location:hitLayer:hitWindow:session:",local_58,0xf4242,
+                         uVar4,uVar7,lVar5);
+      (*(code *)puVar1)(lVar8,"setHitLayer:",uVar4);
+      uVar3 = local_38;
+      IVar6 = local_78;
+      local_50 = uVar7;
+      (*(code *)puVar1)(local_98,local_90,local_38,
+                        "dragMovedAtPoint:withEvent:inLayer:topLayer:handler:window:",lVar8,uVar4,
+                        local_78,lVar5,uVar7);
+      (*(code *)puVar1)(uVar3,"handlePreEventObservers:",lVar8);
+      uVar4 = (*(code *)puVar1)(uVar3,"dragMovedCapture");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar7 = (*(code *)puVar1)(local_70,
+                                "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                                ,"dragMoved:","dragMoved:in:",lVar8,uVar4,IVar6,local_68,lVar5);
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+      (*(code *)puVar1)(uVar3,"setDragMovedCapture:",uVar7);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar7);
+      (*(code *)puVar1)(uVar4);
+      local_84 = 0;
+      _CoreDragGetSpringLoadingAttributes(local_58,&local_84);
+      pOVar2 = local_58;
+      iVar10 = 0;
+      uVar3 = local_68;
+      if ((local_84 & 0x40000) != 0) {
+        iVar10 = 0;
+        _CoreDragEnableSpringLoading(local_58,0,8);
+        uVar4 = _objc_alloc(&objc::class_t::ECDragManagerEvent);
+        uVar3 = local_68;
+        lVar9 = objc_msgSend
+                          (local_40,local_48,uVar4,
+                           "initWithDrag:type:location:hitLayer:hitWindow:session:",pOVar2,0xf4244,
+                           local_68,local_50,lVar5);
+        objc_release(lVar8);
+        objc_msgSend(lVar9,"setHitLayer:",uVar3);
+        uVar4 = local_38;
+        objc_msgSend(local_38,"handlePreEventObservers:",lVar9);
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        uVar4 = objc_msgSend(uVar4,"dragMovedCapture");
+        uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+        uVar7 = (*(code *)puVar1)(local_70,
+                                  "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                                  ,"dragSpring:","dragSpring:in:",lVar9,uVar4,local_78,uVar3,lVar5);
+        _objc_unsafeClaimAutoreleasedReturnValue(uVar7);
+        objc_release(uVar4);
+        lVar8 = lVar9;
+      }
+    }
+    else {
+      if (param_4 != 0xf4243) goto LAB_10008fcce;
+      local_a8 = 0;
+      local_a0 = IVar6;
+      local_40 = uVar3;
+      uVar3 = FUN_100020b74(param_5,param_6,param_7,&local_98,&local_a8,&local_a0);
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      uVar4 = objc_retain(local_a8);
+      IVar6 = local_a0;
+      _objc_storeStrong(&local_60,local_a0);
+      uVar7 = _objc_alloc(&objc::class_t::ECDragManagerEvent);
+      lVar5 = local_80;
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      local_50 = uVar4;
+      lVar8 = objc_msgSend
+                        (local_40,local_48,uVar7,
+                         "initWithDrag:type:location:hitLayer:hitWindow:session:",local_58,0xf4243,
+                         uVar3,uVar4,local_80);
+      (*(code *)puVar1)(lVar8,"setHitLayer:",uVar3);
+      (*(code *)puVar1)(local_38,"handlePreEventObservers:",lVar8);
+      uVar4 = (*(code *)puVar1)(local_70,
+                                "_dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:"
+                                ,"dragDropped:","dragDropped:in:",lVar8,0,IVar6,uVar3,lVar5);
+      lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+      iVar10 = 0xfffff8bf;
+      if (lVar5 != 0) {
+        iVar10 = 0;
+      }
+      objc_release(lVar5);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (lVar8 == 0) {
+      lVar8 = 0;
+      uVar4 = local_50;
+    }
+    else {
+      objc_msgSend(local_38,"handlePostEventObservers:",lVar8);
+      (*(code *)puVar1)(lVar8,"invalidate");
+      uVar4 = local_50;
+    }
+  }
+  objc_msgSend(CATransaction,"flush");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(lVar8);
+  (*(code *)puVar1)(local_60);
+  uVar3 = local_38;
+  lVar5 = local_80;
+LAB_10008fe44:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar1)(uVar3);
+  return iVar10;
+}
+
+
+
+
+// --- -[ECModalEventController _handleEvents:]  types=v24@0:8^v16  addr=0x10008fe6a ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+//   gDockBar = (u64=0)
+// --------------------------------
+// Address: 0x10008fe6a
+// Namespace: ECModalEventController
+// Name: _handleEvents:
+// Signature: void _handleEvents:(ID param_1, SEL param_2, void * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECModalEventController::_handleEvents_(ID param_1,SEL param_2,void *param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  int iVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  puVar2 = PTR__objc_release_1003f1188;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  iVar4 = *(int *)(param_1 + 8 /* self->_cid (I) */);
+  while( true ) {
+    if (iVar4 == 0) {
+      return;
+    }
+    lVar5 = _CGEventCreateNextEvent();
+    if (lVar5 == 0) break;
+    cVar3 = (*(code *)puVar1)(gDockGlobals,"inXCTestMode");
+    if (cVar3 != '\0') {
+      FUN_10029b35e(lVar5);
+    }
+    iVar4 = _CGEventGetType(lVar5);
+    if (iVar4 == 0) break;
+    uVar6 = (*(code *)puVar1)(gDockBar,"window");
+    local_40 = _objc_retainAutoreleasedReturnValue(uVar6);
+    local_38 = 0;
+    (*(code *)puVar1)(param_1,"handleEvent:windows:topLayers:windowCount:",lVar5,&local_40,&local_38
+                      ,1);
+    (*(code *)puVar2)(local_38);
+    (*(code *)puVar2)(local_40);
+    (*(code *)puVar2)(lVar5);
+    iVar4 = *(int *)(param_1 + 8 /* self->_cid (I) */);
+  }
+  objc_release(lVar5);
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController _dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:]  types=@72@0:8:16:24@32@40@48@56@64  addr=0x10008ff66 ---
+// Address: 0x10008ff66
+// Namespace: ECModalEventController
+// Name: _dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:
+// Signature: ID _dispatchAction:delegateAction:forEvent:withEventCapture:topLayer:hitTestLayer:handler:(ID param_1, SEL param_2, SEL param_3, SEL param_4, ID param_5, ID param_6, ID param_7, ID param_8, ID param_9)
+
+
+/* Function Stack Size: 0x48 bytes */
+
+ID ECModalEventController::
+   _dispatchAction_delegateAction_forEvent_withEventCapture_topLayer_hitTestLayer_handler_
+             (ID param_1,SEL param_2,SEL param_3,SEL param_4,ID param_5,ID param_6,ID param_7,
+             ID param_8,ID param_9)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  long lVar10;
+  long lVar11;
+  long lVar12;
+  undefined **ppuVar13;
+  ID IVar14;
+  long lVar15;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar4 = objc_retain(param_5);
+  lVar5 = (*(code *)puVar1)(param_6);
+  uVar6 = (*(code *)puVar1)(param_7);
+  uVar7 = (*(code *)puVar1)(param_8);
+  uVar8 = (*(code *)puVar1)(param_9);
+  if (lVar5 == 0) {
+    uVar9 = _CALayerGetSuperlayer(uVar6);
+    lVar10 = _objc_retainAutoreleasedReturnValue(uVar9);
+    lVar11 = objc_retain(uVar7);
+    puVar1 = PTR__objc_release_1003f1188;
+    if (lVar11 != 0 && lVar10 != lVar11) {
+      do {
+        uVar9 = objc_msgSend(lVar11,"eventDelegate");
+        lVar12 = _objc_retainAutoreleasedReturnValue(uVar9);
+        if (((lVar12 != 0) && (cVar3 = _objc_opt_respondsToSelector(lVar12,param_4), cVar3 != '\0'))
+           && (cVar3 = objc_msgSend(lVar12,param_4,uVar4,lVar11),
+              cVar3 != '\0')) {
+          ppuVar13 = &PTR_ECModalEventCaptureDelegate_1003eeac8;
+          lVar15 = lVar12;
+LAB_1000901ac:
+          puVar2 = PTR__objc_msgSend_1003f1148;
+          puVar1 = *ppuVar13;
+          uVar9 = objc_msgSend(uVar4,"type");
+          uVar9 = (*(code *)puVar2)(puVar1,"modalEventCaptureWithHandler:layer:eventType:",lVar15,
+                                    lVar11,uVar9);
+          uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+          objc_release(lVar12);
+          goto LAB_1000901ee;
+        }
+        cVar3 = _objc_opt_respondsToSelector(lVar11,param_3);
+        if ((cVar3 != '\0') &&
+           (cVar3 = objc_msgSend(lVar11,param_3,uVar4), cVar3 != '\0')) {
+          ppuVar13 = &PTR_ECModalEventCapture_1003eeac0;
+          lVar15 = lVar11;
+          goto LAB_1000901ac;
+        }
+        (*(code *)puVar1)(lVar12);
+        uVar9 = _CALayerGetSuperlayer(lVar11);
+        lVar12 = _objc_retainAutoreleasedReturnValue(uVar9);
+        (*(code *)puVar1)(lVar11);
+        lVar11 = lVar12;
+      } while ((lVar12 != lVar10) && (lVar12 != 0));
+    }
+    cVar3 = _objc_opt_respondsToSelector(uVar8,param_3);
+    if ((cVar3 == '\0') ||
+       (cVar3 = objc_msgSend(uVar8,param_3,uVar4),
+       puVar1 = PTR__objc_msgSend_1003f1148, cVar3 == '\0')) {
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(lVar11);
+      (*(code *)puVar1)(lVar10);
+      uVar9 = 0;
+    }
+    else {
+      uVar9 = objc_msgSend(uVar4,"type");
+      uVar9 = (*(code *)puVar1)(&objc::class_t::ECModalEventCapture,
+                                "modalEventCaptureWithHandler:layer:eventType:",uVar8,0,uVar9);
+      uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+LAB_1000901ee:
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(lVar11);
+      (*(code *)puVar1)(lVar10);
+    }
+  }
+  else {
+    cVar3 = objc_msgSend
+                      (lVar5,"performAction:delegateAction:withEvent:",param_3,param_4,uVar4);
+    if (cVar3 == '\0') {
+      uVar9 = 0;
+    }
+    else {
+      uVar9 = objc_retain(lVar5);
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar8);
+  (*(code *)puVar1)(uVar7);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(lVar5);
+  (*(code *)puVar1)(uVar4);
+  IVar14 = _objc_autoreleaseReturnValue(uVar9);
+  return IVar14;
+}
+
+
+
+
+// --- -[ECModalEventController dragging]  types=B16@0:8  addr=0x100090244 ---
+// Address: 0x100090244
+// Namespace: ECModalEventController
+// Name: dragging
+// Signature: bool dragging(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECModalEventController::dragging(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x20 /* self->_dragging (B) */));
+}
+
+
+
+
+// --- -[ECModalEventController setDragging:]  types=v20@0:8B16  addr=0x10009024d ---
+// Address: 0x10009024d
+// Namespace: ECModalEventController
+// Name: setDragging:
+// Signature: void setDragging:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECModalEventController::setDragging_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + 0x20 /* self->_dragging (B) */) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[ECModalEventController .cxx_destruct]  types=v16@0:8  addr=0x100090256 ---
+// Address: 0x100090256
+// Namespace: ECModalEventController
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECModalEventController::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_eventHandlers (@"NSMutableArray") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100027a8d ===
+// Address: 0x100027a8d
+// Namespace: Global
+// Name: FUN_100027a8d
+// Signature: undefined FUN_100027a8d(void)
+
+
+void FUN_100027a8d(undefined8 param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100027aa3. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(DAT_10048b9e0,"_handleEvents:",param_1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008f81c ===
+// Address: 0x10008f81c
+// Namespace: Global
+// Name: FUN_10008f81c
+// Signature: undefined FUN_10008f81c(void)
+
+
+void FUN_10008f81c(void)
+
+{
+  char cVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 local_38;
+  undefined8 local_30;
+  
+  uVar3 = objc_retain();
+  cVar1 = objc_msgSend(gDragController,"coreDragIsDragging");
+  if (cVar1 != '\0') {
+    uVar2 = _CGEventGetType(uVar3);
+    if ((uVar2 & 0xfffffffb) == 2) {
+      local_38 = 0;
+      __CPSGetCurrentProcess(&local_38);
+      local_30 = objc_msgSend(gDragController,"currentDragProcess");
+      cVar1 = __CPSEqualProcess(&local_38);
+      if (cVar1 == '\0') {
+        uVar4 = _CGEventCreateSourceFromEvent(uVar3);
+        _CGEventGetLocation(uVar3);
+        lVar5 = _CGEventCreateMouseEvent(uVar4,uVar2,0);
+        objc_release(uVar4);
+        if (lVar5 != 0) {
+          uVar4 = _CGEventGetFlags(uVar3);
+          _CGEventSetFlags(lVar5,uVar4);
+          _CGEventPostToPSN(&local_30,lVar5);
+        }
+        objc_release(lVar5);
+      }
+    }
+  }
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100020b74 ===
+// Address: 0x100020b74
+// Namespace: Global
+// Name: FUN_100020b74
+// Signature: undefined FUN_100020b74(void)
+
+
+void FUN_100020b74(undefined8 param_1,undefined8 param_2,undefined8 *param_3,undefined8 *param_4,
+                  uint param_5,undefined8 *param_6,undefined8 *param_7,undefined8 *param_8)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  ID self;
+  code *pcVar9;
+  ulong uVar10;
+  ulong uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined8 local_c8;
+  undefined8 uStack_c0;
+  undefined8 local_b8;
+  undefined8 uStack_b0;
+  char *local_a0;
+  char *local_98;
+  char *local_90;
+  char *local_88;
+  ulong local_80;
+  undefined8 *local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 *local_60;
+  undefined8 *local_58;
+  undefined8 *local_50;
+  undefined8 *local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_60 = param_4;
+  local_40 = param_2;
+  local_38 = param_1;
+  if (param_5 != 0) {
+    local_58 = param_8;
+    local_50 = param_6;
+    local_48 = param_7;
+    if (param_5 == 1) {
+      uVar4 = objc_retain(*param_3);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar12 = (undefined4)local_40;
+      uVar13 = (undefined4)((ulong)local_40 >> 0x20);
+      local_40 = objc_msgSend
+                           ((int)local_38,uVar4,"convertPointFromGlobal:");
+      local_38 = CONCAT44(uVar13,uVar12);
+      uVar5 = (*(code *)puVar2)(*local_60);
+      uVar6 = _CALayerGetSuperlayer(uVar5);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*(code *)puVar1)((int)local_40,(int)local_38,uVar6,"convertPoint:fromLayer:",0);
+      uVar7 = (*(code *)puVar1)(uVar5,"hitTest:");
+      lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+      puVar2 = PTR__objc_release_1003f1188;
+      objc_release(uVar6);
+      uVar4 = _objc_retainAutorelease(uVar4);
+      *local_48 = uVar4;
+      *local_50 = local_40;
+      local_50[1] = local_38;
+      uVar5 = _objc_retainAutorelease(uVar5);
+      (*(code *)puVar2)(uVar5);
+      *local_58 = uVar5;
+      (*(code *)puVar2)(uVar4);
+      goto LAB_100020dfa;
+    }
+    local_a0 = "frame";
+    local_98 = "convertPointFromGlobal:";
+    local_90 = "convertPoint:fromLayer:";
+    local_88 = "hitTest:";
+    uVar10 = (ulong)param_5;
+    uVar11 = 0;
+    pcVar9 = (code *)PTR__objc_release_1003f1188;
+    local_80 = uVar10;
+    local_78 = param_3;
+    do {
+      self = objc_retain(param_3[uVar11]);
+      if (self == 0) {
+        local_b8 = 0;
+        uStack_b0 = 0;
+        local_c8 = 0;
+        uStack_c0 = 0;
+      }
+      else {
+        _objc_msgSend_stret((undefined *)&local_c8,self,local_a0);
+      }
+      cVar3 = _CGRectContainsPoint((int)local_38,(int)local_40);
+      if (cVar3 != '\0') {
+        uVar4 = objc_retain(local_60[uVar11]);
+        puVar2 = PTR__objc_msgSend_1003f1148;
+        uVar12 = (undefined4)local_40;
+        uVar13 = (undefined4)((ulong)local_40 >> 0x20);
+        local_70 = objc_msgSend((int)local_38,self,local_98);
+        local_68 = CONCAT44(uVar13,uVar12);
+        uVar5 = _CALayerGetSuperlayer(uVar4);
+        uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+        (*(code *)puVar2)((int)local_70,(int)local_68,uVar5,local_90,0);
+        uVar6 = (*(code *)puVar2)(uVar4,local_88);
+        lVar8 = _objc_retainAutoreleasedReturnValue(uVar6);
+        pcVar9 = (code *)PTR__objc_release_1003f1188;
+        objc_release(uVar5);
+        if (lVar8 != 0) {
+          uVar5 = _objc_retainAutorelease(self);
+          *local_48 = uVar5;
+          *local_50 = local_70;
+          local_50[1] = local_68;
+          uVar4 = _objc_retainAutorelease(uVar4);
+          *local_58 = uVar4;
+          (*pcVar9)(uVar4);
+          (*pcVar9)(uVar5);
+          goto LAB_100020dfa;
+        }
+        (*pcVar9)(uVar4);
+        uVar10 = local_80;
+        param_3 = local_78;
+      }
+      (*pcVar9)(self);
+      uVar11 = uVar11 + 1;
+    } while (uVar10 != uVar11);
+  }
+  lVar8 = 0;
+LAB_100020dfa:
+  _objc_autoreleaseReturnValue(lVar8);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10029b35e ===
+// Address: 0x10029b35e
+// Namespace: Global
+// Name: FUN_10029b35e
+// Signature: undefined FUN_10029b35e(void)
+
+
+void FUN_10029b35e(void)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_retain();
+  FUN_100299a46(uVar1);
+  objc_release(uVar1);
+  return;
+}
+
+

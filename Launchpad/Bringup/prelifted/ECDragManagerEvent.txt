@@ -1,0 +1,257 @@
+// ============================================================================
+// CLASS: ECDragManagerEvent : ECEvent (size=104)
+// ============================================================================
+// Ivars:
+//   +0x40: _location ({CGPoint="x"d"y"d}, size=16)
+//   +0x50: _drag (^{OpaqueCoreDrag=II{DragTarget=QiI}{DragTarget=QiI}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}III{AEDesc=I^^{OpaqueAEDataStorageType}}IIIIiIIII{CGPoint=dd}C^{CGSRegionObject}{CGPoint=dd}^v^v^v{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}ssss^{__CFRunLoopTimer}^{__CFRunLoopTimer}^{__CFRunLoopTimer}dfdiI{CGPoint=dd}^{__CFString}^{__CFDictionary}^{__CFDictionary}^v^?^?^vI^{OpaquePasteboardRef}^{OpaqueCoreDrag}^{__CFString}I^?^vq^{__CFDictionary}^{__CFDictionary}I{CGPoint=dd}^{__CFRunLoopTimer}^{__CFRunLoopTimer}ddq{CoreEnsembleInfo=^vi^{__CFRunLoop}III}{CoreWindowManagerInfo=^vI}^?^v^{__CFRunLoopTimer}d^?^v{CPSProcessSerNum=II}}, size=8)
+//   +0x58: _type (q, size=8)
+//   +0x60: _flags (Q, size=8)
+
+// --- -[ECDragManagerEvent initWithDrag:type:location:hitLayer:hitWindow:session:]  types=@72@0:8^{OpaqueCoreDrag=II{DragTarget=QiI}{DragTarget=QiI}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}III{AEDesc=I^^{OpaqueAEDataStorageType}}IIIIiIIII{CGPoint=dd}C^{CGSRegionObject}{CGPoint=dd}^v^v^v{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}ssss^{__CFRunLoopTimer}^{__CFRunLoopTimer}^{__CFRunLoopTimer}dfdiI{CGPoint=dd}^{__CFString}^{__CFDictionary}^{__CFDictionary}^v^?^?^vI^{OpaquePasteboardRef}^{OpaqueCoreDrag}^{__CFString}I^?^vq^{__CFDictionary}^{__CFDictionary}I{CGPoint=dd}^{__CFRunLoopTimer}^{__CFRunLoopTimer}ddq{CoreEnsembleInfo=^vi^{__CFRunLoop}III}{CoreWindowManagerInfo=^vI}^?^v^{__CFRunLoopTimer}d^?^v{CPSProcessSerNum=II}}16q24{CGPoint=dd}32@48@56@64  addr=0x100144e9d ---
+// Address: 0x100144e9d
+// Namespace: ECDragManagerEvent
+// Name: initWithDrag:type:location:hitLayer:hitWindow:session:
+// Signature: ID initWithDrag:type:location:hitLayer:hitWindow:session:(ECDragManagerEvent * this, ID param_1, SEL param_2, OpaqueCoreDrag * param_3, long long param_4, CGPoint param_5, ID param_6, ID param_7, ID param_8)
+
+
+/* Function Stack Size: 0x48 bytes */
+
+ID __thiscall
+ECDragManagerEvent::initWithDrag_type_location_hitLayer_hitWindow_session_
+          (ECDragManagerEvent *this,ID param_1,SEL param_2,OpaqueCoreDrag *param_3,long_long param_4
+          ,CGPoint param_5,ID param_6,ID param_7,ID param_8)
+
+{
+  byte *pbVar1;
+  long lVar2;
+  char cVar3;
+  ID IVar4;
+  undefined8 in_XMM0_Qa;
+  undefined8 in_XMM1_Qa;
+  objc_super local_40;
+  undefined8 local_30;
+  undefined8 local_28;
+  
+  local_40.super_class = &objc::class_t::ECDragManagerEvent;
+  local_40.receiver = param_1;
+  local_30 = in_XMM1_Qa;
+  local_28 = in_XMM0_Qa;
+  IVar4 = _objc_msgSendSuper2(&local_40,"initWithEvent:hitLayer:hitWindow:session:",0,
+                              param_5.field0_0x0,param_5.field1_0x8,param_6);
+  lVar2 = _location;
+  if (IVar4 != 0) {
+    *(undefined8 *)(IVar4 + _location) = local_28;
+    *(undefined8 *)(IVar4 + 8 + lVar2) = local_30;
+    *(OpaqueCoreDrag **)(IVar4 + _drag) = param_3;
+    *(long_long *)(IVar4 + _type) = param_4;
+    lVar2 = _flags;
+    *(undefined8 *)(IVar4 + _flags) = 0;
+    cVar3 = _CGSInputModifierKeyState(0,1);
+    if (cVar3 != '\0') {
+      pbVar1 = (byte *)(IVar4 + 2 + lVar2);
+      *pbVar1 = *pbVar1 | 2;
+    }
+    cVar3 = _CGSInputModifierKeyState(0,3);
+    if (cVar3 != '\0') {
+      pbVar1 = (byte *)(IVar4 + 2 + lVar2);
+      *pbVar1 = *pbVar1 | 8;
+    }
+    cVar3 = _CGSInputModifierKeyState(0,4);
+    if (cVar3 != '\0') {
+      pbVar1 = (byte *)(IVar4 + 2 + lVar2);
+      *pbVar1 = *pbVar1 | 0x10;
+    }
+  }
+  return IVar4;
+}
+
+
+
+
+// --- -[ECDragManagerEvent invalidate]  types=v16@0:8  addr=0x100144f87 ---
+// Address: 0x100144f87
+// Namespace: ECDragManagerEvent
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECDragManagerEvent::invalidate(ID param_1,SEL param_2)
+
+{
+  objc_super local_20;
+  
+  local_20.super_class = &objc::class_t::ECDragManagerEvent;
+  local_20.receiver = param_1;
+  _objc_msgSendSuper2(&local_20,"invalidate");
+  *(undefined8 *)(param_1 + _drag) = 0;
+  return;
+}
+
+
+
+
+// --- -[ECDragManagerEvent drag]  types=^{OpaqueCoreDrag=II{DragTarget=QiI}{DragTarget=QiI}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}III{AEDesc=I^^{OpaqueAEDataStorageType}}IIIIiIIII{CGPoint=dd}C^{CGSRegionObject}{CGPoint=dd}^v^v^v{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}ssss^{__CFRunLoopTimer}^{__CFRunLoopTimer}^{__CFRunLoopTimer}dfdiI{CGPoint=dd}^{__CFString}^{__CFDictionary}^{__CFDictionary}^v^?^?^vI^{OpaquePasteboardRef}^{OpaqueCoreDrag}^{__CFString}I^?^vq^{__CFDictionary}^{__CFDictionary}I{CGPoint=dd}^{__CFRunLoopTimer}^{__CFRunLoopTimer}ddq{CoreEnsembleInfo=^vi^{__CFRunLoop}III}{CoreWindowManagerInfo=^vI}^?^v^{__CFRunLoopTimer}d^?^v{CPSProcessSerNum=II}}16@0:8  addr=0x100144fc7 ---
+// Address: 0x100144fc7
+// Namespace: ECDragManagerEvent
+// Name: drag
+// Signature: OpaqueCoreDrag * drag(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+OpaqueCoreDrag * ECDragManagerEvent::drag(ID param_1,SEL param_2)
+
+{
+  return *(OpaqueCoreDrag **)(param_1 + _drag);
+}
+
+
+
+
+// --- -[ECDragManagerEvent type]  types=q16@0:8  addr=0x100144fd8 ---
+// Address: 0x100144fd8
+// Namespace: ECDragManagerEvent
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECDragManagerEvent::type(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _type);
+}
+
+
+
+
+// --- -[ECDragManagerEvent location]  types={CGPoint=dd}16@0:8  addr=0x100144fe9 ---
+// Address: 0x100144fe9
+// Namespace: ECDragManagerEvent
+// Name: location
+// Signature: CGPoint location(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGPoint ECDragManagerEvent::location(ID param_1,SEL param_2)
+
+{
+  CGPoint CVar1;
+  
+  CVar1.field1_0x8 = *(double *)(param_1 + 8 /* self->_event (@) */ + _location);
+  CVar1.field0_0x0 = *(double *)(param_1 + _location);
+  return CVar1;
+}
+
+
+
+
+// --- -[ECDragManagerEvent flags]  types=Q16@0:8  addr=0x100145001 ---
+// Address: 0x100145001
+// Namespace: ECDragManagerEvent
+// Name: flags
+// Signature: unsigned long long flags(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECDragManagerEvent::flags(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _flags);
+}
+
+
+
+
+// --- -[ECDragManagerEvent shiftKeyDown]  types=B16@0:8  addr=0x100145012 ---
+// Address: 0x100145012
+// Namespace: ECDragManagerEvent
+// Name: shiftKeyDown
+// Signature: bool shiftKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECDragManagerEvent::shiftKeyDown(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  
+  uVar1 = CONCAT71((int7)((ulong)_flags >> 8),*(undefined1 *)(param_1 + 2 + _flags)) &
+          0xffffffffffffff02;
+  return (bool)CONCAT71((int7)(uVar1 >> 8),(byte)uVar1 >> 1);
+}
+
+
+
+
+// --- -[ECDragManagerEvent commandKeyDown]  types=B16@0:8  addr=0x100145027 ---
+// Address: 0x100145027
+// Namespace: ECDragManagerEvent
+// Name: commandKeyDown
+// Signature: bool commandKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECDragManagerEvent::commandKeyDown(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  
+  uVar1 = CONCAT71((int7)((ulong)_flags >> 8),*(undefined1 *)(param_1 + 2 + _flags)) &
+          0xffffffffffffff10;
+  return (bool)CONCAT71((int7)(uVar1 >> 8),(byte)uVar1 >> 4);
+}
+
+
+
+
+// --- -[ECDragManagerEvent alternateKeyDown]  types=B16@0:8  addr=0x10014503d ---
+// Address: 0x10014503d
+// Namespace: ECDragManagerEvent
+// Name: alternateKeyDown
+// Signature: bool alternateKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECDragManagerEvent::alternateKeyDown(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  
+  uVar1 = CONCAT71((int7)((ulong)_flags >> 8),*(undefined1 *)(param_1 + 2 + _flags)) &
+          0xffffffffffffff08;
+  return (bool)CONCAT71((int7)(uVar1 >> 8),(byte)uVar1 >> 3);
+}
+
+
+
+
+// --- -[ECDragManagerEvent controlKeyDown]  types=B16@0:8  addr=0x100145053 ---
+// Address: 0x100145053
+// Namespace: ECDragManagerEvent
+// Name: controlKeyDown
+// Signature: bool controlKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECDragManagerEvent::controlKeyDown(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  
+  uVar1 = CONCAT71((int7)((ulong)_flags >> 8),*(undefined1 *)(param_1 + 2 + _flags)) &
+          0xffffffffffffff04;
+  return (bool)CONCAT71((int7)(uVar1 >> 8),(byte)uVar1 >> 2);
+}
+
+
+

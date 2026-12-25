@@ -1,0 +1,331 @@
+// ============================================================================
+// CLASS: ECPagerIndicatorLayer : CALayer (size=64)
+// ============================================================================
+// Ivars:
+//   +0x8: _index (Q, size=8)
+//   +0x10: _state (q, size=8)
+//   +0x18: _layer (@"CALayer", size=8)
+//   +0x20: _onColor (@, size=8)
+//   +0x28: _offColor (@, size=8)
+//   +0x30: _onImage (@, size=8)
+//   +0x38: _offImage (@, size=8)
+
+// --- -[ECPagerIndicatorLayer init]  types=@16@0:8  addr=0x100017a3e ---
+// --- Resolved Constants/Strings ---
+//   gEyeCandyShowBorders = (u64=0)
+// --------------------------------
+// Address: 0x100017a3e
+// Namespace: ECPagerIndicatorLayer
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPagerIndicatorLayer::init(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  ID self;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID local_38;
+  class_t *local_30;
+  
+  local_30 = &objc::class_t::ECPagerIndicatorLayer;
+  local_38 = param_1;
+  self = CALayer::init((ID)&local_38,"init");
+  if (self != 0) {
+    uVar4 = _CGColorCreateGenericGray(0x3ff0000000000000,0x3ff0000000000000);
+    uVar5 = *(undefined8 *)(self + _onColor);
+    *(undefined8 *)(self + _onColor) = uVar4;
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar4 = _CGColorCreateGenericGray(0x3ff0000000000000,0x3fc999999999999a);
+    lVar2 = _offColor;
+    uVar5 = *(undefined8 *)(self + _offColor);
+    *(undefined8 *)(self + _offColor) = uVar4;
+    (*(code *)puVar1)(uVar5);
+    *(undefined8 *)(self + _state) = 0;
+    uVar4 = _objc_opt_new(CALayer);
+    lVar3 = _layer;
+    uVar5 = *(undefined8 *)(self + _layer);
+    *(undefined8 *)(self + _layer) = uVar4;
+    (*(code *)puVar1)(uVar5);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(self + lVar3),"setAllowsHitTesting:",0);
+    (*(code *)puVar1)(*(undefined8 *)(self + lVar3),"setBackgroundColor:",
+                      *(undefined8 *)(self + lVar2));
+    CALayer::addSublayer_(self,"addSublayer:",*(undefined8 *)(self + lVar3));
+    if (gEyeCandyShowBorders == '\x01') {
+      (*(code *)puVar1)(0x3ff0000000000000,self,"setBorderWidth:");
+      uVar5 = _CGColorCreateGenericRGB(0x3ff0000000000000,0,0,0);
+      uVar5 = _objc_autorelease(uVar5);
+      CALayer::setBorderColor_(self,"setBorderColor:",uVar5);
+    }
+  }
+  return self;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer setState:]  types=v24@0:8q16  addr=0x1000b23df ---
+// Address: 0x1000b23df
+// Namespace: ECPagerIndicatorLayer
+// Name: setState:
+// Signature: void setState:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerIndicatorLayer::setState_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long *plVar3;
+  long lVar4;
+  undefined8 uVar5;
+  
+  if (*(long_long *)(param_1 + _state) == param_3) {
+    return;
+  }
+  *(long_long *)(param_1 + _state) = param_3;
+  lVar2 = _layer;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + _onImage) != 0) {
+    if (*(long *)(param_1 + _offImage) != 0) {
+      lVar4 = *(long *)(param_1 + _offImage);
+      if (param_3 == 1) {
+        lVar4 = *(long *)(param_1 + _onImage);
+      }
+      objc_msgSend(*(undefined8 *)(param_1 + _layer),"setContents:",lVar4)
+      ;
+      (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"setMinificationFilter:",
+                        *(undefined8 *)PTR__kCAFilterLanczos_1003effe8);
+      uVar5 = 0;
+      goto LAB_1000b24ce;
+    }
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + _layer),"setContents:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + lVar2),"setMinificationFilter:",
+                    *(undefined8 *)PTR__kCAFilterLinear_1003efff0);
+  plVar3 = &_offColor;
+  if (param_3 == 1) {
+    plVar3 = &_onColor;
+  }
+  uVar5 = *(undefined8 *)(param_1 + *plVar3);
+LAB_1000b24ce:
+                    /* WARNING: Could not recover jumptable at 0x0001000b24e6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + lVar2),"setBackgroundColor:",uVar5);
+  return;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer layout]  types=v16@0:8  addr=0x100017ba1 ---
+// Address: 0x100017ba1
+// Namespace: ECPagerIndicatorLayer
+// Name: layout
+// Signature: void layout(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerIndicatorLayer::layout(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  undefined *puVar2;
+  long lVar3;
+  undefined local_78 [16];
+  double local_68;
+  double dStack_60;
+  undefined1 local_58 [16];
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  
+  _objc_msgSend_stret(local_78,param_1,"bounds");
+  lVar3 = _layer;
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if ((*(long *)(param_1 + _onImage) == 0) || (*(long *)(param_1 + _offImage) == 0)) {
+    dVar1 = (double)(int)((dStack_60 + -8.0) * 0.5);
+    local_58._8_4_ = SUB84(dVar1,0);
+    local_58._0_8_ = (double)(int)((local_68 + -8.0) * 0.5);
+    local_58._12_4_ = (int)((ulong)dVar1 >> 0x20);
+    objc_msgSend(0,*(undefined8 *)(param_1 + _layer),"setCornerRadius:");
+    local_48 = local_58._0_8_;
+    uStack_40 = local_58._8_8_;
+    local_38 = 0x4020000000000000;
+    uStack_30 = 0x4020000000000000;
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + lVar3),"setFrame:");
+  }
+  else {
+    _CGRectInset(0,0,&local_48);
+    objc_msgSend(*(undefined8 *)(param_1 + _layer),"setFrame:");
+  }
+  return;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer index]  types=Q16@0:8  addr=0x1000b24ec ---
+// Address: 0x1000b24ec
+// Namespace: ECPagerIndicatorLayer
+// Name: index
+// Signature: char * index(char * param_1, int param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+char * ECPagerIndicatorLayer::index(char *param_1,int param_2)
+
+{
+  return *(char **)(param_1 + _index);
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer setIndex:]  types=v24@0:8Q16  addr=0x1000b24fd ---
+// Address: 0x1000b24fd
+// Namespace: ECPagerIndicatorLayer
+// Name: setIndex:
+// Signature: void setIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerIndicatorLayer::setIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + _index) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer state]  types=q16@0:8  addr=0x1000b250e ---
+// Address: 0x1000b250e
+// Namespace: ECPagerIndicatorLayer
+// Name: state
+// Signature: long long state(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECPagerIndicatorLayer::state(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _state);
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer onImage]  types=@16@0:8  addr=0x1000b251f ---
+// Address: 0x1000b251f
+// Namespace: ECPagerIndicatorLayer
+// Name: onImage
+// Signature: ID onImage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPagerIndicatorLayer::onImage(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _onImage);
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer setOnImage:]  types=v24@0:8@16  addr=0x1000b2530 ---
+// Address: 0x1000b2530
+// Namespace: ECPagerIndicatorLayer
+// Name: setOnImage:
+// Signature: void setOnImage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerIndicatorLayer::setOnImage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + _onImage,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer offImage]  types=@16@0:8  addr=0x1000b2544 ---
+// Address: 0x1000b2544
+// Namespace: ECPagerIndicatorLayer
+// Name: offImage
+// Signature: ID offImage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPagerIndicatorLayer::offImage(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _offImage);
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer setOffImage:]  types=v24@0:8@16  addr=0x1000b2555 ---
+// Address: 0x1000b2555
+// Namespace: ECPagerIndicatorLayer
+// Name: setOffImage:
+// Signature: void setOffImage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerIndicatorLayer::setOffImage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + _offImage,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECPagerIndicatorLayer .cxx_destruct]  types=v16@0:8  addr=0x1000b2569 ---
+// Address: 0x1000b2569
+// Namespace: ECPagerIndicatorLayer
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerIndicatorLayer::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_offImage + param_1,0);
+  _objc_storeStrong(_onImage + param_1,0);
+  _objc_storeStrong(_offColor + param_1,0);
+  _objc_storeStrong(_onColor + param_1,0);
+  _objc_storeStrong(param_1 + _layer,0);
+  return;
+}
+
+
+

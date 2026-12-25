@@ -1,0 +1,5104 @@
+// ============================================================================
+// CLASS: ECSBSpringboard : NSObject (size=106)
+// ============================================================================
+// Ivars:
+//   +0x8: _handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>", size=8)
+//   +0x10: _item (@"ECSBSpringboardItem", size=8)
+//   +0x18: _numberOfRowsPerPage (Q, size=8)
+//   +0x20: _numberOfColumnsPerPage (Q, size=8)
+//   +0x28: _pager (@"ECSBPager", size=8)
+//   +0x30: _eventHandler (@"ECSBEventHandler", size=8)
+//   +0x38: _textInputLayer (@"ECTextInputLayer", size=8)
+//   +0x40: _labelEditLayer (@"ECTextLayer", size=8)
+//   +0x48: _originalEditGroupTitle (@"NSString", size=8)
+//   +0x50: _scaleFactor (f, size=4)
+//   +0x58: _filteredItems (@"NSArray", size=8)
+//   +0x60: _filteredPageIndex (Q, size=8)
+//   +0x68: _visible (b1, size=1)
+//   +0x68: _editCancelled (b1, size=1)
+//   +0x68: _optionKeyDown (b1, size=1)
+//   +0x68: _filtering (b1, size=1)
+//   +0x69: _layoutRTL (B, size=1)
+
+// --- +[ECSBSpringboard calculateIconSize:miniIconSize:forBounds:andScaleFactor:usingLeftMargin:rightMargin:topMargin:bottomMargin:zoomStyle:zoomFactor:withNumberOfRows:andColumns:]  types=v132@0:8^Q16^Q24{CGRect={CGPoint=dd}{CGSize=dd}}32f64d68d76d84d92q100d108Q116Q124  addr=0x100122895 ---
+// Address: 0x100122895
+// Namespace: ECSBSpringboard
+// Name: calculateIconSize:miniIconSize:forBounds:andScaleFactor:usingLeftMargin:rightMargin:topMargin:bottomMargin:zoomStyle:zoomFactor:withNumberOfRows:andColumns:
+// Signature: void calculateIconSize:miniIconSize:forBounds:andScaleFactor:usingLeftMargin:rightMargin:topMargin:bottomMargin:zoomStyle:zoomFactor:withNumberOfRows:andColumns:(ID param_1, SEL param_2, unsigned long long * param_3, unsigned long long * param_4, CGRect param_5, float param_6, double param_7, double param_8, double param_9, double param_10, long long param_11, double param_12, unsigned long long param_13, unsigned long long param_14)
+
+
+/* Function Stack Size: 0x84 bytes */
+
+void ECSBSpringboard::
+     calculateIconSize_miniIconSize_forBounds_andScaleFactor_usingLeftMargin_rightMargin_topMargin_bottomMargin_zoomStyle_zoomFactor_withNumberOfRows_andColumns_
+               (ID param_1,SEL param_2,unsigned_long_long *param_3,unsigned_long_long *param_4,
+               CGRect param_5,float param_6,double param_7,double param_8,double param_9,
+               double param_10,long_long param_11,double param_12,unsigned_long_long param_13,
+               unsigned_long_long param_14)
+
+{
+  objc_msgSend
+            (PTR__objc_msgSend_1003f1148,&objc::class_t::ECSBLayer,
+             "calculateIconSize:miniIconSize:forBounds:andScaleFactor:usingLeftMargin:rightMargin:topMargin:bottomMargin:zoomStyle:zoomFactor:withNumberOfRows:andColumns:"
+             ,param_3,param_4,param_5.field0_0x0.field0_0x0,param_5.field0_0x0.field1_0x8);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard initWithHandler:numberOfRowsPerPage:numberOfColumnsPerPage:scaleFactor:layoutRTL:]  types=@48@0:8@16Q24Q32f40B44  addr=0x1001228b1 ---
+// Address: 0x1001228b1
+// Namespace: ECSBSpringboard
+// Name: initWithHandler:numberOfRowsPerPage:numberOfColumnsPerPage:scaleFactor:layoutRTL:
+// Signature: ID initWithHandler:numberOfRowsPerPage:numberOfColumnsPerPage:scaleFactor:layoutRTL:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4, unsigned long long param_5, float param_6, bool param_7)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECSBSpringboard::
+   initWithHandler_numberOfRowsPerPage_numberOfColumnsPerPage_scaleFactor_layoutRTL_
+             (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4,
+             unsigned_long_long param_5,float param_6,bool param_7)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  unsigned_long_long uVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  objc_super local_50;
+  unsigned_long_long local_40;
+  unsigned_long_long local_38;
+  
+  local_40 = CONCAT44(local_40._4_4_,param_6);
+  local_38 = param_4;
+  uVar3 = objc_retain(param_3);
+  local_50.super_class = &objc::class_t::ECSBSpringboard;
+  local_50.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_50,"init");
+  if (IVar4 != 0) {
+    *(undefined4 *)(IVar4 + 0x50) = (undefined4)local_40;
+    *(char *)(IVar4 + 0x69) = (char)param_7;
+    _objc_storeStrong(IVar4 + 8,param_3);
+    *(unsigned_long_long *)(IVar4 + 0x18) = local_38;
+    *(unsigned_long_long *)(IVar4 + 0x20) = param_5;
+    local_40 = param_5;
+    uVar5 = _objc_alloc(&objc::class_t::ECSBEventHandler);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar6 = objc_msgSend(uVar5,"initWithSpringboard:",IVar4);
+    uVar5 = *(undefined8 *)(IVar4 + 0x30);
+    *(undefined8 *)(IVar4 + 0x30) = uVar6;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar6 = _objc_opt_new(&objc::class_t::ECSBSpringboardItem);
+    uVar5 = *(undefined8 *)(IVar4 + 0x10);
+    *(undefined8 *)(IVar4 + 0x10) = uVar6;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = _objc_alloc(&objc::class_t::ECSBPager);
+    uVar6 = (*(code *)puVar1)(*(undefined4 *)(IVar4 + 0x50),uVar5,
+                              "initWithPagerSource:scaleFactor:layoutRTL:",IVar4,param_7 & 0xff);
+    uVar5 = *(undefined8 *)(IVar4 + 0x28);
+    *(undefined8 *)(IVar4 + 0x28) = uVar6;
+    (*(code *)puVar2)(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + 0x28),"setSupportsGroups:",1);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + 0x28),"setGridActionHandler:",IVar4);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + 0x28),"setHandler:",uVar3);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + 0x28),"setEventHandler:",*(undefined8 *)(IVar4 + 0x30)
+                     );
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar4 + 0x28),"layer");
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (lVar7 != 0) {
+      (*(code *)puVar1)(lVar7,"setNumberOfRowsPerPage:",local_38);
+      (*(code *)puVar1)(lVar7,"setNumberOfColumnsPerPage:",local_40);
+      uVar5 = (*(code *)puVar1)(uVar3,"containerWindow");
+      uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+      uVar6 = (*(code *)puVar1)(lVar7,"searchTextInputLayer");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      local_38 = uVar3;
+      (*(code *)puVar1)(uVar6,"setContainerWindow:",uVar5);
+      uVar3 = local_38;
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar6);
+      (*(code *)puVar1)(uVar5);
+    }
+    *(byte *)(IVar4 + 0x68) = *(byte *)(IVar4 + 0x68) & 0xfc;
+    objc_release(lVar7);
+  }
+  objc_release(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECSBSpringboard pagerLayerClass]  types=#16@0:8  addr=0x100122abb ---
+// Address: 0x100122abb
+// Namespace: ECSBSpringboard
+// Name: pagerLayerClass
+// Signature: CLASS pagerLayerClass(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CLASS ECSBSpringboard::pagerLayerClass(ID param_1,SEL param_2)
+
+{
+  CLASS CVar1;
+  
+  CVar1 = _objc_opt_class(&objc::class_t::ECSBLayer);
+  return CVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard layer]  types=@16@0:8  addr=0x1000086d1 ---
+// Address: 0x1000086d1
+// Namespace: ECSBSpringboard
+// Name: layer
+// Signature: ID layer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::layer(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x0001000086e1. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setVisible:]  types=v20@0:8B16  addr=0x100122acc ---
+// Address: 0x100122acc
+// Namespace: ECSBSpringboard
+// Name: setVisible:
+// Signature: void setVisible:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setVisible_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  byte bVar3;
+  
+  bVar3 = (byte)param_3;
+  if ((*(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 1) != bVar3) {
+    *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 0xfe | bVar3;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend
+              (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setVisible:",param_3 & 0xff);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setSelectedItem:",0);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setDraggedOverItem:",0);
+    if (bVar3 == 0) {
+      uVar2 = (*(code *)puVar1)(param_1,"layer");
+      uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+      (*(code *)puVar1)(uVar2,"cancelTimers");
+      objc_release(uVar2);
+      return;
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard editing]  types=B16@0:8  addr=0x100122b72 ---
+// Address: 0x100122b72
+// Namespace: ECSBSpringboard
+// Name: editing
+// Signature: bool editing(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::editing(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100122b82. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"editing");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setEditing:]  types=v20@0:8B16  addr=0x100122b88 ---
+// Address: 0x100122b88
+// Namespace: ECSBSpringboard
+// Name: setEditing:
+// Signature: void setEditing:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setEditing_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100122b98. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setEditing:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard deleting]  types=B16@0:8  addr=0x100122b9e ---
+// Address: 0x100122b9e
+// Namespace: ECSBSpringboard
+// Name: deleting
+// Signature: bool deleting(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::deleting(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100122bae. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"deleting");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setDeleting:]  types=v20@0:8B16  addr=0x100122bb4 ---
+// Address: 0x100122bb4
+// Namespace: ECSBSpringboard
+// Name: setDeleting:
+// Signature: void setDeleting:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setDeleting_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100122bc4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setDeleting:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard groupShown]  types=B16@0:8  addr=0x100015a21 ---
+// Address: 0x100015a21
+// Namespace: ECSBSpringboard
+// Name: groupShown
+// Signature: bool groupShown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::groupShown(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100015a31. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"groupShown");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setGroupShown:]  types=v20@0:8B16  addr=0x100122bca ---
+// Address: 0x100122bca
+// Namespace: ECSBSpringboard
+// Name: setGroupShown:
+// Signature: void setGroupShown:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setGroupShown_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100122bda. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setGroupShown:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard dragging]  types=B16@0:8  addr=0x10001fcf1 ---
+// Address: 0x10001fcf1
+// Namespace: ECSBSpringboard
+// Name: dragging
+// Signature: bool dragging(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::dragging(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010001fd01. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */),"dragging");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard currentPageIndex]  types=Q16@0:8  addr=0x100122be0 ---
+// Address: 0x100122be0
+// Namespace: ECSBSpringboard
+// Name: currentPageIndex
+// Signature: unsigned long long currentPageIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECSBSpringboard::currentPageIndex(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100122bf0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPageIndex")
+  ;
+  return uVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setCurrentPageIndex:]  types=v24@0:8Q16  addr=0x100122bf6 ---
+// Address: 0x100122bf6
+// Namespace: ECSBSpringboard
+// Name: setCurrentPageIndex:
+// Signature: void setCurrentPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setCurrentPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100122c06. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setCurrentPageIndex:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard currentPage]  types=@16@0:8  addr=0x100122c0c ---
+// Address: 0x100122c0c
+// Namespace: ECSBSpringboard
+// Name: currentPage
+// Signature: ID currentPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::currentPage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  long lVar4;
+  ulong uVar5;
+  ulong uVar6;
+  ID IVar7;
+  
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"pages");
+  lVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+  if (lVar3 != 0) {
+    lVar4 = objc_msgSend(lVar3,"count");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (lVar4 != 0) {
+      uVar5 = objc_msgSend(lVar3,"count");
+      uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPageIndex");
+      if (uVar6 < uVar5) {
+        uVar2 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPageIndex");
+        uVar2 = (*(code *)puVar1)(lVar3,"objectAtIndexedSubscript:",uVar2);
+        uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+        goto LAB_100122ca9;
+      }
+    }
+  }
+  uVar2 = 0;
+LAB_100122ca9:
+  objc_release(lVar3);
+  IVar7 = _objc_autoreleaseReturnValue(uVar2);
+  return IVar7;
+}
+
+
+
+
+// --- -[ECSBSpringboard leftMargin]  types=d16@0:8  addr=0x100122cc8 ---
+// Address: 0x100122cc8
+// Namespace: ECSBSpringboard
+// Name: leftMargin
+// Signature: double leftMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECSBSpringboard::leftMargin(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  double dVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  dVar3 = (double)(*(code *)puVar1)(uVar2,"leftMargin");
+  objc_release(uVar2);
+  return dVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard setLeftMargin:]  types=v24@0:8d16  addr=0x100122d1c ---
+// Address: 0x100122d1c
+// Namespace: ECSBSpringboard
+// Name: setLeftMargin:
+// Signature: void setLeftMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setLeftMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_3,uVar2,"setLeftMargin:");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard rightMargin]  types=d16@0:8  addr=0x100122d6f ---
+// Address: 0x100122d6f
+// Namespace: ECSBSpringboard
+// Name: rightMargin
+// Signature: double rightMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECSBSpringboard::rightMargin(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  double dVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  dVar3 = (double)(*(code *)puVar1)(uVar2,"rightMargin");
+  objc_release(uVar2);
+  return dVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard setRightMargin:]  types=v24@0:8d16  addr=0x100122dc3 ---
+// Address: 0x100122dc3
+// Namespace: ECSBSpringboard
+// Name: setRightMargin:
+// Signature: void setRightMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setRightMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_3,uVar2,"setRightMargin:");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard topMargin]  types=d16@0:8  addr=0x100122e16 ---
+// Address: 0x100122e16
+// Namespace: ECSBSpringboard
+// Name: topMargin
+// Signature: double topMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECSBSpringboard::topMargin(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  double dVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  dVar3 = (double)(*(code *)puVar1)(uVar2,"topMargin");
+  objc_release(uVar2);
+  return dVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard setTopMargin:]  types=v24@0:8d16  addr=0x100122e6a ---
+// Address: 0x100122e6a
+// Namespace: ECSBSpringboard
+// Name: setTopMargin:
+// Signature: void setTopMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setTopMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_3,uVar2,"setTopMargin:");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard bottomMargin]  types=d16@0:8  addr=0x100122ebd ---
+// Address: 0x100122ebd
+// Namespace: ECSBSpringboard
+// Name: bottomMargin
+// Signature: double bottomMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECSBSpringboard::bottomMargin(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  double dVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  dVar3 = (double)(*(code *)puVar1)(uVar2,"bottomMargin");
+  objc_release(uVar2);
+  return dVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard setBottomMargin:]  types=v24@0:8d16  addr=0x100122f11 ---
+// Address: 0x100122f11
+// Namespace: ECSBSpringboard
+// Name: setBottomMargin:
+// Signature: void setBottomMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setBottomMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_3,uVar2,"setBottomMargin:");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard setScaleFactor:]  types=v20@0:8f16  addr=0x100122f64 ---
+// Address: 0x100122f64
+// Namespace: ECSBSpringboard
+// Name: setScaleFactor:
+// Signature: void setScaleFactor:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setScaleFactor_(ID param_1,SEL param_2,float param_3)
+
+{
+  if ((*(float *)(param_1 + 0x50 /* self->_scaleFactor (f) */) == param_3) && (!NAN(*(float *)(param_1 + 0x50 /* self->_scaleFactor (f) */)) && !NAN(param_3))
+     ) {
+    return;
+  }
+  *(float *)(param_1 + 0x50 /* self->_scaleFactor (f) */) = param_3;
+                    /* WARNING: Could not recover jumptable at 0x000100122f85. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setScaleFactor:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard setLayoutRTL:]  types=v20@0:8B16  addr=0x100122f8d ---
+// Address: 0x100122f8d
+// Namespace: ECSBSpringboard
+// Name: setLayoutRTL:
+// Signature: void setLayoutRTL:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setLayoutRTL_(ID param_1,SEL param_2,bool param_3)
+
+{
+  char cVar1;
+  
+  cVar1 = (char)param_3;
+  if (*(char *)(param_1 + 0x69 /* self->_layoutRTL (B) */) == cVar1) {
+    return;
+  }
+  *(char *)(param_1 + 0x69 /* self->_layoutRTL (B) */) = cVar1;
+                    /* WARNING: Could not recover jumptable at 0x000100122faa. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setLayoutRTL:",cVar1);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard zoomFactor]  types=d16@0:8  addr=0x100122fb0 ---
+// Address: 0x100122fb0
+// Namespace: ECSBSpringboard
+// Name: zoomFactor
+// Signature: double zoomFactor(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECSBSpringboard::zoomFactor(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  double dVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  dVar3 = (double)(*(code *)puVar1)(uVar2,"zoomFactor");
+  objc_release(uVar2);
+  return dVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard setZoomFactor:]  types=v24@0:8d16  addr=0x100123000 ---
+// Address: 0x100123000
+// Namespace: ECSBSpringboard
+// Name: setZoomFactor:
+// Signature: void setZoomFactor:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setZoomFactor_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"layer");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_3,uVar2,"setZoomFactor:");
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard supportsGroups]  types=B16@0:8  addr=0x10012304f ---
+// Address: 0x10012304f
+// Namespace: ECSBSpringboard
+// Name: supportsGroups
+// Signature: bool supportsGroups(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::supportsGroups(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010012305f. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"supportsGroups");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setSupportsGroups:]  types=v20@0:8B16  addr=0x100123065 ---
+// Address: 0x100123065
+// Namespace: ECSBSpringboard
+// Name: setSupportsGroups:
+// Signature: void setSupportsGroups:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setSupportsGroups_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100123075. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setSupportsGroups:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard pagerControlVisibility]  types=q16@0:8  addr=0x10012307b ---
+// Address: 0x10012307b
+// Namespace: ECSBSpringboard
+// Name: pagerControlVisibility
+// Signature: long long pagerControlVisibility(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBSpringboard::pagerControlVisibility(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010012308b. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  lVar1 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"pagerControlVisibility");
+  return lVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setPagerControlVisibility:]  types=v24@0:8q16  addr=0x100123091 ---
+// Address: 0x100123091
+// Namespace: ECSBSpringboard
+// Name: setPagerControlVisibility:
+// Signature: void setPagerControlVisibility:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setPagerControlVisibility_(ID param_1,SEL param_2,long_long param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001230a1. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setPagerControlVisibility:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard filtering]  types=B16@0:8  addr=0x1000213a1 ---
+// Address: 0x1000213a1
+// Namespace: ECSBSpringboard
+// Name: filtering
+// Signature: bool filtering(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::filtering(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x0001000213b1. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"isFiltering");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setFiltering:]  types=v20@0:8B16  addr=0x1001230a7 ---
+// Address: 0x1001230a7
+// Namespace: ECSBSpringboard
+// Name: setFiltering:
+// Signature: void setFiltering:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::setFiltering_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001230b7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setFiltering:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard selectedItem]  types=@16@0:8  addr=0x1001230bd ---
+// Address: 0x1001230bd
+// Namespace: ECSBSpringboard
+// Name: selectedItem
+// Signature: ID selectedItem(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::selectedItem(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"selectedItem");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(uVar2,"clientItem");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  objc_release(uVar2);
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECSBSpringboard setSelectedItem:]  types=v24@0:8@16  addr=0x100123111 ---
+// Address: 0x100123111
+// Namespace: ECSBSpringboard
+// Name: setSelectedItem:
+// Signature: void setSelectedItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setSelectedItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"itemForClientItem:");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setSelectedItem:",uVar2);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard activeTextInputLayer]  types=@16@0:8  addr=0x10012315e ---
+// Address: 0x10012315e
+// Namespace: ECSBSpringboard
+// Name: activeTextInputLayer
+// Signature: ID activeTextInputLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::activeTextInputLayer(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  ID IVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(param_1,"layer");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = (*(code *)puVar3)(uVar5,"searchTextInputLayer");
+  lVar1 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(uVar5);
+  if ((lVar1 == 0) ||
+     ((cVar4 = objc_msgSend(lVar1,"hasFocus"), lVar6 = lVar1,
+      cVar4 == '\0' &&
+      (cVar4 = objc_msgSend(lVar1,"textFieldActive"), cVar4 == '\0')))) {
+    if ((*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) == 0) ||
+       ((cVar4 = objc_msgSend(*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"hasFocus"),
+        cVar4 == '\0' &&
+        (cVar4 = objc_msgSend
+                           (*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"textFieldActive"), cVar4 == '\0')))) {
+      uVar7 = 0;
+      goto LAB_100123219;
+    }
+    lVar6 = *(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+  }
+  uVar7 = objc_retain(lVar6);
+LAB_100123219:
+  objc_release(lVar1);
+  IVar2 = _objc_autoreleaseReturnValue(uVar7);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBSpringboard layout]  types=v16@0:8  addr=0x100013b19 ---
+// Address: 0x100013b19
+// Namespace: ECSBSpringboard
+// Name: layout
+// Signature: void layout(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::layout(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  ID self;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  double local_38;
+  double adStack_30 [2];
+  
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+  self = _objc_retainAutoreleasedReturnValue(uVar3);
+  if (self == 0) {
+    local_38 = 0.0;
+    adStack_30[0] = 0.0;
+    local_48 = 0;
+    uStack_40 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_48,self,"bounds");
+  }
+  objc_release(self);
+  cVar2 = _CGRectEqualToRect();
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((cVar2 != '\0') || ((1.0 < local_38 && (1.0 < adStack_30[0])))) {
+    uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar1)(uVar3,"layout");
+    objc_release(uVar3);
+  }
+  else {
+    cVar2 = _os_log_type_enabled(PTR___os_log_default_1003f0330,0x10);
+    if (cVar2 != '\0') {
+      FUN_10035232c(&local_48,&local_38,adStack_30);
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard invalidate]  types=v16@0:8  addr=0x10001573b ---
+// Address: 0x10001573b
+// Namespace: ECSBSpringboard
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::invalidate(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID IVar6;
+  long lVar7;
+  long lVar8;
+  undefined8 local_148;
+  long lStack_140;
+  long *local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
+  undefined8 local_118;
+  undefined8 uStack_110;
+  long local_100;
+  char *local_f8;
+  char *local_f0;
+  char *local_e8;
+  long local_e0;
+  ID local_d8;
+  ID local_d0;
+  undefined8 local_c8;
+  char local_b9;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  cVar2 = ECDisableActionsBegin();
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setSelectedItem:",0);
+  bVar3 = groupShown(param_1,"groupShown");
+  if ((char)bVar3 != '\0') {
+    setGroupShown_(param_1,"setGroupShown:",0);
+  }
+  uVar4 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"items",0,0);
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+  IVar6 = 0;
+  if (lVar5 != 0) {
+    local_d8 = param_1;
+    local_b9 = cVar2;
+    IVar6 = _objc_alloc(NSMutableArray);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar4 = objc_msgSend(lVar5,"count");
+    local_d0 = NSMutableArray::initWithCapacity_(IVar6,"initWithCapacity:",uVar4);
+    local_148 = 0;
+    lStack_140 = 0;
+    local_138 = (long *)0x0;
+    uStack_130 = 0;
+    local_128 = 0;
+    uStack_120 = 0;
+    local_118 = 0;
+    uStack_110 = 0;
+    local_e0 = lVar5;
+    local_c8 = objc_retain(lVar5);
+    lVar5 = (*(code *)puVar1)(local_c8,"countByEnumeratingWithState:objects:count:",&local_148,
+                              local_b8,0x10);
+    if (lVar5 != 0) {
+      local_100 = *local_138;
+      do {
+        local_f8 = "setParent:";
+        local_f0 = "setClientItem:";
+        local_e8 = "addObject:";
+        lVar8 = 0;
+        do {
+          if (*local_138 != local_100) {
+            _objc_enumerationMutation(local_c8);
+          }
+          uVar4 = *(undefined8 *)(lStack_140 + lVar8 * 8);
+          lVar7 = _objc_opt_new(&objc::class_t::ECSBPageItem);
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          if (lVar7 != 0) {
+            objc_msgSend(lVar7,local_f8,*(undefined8 *)(local_d8 + 0x10));
+            (*(code *)puVar1)(lVar7,local_f0,uVar4);
+            (*(code *)puVar1)(local_d0,local_e8,lVar7);
+          }
+          objc_release(lVar7);
+          lVar8 = lVar8 + 1;
+        } while (lVar5 != lVar8);
+        lVar5 = objc_msgSend
+                          (local_c8,"countByEnumeratingWithState:objects:count:",&local_148,local_b8
+                           ,0x10);
+      } while (lVar5 != 0);
+    }
+    objc_release(local_c8);
+    lVar5 = local_e0;
+    IVar6 = local_d0;
+    param_1 = local_d8;
+    cVar2 = local_b9;
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"setItems:",IVar6);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"invalidate");
+  if (cVar2 != '\0') {
+    CATransaction::setDisableActions_
+              ((ID)CATransaction,"setDisableActions:",0);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar1)(IVar6);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard cancelDrag:]  types=v20@0:8B16  addr=0x100123234 ---
+// Address: 0x100123234
+// Namespace: ECSBSpringboard
+// Name: cancelDrag:
+// Signature: void cancelDrag:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::cancelDrag_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */),"dragCapture");
+  lVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+  objc_release(lVar3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar3 != 0) {
+    uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */),"dragCapture");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    (*(code *)puVar1)(uVar2,"cancelDrag:",param_3 & 0xff);
+    objc_release(uVar2);
+    (*(code *)puVar1)(puVar1,*(undefined8 *)(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */),"setDragCapture:",0);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard handleTextInputKeyEvent:]  types=B24@0:8@16  addr=0x1001232cb ---
+// Address: 0x1001232cb
+// Namespace: ECSBSpringboard
+// Name: handleTextInputKeyEvent:
+// Signature: bool handleTextInputKeyEvent:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBSpringboard::handleTextInputKeyEvent_(ID param_1,SEL param_2,ID param_3)
+
+{
+  bool bVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x0001001232db. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  bVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"handleKeyEvent:");
+  return bVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard purgeItemContents:]  types=v20@0:8B16  addr=0x1001232e1 ---
+// Address: 0x1001232e1
+// Namespace: ECSBSpringboard
+// Name: purgeItemContents:
+// Signature: void purgeItemContents:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::purgeItemContents_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001232f1. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"purgeItemContents:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard reloadItemContents:]  types=v20@0:8B16  addr=0x1001232f7 ---
+// Address: 0x1001232f7
+// Namespace: ECSBSpringboard
+// Name: reloadItemContents:
+// Signature: void reloadItemContents:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBSpringboard::reloadItemContents_(ID param_1,SEL param_2,bool param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100123307. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"reloadItemContents:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard refreshDesktopLayers]  types=v16@0:8  addr=0x10000e166 ---
+// Address: 0x10000e166
+// Namespace: ECSBSpringboard
+// Name: refreshDesktopLayers
+// Signature: void refreshDesktopLayers(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::refreshDesktopLayers(ID param_1,SEL param_2)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard filterUsingItems:]  types=v24@0:8@16  addr=0x10012330d ---
+// Address: 0x10012330d
+// Namespace: ECSBSpringboard
+// Name: filterUsingItems:
+// Signature: void filterUsingItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::filterUsingItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  float fVar10;
+  
+  lVar3 = objc_retain(param_3);
+  if ((*(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 8) == 0) {
+    *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) | 8;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setFiltering:",1);
+    uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPageIndex");
+    *(undefined8 *)(param_1 + 0x60 /* self->_filteredPageIndex (Q) */) = uVar4;
+    lVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPageIndex");
+    if (lVar5 != 0) {
+      cVar2 = ECDisableActionsBegin();
+      objc_msgSend
+                (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setCurrentPageIndex:",0);
+      if (cVar2 != '\0') {
+        objc_msgSend
+                  (CATransaction,"setDisableActions:",0);
+      }
+    }
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"layer");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar6 = (*(code *)puVar1)(uVar4,"noResultsLayer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  objc_release(uVar4);
+  if (lVar3 != 0) {
+    lVar5 = objc_msgSend(lVar3,"count");
+    if (lVar5 != 0) {
+      fVar10 = (float)objc_msgSend(uVar6,"opacity");
+      if ((fVar10 != 0.0) || (NAN(fVar10))) {
+        cVar2 = ECDisableActionsBegin();
+        objc_msgSend(0,uVar6,"setOpacity:");
+        if (cVar2 != '\0') {
+          objc_msgSend
+                    (CATransaction,"setDisableActions:",0);
+        }
+      }
+      goto LAB_100123470;
+    }
+  }
+  objc_msgSend(0x3f800000,uVar6,"setOpacity:");
+LAB_100123470:
+  (*(code *)puVar1)(param_1,"invalidate");
+  uVar4 = (*(code *)puVar1)(param_1,"currentPage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar7 = (*(code *)puVar1)(uVar4,"item");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar8 = (*(code *)puVar1)(uVar7,"items");
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar8);
+  objc_release(uVar7);
+  if (lVar5 != 0) {
+    lVar9 = objc_msgSend(lVar5,"count");
+    if (lVar9 != 0) {
+      uVar7 = objc_msgSend(lVar5,"objectAtIndexedSubscript:",0);
+      lVar9 = _objc_retainAutoreleasedReturnValue(uVar7);
+      if (lVar9 != 0) {
+        objc_msgSend
+                  (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setSelectedItem:",lVar9);
+      }
+      objc_release(lVar9);
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(puVar1,lVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard clearFilteredItems]  types=v16@0:8  addr=0x100123554 ---
+// Address: 0x100123554
+// Namespace: ECSBSpringboard
+// Name: clearFilteredItems
+// Signature: void clearFilteredItems(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::clearFilteredItems(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  if ((*(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 8) != 0) {
+    *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 0xf7;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setFiltering:",0);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setDeleting:",0);
+    cVar3 = ECDisableActionsBegin();
+    uVar5 = (*(code *)puVar1)(param_1,"layer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = (*(code *)puVar1)(uVar4,"searchTextInputLayer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar5,"setStringValue:",&cf___);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = (*(code *)puVar1)(uVar4,"noResultsLayer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(0,uVar5,"setOpacity:");
+    (*(code *)puVar2)(uVar5);
+    if (cVar3 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+    objc_release(uVar4);
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(param_1,"invalidate");
+  cVar3 = ECDisableActionsBegin();
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setCurrentPageIndex:",
+                    *(undefined8 *)(param_1 + 0x60 /* self->_filteredPageIndex (Q) */));
+  if (cVar3 != '\0') {
+                    /* WARNING: Could not recover jumptable at 0x000100123699. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard addPageItem:]  types=v24@0:8@16  addr=0x1001236ae ---
+// Address: 0x1001236ae
+// Namespace: ECSBSpringboard
+// Name: addPageItem:
+// Signature: void addPageItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::addPageItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001236be. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"addItem:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard insertPageItem:atIndex:]  types=v32@0:8@16Q24  addr=0x1001236c4 ---
+// Address: 0x1001236c4
+// Namespace: ECSBSpringboard
+// Name: insertPageItem:atIndex:
+// Signature: void insertPageItem:atIndex:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::insertPageItem_atIndex_
+               (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001236d4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"insertItem:atIndex:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard movePageItem:toIndex:]  types=v32@0:8@16Q24  addr=0x1001236da ---
+// Address: 0x1001236da
+// Namespace: ECSBSpringboard
+// Name: movePageItem:toIndex:
+// Signature: void movePageItem:toIndex:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::movePageItem_toIndex_
+               (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001001236ea. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"moveItem:toIndex:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard removePageItem:]  types=v24@0:8@16  addr=0x1001236f0 ---
+// Address: 0x1001236f0
+// Namespace: ECSBSpringboard
+// Name: removePageItem:
+// Signature: void removePageItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::removePageItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100123700. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"removeItem:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard pageItemAtIndex:]  types=@24@0:8Q16  addr=0x100123706 ---
+// Address: 0x100123706
+// Namespace: ECSBSpringboard
+// Name: pageItemAtIndex:
+// Signature: ID pageItemAtIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECSBSpringboard::pageItemAtIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  ulong uVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(uVar2,"count");
+  if (param_3 < uVar3) {
+    uVar4 = objc_msgSend(uVar2,"objectAtIndexedSubscript:",param_3);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  }
+  else {
+    uVar4 = 0;
+  }
+  objc_release(uVar2);
+  IVar5 = _objc_autoreleaseReturnValue(uVar4);
+  return IVar5;
+}
+
+
+
+
+// --- -[ECSBSpringboard pageItemForPageClientItem:]  types=@24@0:8@16  addr=0x100123783 ---
+// Address: 0x100123783
+// Namespace: ECSBSpringboard
+// Name: pageItemForPageClientItem:
+// Signature: ID pageItemForPageClientItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECSBSpringboard::pageItemForPageClientItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID IVar6;
+  long lVar7;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  long local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c8 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_118 = 0;
+  lStack_110 = 0;
+  local_108 = (long *)0x0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  local_c0 = _objc_retainAutoreleasedReturnValue(uVar2);
+  lVar3 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_118,
+                            local_b8,0x10);
+  if (lVar3 != 0) {
+    local_d0 = *local_108;
+    do {
+      lVar7 = 0;
+      do {
+        if (*local_108 != local_d0) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar2 = *(undefined8 *)(lStack_110 + lVar7 * 8);
+        uVar4 = objc_msgSend(uVar2,"clientItem");
+        lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+        objc_release(lVar5);
+        if (lVar5 == local_c8) {
+          uVar2 = objc_retain(uVar2);
+          goto LAB_1001238de;
+        }
+        lVar7 = lVar7 + 1;
+      } while (lVar3 != lVar7);
+      lVar3 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                         0x10);
+    } while (lVar3 != 0);
+  }
+  uVar2 = 0;
+LAB_1001238de:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar1)(local_c8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar6 = _objc_autoreleaseReturnValue(uVar2);
+    return IVar6;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard _validateGroupItem:clientGroupItem:]  types=B32@0:8@16@24  addr=0x100123925 ---
+// --- Resolved Constants/Strings ---
+//   gValidateSpringboardData = (u64=0)
+// --------------------------------
+// Address: 0x100123925
+// Namespace: ECSBSpringboard
+// Name: _validateGroupItem:clientGroupItem:
+// Signature: bool _validateGroupItem:clientGroupItem:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBSpringboard::_validateGroupItem_clientGroupItem_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  ulong uVar8;
+  ulong uVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  undefined8 uVar12;
+  long lVar13;
+  long lVar14;
+  code *pcVar15;
+  bool bVar16;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  lVar4 = (*(code *)puVar1)(param_4);
+  uVar5 = objc_msgSend(uVar3,"clientItem");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(lVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar6 == lVar4) {
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"items",lVar4,0
+                      );
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar7 = (*(code *)puVar1)(uVar3,"items");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar8 = (*(code *)puVar1)(uVar5,"count");
+    uVar9 = (*(code *)puVar1)(uVar7,"count");
+    if (uVar8 == uVar9) {
+      bVar16 = (bool)CONCAT71((int7)(uVar8 >> 8),1);
+      if (uVar8 != 0) {
+        lVar6 = 0;
+        uVar9 = 0;
+        pcVar15 = (code *)PTR__objc_release_1003f1188;
+        do {
+          uVar10 = objc_msgSend(uVar7,"objectAtIndexedSubscript:",uVar9);
+          uVar11 = _objc_retainAutoreleasedReturnValue(uVar10);
+          uVar10 = _objc_opt_class(&objc::class_t::ECSBPlaceholderItem);
+          cVar2 = _objc_opt_isKindOfClass(uVar11,uVar10);
+          uVar10 = uVar11;
+          if (cVar2 != '\0') {
+            if (uVar9 != uVar8 - 1) {
+              uVar9 = uVar9 + 1;
+              uVar10 = objc_msgSend
+                                 (uVar7,"objectAtIndexedSubscript:",uVar9);
+              uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+              (*pcVar15)(uVar11);
+              goto LAB_100123ad3;
+            }
+LAB_100123c7b:
+            objc_release(uVar11);
+            bVar16 = 0;
+            goto LAB_100123c87;
+          }
+LAB_100123ad3:
+          uVar11 = objc_msgSend(uVar10,"parent");
+          uVar11 = _objc_retainAutoreleasedReturnValue(uVar11);
+          uVar12 = _objc_opt_class(NSObject);
+          cVar2 = _objc_opt_isKindOfClass(uVar11,uVar12);
+          objc_release(uVar11);
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          uVar11 = uVar10;
+          if (cVar2 == '\0') {
+            _NSLog(0,&cf_VALIDATIONERROR_Parentofitem____onpage____clientPage___isbad_,uVar10,uVar3,
+                   lVar4);
+            if (gValidateSpringboardData != '\x01') goto LAB_100123c7b;
+            goto LAB_100123c03;
+          }
+          uVar12 = objc_msgSend(uVar5,"objectAtIndexedSubscript:",lVar6);
+          lVar13 = _objc_retainAutoreleasedReturnValue(uVar12);
+          uVar12 = (*(code *)puVar1)(uVar10,"clientItem");
+          lVar14 = _objc_retainAutoreleasedReturnValue(uVar12);
+          pcVar15 = (code *)PTR__objc_release_1003f1188;
+          objc_release(lVar14);
+          if (lVar14 != lVar13) {
+            _NSLog(0,&
+                     cf_VALIDATIONERROR_Itemsdon_tmatch_ongroup____clientGroup____item____clientitem___
+                   ,uVar3,lVar4,uVar10,lVar13);
+            if (gValidateSpringboardData != '\x01') {
+LAB_100123c62:
+              objc_release(lVar13);
+              goto LAB_100123c7b;
+            }
+            goto LAB_100123c03;
+          }
+          uVar12 = _objc_opt_class(&objc::class_t::ECSBPageItem);
+          cVar2 = _objc_opt_isKindOfClass(uVar10,uVar12);
+          if ((cVar2 != '\0') &&
+             (cVar2 = objc_msgSend
+                                (param_1,"_validatePageItem:clientPageItem:",uVar10,lVar13),
+             cVar2 == '\0')) goto LAB_100123c62;
+          (*pcVar15)(lVar13);
+          (*pcVar15)(uVar10);
+          uVar9 = uVar9 + 1;
+          lVar6 = lVar6 + 1;
+        } while (uVar9 < uVar8);
+        bVar16 = (bool)CONCAT71((int7)((ulong)lVar6 >> 8),1);
+      }
+    }
+    else {
+      bVar16 = 0;
+      _NSLog(0,&
+               cf_VALIDATIONERROR_Numberofitemsdon_tmatch_ongroup____clientGroup____itemCount__lu_clientitemcount__lu
+             ,uVar3,lVar4,uVar9);
+      if (gValidateSpringboardData == '\x01') goto LAB_100123c03;
+    }
+LAB_100123c87:
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar7);
+    (*(code *)puVar1)(uVar5);
+  }
+  else {
+    bVar16 = 0;
+    _NSLog(0,&cf_VALIDATIONERROR_Groupsdon_tmatch_group____clientgroup___,uVar3,lVar4);
+    if (gValidateSpringboardData == '\x01') {
+LAB_100123c03:
+                    /* WARNING: Subroutine does not return */
+      _abort();
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar4);
+  (*(code *)puVar1)(uVar3);
+  return bVar16;
+}
+
+
+
+
+// --- -[ECSBSpringboard _validatePageItem:clientPageItem:]  types=B32@0:8@16@24  addr=0x100123cbd ---
+// --- Resolved Constants/Strings ---
+//   gValidateSpringboardData = (u64=0)
+// --------------------------------
+// Address: 0x100123cbd
+// Namespace: ECSBSpringboard
+// Name: _validatePageItem:clientPageItem:
+// Signature: bool _validatePageItem:clientPageItem:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBSpringboard::_validatePageItem_clientPageItem_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  ulong uVar8;
+  ulong uVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  undefined8 uVar12;
+  long lVar13;
+  long lVar14;
+  code *pcVar15;
+  bool bVar16;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  lVar4 = (*(code *)puVar1)(param_4);
+  uVar5 = objc_msgSend(uVar3,"clientItem");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(lVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar6 == lVar4) {
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"items",lVar4,0
+                      );
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar7 = (*(code *)puVar1)(uVar3,"items");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar8 = (*(code *)puVar1)(uVar5,"count");
+    uVar9 = (*(code *)puVar1)(uVar7,"count");
+    if (uVar8 == uVar9) {
+      bVar16 = (bool)CONCAT71((int7)(uVar8 >> 8),1);
+      if (uVar8 != 0) {
+        lVar6 = 0;
+        uVar9 = 0;
+        pcVar15 = (code *)PTR__objc_release_1003f1188;
+        do {
+          uVar10 = objc_msgSend(uVar7,"objectAtIndexedSubscript:",uVar9);
+          uVar11 = _objc_retainAutoreleasedReturnValue(uVar10);
+          uVar10 = _objc_opt_class(&objc::class_t::ECSBPlaceholderItem);
+          cVar2 = _objc_opt_isKindOfClass(uVar11,uVar10);
+          uVar10 = uVar11;
+          if (cVar2 != '\0') {
+            if (uVar9 != uVar8 - 1) {
+              uVar9 = uVar9 + 1;
+              uVar10 = objc_msgSend
+                                 (uVar7,"objectAtIndexedSubscript:",uVar9);
+              uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+              (*pcVar15)(uVar11);
+              goto LAB_100123e6b;
+            }
+LAB_100124013:
+            objc_release(uVar11);
+            bVar16 = 0;
+            goto LAB_10012401f;
+          }
+LAB_100123e6b:
+          uVar11 = objc_msgSend(uVar10,"parent");
+          uVar11 = _objc_retainAutoreleasedReturnValue(uVar11);
+          uVar12 = _objc_opt_class(NSObject);
+          cVar2 = _objc_opt_isKindOfClass(uVar11,uVar12);
+          objc_release(uVar11);
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          uVar11 = uVar10;
+          if (cVar2 == '\0') {
+            _NSLog(0,&cf_VALIDATIONERROR_Parentofitem____onpage____clientPage___isbad_,uVar10,uVar3,
+                   lVar4);
+            if (gValidateSpringboardData != '\x01') goto LAB_100124013;
+            goto LAB_100123f9b;
+          }
+          uVar12 = objc_msgSend(uVar5,"objectAtIndexedSubscript:",lVar6);
+          lVar13 = _objc_retainAutoreleasedReturnValue(uVar12);
+          uVar12 = (*(code *)puVar1)(uVar10,"clientItem");
+          lVar14 = _objc_retainAutoreleasedReturnValue(uVar12);
+          pcVar15 = (code *)PTR__objc_release_1003f1188;
+          objc_release(lVar14);
+          if (lVar14 != lVar13) {
+            _NSLog(0,&
+                     cf_VALIDATIONERROR_Itemsdon_tmatch_onpage____clientPage____item____clientitem___
+                   ,uVar3,lVar4,uVar10,lVar13);
+            if (gValidateSpringboardData != '\x01') {
+LAB_100123ffa:
+              objc_release(lVar13);
+              goto LAB_100124013;
+            }
+            goto LAB_100123f9b;
+          }
+          uVar12 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+          cVar2 = _objc_opt_isKindOfClass(uVar10,uVar12);
+          if ((cVar2 != '\0') &&
+             (cVar2 = objc_msgSend
+                                (param_1,"_validateGroupItem:clientGroupItem:",uVar10,lVar13),
+             cVar2 == '\0')) goto LAB_100123ffa;
+          (*pcVar15)(lVar13);
+          (*pcVar15)(uVar10);
+          uVar9 = uVar9 + 1;
+          lVar6 = lVar6 + 1;
+        } while (uVar9 < uVar8);
+        bVar16 = (bool)CONCAT71((int7)((ulong)lVar6 >> 8),1);
+      }
+    }
+    else {
+      bVar16 = 0;
+      _NSLog(0,&
+               cf_VALIDATIONERROR_Numberofitemsdon_tmatch_onpage____clientPage____itemCount__lu_clientitemcount__lu
+             ,uVar3,lVar4,uVar9);
+      if (gValidateSpringboardData == '\x01') goto LAB_100123f9b;
+    }
+LAB_10012401f:
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar7);
+    (*(code *)puVar1)(uVar5);
+  }
+  else {
+    bVar16 = 0;
+    _NSLog(0,&cf_VALIDATIONERROR_Pagesdon_tmatch_page____clientpagecount___,uVar3,lVar4);
+    if (gValidateSpringboardData == '\x01') {
+LAB_100123f9b:
+                    /* WARNING: Subroutine does not return */
+      _abort();
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar4);
+  (*(code *)puVar1)(uVar3);
+  return bVar16;
+}
+
+
+
+
+// --- -[ECSBSpringboard validateData]  types=v16@0:8  addr=0x100124055 ---
+// --- Resolved Constants/Strings ---
+//   gValidateSpringboardData = (u64=0)
+// --------------------------------
+// Address: 0x100124055
+// Namespace: ECSBSpringboard
+// Name: validateData
+// Signature: void validateData(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::validateData(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_138;
+  long lStack_130;
+  long *local_128;
+  undefined8 uStack_120;
+  undefined8 local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  ID local_f8;
+  char *local_f0;
+  long local_e8;
+  undefined8 local_e0;
+  undefined8 local_d8;
+  long local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"items",0,0);
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+  local_f8 = param_1;
+  uVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  local_d8 = uVar4;
+  lVar5 = (*(code *)puVar1)(uVar4,"count");
+  lVar6 = (*(code *)puVar1)(uVar3,"count");
+  if (lVar5 == lVar6) {
+    local_108 = 0;
+    uStack_100 = 0;
+    local_118 = 0;
+    uStack_110 = 0;
+    local_128 = (long *)0x0;
+    uStack_120 = 0;
+    local_138 = 0;
+    lStack_130 = 0;
+    local_e0 = uVar3;
+    local_c0 = objc_retain(uVar3);
+    local_c8 = objc_msgSend
+                         (local_c0,"countByEnumeratingWithState:objects:count:",&local_138,local_b8,
+                          0x10);
+    if (local_c8 != 0) {
+      local_e8 = *local_128;
+      local_d0 = 0;
+      do {
+        local_f0 = "objectAtIndexedSubscript:";
+        lVar5 = 0;
+        do {
+          if (*local_128 != local_e8) {
+            _objc_enumerationMutation(local_c0);
+          }
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          uVar3 = *(undefined8 *)(lStack_130 + lVar5 * 8);
+          uVar4 = objc_msgSend(local_d8,local_f0,local_d0 + lVar5);
+          uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+          cVar2 = (*(code *)puVar1)(local_f8,"_validatePageItem:clientPageItem:",uVar3,uVar4);
+          objc_release(uVar4);
+          if (cVar2 == '\0') goto LAB_100124257;
+          lVar5 = lVar5 + 1;
+        } while (local_c8 != lVar5);
+        local_c8 = objc_msgSend
+                             (local_c0,"countByEnumeratingWithState:objects:count:",&local_138,
+                              local_b8,0x10);
+        local_d0 = local_d0 + lVar5;
+      } while (local_c8 != 0);
+    }
+LAB_100124257:
+    objc_release(local_c0);
+    uVar3 = local_e0;
+  }
+  else {
+    _NSLog(0,&cf_VALIDATIONERROR_Numberofpagesdon_tmatch_pagecount__lu_clientpagecount__lu,lVar6,
+           lVar5);
+    if (gValidateSpringboardData == '\x01') {
+                    /* WARNING: Subroutine does not return */
+      _abort();
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_d8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard keyDown:]  types=B24@0:8@16  addr=0x1001242cf ---
+// Address: 0x1001242cf
+// Namespace: ECSBSpringboard
+// Name: keyDown:
+// Signature: bool keyDown:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBSpringboard::keyDown_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar4 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) == 0) {
+    uVar5 = objc_msgSend(param_1,"layer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    cVar2 = (*(code *)puVar1)(uVar5,"keyDown:",uVar4);
+    bVar3 = (bool)CONCAT71((int7)((ulong)puVar1 >> 8),1);
+    if (cVar2 == '\0') {
+      bVar3 = objc_msgSend
+                        (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"keyDown:",uVar4);
+    }
+    objc_release(uVar5);
+  }
+  else {
+    bVar3 = 0;
+  }
+  objc_release(uVar4);
+  return bVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard keyUp:]  types=B24@0:8@16  addr=0x100124368 ---
+// Address: 0x100124368
+// Namespace: ECSBSpringboard
+// Name: keyUp:
+// Signature: bool keyUp:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBSpringboard::keyUp_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar4 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) == 0) {
+    uVar5 = objc_msgSend(param_1,"layer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    cVar2 = (*(code *)puVar1)(uVar5,"keyUp:",uVar4);
+    bVar3 = (bool)CONCAT71((int7)((ulong)puVar1 >> 8),1);
+    if (cVar2 == '\0') {
+      bVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"keyUp:",uVar4)
+      ;
+    }
+    objc_release(uVar5);
+  }
+  else {
+    bVar3 = 0;
+  }
+  objc_release(uVar4);
+  return bVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard flagsChanged:]  types=B24@0:8@16  addr=0x100124401 ---
+// Address: 0x100124401
+// Namespace: ECSBSpringboard
+// Name: flagsChanged:
+// Signature: bool flagsChanged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBSpringboard::flagsChanged_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  uint uVar2;
+  
+  uVar2 = objc_msgSend(param_3,"flags");
+  if ((uVar2 >> 0x13 & 1) == 0) {
+    if ((*(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 4) != 0) {
+      cVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"deleting");
+      if (cVar1 != '\0') {
+        objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setDeleting:",0);
+      }
+      *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 0xfb;
+    }
+  }
+  else {
+    *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) | 4;
+    cVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"deleting");
+    if (cVar1 == '\0') {
+      objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"setDeleting:",1);
+    }
+  }
+  return 0;
+}
+
+
+
+
+// --- -[ECSBSpringboard navigate:withEvent:]  types=B32@0:8q16@24  addr=0x10012448e ---
+// Address: 0x10012448e
+// Namespace: ECSBSpringboard
+// Name: navigate:withEvent:
+// Signature: bool navigate:withEvent:(ID param_1, SEL param_2, long long param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBSpringboard::navigate_withEvent_(ID param_1,SEL param_2,long_long param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  
+  uVar4 = objc_retain(param_4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(param_1,"layer");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(uVar5,"searchTextInputLayer");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  objc_release(uVar5);
+  if (*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) == 0) {
+    cVar2 = objc_msgSend(uVar6,"hasFocus");
+    if (cVar2 == '\0') {
+      cVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"groupShown");
+      if (cVar2 == '\0') {
+        uVar5 = objc_retain(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */));
+      }
+      else {
+        uVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"shownGroup");
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+        uVar5 = (*(code *)puVar1)(uVar7,"groupPager");
+        uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+        objc_release(uVar7);
+      }
+      bVar3 = objc_msgSend(uVar5,"navigate:withEvent:",param_3,uVar4);
+      objc_release(uVar5);
+      goto LAB_100124512;
+    }
+  }
+  bVar3 = 0;
+LAB_100124512:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar4);
+  return bVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard numberOfPagesForPager:]  types=Q24@0:8@16  addr=0x1001245be ---
+// Address: 0x1001245be
+// Namespace: ECSBSpringboard
+// Name: numberOfPagesForPager:
+// Signature: unsigned long long numberOfPagesForPager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+unsigned_long_long ECSBSpringboard::numberOfPagesForPager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  unsigned_long_long uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(uVar2,"count");
+  objc_release(uVar2);
+  return uVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard _loadItemsForGroupItem:]  types=v24@0:8@16  addr=0x100124606 ---
+// Address: 0x100124606
+// Namespace: ECSBSpringboard
+// Name: _loadItemsForGroupItem:
+// Signature: void _loadItemsForGroupItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::_loadItemsForGroupItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  undefined8 local_148;
+  long lStack_140;
+  long *local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
+  undefined8 local_118;
+  undefined8 uStack_110;
+  char *local_100;
+  char *local_f8;
+  char *local_f0;
+  char *local_e8;
+  ID local_e0;
+  long local_d8;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_retain(param_3);
+  uVar4 = objc_msgSend(uVar3,"clientItem");
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+  objc_release(lVar5);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (lVar5 != 0) {
+    uVar4 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+    uVar6 = objc_msgSend(uVar3,"clientItem");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar4 = (*(code *)puVar2)(uVar4,"valueForKey:ofItem:withInfo:",@"items",uVar6,0);
+    lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_release(uVar6);
+    if (lVar5 != 0) {
+      local_e0 = param_1;
+      local_d0 = uVar3;
+      uVar3 = _objc_alloc(NSMutableArray);
+      uVar4 = (*(code *)puVar2)(lVar5,"count");
+      local_c8 = (*(code *)puVar2)(uVar3,"initWithCapacity:",uVar4);
+      local_148 = 0;
+      lStack_140 = 0;
+      local_138 = (long *)0x0;
+      uStack_130 = 0;
+      local_128 = 0;
+      uStack_120 = 0;
+      local_118 = 0;
+      uStack_110 = 0;
+      local_d8 = lVar5;
+      local_c0 = objc_retain(lVar5);
+      lVar5 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_148,
+                                local_b8,0x10);
+      if (lVar5 != 0) {
+        lVar1 = *local_138;
+        do {
+          local_100 = "setClientItem:";
+          local_f8 = "setParent:";
+          local_f0 = "_loadItemsForPageItem:";
+          local_e8 = "addObject:";
+          lVar8 = 0;
+          do {
+            if (*local_138 != lVar1) {
+              _objc_enumerationMutation(local_c0);
+            }
+            uVar3 = *(undefined8 *)(lStack_140 + lVar8 * 8);
+            lVar7 = _objc_opt_new(&objc::class_t::ECSBPageItem);
+            puVar2 = PTR__objc_msgSend_1003f1148;
+            if (lVar7 != 0) {
+              objc_msgSend(lVar7,local_100,uVar3);
+              (*(code *)puVar2)(lVar7,local_f8,local_d0);
+              (*(code *)puVar2)(local_e0,local_f0,lVar7);
+              (*(code *)puVar2)(local_c8,local_e8,lVar7);
+            }
+            objc_release(lVar7);
+            lVar8 = lVar8 + 1;
+          } while (lVar5 != lVar8);
+          lVar5 = objc_msgSend
+                            (local_c0,"countByEnumeratingWithState:objects:count:",&local_148,
+                             local_b8,0x10);
+        } while (lVar5 != 0);
+      }
+      puVar2 = PTR__objc_release_1003f1188;
+      objc_release(local_c0);
+      uVar4 = local_c8;
+      uVar3 = local_d0;
+      objc_msgSend(local_d0,"setItems:",local_c8);
+      (*(code *)puVar2)(uVar4);
+      lVar5 = local_d8;
+    }
+    objc_release(lVar5);
+  }
+  objc_release(uVar3);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard _loadItemsForPageItem:]  types=v24@0:8@16  addr=0x1001248ea ---
+// Address: 0x1001248ea
+// Namespace: ECSBSpringboard
+// Name: _loadItemsForPageItem:
+// Signature: void _loadItemsForPageItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::_loadItemsForPageItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  char *pcVar8;
+  ID IVar9;
+  undefined8 local_168;
+  long lStack_160;
+  long *local_158;
+  undefined8 uStack_150;
+  undefined8 local_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 uStack_130;
+  undefined8 local_120;
+  char *local_118;
+  char *local_110;
+  ID local_108;
+  long local_100;
+  char *local_f8;
+  long local_f0;
+  long local_e8;
+  char *local_e0;
+  char *local_d8;
+  undefined8 local_d0;
+  ID local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  IVar4 = objc_retain(param_3);
+  uVar5 = objc_msgSend(IVar4,"clientItem");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(lVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar6 != 0) {
+    uVar5 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+    uVar7 = objc_msgSend(IVar4,"clientItem");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar5 = (*(code *)puVar1)(uVar5,"valueForKey:ofItem:withInfo:",@"items",uVar7,0);
+    lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+    objc_release(uVar7);
+    if (lVar6 != 0) {
+      local_c8 = IVar4;
+      uVar5 = _objc_alloc(NSMutableArray);
+      uVar7 = (*(code *)puVar1)(lVar6,"count");
+      local_d0 = (*(code *)puVar1)(uVar5,"initWithCapacity:",uVar7);
+      local_168 = 0;
+      lStack_160 = 0;
+      local_158 = (long *)0x0;
+      uStack_150 = 0;
+      local_148 = 0;
+      uStack_140 = 0;
+      local_138 = 0;
+      uStack_130 = 0;
+      local_f0 = lVar6;
+      local_c0 = objc_retain(lVar6);
+      local_e8 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_168,
+                                   local_b8,0x10);
+      if (local_e8 != 0) {
+        local_100 = *local_158;
+        local_108 = param_1;
+        do {
+          local_118 = "isEqualToString:";
+          local_e0 = "setClientItem:";
+          local_d8 = "setParent:";
+          local_f8 = "_loadItemsForGroupItem:";
+          local_110 = "addObject:";
+          lVar6 = 0;
+          do {
+            if (*local_158 != local_100) {
+              _objc_enumerationMutation(local_c0);
+            }
+            uVar5 = *(undefined8 *)(lStack_160 + lVar6 * 8);
+            uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",
+                                      @"kind",uVar5,0);
+            uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+            cVar3 = (*(code *)puVar1)(uVar7,local_118,@"group");
+            if (cVar3 == '\0') {
+              param_1 = _objc_opt_new(&objc::class_t::ECSBItem);
+              (*(code *)puVar1)(param_1,local_e0,uVar5);
+              IVar4 = local_c8;
+              pcVar8 = local_d8;
+              IVar9 = param_1;
+            }
+            else {
+              IVar4 = _objc_opt_new(&objc::class_t::ECSBGroupItem);
+              local_120 = uVar7;
+              (*(code *)puVar1)(IVar4,local_e0,uVar5);
+              (*(code *)puVar1)(IVar4,local_d8,local_c8);
+              pcVar8 = local_f8;
+              uVar7 = local_120;
+              IVar9 = IVar4;
+            }
+            (*(code *)puVar1)(param_1,pcVar8,IVar4);
+            (*(code *)puVar1)(local_d0,local_110,IVar9);
+            puVar2 = PTR__objc_release_1003f1188;
+            objc_release(IVar9);
+            (*(code *)puVar2)(uVar7);
+            param_1 = local_108;
+            lVar6 = lVar6 + 1;
+          } while (local_e8 != lVar6);
+          local_e8 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",
+                                       &local_168,local_b8);
+        } while (local_e8 != 0);
+      }
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(local_c0);
+      IVar4 = local_c8;
+      uVar5 = local_d0;
+      objc_msgSend(local_c8,"setItems:",local_d0);
+      (*(code *)puVar1)(uVar5);
+      lVar6 = local_f0;
+    }
+    objc_release(lVar6);
+  }
+  objc_release(IVar4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard makePageForPager:atIndex:]  types=@32@0:8@16Q24  addr=0x100124c77 ---
+// Address: 0x100124c77
+// Namespace: ECSBSpringboard
+// Name: makePageForPager:atIndex:
+// Signature: ID makePageForPager:atIndex:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECSBSpringboard::makePageForPager_atIndex_
+             (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4)
+
+{
+  ulong uVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  undefined *puVar4;
+  undefined1 uVar5;
+  undefined7 in_register_00000001;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  long lVar9;
+  undefined4 uVar10;
+  
+  puVar4 = PTR__objc_msgSend_1003f1148;
+  uVar10 = (undefined4)((uint7)in_register_00000001 >> 0x18);
+  uVar6 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar1 = (*(code *)puVar4)(uVar6,"count");
+  if (param_4 < uVar1) {
+    uVar2 = objc_msgSend(uVar6,"objectAtIndexedSubscript:",param_4);
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar2);
+    if (lVar7 == 0) {
+      lVar9 = 0;
+    }
+    else {
+      (*(code *)puVar4)(param_1,"_loadItemsForPageItem:",lVar7);
+      uVar2 = _objc_alloc(&objc::class_t::ECSBPage);
+      lVar8 = (*(code *)puVar4)(*(undefined4 *)(param_1 + 0x50 /* self->_scaleFactor (f) */),uVar2,
+                                "initWithPager:andLayer:forIndex:withItem:scaleFactor:layoutRTL:",
+                                *(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),0,param_4,lVar7,
+                                CONCAT44(uVar10,(uint)*(byte *)(param_1 + 0x69 /* self->_layoutRTL (B) */)));
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      lVar9 = 0;
+      if (lVar8 != 0) {
+        objc_msgSend(lVar7,"setPage:",lVar8);
+        (*(code *)puVar4)(lVar8,"setHandler:",*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */));
+        (*(code *)puVar4)(*(undefined4 *)(param_1 + 0x50 /* self->_scaleFactor (f) */),lVar8,"setScaleFactor:");
+        uVar2 = _objc_alloc(&objc::class_t::ECSBGridLayer);
+        lVar9 = (*(code *)puVar4)(*(undefined4 *)(param_1 + 0x50 /* self->_scaleFactor (f) */),uVar2,
+                                  "initWithLayerSource:rows:columns:scaleFactor:layoutRTL:",lVar8,
+                                  *(undefined8 *)(param_1 + 0x18 /* self->_numberOfRowsPerPage (Q) */),*(undefined8 *)(param_1 + 0x20 /* self->_numberOfColumnsPerPage (Q) */),
+                                  *(undefined1 *)(param_1 + 0x69 /* self->_layoutRTL (B) */));
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if (lVar9 != 0) {
+          uVar5 = objc_msgSend
+                            (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"isFiltering");
+          (*(code *)puVar4)(lVar9,"setCenterSingleRow:",uVar5);
+          (*(code *)puVar4)(lVar8,"setLayer:",lVar9);
+        }
+        objc_release(lVar9);
+        lVar9 = lVar8;
+      }
+    }
+    objc_release(lVar7);
+  }
+  else {
+    lVar9 = 0;
+  }
+  objc_release(uVar6);
+  IVar3 = _objc_autoreleaseReturnValue(lVar9);
+  return IVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard pageItemsForPager:]  types=@24@0:8@16  addr=0x100124e22 ---
+// Address: 0x100124e22
+// Namespace: ECSBSpringboard
+// Name: pageItemsForPager:
+// Signature: ID pageItemsForPager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECSBSpringboard::pageItemsForPager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100124e32. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard layoutPage:forPager:]  types=v32@0:8@16@24  addr=0x100124e38 ---
+// Address: 0x100124e38
+// Namespace: ECSBSpringboard
+// Name: layoutPage:forPager:
+// Signature: void layoutPage:forPager:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::layoutPage_forPager_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  
+  uVar1 = objc_retain(param_3);
+  uVar4 = _objc_opt_class(&objc::class_t::ECSBPage);
+  cVar3 = _objc_opt_isKindOfClass(uVar1,uVar4);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (cVar3 != '\0') {
+    uVar4 = objc_msgSend(uVar1,"layer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    (*(code *)puVar2)(uVar4,"layout");
+    objc_release(uVar4);
+  }
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard addPageForPager:]  types=v24@0:8@16  addr=0x100124eb1 ---
+// Address: 0x100124eb1
+// Namespace: ECSBSpringboard
+// Name: addPageForPager:
+// Signature: void addPageForPager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::addPageForPager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  
+  lVar2 = _objc_opt_new(&objc::class_t::ECSBPlaceholderPageItem);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar2 != 0) {
+    uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar1)(uVar3,"addObject:",lVar2);
+    objc_release(uVar3);
+  }
+  objc_release(lVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard removePage:forPager:]  types=v32@0:8@16@24  addr=0x100124f1e ---
+// Address: 0x100124f1e
+// Namespace: ECSBSpringboard
+// Name: removePage:forPager:
+// Signature: void removePage:forPager:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::removePage_forPager_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  ulong uVar4;
+  undefined8 uVar5;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_3,"index");
+  uVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"pages");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  uVar4 = (*(code *)puVar1)(uVar3,"count");
+  if (uVar2 < uVar4) {
+    objc_msgSend(uVar3,"removeObjectAtIndex:",uVar2);
+  }
+  uVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar4 = (*(code *)puVar1)(uVar5,"count");
+  if (uVar2 < uVar4) {
+    objc_msgSend(uVar5,"removeObjectAtIndex:",uVar2);
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"cleanupPageIndices");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard _textEditingComplete:]  types=v24@0:8@16  addr=0x100124ff5 ---
+// Address: 0x100124ff5
+// Namespace: ECSBSpringboard
+// Name: _textEditingComplete:
+// Signature: void _textEditingComplete:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::_textEditingComplete_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  long lVar3;
+  
+  uVar2 = objc_msgSend(param_3,"object");
+  lVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+  lVar1 = *(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+  objc_release(lVar3);
+  if (lVar3 != lVar1) {
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x000100125050. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"setEditing:",0);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard insertEditLayerInsideLayer:ofLabelLayer:withString:forPager:completionBlock:]  types=v56@0:8@16@24@32@40@?48  addr=0x100125056 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f84d8 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100125056
+// Namespace: ECSBSpringboard
+// Name: insertEditLayerInsideLayer:ofLabelLayer:withString:forPager:completionBlock:
+// Signature: void insertEditLayerInsideLayer:ofLabelLayer:withString:forPager:completionBlock:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5, ID param_6, ID param_7, undefined4 param_8)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+void ECSBSpringboard::insertEditLayerInsideLayer_ofLabelLayer_withString_forPager_completionBlock_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5,ID param_6,ID param_7,
+               undefined4 param_8)
+
+{
+  undefined1 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  char cVar4;
+  ID self;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined *local_c8;
+  undefined8 local_c0;
+  code *local_b8;
+  undefined *local_b0;
+  undefined8 local_a8;
+  undefined8 local_a0;
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  double dStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  double dStack_60;
+  undefined8 local_50;
+  undefined8 local_48;
+  long local_40;
+  ID local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  self = objc_retain(param_3);
+  local_50 = (*(code *)puVar2)(param_4);
+  local_48 = (*(code *)puVar2)(param_5);
+  lVar5 = (*(code *)puVar2)(param_7);
+  cVar4 = LPDockPrefBool(&cf_springboard_edit_group_title,1);
+  if (self == 0) {
+    local_88 = 0;
+    dStack_80 = 0.0;
+    local_98 = 0;
+    uStack_90 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_98,self,"frame");
+  }
+  uVar6 = local_48;
+  local_40 = lVar5;
+  if (cVar4 == '\0') {
+    uVar8 = _objc_opt_new(&objc::class_t::ECTextLayer);
+    uVar7 = *(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */);
+    *(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */) = uVar8;
+    objc_release(uVar7);
+    uVar7 = _CTFontCreateUIFontForLanguage(0,0x67,0);
+    uVar7 = _objc_autorelease(uVar7);
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setFont:",uVar7);
+    (*(code *)puVar2)(0,*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setFontSize:");
+    uVar7 = _CGColorCreateGenericGray(0,0);
+    uVar7 = _objc_autorelease(uVar7);
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setForegroundColor:",uVar7);
+    uVar7 = _CGColorCreateGenericGray(0,0);
+    uVar7 = _objc_autorelease(uVar7);
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setBackgroundColor:",uVar7);
+    (*(code *)puVar2)(SUB84((double)(int)dStack_80 * 0.5,0),*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),
+                      "setCornerRadius:");
+    (*(code *)puVar2)(self,"addSublayer:",*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */));
+    local_78 = 0;
+    uStack_70 = 0;
+    local_68 = local_88;
+    dStack_60 = dStack_80;
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setFrame:");
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"setString:",uVar6);
+  }
+  else {
+    lVar5 = *(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+    if (lVar5 == 0) {
+      uVar6 = _objc_alloc(&objc::class_t::ECTextInputLayer);
+      puVar2 = PTR__objc_msgSend_1003f1148;
+      local_38 = CONCAT44(local_38._4_4_,*(undefined4 *)(param_1 + 0x50 /* self->_scaleFactor (f) */));
+      uVar1 = *(undefined1 *)(param_1 + 0x69 /* self->_layoutRTL (B) */);
+      uVar7 = objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"containerWindow")
+      ;
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+      uVar8 = (*(code *)puVar2)((int)local_88,SUB84(dStack_80,0),(undefined4)local_38,uVar6,
+                                "initWithCGSize:type:scaleFactor:layoutRTL:containerWindow:",0,uVar1
+                                ,uVar7);
+      uVar6 = *(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+      *(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) = uVar8;
+      puVar3 = PTR__objc_release_1003f1188;
+      objc_release(uVar6);
+      (*(code *)puVar3)(uVar7);
+      uVar6 = (*(code *)puVar2)(NSNotificationCenter,"defaultCenter");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*(code *)puVar2)(uVar6,"addObserver:selector:name:object:",param_1,"_textEditingComplete:",
+                        @"ECTextInputLayerEditingCompleteNotification",
+                        *(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */));
+      (*(code *)puVar3)(uVar6);
+      lVar5 = *(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+    }
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    local_38 = self;
+    objc_msgSend(self,"addSublayer:",lVar5);
+    uVar6 = local_50;
+    uVar7 = (*(code *)puVar2)(local_50,"textLayer");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar8 = (*(code *)puVar2)(uVar7,"font");
+    local_a0 = _CTFontCopyFullName(uVar8);
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar7);
+    local_78 = 0;
+    uStack_70 = 0;
+    local_68 = local_88;
+    dStack_60 = dStack_80;
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setFrame:");
+    uVar7 = (*(code *)puVar2)(uVar6,"textLayer");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    (*(code *)puVar2)(uVar7,"fontSize");
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setFontSize:");
+    (*(code *)puVar3)(uVar7);
+    uVar6 = (*(code *)puVar2)(uVar6,"textLayer");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar7 = (*(code *)puVar2)(uVar6,"font");
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setFont:",uVar7);
+    (*(code *)puVar3)(uVar6);
+    uVar6 = local_48;
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setStringValue:",local_48);
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setTextFieldActive:",1);
+    uVar7 = _CGColorCreateGenericGray(0,0);
+    uVar7 = _objc_autorelease(uVar7);
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setForegroundColor:",uVar7);
+    (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setHasFocus:",1);
+    if (local_40 != 0) {
+      local_c8 = PTR___NSConcreteStackBlock_1003f0278;
+      local_c0 = 0xc2000000;
+      local_b8 = FUN_100125542;
+      local_b0 = &DAT_1003f84d8 /* d=0 */;
+      local_a8 = objc_retain();
+      objc_msgSend
+                (*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setVisibleBlock:",&local_c8);
+      objc_release(local_a8);
+    }
+    uVar8 = objc_msgSend(uVar6,"copy");
+    uVar7 = *(undefined8 *)(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */) = uVar8;
+    objc_release(uVar7);
+    *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) = *(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 0xfd;
+    _CFRelease(local_a0);
+    self = local_38;
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_40);
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar2)(local_50);
+  (*(code *)puVar2)(self);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard removeEditLayerInsideLayer:forPager:]  types=@32@0:8@16@24  addr=0x100125554 ---
+// Address: 0x100125554
+// Namespace: ECSBSpringboard
+// Name: removeEditLayerInsideLayer:forPager:
+// Signature: ID removeEditLayerInsideLayer:forPager:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECSBSpringboard::removeEditLayerInsideLayer_forPager_
+             (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined **ppuVar6;
+  ID IVar7;
+  undefined8 *puVar8;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_3);
+  uVar3 = (*(code *)puVar1)(param_4);
+  if (*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */) == 0) {
+    puVar8 = (undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */);
+    uVar4 = objc_msgSend(*(undefined8 *)(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */),"string");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    ppuVar6 = &PTR_s_removeFromSuperlayer_10045e710;
+  }
+  else {
+    if ((*(byte *)(param_1 + 0x68 /* self->_filtering (b1) */) & 2) == 0) {
+      uVar4 = objc_msgSend(*(long *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"stringValue");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    }
+    else {
+      uVar4 = objc_retain(*(undefined8 *)(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */));
+    }
+    puVar8 = (undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */);
+    uVar5 = *(undefined8 *)(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */) = 0;
+    objc_release(uVar5);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setVisibleBlock:",0);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"setHasFocus:",0);
+    uVar5 = (*(code *)puVar1)(NSNotificationCenter,"defaultCenter");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar5,"removeObserver:name:object:",param_1,
+                      @"ECTextInputLayerEditingCompleteNotification",
+                      *(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */));
+    objc_release(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */),"removeFromSuperlayer");
+    ppuVar6 = &PTR_s_invalidate_10045eda8;
+  }
+  objc_msgSend(*puVar8,*ppuVar6);
+  uVar5 = *puVar8;
+  *puVar8 = 0;
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  IVar7 = _objc_autoreleaseReturnValue(uVar4);
+  return IVar7;
+}
+
+
+
+
+// --- -[ECSBSpringboard replacePageItem:withPageItem:]  types=v32@0:8@16@24  addr=0x1001256c9 ---
+// Address: 0x1001256c9
+// Namespace: ECSBSpringboard
+// Name: replacePageItem:withPageItem:
+// Signature: void replacePageItem:withPageItem:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::replacePageItem_withPageItem_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  long lVar6;
+  long lVar7;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar2)(param_4);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  lVar6 = (*(code *)puVar2)(uVar5,"indexOfObjectIdenticalTo:",uVar3);
+  if (lVar6 != 0x7fffffffffffffff) {
+    local_d0 = uVar3;
+    local_c8 = uVar5;
+    (*(code *)puVar2)(uVar5,"setObject:atIndexedSubscript:",uVar4,lVar6);
+    local_e8 = 0;
+    uStack_e0 = 0;
+    local_f8 = 0;
+    uStack_f0 = 0;
+    local_108 = (long *)0x0;
+    uStack_100 = 0;
+    local_118 = 0;
+    lStack_110 = 0;
+    uVar3 = (*(code *)puVar2)(uVar4,"items");
+    local_c0 = _objc_retainAutoreleasedReturnValue(uVar3);
+    lVar6 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_118,
+                              local_b8,0x10);
+    if (lVar6 != 0) {
+      lVar1 = *local_108;
+      do {
+        lVar7 = 0;
+        do {
+          if (*local_108 != lVar1) {
+            _objc_enumerationMutation(local_c0);
+          }
+          objc_msgSend
+                    (*(undefined8 *)(lStack_110 + lVar7 * 8),"setParent:",uVar4);
+          lVar7 = lVar7 + 1;
+        } while (lVar6 != lVar7);
+        lVar6 = objc_msgSend
+                          (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8
+                           ,0x10);
+      } while (lVar6 != 0);
+    }
+    objc_release(local_c0);
+    uVar3 = local_d0;
+    uVar5 = local_c8;
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar2)(uVar4);
+  (*(code *)puVar2)(uVar3);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard willChangeToPageIndex:]  types=v24@0:8Q16  addr=0x1001258aa ---
+// Address: 0x1001258aa
+// Namespace: ECSBSpringboard
+// Name: willChangeToPageIndex:
+// Signature: void willChangeToPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::willChangeToPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard didChangeToPageIndex:]  types=v24@0:8Q16  addr=0x1001258b0 ---
+// Address: 0x1001258b0
+// Namespace: ECSBSpringboard
+// Name: didChangeToPageIndex:
+// Signature: void didChangeToPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::didChangeToPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard performGridActionAtIndex:withEvent:sender:]  types=v40@0:8Q16@24@32  addr=0x1001258b6 ---
+// Address: 0x1001258b6
+// Namespace: ECSBSpringboard
+// Name: performGridActionAtIndex:withEvent:sender:
+// Signature: void performGridActionAtIndex:withEvent:sender:(ID param_1, SEL param_2, unsigned long long param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECSBSpringboard::performGridActionAtIndex_withEvent_sender_
+               (ID param_1,SEL param_2,unsigned_long_long param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  
+  uVar2 = objc_retain(param_4);
+  uVar3 = FUN_10012595c(param_3,param_5);
+  lVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar4 != 0) {
+    uVar3 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+    uVar5 = objc_msgSend(lVar4,"clientItem");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar3,"performActionForItem:withEvent:sender:",uVar5,uVar2,param_1);
+    objc_release(uVar5);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar4);
+  (*(code *)puVar1)(puVar1,uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard cancelGridActionWithEvent:sender:]  types=v32@0:8@16@24  addr=0x100125b1e ---
+// Address: 0x100125b1e
+// Namespace: ECSBSpringboard
+// Name: cancelGridActionWithEvent:sender:
+// Signature: void cancelGridActionWithEvent:sender:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::cancelGridActionWithEvent_sender_
+               (ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar1)(param_4);
+  cVar2 = _objc_opt_respondsToSelector(*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"cancelActionWithEvent:sender:")
+  ;
+  if (cVar2 != '\0') {
+    objc_msgSend
+              (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"cancelActionWithEvent:sender:",uVar3,uVar4);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard showGroup:sender:]  types=v32@0:8@16@24  addr=0x100125b8f ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x100125b8f
+// Namespace: ECSBSpringboard
+// Name: showGroup:sender:
+// Signature: void showGroup:sender:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::showGroup_sender_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined1 local_98 [128];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(param_1,"layer");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(gDockGlobals,"axReduceMotion");
+  if (cVar2 == '\0') {
+    _CATransform3DMakeScale(0x60000000,0x60000000,0,local_98);
+    objc_msgSend(uVar3,"setTransform:");
+  }
+  objc_msgSend(0,uVar3,"setOpacity:");
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard hideGroup:sender:]  types=v32@0:8@16@24  addr=0x100125c7d ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x100125c7d
+// Namespace: ECSBSpringboard
+// Name: hideGroup:sender:
+// Signature: void hideGroup:sender:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::hideGroup_sender_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(param_1,"layer");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(gDockGlobals,"axReduceMotion");
+  if (cVar2 == '\0') {
+    objc_msgSend(uVar3,"setTransform:");
+  }
+  objc_msgSend(0x3f800000,uVar3,"setOpacity:");
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard canAcceptDropAtIndex:withEvent:sender:]  types=B40@0:8Q16@24@32  addr=0x100125d48 ---
+// Address: 0x100125d48
+// Namespace: ECSBSpringboard
+// Name: canAcceptDropAtIndex:withEvent:sender:
+// Signature: bool canAcceptDropAtIndex:withEvent:sender:(ID param_1, SEL param_2, unsigned long long param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+bool ECSBSpringboard::canAcceptDropAtIndex_withEvent_sender_
+               (ID param_1,SEL param_2,unsigned_long_long param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar4 = objc_retain(param_4);
+  uVar5 = (*(code *)puVar1)(param_5);
+  cVar2 = _objc_opt_respondsToSelector
+                    (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"canAcceptDropForItem:withEvent:sender:");
+  if (cVar2 == '\0') {
+    bVar3 = 0;
+  }
+  else {
+    uVar6 = FUN_10012595c(param_3,uVar5);
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (lVar7 == 0) {
+      bVar3 = 0;
+    }
+    else {
+      uVar6 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+      uVar8 = objc_msgSend(lVar7,"clientItem");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      bVar3 = objc_msgSend
+                        (uVar6,"canAcceptDropForItem:withEvent:sender:",uVar8,uVar4,param_1);
+      objc_release(uVar8);
+    }
+    objc_release(lVar7);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  return bVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard performDropAtIndex:withEvent:sender:]  types=B40@0:8Q16@24@32  addr=0x100125e2a ---
+// Address: 0x100125e2a
+// Namespace: ECSBSpringboard
+// Name: performDropAtIndex:withEvent:sender:
+// Signature: bool performDropAtIndex:withEvent:sender:(ID param_1, SEL param_2, unsigned long long param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+bool ECSBSpringboard::performDropAtIndex_withEvent_sender_
+               (ID param_1,SEL param_2,unsigned_long_long param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  bool bVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar4 = objc_retain(param_4);
+  uVar5 = (*(code *)puVar1)(param_5);
+  cVar2 = _objc_opt_respondsToSelector
+                    (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"performDropForItem:withEvent:sender:");
+  if (cVar2 == '\0') {
+    bVar3 = 0;
+  }
+  else {
+    uVar6 = FUN_10012595c(param_3,uVar5);
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (lVar7 == 0) {
+      bVar3 = 0;
+    }
+    else {
+      uVar6 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+      uVar8 = objc_msgSend(lVar7,"clientItem");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      bVar3 = objc_msgSend
+                        (uVar6,"performDropForItem:withEvent:sender:",uVar8,uVar4,param_1);
+      objc_release(uVar8);
+    }
+    objc_release(lVar7);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  return bVar3;
+}
+
+
+
+
+// --- -[ECSBSpringboard _pageItemForClientItem:]  types=@24@0:8@16  addr=0x100125f0c ---
+// Address: 0x100125f0c
+// Namespace: ECSBSpringboard
+// Name: _pageItemForClientItem:
+// Signature: ID _pageItemForClientItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECSBSpringboard::_pageItemForClientItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  ID IVar7;
+  long lVar8;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  long local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c8 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"items");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  local_118 = 0;
+  lStack_110 = 0;
+  local_108 = (long *)0x0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_c0 = (*(code *)puVar2)(uVar3);
+  lVar4 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_118,
+                            local_b8,0x10);
+  if (lVar4 != 0) {
+    local_d0 = *local_108;
+    do {
+      lVar8 = 0;
+      do {
+        if (*local_108 != local_d0) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar3 = *(undefined8 *)(lStack_110 + lVar8 * 8);
+        uVar5 = objc_msgSend(uVar3,"clientItem");
+        lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+        objc_release(lVar6);
+        if (lVar6 == local_c8) {
+          uVar3 = objc_retain(uVar3);
+          goto LAB_100126071;
+        }
+        lVar8 = lVar8 + 1;
+      } while (lVar4 != lVar8);
+      lVar4 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                         0x10);
+    } while (lVar4 != 0);
+  }
+  uVar3 = 0;
+LAB_100126071:
+  uVar5 = local_c0;
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(local_c8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar7 = _objc_autoreleaseReturnValue(uVar3);
+    return IVar7;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard _groupItemForClientItem:onPage:]  types=@32@0:8@16@24  addr=0x1001260c0 ---
+// Address: 0x1001260c0
+// Namespace: ECSBSpringboard
+// Name: _groupItemForClientItem:onPage:
+// Signature: ID _groupItemForClientItem:onPage:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECSBSpringboard::_groupItemForClientItem_onPage_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID IVar6;
+  long lVar7;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  long local_d0;
+  long local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c8 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_118 = 0;
+  lStack_110 = 0;
+  local_108 = (long *)0x0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  uVar2 = objc_msgSend(param_4,"items");
+  local_c0 = _objc_retainAutoreleasedReturnValue(uVar2);
+  lVar3 = (*(code *)puVar1)(local_c0,"countByEnumeratingWithState:objects:count:",&local_118,
+                            local_b8,0x10);
+  if (lVar3 != 0) {
+    local_d0 = *local_108;
+    do {
+      lVar7 = 0;
+      do {
+        if (*local_108 != local_d0) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar2 = *(undefined8 *)(lStack_110 + lVar7 * 8);
+        uVar4 = objc_msgSend(uVar2,"clientItem");
+        lVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+        objc_release(lVar5);
+        if (lVar5 == local_c8) {
+          uVar2 = objc_retain(uVar2);
+          goto LAB_10012621a;
+        }
+        lVar7 = lVar7 + 1;
+      } while (lVar3 != lVar7);
+      lVar3 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                         0x10);
+    } while (lVar3 != 0);
+  }
+  uVar2 = 0;
+LAB_10012621a:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar1)(local_c8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar6 = _objc_autoreleaseReturnValue(uVar2);
+    return IVar6;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBSpringboard itemForClientItem:]  types=@24@0:8@16  addr=0x100126261 ---
+// Address: 0x100126261
+// Namespace: ECSBSpringboard
+// Name: itemForClientItem:
+// Signature: ID itemForClientItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECSBSpringboard::itemForClientItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100126271. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */),"itemForClientItem:");
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSBSpringboard setValue:forKey:ofItem:]  types=v40@0:8@16@24@32  addr=0x100126277 ---
+// Address: 0x100126277
+// Namespace: ECSBSpringboard
+// Name: setValue:forKey:ofItem:
+// Signature: void setValue:forKey:ofItem:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECSBSpringboard::setValue_forKey_ofItem_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar1)(param_4);
+  uVar5 = objc_msgSend(param_1,"itemForClientItem:",param_5);
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar6 != 0) {
+    uVar5 = objc_msgSend(lVar6,"itemLayer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar7 = (*(code *)puVar1)(lVar6,"parent");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar8 = (*(code *)puVar1)(uVar7,"parent");
+    lVar9 = _objc_retainAutoreleasedReturnValue(uVar8);
+    objc_release(uVar7);
+    if (lVar9 != 0) {
+      uVar7 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+      cVar2 = _objc_opt_isKindOfClass(lVar9,uVar7);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      if (cVar2 != '\0') {
+        uVar7 = objc_msgSend(lVar9,"itemLayer");
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        (*(code *)puVar1)(uVar7,"setValue:forKey:ofItem:",uVar3,uVar4,lVar6);
+        objc_release(uVar7);
+      }
+    }
+    objc_msgSend(uVar5,"setValue:forKey:",uVar3,uVar4);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(lVar9);
+    (*(code *)puVar1)(uVar5);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar6);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard _insertItem:atIndex:ofParentItem:]  types=v40@0:8@16Q24@32  addr=0x1001263e2 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1001263e2
+// Namespace: ECSBSpringboard
+// Name: _insertItem:atIndex:ofParentItem:
+// Signature: void _insertItem:atIndex:ofParentItem:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECSBSpringboard::_insertItem_atIndex_ofParentItem_
+               (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  ID IVar10;
+  ID IVar11;
+  ID IVar12;
+  undefined8 uVar13;
+  long lVar14;
+  long lVar15;
+  undefined8 uVar16;
+  code *pcVar17;
+  char *pcVar18;
+  ID IVar19;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  uVar5 = *(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+  lVar4 = (*(code *)puVar1)(param_5);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend
+                    (uVar5,"valueForKey:ofItem:withInfo:",@"kind",uVar3,0);
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"kind",
+                            lVar4,0);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar7 = (*(code *)puVar1)(param_1,"itemForClientItem:",lVar4);
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(lVar4);
+  cVar2 = (*(code *)puVar1)(uVar5,"isEqualToString:",@"page");
+  if (cVar2 != '\0') {
+    if (lVar4 != 0) {
+      cVar2 = objc_msgSend(uVar6,"isEqualToString:",@"group");
+      if (cVar2 != '\0') {
+        uVar8 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+        cVar2 = _objc_opt_isKindOfClass(uVar7,uVar8);
+        if (cVar2 != '\0') {
+          uVar8 = objc_retain(uVar7);
+          uVar9 = objc_msgSend(uVar8,"group");
+          uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+          lVar4 = _objc_opt_new(&objc::class_t::ECSBPageItem);
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          if (lVar4 != 0) {
+            objc_msgSend(lVar4,"setClientItem:",uVar3);
+            (*(code *)puVar1)(lVar4,"setParent:",uVar8);
+            if (param_4 == 0x7fffffffffffffff) {
+              objc_msgSend(uVar9,"addPageItem:",lVar4);
+            }
+            else {
+              objc_msgSend(uVar9,"insertPageItem:atIndex:",lVar4);
+            }
+            uVar13 = objc_msgSend(uVar9,"groupPager");
+            lVar14 = _objc_retainAutoreleasedReturnValue(uVar13);
+            if (lVar14 != 0) {
+              cVar2 = ECDisableActionsBegin();
+              puVar1 = PTR__objc_msgSend_1003f1148;
+              uVar13 = objc_msgSend(lVar14,"layer");
+              uVar13 = _objc_retainAutoreleasedReturnValue(uVar13);
+              (*(code *)puVar1)(uVar13,"layout");
+              objc_release(uVar13);
+              if (cVar2 != '\0') {
+                objc_msgSend
+                          (CATransaction,"setDisableActions:",0);
+              }
+            }
+            objc_release(lVar14);
+          }
+          puVar1 = PTR__objc_release_1003f1188;
+          objc_release(lVar4);
+          (*(code *)puVar1)(uVar9);
+          (*(code *)puVar1)(uVar8);
+        }
+      }
+      goto LAB_100126bcc;
+    }
+    IVar11 = _objc_opt_new(&objc::class_t::ECSBPageItem);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (IVar11 != 0) {
+      objc_msgSend(IVar11,"setClientItem:",uVar3);
+      (*(code *)puVar1)(IVar11,"setParent:",*(undefined8 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */));
+      if (param_4 == 0x7fffffffffffffff) {
+        objc_msgSend(param_1,"addPageItem:",IVar11);
+      }
+      else {
+        objc_msgSend(param_1,"insertPageItem:atIndex:",IVar11);
+      }
+      cVar2 = ECDisableActionsBegin();
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar8 = objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      (*(code *)puVar1)(uVar8,"layout");
+      objc_release(uVar8);
+      if (cVar2 != '\0') {
+        objc_msgSend
+                  (CATransaction,"setDisableActions:",0);
+      }
+    }
+    goto LAB_100126bc3;
+  }
+  cVar2 = objc_msgSend(uVar6,"isEqualToString:",@"page");
+  if (cVar2 == '\0') goto LAB_100126bcc;
+  uVar8 = _objc_opt_class(&objc::class_t::ECSBPageItem);
+  cVar2 = _objc_opt_isKindOfClass(uVar7,uVar8);
+  if (cVar2 == '\0') goto LAB_100126bcc;
+  IVar11 = objc_retain(uVar7);
+  cVar2 = objc_msgSend(uVar5,"isEqualToString:",@"group");
+  if (cVar2 == '\0') {
+    cVar2 = objc_msgSend(uVar5,"isEqualToString:",@"item");
+    if (cVar2 != '\0') {
+      IVar12 = _objc_opt_new(&objc::class_t::ECSBItem);
+      pcVar17 = (code *)PTR__objc_msgSend_1003f1148;
+      if (IVar12 != 0) {
+        objc_msgSend(IVar12,"setClientItem:",uVar3);
+        pcVar18 = "setParent:";
+        IVar10 = IVar11;
+        IVar19 = IVar12;
+        goto LAB_10012679d;
+      }
+    }
+  }
+  else {
+    IVar10 = _objc_opt_new(&objc::class_t::ECSBGroupItem);
+    pcVar17 = (code *)PTR__objc_msgSend_1003f1148;
+    if (IVar10 != 0) {
+      objc_msgSend(IVar10,"setClientItem:",uVar3);
+      (*pcVar17)(IVar10,"setParent:",IVar11);
+      pcVar18 = "_loadItemsForGroupItem:";
+      IVar12 = param_1;
+      IVar19 = IVar10;
+LAB_10012679d:
+      (*pcVar17)(IVar12,pcVar18,IVar10);
+      if (param_4 == 0x7fffffffffffffff) {
+        objc_msgSend(IVar11,"insertItem:atIndex:",IVar19);
+      }
+      else {
+        objc_msgSend(IVar11,"addItem:",IVar19);
+      }
+      uVar8 = objc_msgSend(IVar11,"page");
+      lVar4 = _objc_retainAutoreleasedReturnValue(uVar8);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      if (lVar4 != 0) {
+        uVar8 = objc_msgSend(IVar11,"indexOfItem:",IVar19);
+        uVar9 = (*(code *)puVar1)(lVar4,"gridLayer");
+        lVar14 = _objc_retainAutoreleasedReturnValue(uVar9);
+        if (lVar14 != 0) {
+          uVar9 = objc_msgSend
+                            (lVar4,"makeLayerForLayer:atIndex:",lVar14,uVar8);
+          lVar15 = _objc_retainAutoreleasedReturnValue(uVar9);
+          if (lVar15 != 0) {
+            cVar2 = ECDisableActionsBegin();
+            objc_msgSend(lVar14,"insertItemLayer:atIndex:",lVar15,uVar8);
+            if (cVar2 != '\0') {
+              objc_msgSend
+                        (CATransaction,"setDisableActions:",0);
+            }
+          }
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          objc_msgSend(CATransaction,"begin");
+          (*(code *)puVar1)(CATransaction,"setCompletionBlock:");
+          cVar2 = (*(code *)puVar1)(gDockGlobals,"slowMotionAllowed");
+          if (cVar2 != '\0') {
+            cVar2 = objc_msgSend
+                              (&objc::class_t::ECModalEventController,"shiftKeyDown");
+            if (cVar2 != '\0') {
+              objc_msgSend
+                        (0x4014000000000000,CATransaction,
+                         "setAnimationDuration:");
+            }
+          }
+          puVar1 = PTR__objc_msgSend_1003f1148;
+          objc_msgSend
+                    (lVar14,"layerSourceInvalidated:forRange:",lVar4,uVar8,1);
+          (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"cleanupOverflowFromPage:",lVar4);
+          (*(code *)puVar1)(CATransaction,"commit");
+          objc_release(lVar15);
+        }
+        objc_release(lVar14);
+      }
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar8 = objc_msgSend(IVar11,"parent");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      uVar9 = (*(code *)puVar1)(uVar8,"parent");
+      uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+      objc_release(uVar8);
+      uVar8 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+      cVar2 = _objc_opt_isKindOfClass(uVar9,uVar8);
+      if (cVar2 != '\0') {
+        uVar8 = objc_retain(uVar9);
+        uVar13 = objc_msgSend(uVar8,"groupItemLayer");
+        lVar14 = _objc_retainAutoreleasedReturnValue(uVar13);
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        if (lVar14 != 0) {
+          uVar13 = objc_msgSend(lVar14,"miniGridLayer");
+          uVar13 = _objc_retainAutoreleasedReturnValue(uVar13);
+          uVar16 = (*(code *)puVar1)(uVar8,"group");
+          uVar16 = _objc_retainAutoreleasedReturnValue(uVar16);
+          cVar2 = ECDisableActionsBegin();
+          objc_msgSend(uVar13,"layerSourceInvalidated:",uVar16);
+          if (cVar2 != '\0') {
+            objc_msgSend
+                      (CATransaction,"setDisableActions:",0);
+          }
+          puVar1 = PTR__objc_release_1003f1188;
+          objc_release(uVar16);
+          (*(code *)puVar1)(uVar13);
+        }
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(lVar14);
+        (*(code *)puVar1)(uVar8);
+      }
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar9);
+      (*(code *)puVar1)(lVar4);
+      (*(code *)puVar1)(IVar19);
+    }
+  }
+LAB_100126bc3:
+  objc_release(IVar11);
+LAB_100126bcc:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard addItem:toParentItem:]  types=v32@0:8@16@24  addr=0x100126caa ---
+// Address: 0x100126caa
+// Namespace: ECSBSpringboard
+// Name: addItem:toParentItem:
+// Signature: void addItem:toParentItem:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBSpringboard::addItem_toParentItem_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100126cc3. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (param_1,"_insertItem:atIndex:ofParentItem:",param_3,0x7fffffffffffffff,param_4);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard insertItem:atIndex:ofParentItem:]  types=v40@0:8@16Q24@32  addr=0x100126cc9 ---
+// Address: 0x100126cc9
+// Namespace: ECSBSpringboard
+// Name: insertItem:atIndex:ofParentItem:
+// Signature: void insertItem:atIndex:ofParentItem:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECSBSpringboard::insertItem_atIndex_ofParentItem_
+               (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4,ID param_5)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100126cd5. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"_insertItem:atIndex:ofParentItem:");
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard removeItem:animating:]  types=v28@0:8@16B24  addr=0x100126cdb ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5550 /* d=0 */ = (u64=0)
+//   DAT_1003f6098 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100126cdb
+// Namespace: ECSBSpringboard
+// Name: removeItem:animating:
+// Signature: void removeItem:animating:(ID param_1, SEL param_2, ID param_3, bool param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void ECSBSpringboard::removeItem_animating_(ID param_1,SEL param_2,ID param_3,bool param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined1 uVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  long lVar6;
+  undefined8 uVar7;
+  long lVar8;
+  long lVar9;
+  ID IVar10;
+  long lVar11;
+  undefined4 in_register_0000000c;
+  code *pcVar12;
+  undefined *local_148;
+  undefined8 local_140;
+  code *local_138;
+  undefined *local_130;
+  undefined8 local_128;
+  undefined *local_120;
+  undefined8 local_118;
+  code *local_110;
+  undefined *local_108;
+  undefined8 local_100;
+  undefined *local_f8;
+  undefined8 local_f0;
+  code *local_e8;
+  undefined *local_e0;
+  undefined8 local_d8;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined *local_b8;
+  undefined8 local_b0;
+  code *local_a8;
+  undefined *local_a0;
+  long local_98;
+  ID local_90;
+  undefined8 local_88;
+  long local_80;
+  long local_78;
+  long local_70;
+  undefined8 local_68;
+  long local_60;
+  ID local_58;
+  long local_50;
+  long local_48;
+  ID local_40;
+  long local_38;
+  
+  uVar4 = objc_msgSend
+                    (param_1,"itemForClientItem:",param_3,CONCAT44(in_register_0000000c,param_4));
+  IVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+  if (IVar5 == 0) goto LAB_1001275e5;
+  uVar4 = objc_msgSend(IVar5,"parent");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar4);
+  if (lVar6 != 0) {
+    uVar4 = _objc_opt_class(&objc::class_t::ECSBPageItem);
+    cVar2 = _objc_opt_isKindOfClass(IVar5,uVar4);
+    if (cVar2 == '\0') {
+      uVar4 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+      cVar2 = _objc_opt_isKindOfClass(IVar5,uVar4);
+      if (cVar2 == '\0') {
+        uVar4 = _objc_opt_class(&objc::class_t::ECSBPageItem);
+        cVar2 = _objc_opt_isKindOfClass(lVar6,uVar4);
+        if (cVar2 == '\0') goto LAB_1001275dc;
+        local_38 = lVar6;
+        IVar10 = objc_retain(lVar6);
+        uVar4 = objc_msgSend(IVar10,"page");
+        local_48 = _objc_retainAutoreleasedReturnValue(uVar4);
+        if (local_48 != 0) {
+          uVar4 = objc_msgSend(local_48,"gridLayer");
+          lVar6 = _objc_retainAutoreleasedReturnValue(uVar4);
+          if (lVar6 != 0) {
+            uVar4 = objc_msgSend(IVar5,"itemLayer");
+            local_40 = _objc_retainAutoreleasedReturnValue(uVar4);
+            local_b8 = PTR___NSConcreteStackBlock_1003f0278;
+            local_b0 = 0xc2000000;
+            local_a8 = FUN_100127967;
+            local_a0 = &DAT_1003f5550 /* d=0 */;
+            local_98 = objc_retain(lVar6);
+            puVar1 = PTR__objc_retain_1003f1190;
+            local_60 = local_98;
+            local_90 = objc_retain(local_40);
+            local_58 = local_90;
+            local_40 = IVar10;
+            uVar4 = (*(code *)puVar1)(IVar10);
+            local_88 = uVar4;
+            local_80 = (*(code *)puVar1)(IVar5);
+            local_50 = local_80;
+            lVar8 = _objc_retainBlock(&local_b8);
+            uVar4 = objc_msgSend(uVar4,"parent");
+            lVar6 = _objc_retainAutoreleasedReturnValue(uVar4);
+            uVar4 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+            cVar2 = _objc_opt_isKindOfClass(lVar6,uVar4);
+            local_70 = lVar6;
+            if (cVar2 == '\0') {
+              (**(code **)(lVar8 + 0x10))(lVar8);
+              IVar10 = local_40;
+              lVar6 = local_38;
+            }
+            else {
+              local_68 = objc_retain(lVar6);
+              uVar4 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+              cVar2 = _objc_opt_isKindOfClass(local_50,uVar4);
+              lVar6 = local_38;
+              IVar10 = local_40;
+              local_50 = lVar8;
+              if ((cVar2 == '\0') ||
+                 (cVar2 = objc_msgSend
+                                    (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"groupShown"),
+                 puVar1 = PTR__objc_msgSend_1003f1148, cVar2 == '\0')) {
+LAB_10012737e:
+                (**(code **)(lVar8 + 0x10))(lVar8);
+              }
+              else {
+                uVar4 = objc_msgSend
+                                  (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"shownGroup");
+                lVar9 = _objc_retainAutoreleasedReturnValue(uVar4);
+                uVar4 = (*(code *)puVar1)(local_68,"group");
+                lVar11 = _objc_retainAutoreleasedReturnValue(uVar4);
+                puVar1 = PTR__objc_release_1003f1188;
+                objc_release(lVar11);
+                (*(code *)puVar1)(lVar9);
+                IVar10 = local_40;
+                lVar6 = local_38;
+                lVar8 = local_50;
+                if (lVar9 != lVar11) goto LAB_10012737e;
+                uVar4 = *(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */);
+                local_120 = PTR___NSConcreteStackBlock_1003f0278;
+                local_118 = 0xc2000000;
+                local_110 = FUN_100127c44;
+                local_108 = &DAT_1003f6098 /* d=0 */;
+                local_100 = objc_retain(local_50);
+                IVar10 = local_40;
+                puVar1 = PTR__objc_msgSend_1003f1148;
+                objc_msgSend(uVar4,"addGroupClosedBlock:",&local_120);
+                (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"hideGroup");
+                lVar6 = local_38;
+                objc_release(local_100);
+              }
+              uVar4 = local_68;
+              uVar7 = objc_msgSend(local_68,"groupItemLayer");
+              lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+              puVar1 = PTR__objc_msgSend_1003f1148;
+              if (lVar8 != 0) {
+                local_78 = lVar8;
+                uVar7 = objc_msgSend(lVar8,"miniGridLayer");
+                uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+                uVar4 = (*(code *)puVar1)(uVar4,"group");
+                uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+                cVar2 = ECDisableActionsBegin();
+                (*(code *)puVar1)(uVar7,"layerSourceInvalidated:",uVar4);
+                if (cVar2 != '\0') {
+                  objc_msgSend
+                            (CATransaction,"setDisableActions:",0);
+                }
+                puVar1 = PTR__objc_release_1003f1188;
+                objc_release(uVar4);
+                (*(code *)puVar1)(uVar7);
+                lVar8 = local_78;
+                IVar10 = local_40;
+                lVar6 = local_38;
+                uVar4 = local_68;
+              }
+              puVar1 = PTR__objc_release_1003f1188;
+              objc_release(lVar8);
+              (*(code *)puVar1)(uVar4);
+              lVar8 = local_50;
+            }
+            puVar1 = PTR__objc_release_1003f1188;
+            objc_release(local_70);
+            (*(code *)puVar1)(lVar8);
+            (*(code *)puVar1)(local_80);
+            (*(code *)puVar1)(local_88);
+            (*(code *)puVar1)(local_90);
+            (*(code *)puVar1)(local_98);
+            (*(code *)puVar1)(local_58);
+            (*(code *)puVar1)(local_60);
+            pcVar12 = (code *)PTR__objc_release_1003f1188;
+            goto LAB_1001275cf;
+          }
+        }
+        objc_msgSend(IVar10,"removeItem:",IVar5);
+        lVar6 = local_38;
+        pcVar12 = (code *)PTR__objc_release_1003f1188;
+      }
+      else {
+        local_40 = param_1;
+        IVar10 = objc_retain(IVar5);
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        uVar4 = objc_msgSend(IVar10,"parent");
+        local_48 = _objc_retainAutoreleasedReturnValue(uVar4);
+        uVar4 = (*(code *)puVar1)(local_48,"page");
+        lVar8 = _objc_retainAutoreleasedReturnValue(uVar4);
+        if (lVar8 != 0) {
+          local_60 = lVar8;
+          uVar4 = objc_msgSend(lVar8,"gridLayer");
+          lVar8 = _objc_retainAutoreleasedReturnValue(uVar4);
+          if (lVar8 != 0) {
+            local_38 = lVar6;
+            uVar4 = objc_msgSend(IVar10,"itemLayer");
+            local_58 = _objc_retainAutoreleasedReturnValue(uVar4);
+            puVar1 = PTR__objc_retain_1003f1190;
+            local_f8 = PTR___NSConcreteStackBlock_1003f0278;
+            local_f0 = 0xc2000000;
+            local_e8 = FUN_10012767e;
+            local_e0 = &DAT_1003f5550 /* d=0 */;
+            local_70 = lVar8;
+            local_d8 = objc_retain(lVar8);
+            local_d0 = (*(code *)puVar1)(local_58);
+            local_68 = local_d0;
+            local_c8 = (*(code *)puVar1)(local_48);
+            local_58 = IVar10;
+            uVar4 = (*(code *)puVar1)(IVar10);
+            puVar1 = PTR__objc_msgSend_1003f1148;
+            local_c0 = uVar4;
+            lVar6 = _objc_retainBlock(&local_f8);
+            IVar10 = local_40;
+            cVar2 = (*(code *)puVar1)(*(undefined8 *)(local_40 + 0x28),"groupShown");
+            if (cVar2 == '\0') {
+LAB_100127054:
+              (**(code **)(lVar6 + 0x10))(lVar6);
+            }
+            else {
+              uVar7 = (*(code *)puVar1)(*(undefined8 *)(IVar10 + 0x28),"shownGroup");
+              lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+              local_50 = lVar6;
+              uVar4 = objc_msgSend(uVar4,"group");
+              lVar9 = _objc_retainAutoreleasedReturnValue(uVar4);
+              puVar1 = PTR__objc_release_1003f1188;
+              objc_release(lVar9);
+              (*(code *)puVar1)(lVar8);
+              puVar1 = PTR__objc_msgSend_1003f1148;
+              lVar6 = local_50;
+              if (lVar8 != lVar9) goto LAB_100127054;
+              uVar4 = *(undefined8 *)(IVar10 + 0x28);
+              local_148 = PTR___NSConcreteStackBlock_1003f0278;
+              local_140 = 0xc2000000;
+              local_138 = FUN_10012795b;
+              local_130 = &DAT_1003f6098 /* d=0 */;
+              local_128 = objc_retain(local_50);
+              (*(code *)puVar1)(uVar4,"addGroupClosedBlock:",&local_148);
+              (*(code *)puVar1)(*(undefined8 *)(IVar10 + 0x28),"hideGroup");
+              lVar6 = local_50;
+              objc_release(local_128);
+            }
+            puVar1 = PTR__objc_release_1003f1188;
+            objc_release(lVar6);
+            (*(code *)puVar1)(local_c0);
+            (*(code *)puVar1)(local_c8);
+            (*(code *)puVar1)(local_d0);
+            (*(code *)puVar1)(local_d8);
+            (*(code *)puVar1)(local_68);
+            lVar8 = local_70;
+            IVar10 = local_58;
+            lVar6 = local_38;
+          }
+          objc_release(lVar8);
+          lVar8 = local_60;
+        }
+        pcVar12 = (code *)PTR__objc_release_1003f1188;
+        objc_release(lVar8);
+      }
+LAB_1001275cf:
+      (*pcVar12)(local_48);
+      (*pcVar12)(IVar10);
+    }
+    else {
+      local_40 = IVar5;
+      local_38 = objc_retain(IVar5);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar4 = objc_msgSend(local_38,"page");
+      local_48 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar4 = (*(code *)puVar1)(lVar6,"parent");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar7 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+      cVar2 = _objc_opt_isKindOfClass(uVar4,uVar7);
+      objc_release(uVar4);
+      if (cVar2 == '\0') {
+        uVar4 = _objc_opt_class(&objc::class_t::ECSBSpringboardItem);
+        cVar2 = _objc_opt_isKindOfClass(lVar6,uVar4);
+        lVar8 = local_48;
+        if (cVar2 != '\0') {
+          uVar4 = objc_retain(lVar6);
+          if (lVar8 == 0) {
+            objc_msgSend(uVar4,"removeItem:",local_38);
+          }
+          else {
+            (*(code *)puVar1)(param_1,"removePage:forPager:",lVar8,*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */));
+            cVar2 = ECDisableActionsBegin();
+            uVar7 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"layer");
+            uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+            (*(code *)puVar1)(uVar7,"layout");
+            objc_release(uVar7);
+            lVar8 = local_48;
+            if (cVar2 != '\0') {
+              objc_msgSend
+                        (CATransaction,"setDisableActions:",0);
+            }
+          }
+          objc_release(uVar4);
+        }
+      }
+      else {
+        uVar4 = (*(code *)puVar1)(lVar6,"parent");
+        local_60 = _objc_retainAutoreleasedReturnValue(uVar4);
+        uVar4 = (*(code *)puVar1)(local_60,"group");
+        lVar8 = _objc_retainAutoreleasedReturnValue(uVar4);
+        if (lVar8 != 0) {
+          uVar4 = objc_msgSend(lVar8,"groupPager");
+          lVar9 = _objc_retainAutoreleasedReturnValue(uVar4);
+          if ((local_48 == 0) || (lVar9 == 0)) {
+            objc_msgSend(local_60,"removeItem:",local_38);
+          }
+          else {
+            (*(code *)puVar1)(lVar8,"removePage:forPager:",local_48,lVar9);
+            uVar3 = ECDisableActionsBegin();
+            local_58 = CONCAT71(local_58._1_7_,uVar3);
+            uVar4 = (*(code *)puVar1)(lVar9,"layer");
+            uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+            (*(code *)puVar1)(uVar4,"layout");
+            objc_release(uVar4);
+            if ((char)local_58 != '\0') {
+              objc_msgSend
+                        (CATransaction,"setDisableActions:",0);
+            }
+          }
+          objc_msgSend(lVar8,"removeEmptyPages");
+          objc_release(lVar9);
+        }
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(lVar8);
+        (*(code *)puVar1)(local_60);
+        lVar8 = local_48;
+      }
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(lVar8);
+      (*(code *)puVar1)(local_38);
+      IVar5 = local_40;
+    }
+  }
+LAB_1001275dc:
+  objc_release(lVar6);
+LAB_1001275e5:
+  objc_release(IVar5);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard replaceItem:withItem:refetchingContents:]  types=v36@0:8@16@24B32  addr=0x100127c50 ---
+// Address: 0x100127c50
+// Namespace: ECSBSpringboard
+// Name: replaceItem:withItem:refetchingContents:
+// Signature: void replaceItem:withItem:refetchingContents:(ID param_1, SEL param_2, ID param_3, ID param_4, bool param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void ECSBSpringboard::replaceItem_withItem_refetchingContents_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,bool param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  long lVar9;
+  undefined8 uVar10;
+  long lVar11;
+  long lVar12;
+  long lVar13;
+  undefined8 uVar14;
+  undefined8 uVar15;
+  undefined8 uVar16;
+  char local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar1)(param_4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"kind",uVar3,0);
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */),"valueForKey:ofItem:withInfo:",@"kind",
+                            uVar4,0);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  cVar2 = (*(code *)puVar1)(uVar5,"isEqualToString:",uVar6);
+  if (cVar2 != '\0') {
+    cVar2 = objc_msgSend(uVar5,"isEqualToString:",@"item");
+    if (cVar2 != '\0') {
+      uVar7 = objc_msgSend(param_1,"itemForClientItem:",uVar3);
+      lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+      if (lVar8 != 0) {
+        objc_msgSend(lVar8,"setClientItem:",uVar4);
+        local_38 = (char)param_5;
+        if (local_38 != '\0') {
+          uVar7 = objc_msgSend(lVar8,"parent");
+          lVar9 = _objc_retainAutoreleasedReturnValue(uVar7);
+          if (lVar9 != 0) {
+            uVar7 = _objc_opt_class(&objc::class_t::ECSBPageItem);
+            cVar2 = _objc_opt_isKindOfClass(lVar9,uVar7);
+            if (cVar2 != '\0') {
+              uVar7 = objc_retain(lVar9);
+              uVar10 = objc_msgSend(uVar7,"page");
+              lVar11 = _objc_retainAutoreleasedReturnValue(uVar10);
+              if (lVar11 != 0) {
+                uVar10 = objc_msgSend(lVar11,"gridLayer");
+                lVar12 = _objc_retainAutoreleasedReturnValue(uVar10);
+                if (lVar12 != 0) {
+                  uVar10 = objc_msgSend(lVar8,"itemLayer");
+                  lVar13 = _objc_retainAutoreleasedReturnValue(uVar10);
+                  puVar1 = PTR__objc_msgSend_1003f1148;
+                  if (lVar13 != 0) {
+                    uVar10 = objc_msgSend(lVar8,"itemLayer");
+                    uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+                    uVar14 = (*(code *)puVar1)(lVar12,"itemIndexForLayer:",uVar10);
+                    (*(code *)puVar1)(lVar12,"layerSourceInvalidated:forRange:",lVar11,uVar14,1);
+                    objc_release(uVar10);
+                  }
+                  objc_release(lVar13);
+                }
+                objc_release(lVar12);
+              }
+              uVar10 = objc_msgSend(uVar7,"parent");
+              uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+              uVar14 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+              cVar2 = _objc_opt_isKindOfClass(uVar10,uVar14);
+              if (cVar2 != '\0') {
+                uVar14 = objc_retain(uVar10);
+                uVar15 = objc_msgSend(uVar14,"groupItemLayer");
+                lVar12 = _objc_retainAutoreleasedReturnValue(uVar15);
+                puVar1 = PTR__objc_msgSend_1003f1148;
+                if (lVar12 != 0) {
+                  uVar15 = objc_msgSend(lVar12,"miniGridLayer");
+                  uVar15 = _objc_retainAutoreleasedReturnValue(uVar15);
+                  uVar16 = (*(code *)puVar1)(uVar14,"group");
+                  uVar16 = _objc_retainAutoreleasedReturnValue(uVar16);
+                  cVar2 = ECDisableActionsBegin();
+                  objc_msgSend(uVar15,"layerSourceInvalidated:",uVar16);
+                  if (cVar2 != '\0') {
+                    objc_msgSend
+                              (CATransaction,"setDisableActions:",0);
+                  }
+                  puVar1 = PTR__objc_release_1003f1188;
+                  objc_release(uVar16);
+                  (*(code *)puVar1)(uVar15);
+                }
+                puVar1 = PTR__objc_release_1003f1188;
+                objc_release(lVar12);
+                (*(code *)puVar1)(uVar14);
+              }
+              puVar1 = PTR__objc_release_1003f1188;
+              objc_release(uVar10);
+              (*(code *)puVar1)(lVar11);
+              (*(code *)puVar1)(uVar7);
+            }
+          }
+          objc_release(lVar9);
+        }
+      }
+      objc_release(lVar8);
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard confirmRemoveItem:]  types=v24@0:8@16  addr=0x100128007 ---
+// Address: 0x100128007
+// Namespace: ECSBSpringboard
+// Name: confirmRemoveItem:
+// Signature: void confirmRemoveItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::confirmRemoveItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  uVar1 = objc_msgSend(param_1,"itemForClientItem:");
+  lVar2 = _objc_retainAutoreleasedReturnValue(uVar1);
+  if (lVar2 != 0) {
+    objc_msgSend
+              (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"presentDeletionPanelForItem:withEvent:",lVar2,0);
+  }
+  objc_release(lVar2);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard globalBoundsOfIconForItem:]  types={CGRect={CGPoint=dd}{CGSize=dd}}24@0:8@16  addr=0x100128051 ---
+// Address: 0x100128051
+// Namespace: ECSBSpringboard
+// Name: globalBoundsOfIconForItem:
+// Signature: CGRect globalBoundsOfIconForItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+CGRect ECSBSpringboard::globalBoundsOfIconForItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  double dVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  long lVar10;
+  ID self;
+  ID self_00;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar13;
+  undefined4 local_78 [2];
+  undefined4 uStack_70;
+  undefined4 local_68;
+  undefined4 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  
+  uVar2 = *(undefined4 *)PTR__CGRectZero_1003f1ea8;
+  uVar3 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 4);
+  uVar4 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 8);
+  uVar5 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 0xc);
+  uVar11 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 0x10);
+  uVar12 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 0x14);
+  uVar6 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 0x18);
+  uVar7 = *(undefined4 *)(PTR__CGRectZero_1003f1ea8 + 0x1c);
+  *(undefined4 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */) = uVar11;
+  *(undefined4 *)(param_1 + 0x14) = uVar12;
+  *(undefined4 *)(param_1 + 0x18 /* self->_numberOfRowsPerPage (Q) */) = uVar6;
+  *(undefined4 *)(param_1 + 0x1c) = uVar7;
+  *(undefined4 *)param_1 = uVar2;
+  *(undefined4 *)(param_1 + 4) = uVar3;
+  *(undefined4 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */) = uVar4;
+  *(undefined4 *)(param_1 + 0xc) = uVar5;
+  uVar8 = objc_msgSend(param_2,"itemForClientItem:");
+  lVar9 = _objc_retainAutoreleasedReturnValue(uVar8);
+  if (lVar9 != 0) {
+    uVar8 = objc_msgSend(lVar9,"itemLayer");
+    lVar10 = _objc_retainAutoreleasedReturnValue(uVar8);
+    if (lVar10 != 0) {
+      uVar8 = objc_msgSend(lVar10,"imageLayer");
+      self = _objc_retainAutoreleasedReturnValue(uVar8);
+      if (self != 0) {
+        uVar8 = objc_msgSend(self,"superlayer");
+        self_00 = _objc_retainAutoreleasedReturnValue(uVar8);
+        _objc_msgSend_stret((undefined *)local_78,self,"frame");
+        if (self_00 == 0) {
+          local_48 = 0;
+          uStack_40 = 0;
+          local_58 = 0;
+          uStack_50 = 0;
+        }
+        else {
+          _objc_msgSend_stret((undefined *)&local_58,self_00,"convertRect:toLayer:",0,in_R8,in_R9,
+                              local_78[0],uStack_70,local_68,uStack_60);
+        }
+        *(undefined4 *)(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */) = (undefined4)local_48;
+        *(undefined4 *)(param_1 + 0x14) = local_48._4_4_;
+        *(undefined4 *)(param_1 + 0x18 /* self->_numberOfRowsPerPage (Q) */) = (undefined4)uStack_40;
+        *(undefined4 *)(param_1 + 0x1c) = uStack_40._4_4_;
+        *(undefined4 *)param_1 = (undefined4)local_58;
+        *(undefined4 *)(param_1 + 4) = local_58._4_4_;
+        *(undefined4 *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */) = (undefined4)uStack_50;
+        *(undefined4 *)(param_1 + 0xc) = uStack_50._4_4_;
+        uVar11 = (undefined4)local_48;
+        uVar12 = local_48._4_4_;
+        objc_release(self_00);
+      }
+      objc_release(self);
+    }
+    objc_release(lVar10);
+  }
+  dVar1 = (double)objc_release(lVar9);
+  CVar13.field0_0x0.field1_0x8._4_4_ = uVar12;
+  CVar13.field0_0x0.field1_0x8._0_4_ = uVar11;
+  CVar13.field0_0x0.field0_0x0 = dVar1;
+  CVar13.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar13.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar13;
+}
+
+
+
+
+// --- -[ECSBSpringboard handler]  types=@16@0:8  addr=0x100128193 ---
+// Address: 0x100128193
+// Namespace: ECSBSpringboard
+// Name: handler
+// Signature: ID handler(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::handler(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */);
+}
+
+
+
+
+// --- -[ECSBSpringboard setHandler:]  types=v24@0:8@16  addr=0x10012819d ---
+// Address: 0x10012819d
+// Namespace: ECSBSpringboard
+// Name: setHandler:
+// Signature: void setHandler:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBSpringboard::setHandler_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBSpringboard pager]  types=@16@0:8  addr=0x100009f7c ---
+// Address: 0x100009f7c
+// Namespace: ECSBSpringboard
+// Name: pager
+// Signature: ID pager(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::pager(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */);
+}
+
+
+
+
+// --- -[ECSBSpringboard visible]  types=B16@0:8  addr=0x1001281ae ---
+// Address: 0x1001281ae
+// Namespace: ECSBSpringboard
+// Name: visible
+// Signature: bool visible(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::visible(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x68 /* self->_filtering (b1) */)) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECSBSpringboard scaleFactor]  types=f16@0:8  addr=0x1001281b9 ---
+// Address: 0x1001281b9
+// Namespace: ECSBSpringboard
+// Name: scaleFactor
+// Signature: float scaleFactor(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+float ECSBSpringboard::scaleFactor(ID param_1,SEL param_2)
+
+{
+  return *(float *)(param_1 + 0x50 /* self->_scaleFactor (f) */);
+}
+
+
+
+
+// --- -[ECSBSpringboard eventHandler]  types=@16@0:8  addr=0x1001281c4 ---
+// Address: 0x1001281c4
+// Namespace: ECSBSpringboard
+// Name: eventHandler
+// Signature: ID eventHandler(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBSpringboard::eventHandler(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */);
+}
+
+
+
+
+// --- -[ECSBSpringboard layoutRTL]  types=B16@0:8  addr=0x1001281ce ---
+// Address: 0x1001281ce
+// Namespace: ECSBSpringboard
+// Name: layoutRTL
+// Signature: bool layoutRTL(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBSpringboard::layoutRTL(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x69 /* self->_layoutRTL (B) */));
+}
+
+
+
+
+// --- -[ECSBSpringboard .cxx_destruct]  types=v16@0:8  addr=0x1001281d7 ---
+// Address: 0x1001281d7
+// Namespace: ECSBSpringboard
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBSpringboard::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x58 /* self->_filteredItems (@"NSArray") */,0);
+  _objc_storeStrong(param_1 + 0x48 /* self->_originalEditGroupTitle (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 0x40 /* self->_labelEditLayer (@"ECTextLayer") */,0);
+  _objc_storeStrong(param_1 + 0x38 /* self->_textInputLayer (@"ECTextInputLayer") */,0);
+  _objc_storeStrong(param_1 + 0x30 /* self->_eventHandler (@"ECSBEventHandler") */,0);
+  _objc_storeStrong(param_1 + 0x28 /* self->_pager (@"ECSBPager") */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_item (@"ECSBSpringboardItem") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_handler (@"<ECSBDelegate><ECSBDataSource><ECSBActionHandling>") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10035232c ===
+// Address: 0x10035232c
+// Namespace: Global
+// Name: FUN_10035232c
+// Signature: undefined FUN_10035232c(void)
+
+
+void FUN_10035232c(undefined8 *param_1,undefined8 *param_2,undefined8 *param_3)
+
+{
+  undefined4 local_48;
+  undefined8 local_44;
+  undefined2 local_3c;
+  undefined8 local_3a;
+  undefined2 local_32;
+  undefined8 local_30;
+  undefined2 local_28;
+  undefined8 local_26;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_44 = *param_1;
+  local_3a = param_1[1];
+  local_30 = *param_2;
+  local_26 = *param_3;
+  local_48 = 0x8000400;
+  local_3c = 0x800;
+  local_32 = 0x800;
+  local_28 = 0x800;
+  __os_log_error_impl(0x100000000,PTR___os_log_default_1003f0330,0x10,
+                      "Layer bounds is too small to layout correctly (%f, %f) - (%f, %f).",&local_48
+                      ,0x2a);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100125542 ===
+// Address: 0x100125542
+// Namespace: Global
+// Name: FUN_100125542
+// Signature: undefined FUN_100125542(void)
+
+
+void FUN_100125542(long param_1,int param_2)
+
+{
+  if (param_2 != 0) {
+                    /* WARNING: Could not recover jumptable at 0x00010012554f. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+    return;
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10012595c ===
+// Address: 0x10012595c
+// Namespace: Global
+// Name: FUN_10012595c
+// Signature: undefined FUN_10012595c(void)
+
+
+void FUN_10012595c(ulong param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  ulong uVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
+  uVar1 = objc_retain(param_2);
+  uVar7 = _objc_opt_class(&objc::class_t::ECSBPage);
+  cVar4 = _objc_opt_isKindOfClass(uVar1,uVar7);
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  if (cVar4 == '\0') {
+    uVar7 = _objc_opt_class(&objc::class_t::ECSBGroup);
+    cVar4 = _objc_opt_isKindOfClass(uVar1,uVar7);
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (cVar4 == '\0') {
+      uVar7 = 0;
+      goto LAB_100125aff;
+    }
+    uVar7 = objc_msgSend(uVar1,"groupPager");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar7 = (*(code *)puVar3)(uVar5,"currentPage");
+    uVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(uVar5);
+    uVar7 = (*(code *)puVar3)(uVar8,"item");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar7 = (*(code *)puVar3)(uVar6,"items");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(uVar6);
+    uVar2 = objc_msgSend(uVar5,"count");
+    if (param_1 < uVar2) {
+      uVar7 = objc_msgSend(uVar5,"objectAtIndexedSubscript:",param_1);
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    }
+    else {
+      uVar7 = 0;
+    }
+    objc_release(uVar5);
+  }
+  else {
+    uVar7 = objc_msgSend(uVar1,"item");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar7 = (*(code *)puVar3)(uVar5,"items");
+    uVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(uVar5);
+    uVar2 = (*(code *)puVar3)(uVar8,"count");
+    if (param_1 < uVar2) {
+      uVar7 = objc_msgSend(uVar8,"objectAtIndexedSubscript:",param_1);
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    }
+    else {
+      uVar7 = 0;
+    }
+  }
+  objc_release(uVar8);
+LAB_100125aff:
+  objc_release(uVar1);
+  _objc_autoreleaseReturnValue(uVar7);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100127967 ===
+// Address: 0x100127967
+// Namespace: Global
+// Name: FUN_100127967
+// Signature: undefined FUN_100127967(void)
+
+
+void FUN_100127967(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 local_100 [128];
+  undefined *local_80;
+  undefined8 local_78;
+  code *local_70;
+  undefined *local_68;
+  undefined8 local_60;
+  undefined8 uStack_58;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined *local_40;
+  undefined8 local_38;
+  
+  objc_msgSend(CATransaction,"begin");
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_40 = CATransaction;
+  local_80 = PTR___NSConcreteStackBlock_1003f0278;
+  local_78 = 0xc2000000;
+  local_70 = FUN_100127bc0;
+  local_68 = &DAT_1003f5550 /* d=0 */;
+  local_38 = objc_retain(*(undefined8 *)(param_1 + 0x20));
+  uVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28));
+  uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x30));
+  uStack_48 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_60 = local_38;
+  uStack_58 = uVar3;
+  local_50 = uVar4;
+  objc_msgSend(local_40,"setCompletionBlock:",&local_80);
+  cVar2 = (*(code *)puVar1)(gDockGlobals,"slowMotionAllowed");
+  if (cVar2 != '\0') {
+    cVar2 = objc_msgSend
+                      (&objc::class_t::ECModalEventController,"shiftKeyDown");
+    if (cVar2 != '\0') {
+      local_38 = 0x4014000000000000;
+      goto LAB_100127a79;
+    }
+  }
+  local_38 = 0x3fe0000000000000;
+LAB_100127a79:
+  local_40 = (undefined *)
+             (*(code *)puVar1)(CATransaction,"animationDuration");
+  (*(code *)puVar1)(local_38,CATransaction,"setAnimationDuration:");
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setItem:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38),"setItemLayer:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38),"setClientItem:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setOpacity:");
+  _CATransform3DMakeScale(local_100);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setTransform:");
+  (*(code *)puVar1)(local_40,CATransaction,"setAnimationDuration:");
+  (*(code *)puVar1)(CATransaction,"commit");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uStack_48);
+  (*(code *)puVar1)(local_50);
+  (*(code *)puVar1)(uStack_58);
+  (*(code *)puVar1)(local_60);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100127c44 ===
+// Address: 0x100127c44
+// Namespace: Global
+// Name: FUN_100127c44
+// Signature: undefined FUN_100127c44(void)
+
+
+void FUN_100127c44(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100127c4d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10012767e ===
+// Address: 0x10012767e
+// Namespace: Global
+// Name: FUN_10012767e
+// Signature: undefined FUN_10012767e(void)
+
+
+void FUN_10012767e(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 local_100 [128];
+  undefined *local_80;
+  undefined8 local_78;
+  code *local_70;
+  undefined *local_68;
+  undefined8 local_60;
+  undefined8 uStack_58;
+  undefined8 local_50;
+  undefined8 uStack_48;
+  undefined *local_40;
+  undefined8 local_38;
+  
+  objc_msgSend(CATransaction,"begin");
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_40 = CATransaction;
+  local_80 = PTR___NSConcreteStackBlock_1003f0278;
+  local_78 = 0xc2000000;
+  local_70 = FUN_1001278d7;
+  local_68 = &DAT_1003f5550 /* d=0 */;
+  local_38 = objc_retain(*(undefined8 *)(param_1 + 0x20));
+  uVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28));
+  uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x30));
+  uStack_48 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_60 = local_38;
+  uStack_58 = uVar3;
+  local_50 = uVar4;
+  objc_msgSend(local_40,"setCompletionBlock:",&local_80);
+  cVar2 = (*(code *)puVar1)(gDockGlobals,"slowMotionAllowed");
+  if (cVar2 != '\0') {
+    cVar2 = objc_msgSend
+                      (&objc::class_t::ECModalEventController,"shiftKeyDown");
+    if (cVar2 != '\0') {
+      local_38 = 0x4014000000000000;
+      goto LAB_100127790;
+    }
+  }
+  local_38 = 0x3fe0000000000000;
+LAB_100127790:
+  local_40 = (undefined *)
+             (*(code *)puVar1)(CATransaction,"animationDuration");
+  (*(code *)puVar1)(local_38,CATransaction,"setAnimationDuration:");
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setItem:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38),"setItemLayer:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x38),"setClientItem:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setOpacity:");
+  _CATransform3DMakeScale(local_100);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"setTransform:");
+  (*(code *)puVar1)(local_40,CATransaction,"setAnimationDuration:");
+  (*(code *)puVar1)(CATransaction,"commit");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uStack_48);
+  (*(code *)puVar1)(local_50);
+  (*(code *)puVar1)(uStack_58);
+  (*(code *)puVar1)(local_60);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10012795b ===
+// Address: 0x10012795b
+// Namespace: Global
+// Name: FUN_10012795b
+// Signature: undefined FUN_10012795b(void)
+
+
+void FUN_10012795b(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100127964. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+

@@ -1,0 +1,3597 @@
+// ============================================================================
+// CLASS: LPRunnable : LPItem (size=252)
+// ============================================================================
+// Ivars:
+//   +0x70: _bookmarkData (@"NSData", size=8)
+//   +0x78: _lastURL (@"NSURL", size=8)
+//   +0x80: _hasMigratedLastURL (c, size=1)
+//   +0x81: _lastKnownVersion ({LSVersionNumber="_opaque"[32C]}, size=32)
+//   +0xa8: _categoryUTI (@"NSString", size=8)
+//   +0xb0: _storeID (@"NSString", size=8)
+//   +0xb8: _bundleID (@"NSString", size=8)
+//   +0xc0: _modificationTime (d, size=8)
+//   +0xc8: _lastScan (I, size=4)
+//   +0xd0: _largeIconSize (Q, size=8)
+//   +0xd8: _miniIconSize (Q, size=8)
+//   +0xe0: _loadingCounter (Ai, size=4)
+//   +0xe4: _customImageCounter (Ai, size=4)
+//   +0xe8: _customBigIcon (@, size=8)
+//   +0xf0: _customMiniIcon (@, size=8)
+//   +0xf8: _loadingMini (b1, size=1)
+//   +0xf8: _reloadingFromDisk (b1, size=1)
+//   +0xf8: _loadingLarge (b1, size=1)
+//   +0xf8: _isRestricted (b1, size=1)
+//   +0xf8: _isBeta (b1, size=1)
+//   +0xf9: _movedByUser (B, size=1)
+//   +0xfa: _isWebApp (B, size=1)
+//   +0xfb: _isShortcutDroplet (B, size=1)
+
+// --- +[LPRunnable application_info_queue]  types=@16@0:8  addr=0x100017d01 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c0 = (u64=0)
+//   DAT_10048b8b8 = (u64=0)
+// --------------------------------
+// Address: 0x100017d01
+// Namespace: LPRunnable
+// Name: application_info_queue
+// Signature: ID application_info_queue(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::application_info_queue(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  if (DAT_10048b8c0 != -1) {
+    FUN_10034d385();
+  }
+  IVar1 = _objc_retainAutoreleaseReturnValue(DAT_10048b8b8);
+  return IVar1;
+}
+
+
+
+
+// --- +[LPRunnable initialize]  types=v16@0:8  addr=0x100009e09 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c8 = (u64=0)
+//   DAT_10048b8d0 = (u64=0)
+//   DAT_10048b8d8 = (u64=0)
+// --------------------------------
+// Address: 0x100009e09
+// Namespace: LPRunnable
+// Name: initialize
+// Signature: void initialize(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::initialize(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  IVar4 = _objc_opt_class(&objc::class_t::LPRunnable);
+  if (IVar4 == param_1) {
+    uVar5 = _objc_opt_new(NSCache);
+    uVar6 = DAT_10048b8c8;
+    puVar2 = PTR__objc_release_1003f1188;
+    DAT_10048b8c8 = uVar5;
+    objc_release(uVar6);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(DAT_10048b8c8,"setName:",@"LPApp Icon Cache");
+    (*(code *)puVar1)(DAT_10048b8c8,"setTotalCostLimit:",0xffffffffffffffff);
+    uVar5 = _objc_opt_new(NSCache);
+    uVar6 = DAT_10048b8d0;
+    DAT_10048b8d0 = uVar5;
+    (*(code *)puVar2)(uVar6);
+    (*(code *)puVar1)(DAT_10048b8d0,"setName:",@"LPApp Mini Icon Cache");
+    (*(code *)puVar1)(DAT_10048b8d0,"setTotalCostLimit:",0xffffffffffffffff);
+    uVar6 = LPLogSpringboard();
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    cVar3 = _os_log_type_enabled(uVar6,2);
+    (*(code *)puVar2)(uVar6);
+    if (cVar3 != '\0') {
+      uVar5 = _objc_opt_new(&objc::class_t::LPAppNSCacheDelegate);
+      uVar6 = DAT_10048b8d8;
+      DAT_10048b8d8 = uVar5;
+      objc_release(uVar6);
+      (*(code *)puVar1)(DAT_10048b8c8,"setDelegate:",DAT_10048b8d8);
+      (*(code *)puVar1)(puVar1,DAT_10048b8d0,"setDelegate:",DAT_10048b8d8);
+      return;
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable initWithSQLStatement:withColumn:]  types=@32@0:8^{sqlite3_stmt=}16^i24  addr=0x1000e16eb ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5160 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e16eb
+// Namespace: LPRunnable
+// Name: initWithSQLStatement:withColumn:
+// Signature: ID initWithSQLStatement:withColumn:(ID param_1, SEL param_2, sqlite3_stmt * param_3, int * param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID LPRunnable::initWithSQLStatement_withColumn_
+             (ID param_1,SEL param_2,sqlite3_stmt *param_3,int *param_4)
+
+{
+  int iVar1;
+  undefined *puVar2;
+  sqlite3_stmt *psVar3;
+  int iVar4;
+  undefined *puVar5;
+  uchar *puVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  void *pvVar9;
+  long lVar10;
+  undefined8 uVar11;
+  double dVar12;
+  undefined *local_b8;
+  undefined8 local_b0;
+  code *local_a8;
+  undefined *local_a0;
+  undefined8 local_98;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  objc_super local_68;
+  undefined8 local_58;
+  sqlite3_stmt *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_68.super_class = &objc::class_t::LPRunnable;
+  local_68.receiver = param_1;
+  puVar5 = (undefined *)
+           _objc_msgSendSuper2(&local_68,"initWithSQLStatement:withColumn:",param_3,param_4);
+  if (puVar5 != (undefined *)0x0) {
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    puVar6 = _sqlite3_column_text((sqlite3_stmt *)param_3,iVar1);
+    if (puVar6 != (uchar *)0x0) {
+      uVar7 = _objc_alloc(NSString);
+      uVar8 = objc_msgSend(uVar7,"initWithUTF8String:",puVar6);
+      uVar7 = *(undefined8 *)(puVar5 + LPItem::_title);
+      *(undefined8 *)(puVar5 + LPItem::_title) = uVar8;
+      objc_release(uVar7);
+    }
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    puVar6 = _sqlite3_column_text((sqlite3_stmt *)param_3,iVar1);
+    if (puVar6 != (uchar *)0x0) {
+      uVar7 = _objc_alloc(NSString);
+      uVar8 = objc_msgSend(uVar7,"initWithUTF8String:",puVar6);
+      uVar7 = *(undefined8 *)(puVar5 + _storeID);
+      *(undefined8 *)(puVar5 + _storeID) = uVar8;
+      objc_release(uVar7);
+    }
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    dVar12 = _sqlite3_column_double((sqlite3_stmt *)param_3,iVar1);
+    *(double *)(puVar5 + _modificationTime) = dVar12;
+    pvVar9 = _sqlite3_column_blob((sqlite3_stmt *)param_3,*param_4);
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    local_50 = param_3;
+    iVar4 = _sqlite3_column_bytes((sqlite3_stmt *)param_3,iVar1);
+    if (iVar4 != 0) {
+      uVar7 = _objc_alloc(NSData);
+      uVar8 = objc_msgSend
+                        (uVar7,"initWithBytes:length:",pvVar9,(long)iVar4);
+      lVar10 = _bookmarkData;
+      uVar7 = *(undefined8 *)(puVar5 + _bookmarkData);
+      *(undefined8 *)(puVar5 + _bookmarkData) = uVar8;
+      objc_release(uVar7);
+      puVar2 = PTR__objc_msgSend_1003f1148;
+      if (*(long *)(puVar5 + lVar10) != 0) {
+        local_48 = NSURL;
+        uVar7 = *(undefined8 *)PTR__NSURLPathKey_1003f1878;
+        local_40 = uVar7;
+        uVar8 = objc_msgSend
+                          (NSArray,"arrayWithObjects:count:",&local_40,1
+                          );
+        local_58 = _objc_retainAutoreleasedReturnValue(uVar8);
+        uVar8 = (*(code *)puVar2)(local_48,"resourceValuesForKeys:fromBookmarkData:",local_58,
+                                  *(undefined8 *)(puVar5 + lVar10));
+        uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+        uVar7 = (*(code *)puVar2)(uVar8,"objectForKeyedSubscript:",uVar7);
+        lVar10 = _objc_retainAutoreleasedReturnValue(uVar7);
+        puVar2 = PTR__objc_release_1003f1188;
+        objc_release(uVar8);
+        (*(code *)puVar2)(local_58);
+        if (lVar10 != 0) {
+          uVar7 = objc_msgSend
+                            (NSURL,"fileURLWithPath:isDirectory:",lVar10
+                             ,1);
+          uVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+          uVar7 = *(undefined8 *)(puVar5 + _lastURL);
+          *(undefined8 *)(puVar5 + _lastURL) = uVar8;
+          objc_release(uVar7);
+        }
+        objc_release(lVar10);
+      }
+    }
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    puVar6 = _sqlite3_column_text((sqlite3_stmt *)local_50,iVar1);
+    if (puVar6 != (uchar *)0x0) {
+      uVar7 = objc_msgSend
+                        (NSString,"stringWithUTF8String:",puVar6);
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+      uVar7 = LPInternString(uVar8);
+      uVar11 = _objc_retainAutoreleasedReturnValue(uVar7);
+      uVar7 = *(undefined8 *)(puVar5 + _categoryUTI);
+      *(undefined8 *)(puVar5 + _categoryUTI) = uVar11;
+      puVar2 = PTR__objc_release_1003f1188;
+      objc_release(uVar7);
+      (*(code *)puVar2)(uVar8);
+    }
+    local_b8 = PTR___NSConcreteStackBlock_1003f0278;
+    local_b0 = 0xc2000000;
+    local_a8 = FUN_1000e1aab;
+    local_a0 = &DAT_1003f5160 /* d=0 */;
+    uVar7 = objc_retain(puVar5);
+    psVar3 = local_50;
+    local_98 = uVar7;
+    local_48 = puVar5;
+    FUN_100009f87(local_50,param_4,&local_b8);
+    local_90 = PTR___NSConcreteStackBlock_1003f0278;
+    local_88 = 0xc2000000;
+    local_80 = FUN_1000e1ad3;
+    local_78 = &DAT_1003f5160 /* d=0 */;
+    local_70 = objc_retain(uVar7);
+    puVar5 = local_48;
+    FUN_100009f87(psVar3,param_4,&local_90);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(local_70);
+    (*(code *)puVar2)(local_98);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return (ID)puVar5;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPRunnable insertIntoStorage:parent:withOrder:]  types=v40@0:8@16@24q32  addr=0x1000e1afb ---
+// Address: 0x1000e1afb
+// Namespace: LPRunnable
+// Name: insertIntoStorage:parent:withOrder:
+// Signature: void insertIntoStorage:parent:withOrder:(ID param_1, SEL param_2, ID param_3, ID param_4, long long param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void LPRunnable::insertIntoStorage_parent_withOrder_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,long_long param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  objc_super local_40;
+  
+  local_40.super_class = &objc::class_t::LPRunnable;
+  local_40.receiver = param_1;
+  uVar2 = objc_retain(param_3);
+  _objc_msgSendSuper2(&local_40,"insertIntoStorage:parent:withOrder:",uVar2,param_4,param_5);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(uVar2,"_updateImageStorageForItem:",param_1);
+  uVar3 = (*(code *)puVar1)(param_1,"categoryUTI");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  (*(code *)puVar1)(uVar2,"_updateCategoryStorageForItem:withCategory:",param_1,uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateBundleIdentifier]  types=v16@0:8  addr=0x1000e1bae ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e1bae
+// Namespace: LPRunnable
+// Name: updateBundleIdentifier
+// Signature: void updateBundleIdentifier(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateBundleIdentifier(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  undefined1 local_40 [8];
+  undefined1 local_38 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(param_1,"storage");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  _objc_initWeak(local_38,uVar3);
+  objc_release(uVar3);
+  uVar3 = _objc_loadWeakRetained(local_38);
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_1000e1cd0;
+  local_50 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_40,local_38);
+  uVar2 = objc_retain(uVar2);
+  local_48 = uVar2;
+  (*(code *)puVar1)(uVar3,"addBlockToDatabaseQueue:",&local_68);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_48);
+  _objc_destroyWeak(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateBookmarkStorage]  types=v16@0:8  addr=0x1000e1d0e ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e1d0e
+// Namespace: LPRunnable
+// Name: updateBookmarkStorage
+// Signature: void updateBookmarkStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateBookmarkStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e1e35;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateStoreIDStorage]  types=v16@0:8  addr=0x1000e1e73 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e1e73
+// Namespace: LPRunnable
+// Name: updateStoreIDStorage
+// Signature: void updateStoreIDStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateStoreIDStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e1f9a;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateModeTimeStorage]  types=v16@0:8  addr=0x1000e1fd8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e1fd8
+// Namespace: LPRunnable
+// Name: updateModeTimeStorage
+// Signature: void updateModeTimeStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateModeTimeStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e20ff;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateImageStorage]  types=v16@0:8  addr=0x1000e213d ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e213d
+// Namespace: LPRunnable
+// Name: updateImageStorage
+// Signature: void updateImageStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateImageStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e2264;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable updateCategoryStorage]  types=v16@0:8  addr=0x1000e229b ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e229b
+// Namespace: LPRunnable
+// Name: updateCategoryStorage
+// Signature: void updateCategoryStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::updateCategoryStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  undefined1 local_40 [8];
+  undefined1 local_38 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(param_1,"storage");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  _objc_initWeak(local_38,uVar3);
+  objc_release(uVar3);
+  uVar3 = _objc_loadWeakRetained(local_38);
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_1000e23bd;
+  local_50 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_40,local_38);
+  uVar2 = objc_retain(uVar2);
+  local_48 = uVar2;
+  (*(code *)puVar1)(uVar3,"addBlockToDatabaseQueue:",&local_68);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_48);
+  _objc_destroyWeak(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable loadImage:block:]  types=v28@0:8B16@?20  addr=0x1000e2429 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7320 /* d=0 */ = (u64=0)
+//   DAT_1003f7350 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e2429
+// Namespace: LPRunnable
+// Name: loadImage:block:
+// Signature: void loadImage:block:(ID param_1, SEL param_2, bool param_3, ID param_4, undefined4 param_5)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void LPRunnable::loadImage_block_(ID param_1,SEL param_2,bool param_3,ID param_4,undefined4 param_5)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined *local_b8;
+  undefined8 local_b0;
+  code *local_a8;
+  undefined *local_a0;
+  undefined8 local_98;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined1 local_58 [8];
+  undefined1 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  
+  local_40 = CONCAT44(local_40._4_4_,param_3);
+  uVar3 = objc_retain(param_4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"snapshotForStorage:deepCopy:",1,0);
+  local_48 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar4 = (*(code *)puVar1)(param_1,"storage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  _objc_initWeak(local_38,uVar4);
+  objc_release(uVar4);
+  uVar4 = _objc_alloc(&objc::class_t::LPCompletionBlock);
+  puVar1 = PTR___NSConcreteStackBlock_1003f0278;
+  local_b8 = PTR___NSConcreteStackBlock_1003f0278;
+  local_b0 = 0xc2000000;
+  local_a8 = FUN_1000e261d;
+  local_a0 = &DAT_1003f7320 /* d=0 */;
+  uVar3 = objc_retain(uVar3);
+  local_98 = uVar3;
+  uVar4 = objc_msgSend(uVar4,"initCompletionBlock:",&local_b8);
+  uVar5 = _objc_loadWeakRetained(local_38);
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_90 = puVar1;
+  local_88 = 0xc2000000;
+  local_80 = FUN_1000e2630;
+  local_78 = &DAT_1003f7350 /* d=0 */;
+  uVar4 = objc_retain(uVar4);
+  local_70 = uVar4;
+  _objc_copyWeak(local_58,local_38);
+  local_50 = (undefined1)local_40;
+  local_68 = (*(code *)puVar2)(local_48);
+  local_40 = local_68;
+  uVar3 = (*(code *)puVar2)(uVar3);
+  local_60 = uVar3;
+  objc_msgSend(uVar5,"addBlockToDatabaseQueue:",&local_90);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(local_60);
+  (*(code *)puVar1)(local_68);
+  _objc_destroyWeak(local_58);
+  (*(code *)puVar1)(local_70);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(local_98);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable initWithURL:forScan:]  types=@28@0:8@16I24  addr=0x100048f5b ---
+// Address: 0x100048f5b
+// Namespace: LPRunnable
+// Name: initWithURL:forScan:
+// Signature: ID initWithURL:forScan:(ID param_1, SEL param_2, ID param_3, unsigned int param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+ID LPRunnable::initWithURL_forScan_(ID param_1,SEL param_2,ID param_3,unsigned_int param_4)
+
+{
+  ID IVar1;
+  objc_super local_20;
+  
+  local_20.super_class = &objc::class_t::LPRunnable;
+  local_20.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_20,"initWithTitle:",0);
+  if (IVar1 != 0) {
+    *(unsigned_int *)(IVar1 + _lastScan) = param_4;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[LPRunnable snapshotForStorage:deepCopy:]  types=@24@0:8B16B20  addr=0x100048f9f ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c8 = (u64=0)
+//   DAT_10048b8d0 = (u64=0)
+// --------------------------------
+// Address: 0x100048f9f
+// Namespace: LPRunnable
+// Name: snapshotForStorage:deepCopy:
+// Signature: ID snapshotForStorage:deepCopy:(ID param_1, SEL param_2, bool param_3, bool param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPRunnable::snapshotForStorage_deepCopy_(ID param_1,SEL param_2,bool param_3,bool param_4)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  undefined *puVar3;
+  ID IVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined4 in_register_0000000c;
+  undefined4 in_register_00000014;
+  objc_super local_40;
+  
+  local_40.super_class = &objc::class_t::LPRunnable;
+  local_40.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_40,"snapshotForStorage:deepCopy:",
+                              CONCAT44(in_register_00000014,param_3),
+                              CONCAT44(in_register_0000000c,param_4));
+  lVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+  _objc_storeStrong(_bookmarkData + lVar5,*(undefined8 *)(param_1 + _bookmarkData));
+  _objc_storeStrong(_categoryUTI + lVar5,*(undefined8 *)(param_1 + _categoryUTI));
+  _objc_storeStrong(_bundleID + lVar5,*(undefined8 *)(param_1 + _bundleID));
+  _objc_storeStrong(_storeID + lVar5,*(undefined8 *)(param_1 + _storeID));
+  _objc_storeStrong(_lastURL + lVar5,*(undefined8 *)(param_1 + _lastURL));
+  *(undefined1 *)(lVar5 + _hasMigratedLastURL) = *(undefined1 *)(param_1 + _hasMigratedLastURL);
+  lVar6 = _lastKnownVersion;
+  uVar8 = ((undefined8 *)(param_1 + _lastKnownVersion))[1];
+  puVar1 = (undefined8 *)(param_1 + 0x10 /* self->_icon (@) */ + _lastKnownVersion);
+  uVar7 = *puVar1;
+  uVar2 = puVar1[1];
+  puVar1 = (undefined8 *)(lVar5 + _lastKnownVersion);
+  *puVar1 = *(undefined8 *)(param_1 + _lastKnownVersion);
+  puVar1[1] = uVar8;
+  puVar1 = (undefined8 *)(lVar5 + 0x10 + lVar6);
+  *puVar1 = uVar7;
+  puVar1[1] = uVar2;
+  *(undefined8 *)(lVar5 + _modificationTime) = *(undefined8 *)(param_1 + _modificationTime);
+  *(undefined4 *)(lVar5 + _lastScan) = *(undefined4 *)(param_1 + _lastScan);
+  if (param_3 != 0) {
+    IVar4 = iconForStorage(param_1,"iconForStorage");
+    lVar6 = _objc_retainAutoreleasedReturnValue(IVar4);
+    uVar8 = DAT_10048b8c8;
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (lVar6 == 0) {
+      IVar4 = LPItem::uuid(param_1,"uuid");
+      uVar7 = _objc_retainAutoreleasedReturnValue(IVar4);
+      uVar8 = (*(code *)puVar3)(uVar8,"objectForKey:",uVar7);
+      lVar6 = _objc_retainAutoreleasedReturnValue(uVar8);
+      objc_release(uVar7);
+    }
+    uVar8 = *(undefined8 *)(lVar5 + LPItem::_icon);
+    *(long *)(lVar5 + LPItem::_icon) = lVar6;
+    uVar7 = objc_retain(lVar6);
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar8);
+    IVar4 = miniIconForStorage(param_1,"miniIconForStorage");
+    lVar6 = _objc_retainAutoreleasedReturnValue(IVar4);
+    (*(code *)puVar3)(uVar7);
+    uVar8 = DAT_10048b8d0;
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (lVar6 == 0) {
+      IVar4 = LPItem::uuid(param_1,"uuid");
+      uVar7 = _objc_retainAutoreleasedReturnValue(IVar4);
+      uVar8 = (*(code *)puVar3)(uVar8,"objectForKey:",uVar7);
+      lVar6 = _objc_retainAutoreleasedReturnValue(uVar8);
+      objc_release(uVar7);
+    }
+    uVar8 = *(undefined8 *)(lVar5 + LPItem::_miniIcon);
+    *(long *)(lVar5 + LPItem::_miniIcon) = lVar6;
+    objc_release(uVar8);
+  }
+  IVar4 = _objc_autoreleaseReturnValue(lVar5);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPRunnable dealloc]  types=v16@0:8  addr=0x1000491c6 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c8 = (u64=0)
+//   DAT_10048b8d0 = (u64=0)
+// --------------------------------
+// Address: 0x1000491c6
+// Namespace: LPRunnable
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  ID IVar5;
+  undefined8 uVar6;
+  objc_super local_40;
+  
+  bVar4 = LPItem::isSnapshot(param_1,"isSnapshot");
+  uVar3 = DAT_10048b8c8;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((char)bVar4 == '\0') {
+    IVar5 = LPItem::uuid(param_1,"uuid");
+    uVar6 = _objc_retainAutoreleasedReturnValue(IVar5);
+    (*(code *)puVar1)(uVar3,"removeObjectForKey:",uVar6);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    uVar3 = DAT_10048b8d0;
+    IVar5 = LPItem::uuid(param_1,"uuid");
+    uVar6 = _objc_retainAutoreleasedReturnValue(IVar5);
+    (*(code *)puVar1)(uVar3,"removeObjectForKey:",uVar6);
+    (*(code *)puVar2)(uVar6);
+  }
+  local_40.super_class = &objc::class_t::LPRunnable;
+  local_40.receiver = param_1;
+  _objc_msgSendSuper2(&local_40,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPRunnable resolvesBookmarks]  types=B16@0:8  addr=0x100049292 ---
+// Address: 0x100049292
+// Namespace: LPRunnable
+// Name: resolvesBookmarks
+// Signature: bool resolvesBookmarks(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::resolvesBookmarks(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPRunnable category]  types=@16@0:8  addr=0x10004929a ---
+// Address: 0x10004929a
+// Namespace: LPRunnable
+// Name: category
+// Signature: ID category(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::category(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  ID IVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  IVar3 = categoryUTI(param_1,"categoryUTI");
+  lVar4 = _objc_retainAutoreleasedReturnValue(IVar3);
+  objc_release(lVar4);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  puVar1 = UTType;
+  if (lVar4 == 0) {
+    uVar5 = 0;
+  }
+  else {
+    IVar3 = categoryUTI(param_1,"categoryUTI");
+    uVar5 = _objc_retainAutoreleasedReturnValue(IVar3);
+    IVar3 = UTType::typeWithIdentifier_((ID)puVar1,"typeWithIdentifier:",uVar5);
+    uVar6 = _objc_retainAutoreleasedReturnValue(IVar3);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = (*(code *)puVar2)(uVar6,"localizedDescription");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar6);
+  }
+  IVar3 = _objc_autoreleaseReturnValue(uVar5);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPRunnable iconForStorage]  types=@16@0:8  addr=0x100020025 ---
+// Address: 0x100020025
+// Namespace: LPRunnable
+// Name: iconForStorage
+// Signature: ID iconForStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::iconForStorage(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = _objc_retainAutoreleaseReturnValue(*(undefined8 *)(param_1 + LPItem::_icon));
+  return IVar1;
+}
+
+
+
+
+// --- -[LPRunnable icon]  types=@16@0:8  addr=0x10001fef9 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c8 = (u64=0)
+//   DAT_1003f5160 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10001fef9
+// Namespace: LPRunnable
+// Name: icon
+// Signature: ID icon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::icon(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined4 in_R8D;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  ID local_38;
+  
+  uVar6 = DAT_10048b8c8;
+  lVar2 = LPItem::_icon;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + _customBigIcon) == 0) {
+    if (*(long *)(param_1 + LPItem::_icon) == 0) {
+      IVar4 = LPItem::uuid(param_1,"uuid");
+      uVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+      uVar6 = (*(code *)puVar1)(uVar6,"objectForKey:",uVar5);
+      lVar3 = _objc_retainAutoreleasedReturnValue(uVar6);
+      objc_release(uVar5);
+      if (lVar3 == 0) {
+        if ((*(byte *)(param_1 + _loadingLarge) & 4) == 0) {
+          *(byte *)(param_1 + _loadingLarge) = *(byte *)(param_1 + _loadingLarge) | 4;
+          local_58 = PTR___NSConcreteStackBlock_1003f0278;
+          local_50 = 0xc2000000;
+          local_48 = FUN_10004934d;
+          local_40 = &DAT_1003f5160 /* d=0 */;
+          local_38 = param_1;
+          loadImage_block_(param_1,"loadImage:block:",1,(ID)&local_58,in_R8D);
+        }
+      }
+      else if (*(char *)(param_1 + LPItem::_shouldCacheIcons) == '\x01') {
+        _objc_storeStrong(param_1 + lVar2,lVar3);
+      }
+      goto LAB_10001ff39;
+    }
+  }
+  lVar3 = objc_retain();
+LAB_10001ff39:
+  IVar4 = _objc_autoreleaseReturnValue(lVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPRunnable setIcon:]  types=v24@0:8@16  addr=0x100049426 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8c8 = (u64=0)
+// --------------------------------
+// Address: 0x100049426
+// Namespace: LPRunnable
+// Name: setIcon:
+// Signature: void setIcon:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPRunnable::setIcon_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  uVar6 = DAT_10048b8c8;
+  if (param_3 == 0) {
+    objc_retain(0);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    IVar4 = LPItem::uuid(param_1,"uuid");
+    uVar2 = _objc_retainAutoreleasedReturnValue(IVar4);
+    (*(code *)puVar1)(uVar6,"removeObjectForKey:",uVar2);
+    objc_release(uVar2);
+    uVar6 = *(undefined8 *)(param_1 + LPItem::_icon);
+    *(undefined8 *)(param_1 + LPItem::_icon) = 0;
+  }
+  else {
+    uVar2 = objc_retain(param_3);
+    lVar3 = _CGImageGetWidth(uVar2);
+    uVar6 = DAT_10048b8c8;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    IVar4 = LPItem::uuid(param_1,"uuid");
+    uVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+    (*(code *)puVar1)(uVar6,"setObject:forKey:cost:",uVar2,uVar5,lVar3 * lVar3 * 0x20);
+    objc_release(uVar5);
+    lVar3 = LPItem::_icon;
+    uVar6 = 0;
+    if (*(char *)(param_1 + LPItem::_shouldCacheIcons) != '\0') {
+      uVar6 = uVar2;
+    }
+    uVar2 = objc_retain(uVar6);
+    uVar6 = *(undefined8 *)(param_1 + lVar3);
+    *(undefined8 *)(param_1 + lVar3) = uVar2;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(puVar1,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable miniIconForStorage]  types=@16@0:8  addr=0x10001fed8 ---
+// Address: 0x10001fed8
+// Namespace: LPRunnable
+// Name: miniIconForStorage
+// Signature: ID miniIconForStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::miniIconForStorage(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = _objc_retainAutoreleaseReturnValue(*(undefined8 *)(param_1 + LPItem::_miniIcon));
+  return IVar1;
+}
+
+
+
+
+// --- -[LPRunnable miniIcon]  types=@16@0:8  addr=0x10001fdaf ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8d0 = (u64=0)
+//   DAT_1003f5160 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10001fdaf
+// Namespace: LPRunnable
+// Name: miniIcon
+// Signature: ID miniIcon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::miniIcon(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined4 in_R8D;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  ID local_38;
+  
+  uVar6 = DAT_10048b8d0;
+  lVar2 = LPItem::_miniIcon;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (*(long *)(param_1 + _customMiniIcon) == 0) {
+    if (*(long *)(param_1 + LPItem::_miniIcon) == 0) {
+      IVar4 = LPItem::uuid(param_1,"uuid");
+      uVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+      uVar6 = (*(code *)puVar1)(uVar6,"objectForKey:",uVar5);
+      lVar3 = _objc_retainAutoreleasedReturnValue(uVar6);
+      objc_release(uVar5);
+      if (lVar3 == 0) {
+        if ((*(byte *)(param_1 + _loadingMini) & 1) == 0) {
+          *(byte *)(param_1 + _loadingMini) = *(byte *)(param_1 + _loadingMini) | 1;
+          local_58 = PTR___NSConcreteStackBlock_1003f0278;
+          local_50 = 0xc2000000;
+          local_48 = FUN_10004955f;
+          local_40 = &DAT_1003f5160 /* d=0 */;
+          local_38 = param_1;
+          loadImage_block_(param_1,"loadImage:block:",0,(ID)&local_58,in_R8D);
+        }
+      }
+      else if (*(char *)(param_1 + LPItem::_shouldCacheIcons) == '\x01') {
+        _objc_storeStrong(param_1 + lVar2,lVar3);
+      }
+      goto LAB_10001fdef;
+    }
+  }
+  lVar3 = objc_retain();
+LAB_10001fdef:
+  IVar4 = _objc_autoreleaseReturnValue(lVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPRunnable setMiniIcon:]  types=v24@0:8@16  addr=0x100049638 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b8d0 = (u64=0)
+// --------------------------------
+// Address: 0x100049638
+// Namespace: LPRunnable
+// Name: setMiniIcon:
+// Signature: void setMiniIcon:(LPRunnable * this, ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void __thiscall LPRunnable::setMiniIcon_(LPRunnable *this,ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  uVar6 = DAT_10048b8d0;
+  if (param_3 == 0) {
+    uVar5 = objc_retain(0);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    IVar4 = LPItem::uuid(param_1,"uuid");
+    uVar2 = _objc_retainAutoreleasedReturnValue(IVar4);
+    (*(code *)puVar1)(uVar6,"removeObjectForKey:",uVar2);
+  }
+  else {
+    uVar2 = objc_retain(param_3);
+    lVar3 = _CGImageGetWidth(uVar2);
+    uVar6 = DAT_10048b8d0;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    IVar4 = LPItem::uuid(param_1,"uuid");
+    uVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+    (*(code *)puVar1)(uVar6,"setObject:forKey:cost:",uVar2,uVar5,lVar3 * lVar3 * 0x20);
+    objc_release(uVar5);
+    lVar3 = LPItem::_miniIcon;
+    uVar6 = 0;
+    if (*(char *)(param_1 + LPItem::_shouldCacheIcons) != '\0') {
+      uVar6 = uVar2;
+    }
+    uVar6 = objc_retain(uVar6);
+    uVar5 = *(undefined8 *)(param_1 + lVar3);
+    *(undefined8 *)(param_1 + lVar3) = uVar6;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(puVar1,uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable statusLabelIdentifier]  types=@16@0:8  addr=0x100019335 ---
+// Address: 0x100019335
+// Namespace: LPRunnable
+// Name: statusLabelIdentifier
+// Signature: ID statusLabelIdentifier(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::statusLabelIdentifier(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100019341. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(param_1,"bundleIdentifier");
+  return IVar1;
+}
+
+
+
+
+// --- -[LPRunnable excludeListName]  types=@16@0:8  addr=0x100049750 ---
+// Address: 0x100049750
+// Namespace: LPRunnable
+// Name: excludeListName
+// Signature: ID excludeListName(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::excludeListName(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  
+  lVar2 = _lastURL;
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + _lastURL),"path");
+  lVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (lVar4 == 0) {
+    IVar7 = LPItem::title(param_1,"title");
+    uVar3 = _objc_retainAutoreleasedReturnValue(IVar7);
+  }
+  else {
+    uVar3 = objc_msgSend(*(undefined8 *)(param_1 + lVar2),"path");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = (*(code *)puVar1)(uVar5,"lastPathComponent");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = (*(code *)puVar1)(uVar6,"stringByDeletingPathExtension");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    (*(code *)puVar1)(uVar5);
+  }
+  objc_release(lVar4);
+  IVar7 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar7;
+}
+
+
+
+
+// --- -[LPRunnable notFound]  types=B16@0:8  addr=0x100015624 ---
+// Address: 0x100015624
+// Namespace: LPRunnable
+// Name: notFound
+// Signature: bool notFound(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::notFound(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return ((uint)uVar1 & 2) >> 1;
+}
+
+
+
+
+// --- -[LPRunnable setNotFound:]  types=v20@0:8B16  addr=0x100049827 ---
+// Address: 0x100049827
+// Namespace: LPRunnable
+// Name: setNotFound:
+// Signature: void setNotFound:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setNotFound_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  unsigned_long_long uVar3;
+  
+  bVar2 = notFound(param_1,"notFound");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((char)bVar2 != (char)param_3) {
+    uVar3 = LPItem::flags(param_1,"flags");
+    (*(code *)puVar1)(puVar1,param_1,"setFlags:",
+                      (uVar3 & 0xfffffffffffffffd) + (ulong)(param_3 & 0xff) * 2);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable deletable]  types=B16@0:8  addr=0x1000179ea ---
+// Address: 0x1000179ea
+// Namespace: LPRunnable
+// Name: deletable
+// Signature: bool deletable(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::deletable(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  unsigned_long_long uVar2;
+  
+  uVar2 = LPItem::flags(param_1,"flags");
+  if ((uVar2 & 4) == 0) {
+                    /* WARNING: Could not recover jumptable at 0x000100017a14. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    bVar1 = objc_msgSend(param_1,"notFound");
+    return bVar1;
+  }
+  return (bool)CONCAT71((int7)(uVar2 >> 8),1);
+}
+
+
+
+
+// --- -[LPRunnable uiElement]  types=B16@0:8  addr=0x10004988d ---
+// Address: 0x10004988d
+// Namespace: LPRunnable
+// Name: uiElement
+// Signature: bool uiElement(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::uiElement(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return ((uint)uVar1 & 8) >> 3;
+}
+
+
+
+
+// --- -[LPRunnable isStoreApp]  types=B16@0:8  addr=0x1000498a6 ---
+// Address: 0x1000498a6
+// Namespace: LPRunnable
+// Name: isStoreApp
+// Signature: bool isStoreApp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isStoreApp(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)uVar1 & 0xffffff01;
+}
+
+
+
+
+// --- -[LPRunnable isSymlink]  types=B16@0:8  addr=0x100017ce0 ---
+// Address: 0x100017ce0
+// Namespace: LPRunnable
+// Name: isSymlink
+// Signature: bool isSymlink(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isSymlink(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return ((uint)uVar1 & 0x10) >> 4;
+}
+
+
+
+
+// --- -[LPRunnable isAlias]  types=B16@0:8  addr=0x1000498bb ---
+// Address: 0x1000498bb
+// Namespace: LPRunnable
+// Name: isAlias
+// Signature: bool isAlias(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isAlias(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return ((uint)uVar1 & 0x20) >> 5;
+}
+
+
+
+
+// --- -[LPRunnable isGame]  types=B16@0:8  addr=0x1000498d4 ---
+// Address: 0x1000498d4
+// Namespace: LPRunnable
+// Name: isGame
+// Signature: bool isGame(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isGame(ID param_1,SEL param_2)
+
+{
+  bool bVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  
+  IVar2 = categoryUTI(param_1,"categoryUTI");
+  uVar3 = _objc_retainAutoreleasedReturnValue(IVar2);
+  bVar1 = FUN_100118fc1(uVar3);
+  objc_release(uVar3);
+  return bVar1;
+}
+
+
+
+
+// --- -[LPRunnable setAddedByUser:]  types=v20@0:8B16  addr=0x10004990f ---
+// Address: 0x10004990f
+// Namespace: LPRunnable
+// Name: setAddedByUser:
+// Signature: void setAddedByUser:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setAddedByUser_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  unsigned_long_long uVar3;
+  
+  bVar2 = addedByUser(param_1,"addedByUser");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((char)bVar2 != (char)param_3) {
+    uVar3 = LPItem::flags(param_1,"flags");
+    (*(code *)puVar1)(puVar1,param_1,"setFlags:",
+                      (ulong)((param_3 & 0xff) << 8) | uVar3 & 0xfffffffffffffeff);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable addedByUser]  types=B16@0:8  addr=0x100049979 ---
+// Address: 0x100049979
+// Namespace: LPRunnable
+// Name: addedByUser
+// Signature: bool addedByUser(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::addedByUser(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)(uVar1 >> 8) & 1;
+}
+
+
+
+
+// --- -[LPRunnable setRecentlyAdded:]  types=v20@0:8B16  addr=0x100049992 ---
+// Address: 0x100049992
+// Namespace: LPRunnable
+// Name: setRecentlyAdded:
+// Signature: void setRecentlyAdded:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setRecentlyAdded_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  unsigned_long_long uVar3;
+  
+  bVar2 = recentlyAdded(param_1,"recentlyAdded");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((char)bVar2 != (char)param_3) {
+    uVar3 = LPItem::flags(param_1,"flags");
+    (*(code *)puVar1)(puVar1,param_1,"setFlags:",
+                      (ulong)((param_3 & 0xff) << 10) | uVar3 & 0xfffffffffffffbff);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable recentlyAdded]  types=B16@0:8  addr=0x100015646 ---
+// Address: 0x100015646
+// Namespace: LPRunnable
+// Name: recentlyAdded
+// Signature: bool recentlyAdded(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::recentlyAdded(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)(uVar1 >> 10) & 1;
+}
+
+
+
+
+// --- -[LPRunnable setIsBeta:]  types=v20@0:8B16  addr=0x1000499fc ---
+// Address: 0x1000499fc
+// Namespace: LPRunnable
+// Name: setIsBeta:
+// Signature: void setIsBeta:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setIsBeta_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  unsigned_long_long uVar3;
+  
+  bVar2 = isBeta(param_1,"isBeta");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((char)bVar2 != (char)param_3) {
+    uVar3 = LPItem::flags(param_1,"flags");
+    (*(code *)puVar1)(puVar1,param_1,"setFlags:",
+                      (ulong)((param_3 & 0xff) << 0xb) | uVar3 & 0xfffffffffffff7ff);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable isBeta]  types=B16@0:8  addr=0x100049a66 ---
+// Address: 0x100049a66
+// Namespace: LPRunnable
+// Name: isBeta
+// Signature: bool isBeta(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isBeta(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)(uVar1 >> 0xb) & 1;
+}
+
+
+
+
+// --- -[LPRunnable isWebApp]  types=B16@0:8  addr=0x100049a7f ---
+// Address: 0x100049a7f
+// Namespace: LPRunnable
+// Name: isWebApp
+// Signature: bool isWebApp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isWebApp(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)(uVar1 >> 0xc) & 1;
+}
+
+
+
+
+// --- -[LPRunnable isShortcutDroplet]  types=B16@0:8  addr=0x100049a98 ---
+// Address: 0x100049a98
+// Namespace: LPRunnable
+// Name: isShortcutDroplet
+// Signature: bool isShortcutDroplet(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isShortcutDroplet(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = LPItem::flags(param_1,"flags");
+  return (uint)(uVar1 >> 0xd) & 1;
+}
+
+
+
+
+// --- -[LPRunnable description]  types=@16@0:8  addr=0x100049ab1 ---
+// Address: 0x100049ab1
+// Namespace: LPRunnable
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::description(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  puVar1 = NSString;
+  uVar3 = _objc_opt_class();
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  IVar4 = LPItem::title(param_1,"title");
+  uVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+  IVar4 = category(param_1,"category");
+  uVar6 = _objc_retainAutoreleasedReturnValue(IVar4);
+  uVar3 = (*(code *)puVar2)(0,puVar1,"stringWithFormat:",&cf_<__:_p__(__)>,uVar3,param_1,uVar5,uVar6
+                           );
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(uVar5);
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPRunnable debugDescription]  types=@16@0:8  addr=0x100049b67 ---
+// Address: 0x100049b67
+// Namespace: LPRunnable
+// Name: debugDescription
+// Signature: ID debugDescription(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::debugDescription(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  IVar3 = NSMutableString::string((ID)NSMutableString,"string");
+  uVar4 = _objc_retainAutoreleasedReturnValue(IVar3);
+  IVar3 = LPItem::title(param_1,"title");
+  uVar5 = _objc_retainAutoreleasedReturnValue(IVar3);
+  (*(code *)puVar1)(uVar4,"appendString:",uVar5);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4,"appendString:",&cf__);
+  IVar3 = category(param_1,"category");
+  uVar5 = _objc_retainAutoreleasedReturnValue(IVar3);
+  (*(code *)puVar1)(0,uVar4,"appendFormat:",&cf____,uVar5);
+  (*(code *)puVar2)(uVar5);
+  IVar3 = lastURL(param_1,"lastURL");
+  uVar5 = _objc_retainAutoreleasedReturnValue(IVar3);
+  uVar6 = (*(code *)puVar1)(uVar5,"path");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  (*(code *)puVar1)(0,uVar4,"appendFormat:",&cf___,uVar6);
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar2)(uVar5);
+  (*(code *)puVar1)(uVar4,"appendString:",&cf__);
+  IVar3 = _objc_autoreleaseReturnValue(uVar4);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPRunnable setShouldCacheIcons:]  types=v20@0:8B16  addr=0x100049c9d ---
+// Address: 0x100049c9d
+// Namespace: LPRunnable
+// Name: setShouldCacheIcons:
+// Signature: void setShouldCacheIcons:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setShouldCacheIcons_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  objc_super local_30;
+  
+  local_30.super_class = &objc::class_t::LPRunnable;
+  local_30.receiver = param_1;
+  _objc_msgSendSuper2(&local_30,"setShouldCacheIcons:");
+  if (param_3 == 0) {
+    uVar1 = *(undefined8 *)(param_1 + LPItem::_icon);
+    *(undefined8 *)(param_1 + LPItem::_icon) = 0;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar1);
+    uVar1 = *(undefined8 *)(param_1 + LPItem::_miniIcon);
+    *(undefined8 *)(param_1 + LPItem::_miniIcon) = 0;
+    (*(code *)puVar2)(uVar1);
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable resolveURLFromBookMark:url:]  types=v28@0:8B16@?20  addr=0x100049d12 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5190 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100049d12
+// Namespace: LPRunnable
+// Name: resolveURLFromBookMark:url:
+// Signature: void resolveURLFromBookMark:url:(LPRunnable * this, ID param_1, SEL param_2, bool param_3, ID param_4, undefined4 param_5)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void __thiscall
+LPRunnable::resolveURLFromBookMark_url_
+          (LPRunnable *this,ID param_1,SEL param_2,bool param_3,ID param_4,undefined4 param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined4 in_R9D;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = objc_retain(param_4);
+  local_58 = PTR___NSConcreteStackBlock_1003f0278;
+  local_50 = 0xc2000000;
+  local_48 = FUN_100049daa;
+  local_40 = &DAT_1003f5190 /* d=0 */;
+  uVar2 = (*(code *)puVar1)(local_38);
+  resolveURLFromBookMark_updateVersion_url_
+            (param_1,"resolveURLFromBookMark:updateVersion:url:",param_3,0,(ID)&local_58,in_R9D);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_38);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable resolveURLFromBookMark:updateVersion:url:]  types=v32@0:8B16B20@?24  addr=0x100049dc0 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5220 /* d=0 */ = (u64=0)
+//   DAT_1003f5250 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100049dc0
+// Namespace: LPRunnable
+// Name: resolveURLFromBookMark:updateVersion:url:
+// Signature: void resolveURLFromBookMark:updateVersion:url:(ID param_1, SEL param_2, bool param_3, bool param_4, ID param_5, undefined4 param_6)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPRunnable::resolveURLFromBookMark_updateVersion_url_
+               (ID param_1,SEL param_2,bool param_3,bool param_4,ID param_5,undefined4 param_6)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  ID local_48;
+  undefined8 local_40;
+  undefined1 local_38;
+  undefined1 local_37;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_5);
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_100049edf;
+  local_50 = &DAT_1003f5220 /* d=0 */;
+  local_38 = (undefined1)param_3;
+  local_37 = (undefined1)param_4;
+  local_48 = param_1;
+  uVar2 = (*(code *)puVar1)(uVar2);
+  local_40 = uVar2;
+  lVar3 = _objc_retainBlock(&local_68);
+  IVar4 = NSThread::isMainThread((ID)NSThread,"isMainThread");
+  if ((char)IVar4 == '\0') {
+    local_90 = PTR___NSConcreteStackBlock_1003f0278;
+    local_88 = 0xc2000000;
+    local_80 = FUN_10004a85c;
+    local_78 = &DAT_1003f5250 /* d=0 */;
+    local_70 = objc_retain(lVar3);
+    _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_90);
+    objc_release(local_70);
+  }
+  else {
+    (**(code **)(lVar3 + 0x10))(lVar3);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar3);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable versionFromInfoDictionary:]  types={LSVersionNumber=[32C]}24@0:8@16  addr=0x10004a868 ---
+// Address: 0x10004a868
+// Namespace: LPRunnable
+// Name: versionFromInfoDictionary:
+// Signature: LSVersionNumber versionFromInfoDictionary:(LPRunnable * this, ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+LSVersionNumber __thiscall
+LPRunnable::versionFromInfoDictionary_(LPRunnable *this,ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  char cVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  undefined8 in_RCX;
+  undefined8 extraout_RDX;
+  undefined8 in_R8;
+  LSVersionNumber LVar9;
+  
+  uVar6 = objc_msgSend();
+  lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar6 = _objc_opt_class(NSString);
+  cVar5 = _objc_opt_isKindOfClass(lVar7,uVar6);
+  lVar8 = lVar7;
+  if (cVar5 == '\0') {
+    uVar6 = objc_msgSend(lVar7,"description");
+    lVar8 = _objc_retainAutoreleasedReturnValue(uVar6);
+    objc_release(lVar7);
+  }
+  if (lVar8 == 0) {
+    uVar1 = *(undefined4 *)PTR__kLSVersionNumberNull_1003ef538;
+    uVar2 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 4);
+    uVar3 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 8);
+    uVar4 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 0xc);
+    uVar6 = *(undefined8 *)(PTR__kLSVersionNumberNull_1003ef538 + 0x18);
+    *(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */) = *(undefined8 *)(PTR__kLSVersionNumberNull_1003ef538 + 0x10);
+    *(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */) = uVar6;
+    *(undefined4 *)param_1 = uVar1;
+    *(undefined4 *)(param_1 + 4) = uVar2;
+    *(undefined4 *)(param_1 + 8 /* self->_title (@"NSString") */) = uVar3;
+    *(undefined4 *)(param_1 + 0xc) = uVar4;
+  }
+  else {
+    __LSGetVersionFromString(param_1,lVar8);
+  }
+  objc_release(lVar8);
+  LVar9.field0_0x0[8] = (char)extraout_RDX;
+  LVar9.field0_0x0[9] = (char)((ulong)extraout_RDX >> 8);
+  LVar9.field0_0x0[10] = (char)((ulong)extraout_RDX >> 0x10);
+  LVar9.field0_0x0[0xb] = (char)((ulong)extraout_RDX >> 0x18);
+  LVar9.field0_0x0[0xc] = (char)((ulong)extraout_RDX >> 0x20);
+  LVar9.field0_0x0[0xd] = (char)((ulong)extraout_RDX >> 0x28);
+  LVar9.field0_0x0[0xe] = (char)((ulong)extraout_RDX >> 0x30);
+  LVar9.field0_0x0[0xf] = (char)((ulong)extraout_RDX >> 0x38);
+  LVar9.field0_0x0._0_8_ = param_1;
+  LVar9.field0_0x0[0x18] = (char)in_R8;
+  LVar9.field0_0x0[0x19] = (char)((ulong)in_R8 >> 8);
+  LVar9.field0_0x0[0x1a] = (char)((ulong)in_R8 >> 0x10);
+  LVar9.field0_0x0[0x1b] = (char)((ulong)in_R8 >> 0x18);
+  LVar9.field0_0x0[0x1c] = (char)((ulong)in_R8 >> 0x20);
+  LVar9.field0_0x0[0x1d] = (char)((ulong)in_R8 >> 0x28);
+  LVar9.field0_0x0[0x1e] = (char)((ulong)in_R8 >> 0x30);
+  LVar9.field0_0x0[0x1f] = (char)((ulong)in_R8 >> 0x38);
+  LVar9.field0_0x0[0x10] = (char)in_RCX;
+  LVar9.field0_0x0[0x11] = (char)((ulong)in_RCX >> 8);
+  LVar9.field0_0x0[0x12] = (char)((ulong)in_RCX >> 0x10);
+  LVar9.field0_0x0[0x13] = (char)((ulong)in_RCX >> 0x18);
+  LVar9.field0_0x0[0x14] = (char)((ulong)in_RCX >> 0x20);
+  LVar9.field0_0x0[0x15] = (char)((ulong)in_RCX >> 0x28);
+  LVar9.field0_0x0[0x16] = (char)((ulong)in_RCX >> 0x30);
+  LVar9.field0_0x0[0x17] = (char)((ulong)in_RCX >> 0x38);
+  return (LSVersionNumber)LVar9.field0_0x0;
+}
+
+
+
+
+// --- -[LPRunnable versionFromAppURL:]  types={LSVersionNumber=[32C]}24@0:8@16  addr=0x10004a917 ---
+// Address: 0x10004a917
+// Namespace: LPRunnable
+// Name: versionFromAppURL:
+// Signature: LSVersionNumber versionFromAppURL:(LPRunnable * this, ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+LSVersionNumber __thiscall
+LPRunnable::versionFromAppURL_(LPRunnable *this,ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 uVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined8 uVar5;
+  long lVar6;
+  long lVar7;
+  long in_RCX;
+  undefined8 extraout_RDX;
+  undefined8 in_R8;
+  LSVersionNumber LVar8;
+  
+  lVar6 = objc_retain();
+  if (lVar6 != 0) {
+    lVar7 = _CFBundleCopyInfoDictionaryForURL(lVar6);
+    if (lVar7 != 0) {
+      in_RCX = lVar7;
+      _objc_msgSend_stret((undefined *)param_1,(ID)param_2,"versionFromInfoDictionary:");
+      objc_release(lVar7);
+      goto LAB_10004a97e;
+    }
+  }
+  uVar1 = *(undefined4 *)PTR__kLSVersionNumberNull_1003ef538;
+  uVar2 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 4);
+  uVar3 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 8);
+  uVar4 = *(undefined4 *)(PTR__kLSVersionNumberNull_1003ef538 + 0xc);
+  uVar5 = *(undefined8 *)(PTR__kLSVersionNumberNull_1003ef538 + 0x18);
+  *(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */) = *(undefined8 *)(PTR__kLSVersionNumberNull_1003ef538 + 0x10);
+  *(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */) = uVar5;
+  *(undefined4 *)param_1 = uVar1;
+  *(undefined4 *)(param_1 + 4) = uVar2;
+  *(undefined4 *)(param_1 + 8 /* self->_title (@"NSString") */) = uVar3;
+  *(undefined4 *)(param_1 + 0xc) = uVar4;
+LAB_10004a97e:
+  objc_release(lVar6);
+  LVar8.field0_0x0[8] = (char)extraout_RDX;
+  LVar8.field0_0x0[9] = (char)((ulong)extraout_RDX >> 8);
+  LVar8.field0_0x0[10] = (char)((ulong)extraout_RDX >> 0x10);
+  LVar8.field0_0x0[0xb] = (char)((ulong)extraout_RDX >> 0x18);
+  LVar8.field0_0x0[0xc] = (char)((ulong)extraout_RDX >> 0x20);
+  LVar8.field0_0x0[0xd] = (char)((ulong)extraout_RDX >> 0x28);
+  LVar8.field0_0x0[0xe] = (char)((ulong)extraout_RDX >> 0x30);
+  LVar8.field0_0x0[0xf] = (char)((ulong)extraout_RDX >> 0x38);
+  LVar8.field0_0x0._0_8_ = param_1;
+  LVar8.field0_0x0[0x18] = (char)in_R8;
+  LVar8.field0_0x0[0x19] = (char)((ulong)in_R8 >> 8);
+  LVar8.field0_0x0[0x1a] = (char)((ulong)in_R8 >> 0x10);
+  LVar8.field0_0x0[0x1b] = (char)((ulong)in_R8 >> 0x18);
+  LVar8.field0_0x0[0x1c] = (char)((ulong)in_R8 >> 0x20);
+  LVar8.field0_0x0[0x1d] = (char)((ulong)in_R8 >> 0x28);
+  LVar8.field0_0x0[0x1e] = (char)((ulong)in_R8 >> 0x30);
+  LVar8.field0_0x0[0x1f] = (char)((ulong)in_R8 >> 0x38);
+  LVar8.field0_0x0[0x10] = (char)in_RCX;
+  LVar8.field0_0x0[0x11] = (char)((ulong)in_RCX >> 8);
+  LVar8.field0_0x0[0x12] = (char)((ulong)in_RCX >> 0x10);
+  LVar8.field0_0x0[0x13] = (char)((ulong)in_RCX >> 0x18);
+  LVar8.field0_0x0[0x14] = (char)((ulong)in_RCX >> 0x20);
+  LVar8.field0_0x0[0x15] = (char)((ulong)in_RCX >> 0x28);
+  LVar8.field0_0x0[0x16] = (char)((ulong)in_RCX >> 0x30);
+  LVar8.field0_0x0[0x17] = (char)((ulong)in_RCX >> 0x38);
+  return (LSVersionNumber)LVar8.field0_0x0;
+}
+
+
+
+
+// --- -[LPRunnable updateInfoFromRunnable:]  types=v24@0:8@16  addr=0x10004a993 ---
+// Address: 0x10004a993
+// Namespace: LPRunnable
+// Name: updateInfoFromRunnable:
+// Signature: void updateInfoFromRunnable:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPRunnable::updateInfoFromRunnable_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 *puVar1;
+  double dVar2;
+  undefined *puVar3;
+  char cVar4;
+  byte bVar5;
+  undefined4 uVar6;
+  bool bVar7;
+  ID self;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  long lVar10;
+  long lVar11;
+  undefined8 uVar12;
+  ID IVar13;
+  undefined8 uVar14;
+  undefined8 uVar15;
+  ulong uVar16;
+  unsigned_long_long uVar17;
+  code *pcVar18;
+  double dVar19;
+  undefined4 local_68;
+  undefined8 uStack_64;
+  undefined2 uStack_5c;
+  undefined2 uStack_5a;
+  undefined6 uStack_58;
+  undefined2 uStack_52;
+  ID IStack_50;
+  undefined2 local_48;
+  undefined8 local_46;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  self = objc_retain(param_3);
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  uVar8 = objc_msgSend(self,"lastURL");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  uVar9 = (*(code *)puVar3)(self,"bundleIdentifier");
+  uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+  lVar10 = _objc_opt_class(param_1);
+  lVar11 = _objc_opt_class(self);
+  if (lVar10 == lVar11) {
+    uVar12 = LPLogSpringboard();
+    uVar12 = _objc_retainAutoreleasedReturnValue(uVar12);
+    cVar4 = _os_log_type_enabled(uVar12,0);
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (cVar4 != '\0') {
+      IVar13 = lastURL(param_1,"lastURL");
+      uVar14 = _objc_retainAutoreleasedReturnValue(IVar13);
+      uVar15 = (*(code *)puVar3)(self,"lastURL");
+      uVar15 = _objc_retainAutoreleasedReturnValue(uVar15);
+      local_68 = 0x8400402;
+      uStack_5c = 0x840;
+      uStack_5a = (undefined2)uVar14;
+      uStack_58 = (undefined6)((ulong)uVar14 >> 0x10);
+      uStack_52 = 0x840;
+      local_48 = 0x840;
+      IStack_50 = self;
+      local_46 = uVar15;
+      uStack_64 = param_1;
+      __os_log_impl(0x100000000,uVar12,0,"Updating %@ (%@) with %@ (%@)",&local_68,0x2a);
+      puVar3 = PTR__objc_release_1003f1188;
+      objc_release(uVar15);
+      (*(code *)puVar3)(uVar14);
+    }
+    objc_release(uVar12);
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    uVar6 = objc_msgSend(self,"lastScan");
+    *(undefined4 *)(param_1 + _lastScan) = uVar6;
+    IVar13 = LPItem::title(param_1,"title");
+    uVar12 = _objc_retainAutoreleasedReturnValue(IVar13);
+    uVar14 = (*(code *)puVar3)(self,"title");
+    uVar14 = _objc_retainAutoreleasedReturnValue(uVar14);
+    cVar4 = (*(code *)puVar3)(uVar12,"isEqualToString:",uVar14);
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar14);
+    (*(code *)puVar3)(uVar12);
+    if (cVar4 == '\0') {
+      uVar12 = objc_msgSend(self,"title");
+      IVar13 = _objc_retainAutoreleasedReturnValue(uVar12);
+      LPItem::setTitle_(param_1,"setTitle:",IVar13);
+      objc_release(IVar13);
+    }
+    lVar10 = _categoryUTI;
+    if (*(long *)(param_1 + _categoryUTI) != 0 || *(long *)(self + _categoryUTI) != 0) {
+      cVar4 = objc_msgSend
+                        (*(long *)(param_1 + _categoryUTI),"isEqualToString:");
+      if (cVar4 == '\0') {
+        _objc_storeStrong(param_1 + lVar10,*(undefined8 *)(self + lVar10));
+        updateCategoryStorage(param_1,"updateCategoryStorage");
+      }
+    }
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    IVar13 = bundleIdentifier(param_1,"bundleIdentifier");
+    uVar12 = _objc_retainAutoreleasedReturnValue(IVar13);
+    uVar14 = (*(code *)puVar3)(self,"bundleIdentifier");
+    uVar14 = _objc_retainAutoreleasedReturnValue(uVar14);
+    cVar4 = (*(code *)puVar3)(uVar12,"isEqualToString:",uVar14);
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar14);
+    (*(code *)puVar3)(uVar12);
+    if (cVar4 != '\0') {
+      _objc_storeStrong(_bundleID + param_1,uVar9);
+      updateBundleIdentifier(param_1,"updateBundleIdentifier");
+    }
+    lVar10 = _bookmarkData;
+    lVar11 = objc_retain(*(undefined8 *)(self + _bookmarkData));
+    if (lVar11 != 0) {
+      cVar4 = objc_msgSend
+                        (*(undefined8 *)(param_1 + lVar10),"isEqualToData:",lVar11);
+      if (cVar4 == '\0') {
+        uVar12 = LPLogSpringboard();
+        uVar12 = _objc_retainAutoreleasedReturnValue(uVar12);
+        cVar4 = _os_log_type_enabled(uVar12,0);
+        if (cVar4 != '\0') {
+          local_68 = 0x8400202;
+          uStack_5c = 0x840;
+          uStack_5a = (undefined2)uVar8;
+          uStack_58 = (undefined6)((ulong)uVar8 >> 0x10);
+          uStack_64 = param_1;
+          __os_log_impl(0x100000000,uVar12,0,
+                        "updateInfoFromRunnable: %@ updating bookmark and lastURL to %@",&local_68,
+                        0x16);
+        }
+        objc_release(uVar12);
+        _objc_storeStrong(param_1 + lVar10,*(undefined8 *)(self + lVar10));
+        _objc_storeStrong(_lastURL + param_1,uVar8);
+        *(undefined1 *)(param_1 + _hasMigratedLastURL) = *(undefined1 *)(self + _hasMigratedLastURL)
+        ;
+        updateBookmarkStorage(param_1,"updateBookmarkStorage");
+      }
+    }
+    pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+    dVar2 = modificationTime(param_1,"modificationTime");
+    dVar19 = (double)(*pcVar18)(self,"modificationTime");
+    if ((dVar2 != dVar19) || (NAN(dVar2) || NAN(dVar19))) {
+      objc_msgSend(param_1,"willChangeValueForKey:",@"modificationTime");
+      uVar12 = objc_msgSend(self,"modificationTime");
+      *(undefined8 *)(param_1 + _modificationTime) = uVar12;
+      pcVar18 = (code *)PTR__objc_msgSend_1003f1148;
+      objc_msgSend(param_1,"didChangeValueForKey:",@"modificationTime");
+      updateModeTimeStorage(param_1,"updateModeTimeStorage");
+    }
+    bVar7 = isRestricted(param_1,"isRestricted");
+    cVar4 = (*pcVar18)(self,"isRestricted");
+    if ((char)bVar7 != cVar4) {
+      (*pcVar18)(param_1,"willChangeValueForKey:",@"isRestricted");
+      bVar5 = (*pcVar18)(self,"isRestricted");
+      setIsRestricted_(param_1,"setIsRestricted:",(uint)bVar5);
+      (*pcVar18)(param_1,"didChangeValueForKey:",@"isRestricted");
+    }
+    bVar7 = isBeta(param_1,"isBeta");
+    cVar4 = (*pcVar18)(self,"isBeta");
+    if ((char)bVar7 != cVar4) {
+      (*pcVar18)(param_1,"willChangeValueForKey:",@"isBeta");
+      bVar5 = (*pcVar18)(self,"isBeta");
+      setIsBeta_(param_1,"setIsBeta:",(uint)bVar5);
+      (*pcVar18)(param_1,"didChangeValueForKey:",@"isBeta");
+    }
+    lVar10 = _lastKnownVersion;
+    _objc_msgSend_stret((undefined *)&local_68,self,"lastKnownVersion");
+    puVar1 = (undefined8 *)(param_1 + 0x10 /* self->_icon (@) */ + lVar10);
+    *puVar1 = CONCAT26(uStack_52,uStack_58);
+    puVar1[1] = IStack_50;
+    puVar1 = (undefined8 *)(param_1 + lVar10);
+    *puVar1 = CONCAT44((undefined4)uStack_64,local_68);
+    puVar1[1] = CONCAT26(uStack_5a,CONCAT24(uStack_5c,uStack_64._4_4_));
+    _retrieveImageOfLargeSize_andMiniSize_force_
+              (param_1,"_retrieveImageOfLargeSize:andMiniSize:force:",
+               *(unsigned_long_long *)(param_1 + _largeIconSize),
+               *(unsigned_long_long *)(param_1 + _miniIconSize),1);
+    uVar16 = (*pcVar18)(self,"flags");
+    uVar17 = LPItem::flags(param_1,"flags");
+    LPItem::setFlags_(param_1,"setFlags:",
+                      uVar16 & 0xffffffffffffc0ff | (ulong)((uint)uVar17 & 0x3f00));
+    objc_release(lVar11);
+  }
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar9);
+  (*(code *)puVar3)(uVar8);
+  (*(code *)puVar3)(self);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPRunnable updateStoreID:]  types=v24@0:8@16  addr=0x10004af91 ---
+// Address: 0x10004af91
+// Namespace: LPRunnable
+// Name: updateStoreID:
+// Signature: void updateStoreID:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPRunnable::updateStoreID_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  
+  puVar3 = PTR__objc_retain_1003f1190;
+  uVar4 = objc_retain(param_3);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(param_1,"willChangeValueForKey:",@"storeID");
+  uVar1 = *(undefined8 *)(param_1 + _storeID);
+  *(undefined8 *)(param_1 + _storeID) = uVar4;
+  uVar4 = (*(code *)puVar3)(uVar4);
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  (*(code *)puVar2)(param_1,"didChangeValueForKey:",@"storeID");
+  updateStoreIDStorage(param_1,"updateStoreIDStorage");
+  (*(code *)puVar3)(puVar3,uVar4);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable clearCustomIcon]  types=v16@0:8  addr=0x10004b029 ---
+// Address: 0x10004b029
+// Namespace: LPRunnable
+// Name: clearCustomIcon
+// Signature: void clearCustomIcon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::clearCustomIcon(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(param_1,"willChangeValueForKey:",@"icon");
+  (*(code *)puVar2)(param_1,"willChangeValueForKey:",@"miniIcon");
+  uVar1 = *(undefined8 *)(param_1 + _customBigIcon);
+  *(undefined8 *)(param_1 + _customBigIcon) = 0;
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  uVar1 = *(undefined8 *)(param_1 + _customMiniIcon);
+  *(undefined8 *)(param_1 + _customMiniIcon) = 0;
+  (*(code *)puVar3)(uVar1);
+  (*(code *)puVar2)(param_1,"didChangeValueForKey:",@"miniIcon");
+  (*(code *)puVar2)(puVar2,param_1,"didChangeValueForKey:",@"icon");
+  return;
+}
+
+
+
+
+// --- -[LPRunnable setCustomIcon:]  types=v24@0:8@16  addr=0x10004b0c9 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f52e0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10004b0c9
+// Namespace: LPRunnable
+// Name: setCustomIcon:
+// Signature: void setCustomIcon:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPRunnable::setCustomIcon_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 uVar1;
+  undefined *puVar2;
+  long lVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  undefined8 uVar6;
+  undefined *local_a0;
+  undefined8 local_98;
+  code *local_90;
+  undefined *local_88;
+  ID local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined4 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  lVar3 = objc_retain(param_3);
+  if (lVar3 == 0) {
+    FUN_10034d459(param_2,param_1);
+  }
+  local_48 = _CGImageGetWidth(lVar3);
+  local_40 = *(undefined8 *)(param_1 + _largeIconSize);
+  local_38 = *(undefined8 *)(param_1 + _miniIconSize);
+  uVar4 = objc_retain(lVar3);
+  lVar3 = _customImageCounter;
+  LOCK();
+  *(int *)(param_1 + _customImageCounter) = *(int *)(param_1 + _customImageCounter) + 1;
+  UNLOCK();
+  uVar1 = *(undefined4 *)(param_1 + lVar3);
+  IVar5 = application_info_queue(0x10046b820,"application_info_queue");
+  uVar6 = _objc_retainAutoreleasedReturnValue(IVar5);
+  local_a0 = PTR___NSConcreteStackBlock_1003f0278;
+  local_98 = 0xc2000000;
+  local_90 = FUN_10004b208;
+  local_88 = &DAT_1003f52e0 /* d=0 */;
+  local_68 = local_48;
+  local_60 = local_40;
+  local_58 = local_38;
+  local_80 = param_1;
+  local_78 = uVar4;
+  local_70 = uVar4;
+  local_50 = uVar1;
+  uVar4 = objc_retain(uVar4);
+  _dispatch_async(uVar6,&local_a0);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar2)(local_70);
+  (*(code *)puVar2)(local_78);
+  (*(code *)puVar2)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable retrieveImageOfLargeSize:andMiniSize:]  types=v32@0:8Q16Q24  addr=0x10004b5b3 ---
+// Address: 0x10004b5b3
+// Namespace: LPRunnable
+// Name: retrieveImageOfLargeSize:andMiniSize:
+// Signature: void retrieveImageOfLargeSize:andMiniSize:(ID param_1, SEL param_2, unsigned long long param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPRunnable::retrieveImageOfLargeSize_andMiniSize_
+               (ID param_1,SEL param_2,unsigned_long_long param_3,unsigned_long_long param_4)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010004b5c2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (param_1,"_retrieveImageOfLargeSize:andMiniSize:force:",param_3,param_4,0);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable loadImagesFromURL:mini:large:images:]  types=v48@0:8@16Q24Q32@?40  addr=0x10004b5c8 ---
+// Address: 0x10004b5c8
+// Namespace: LPRunnable
+// Name: loadImagesFromURL:mini:large:images:
+// Signature: void loadImagesFromURL:mini:large:images:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4, unsigned long long param_5, ID param_6, undefined4 param_7)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+void LPRunnable::loadImagesFromURL_mini_large_images_
+               (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4,
+               unsigned_long_long param_5,ID param_6,undefined4 param_7)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010004b5d8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(param_6 + 0x10))(*(code **)(param_6 + 0x10),param_6,0,0);
+  return;
+}
+
+
+
+
+// --- -[LPRunnable _retrieveImageOfLargeSize:andMiniSize:force:]  types=v36@0:8Q16Q24B32  addr=0x10004b5da ---
+// Address: 0x10004b5da
+// Namespace: LPRunnable
+// Name: _retrieveImageOfLargeSize:andMiniSize:force:
+// Signature: void _retrieveImageOfLargeSize:andMiniSize:force:(ID param_1, SEL param_2, unsigned long long param_3, unsigned long long param_4, bool param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void LPRunnable::_retrieveImageOfLargeSize_andMiniSize_force_
+               (ID param_1,SEL param_2,unsigned_long_long param_3,unsigned_long_long param_4,
+               bool param_5)
+
+{
+  long lVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  
+  lVar1 = _miniIconSize;
+  if (((param_5 != 0) || (*(unsigned_long_long *)(param_1 + _largeIconSize) != param_3)) ||
+     (*(unsigned_long_long *)(param_1 + _miniIconSize) != param_4)) {
+    *(unsigned_long_long *)(param_1 + _largeIconSize) = param_3;
+    *(unsigned_long_long *)(param_1 + lVar1) = param_4;
+    LOCK();
+    *(int *)(param_1 + _loadingCounter) = *(int *)(param_1 + _loadingCounter) + 1;
+    UNLOCK();
+    IVar2 = application_info_queue(0x10046b820,"application_info_queue");
+    uVar3 = _objc_retainAutoreleasedReturnValue(IVar2);
+    _dispatch_async(uVar3);
+    objc_release(uVar3);
+  }
+  return;
+}
+
+
+
+
+// --- -[LPRunnable fileURLForDrag]  types=@16@0:8  addr=0x10004ba9a ---
+// Address: 0x10004ba9a
+// Namespace: LPRunnable
+// Name: fileURLForDrag
+// Signature: ID fileURLForDrag(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::fileURLForDrag(ID param_1,SEL param_2)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  
+  lVar3 = _bookmarkData;
+  if (*(long *)(param_1 + _bookmarkData) != 0) {
+    cVar1 = objc_msgSend(param_1,"resolvesBookmarks");
+    if (cVar1 != '\0') {
+      uVar2 = objc_msgSend
+                        (NSURL,
+                         "URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"
+                         ,*(undefined8 *)(param_1 + lVar3),0x10300,0,0,0);
+      lVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+      if (lVar3 != 0) goto LAB_10004bb1d;
+    }
+  }
+  lVar3 = objc_retain(*(undefined8 *)(param_1 + _lastURL));
+LAB_10004bb1d:
+  IVar4 = _objc_autoreleaseReturnValue(lVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPRunnable storeID]  types=@16@0:8  addr=0x10004bb2d ---
+// Address: 0x10004bb2d
+// Namespace: LPRunnable
+// Name: storeID
+// Signature: ID storeID(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::storeID(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _storeID);
+}
+
+
+
+
+// --- -[LPRunnable lastURL]  types=@16@0:8  addr=0x10000f085 ---
+// Address: 0x10000f085
+// Namespace: LPRunnable
+// Name: lastURL
+// Signature: ID lastURL(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::lastURL(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _lastURL);
+}
+
+
+
+
+// --- -[LPRunnable bundleIdentifier]  types=@16@0:8  addr=0x10000f096 ---
+// Address: 0x10000f096
+// Namespace: LPRunnable
+// Name: bundleIdentifier
+// Signature: ID bundleIdentifier(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::bundleIdentifier(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _bundleID);
+}
+
+
+
+
+// --- -[LPRunnable modificationTime]  types=d16@0:8  addr=0x10004bb3e ---
+// Address: 0x10004bb3e
+// Namespace: LPRunnable
+// Name: modificationTime
+// Signature: double modificationTime(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double LPRunnable::modificationTime(ID param_1,SEL param_2)
+
+{
+  return *(double *)(param_1 + _modificationTime);
+}
+
+
+
+
+// --- -[LPRunnable categoryUTI]  types=@16@0:8  addr=0x10004bb50 ---
+// Address: 0x10004bb50
+// Namespace: LPRunnable
+// Name: categoryUTI
+// Signature: ID categoryUTI(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::categoryUTI(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _categoryUTI);
+}
+
+
+
+
+// --- -[LPRunnable lastScan]  types=I16@0:8  addr=0x10004bb61 ---
+// Address: 0x10004bb61
+// Namespace: LPRunnable
+// Name: lastScan
+// Signature: unsigned int lastScan(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int LPRunnable::lastScan(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_int *)(param_1 + _lastScan);
+}
+
+
+
+
+// --- -[LPRunnable lastKnownVersion]  types={LSVersionNumber=[32C]}16@0:8  addr=0x10004bb71 ---
+// Address: 0x10004bb71
+// Namespace: LPRunnable
+// Name: lastKnownVersion
+// Signature: LSVersionNumber lastKnownVersion(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+LSVersionNumber LPRunnable::lastKnownVersion(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 in_RDX;
+  undefined8 in_R8;
+  LSVersionNumber LVar5;
+  
+  lVar4 = _lastKnownVersion;
+  uVar1 = *(undefined8 *)(param_2 + _lastKnownVersion + 8);
+  uVar2 = *(undefined8 *)(param_2 + _lastKnownVersion + 0x10);
+  uVar3 = *(undefined8 *)(param_2 + _lastKnownVersion + 0x10 + 8);
+  *(undefined8 *)param_1 = *(undefined8 *)(param_2 + _lastKnownVersion);
+  *(undefined8 *)(param_1 + 8 /* self->_title (@"NSString") */) = uVar1;
+  *(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */) = uVar2;
+  *(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */) = uVar3;
+  LVar5.field0_0x0._8_8_ = in_RDX;
+  LVar5.field0_0x0._0_8_ = param_1;
+  LVar5.field0_0x0._24_8_ = in_R8;
+  LVar5.field0_0x0._16_8_ = lVar4;
+  return (LSVersionNumber)LVar5.field0_0x0;
+}
+
+
+
+
+// --- -[LPRunnable bookmarkData]  types=@16@0:8  addr=0x10004bb91 ---
+// Address: 0x10004bb91
+// Namespace: LPRunnable
+// Name: bookmarkData
+// Signature: ID bookmarkData(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPRunnable::bookmarkData(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _bookmarkData);
+}
+
+
+
+
+// --- -[LPRunnable isRestricted]  types=B16@0:8  addr=0x10004bba2 ---
+// Address: 0x10004bba2
+// Namespace: LPRunnable
+// Name: isRestricted
+// Signature: bool isRestricted(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::isRestricted(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  
+  uVar1 = CONCAT71((int7)((ulong)_isRestricted >> 8),*(undefined1 *)(param_1 + _isRestricted)) &
+          0xffffffffffffff08;
+  return (bool)CONCAT71((int7)(uVar1 >> 8),(byte)uVar1 >> 3);
+}
+
+
+
+
+// --- -[LPRunnable setIsRestricted:]  types=v20@0:8B16  addr=0x10004bbb7 ---
+// Address: 0x10004bbb7
+// Namespace: LPRunnable
+// Name: setIsRestricted:
+// Signature: void setIsRestricted:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setIsRestricted_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + _isRestricted) =
+       *(byte *)(param_1 + _isRestricted) & 0xf7 | (char)param_3 << 3;
+  return;
+}
+
+
+
+
+// --- -[LPRunnable movedByUser]  types=B16@0:8  addr=0x10004bbd2 ---
+// Address: 0x10004bbd2
+// Namespace: LPRunnable
+// Name: movedByUser
+// Signature: bool movedByUser(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPRunnable::movedByUser(ID param_1,SEL param_2)
+
+{
+  return (bool)CONCAT71((int7)((ulong)_movedByUser >> 8),*(undefined1 *)(param_1 + _movedByUser));
+}
+
+
+
+
+// --- -[LPRunnable setMovedByUser:]  types=v20@0:8B16  addr=0x10004bbe2 ---
+// Address: 0x10004bbe2
+// Namespace: LPRunnable
+// Name: setMovedByUser:
+// Signature: void setMovedByUser:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setMovedByUser_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + _movedByUser) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[LPRunnable setIsWebApp:]  types=v20@0:8B16  addr=0x10004bbf2 ---
+// Address: 0x10004bbf2
+// Namespace: LPRunnable
+// Name: setIsWebApp:
+// Signature: void setIsWebApp:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setIsWebApp_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + _isWebApp) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[LPRunnable setIsShortcutDroplet:]  types=v20@0:8B16  addr=0x10004bc02 ---
+// Address: 0x10004bc02
+// Namespace: LPRunnable
+// Name: setIsShortcutDroplet:
+// Signature: void setIsShortcutDroplet:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPRunnable::setIsShortcutDroplet_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + _isShortcutDroplet) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[LPRunnable .cxx_destruct]  types=v16@0:8  addr=0x10004bc12 ---
+// Address: 0x10004bc12
+// Namespace: LPRunnable
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPRunnable::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_customMiniIcon + param_1,0);
+  _objc_storeStrong(_customBigIcon + param_1,0);
+  _objc_storeStrong(_bundleID + param_1,0);
+  _objc_storeStrong(_storeID + param_1,0);
+  _objc_storeStrong(_categoryUTI + param_1,0);
+  _objc_storeStrong(_lastURL + param_1,0);
+  _objc_storeStrong(param_1 + _bookmarkData,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034d385 ===
+// Address: 0x10034d385
+// Namespace: Global
+// Name: FUN_10034d385
+// Signature: undefined FUN_10034d385(void)
+
+
+void FUN_10034d385(void)
+
+{
+  _dispatch_once(&DAT_10048b8c0,&PTR___NSConcreteGlobalBlock_1003f5140);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1aab ===
+// Address: 0x1000e1aab
+// Namespace: Global
+// Name: FUN_1000e1aab
+// Signature: undefined FUN_1000e1aab(void)
+
+
+void FUN_1000e1aab(long param_1,undefined8 param_2)
+
+{
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + LPRunnable::_largeIconSize) = param_2;
+                    /* WARNING: Could not recover jumptable at 0x0001000e1acd. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"setIcon:");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100009f87 ===
+// Address: 0x100009f87
+// Namespace: Global
+// Name: FUN_100009f87
+// Signature: undefined FUN_100009f87(void)
+
+
+void FUN_100009f87(sqlite3_stmt *param_1,int *param_2,undefined8 param_3)
+
+{
+  int iVar1;
+  undefined *puVar2;
+  int iVar3;
+  uint uVar4;
+  long lVar5;
+  void *pvVar6;
+  ID IVar7;
+  long lVar8;
+  long lVar9;
+  undefined8 uVar10;
+  long lVar11;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined *local_48;
+  undefined *local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  lVar5 = objc_retain(param_3);
+  iVar1 = *param_2;
+  *param_2 = iVar1 + 1;
+  iVar3 = _sqlite3_column_int(param_1,iVar1);
+  pvVar6 = _sqlite3_column_blob(param_1,*param_2);
+  iVar1 = *param_2;
+  *param_2 = iVar1 + 1;
+  uVar4 = _sqlite3_column_bytes(param_1,iVar1);
+  if ((pvVar6 == (void *)0x0) || ((int)uVar4 < 1)) {
+    lVar11 = 0;
+  }
+  else {
+    IVar7 = NSData::dataWithBytes_length_
+                      ((ID)NSData,"dataWithBytes:length:",pvVar6,
+                       (ulong)uVar4);
+    lVar8 = _objc_retainAutoreleasedReturnValue(IVar7);
+    lVar11 = 0;
+    if (lVar8 != 0) {
+      lVar9 = _CGImageSourceCreateWithData(lVar8,0);
+      puVar2 = NSDictionary;
+      if (lVar9 != 0) {
+        local_58 = *(undefined8 *)PTR__kCGImageSourceSkipMetadata_1003f26d8;
+        local_48 = PTR____kCFBooleanTrue_1003f1978;
+        local_50 = *(undefined8 *)PTR__kCGImageSourceShouldCache_1003f26c8;
+        local_40 = PTR____kCFBooleanFalse_1003f1970;
+        uVar10 = objc_retain(lVar9);
+        IVar7 = NSDictionary::dictionaryWithObjects_forKeys_count_
+                          ((ID)puVar2,"dictionaryWithObjects:forKeys:count:",&local_48,&local_58,2);
+        lVar11 = _CGImageSourceCreateImageAtIndex(uVar10,0,IVar7);
+        objc_release(uVar10);
+      }
+      objc_release(lVar9);
+    }
+    objc_release(lVar8);
+  }
+  lVar8 = (long)iVar3;
+  if (lVar11 == 0) {
+    lVar8 = 0;
+  }
+  (**(code **)(lVar5 + 0x10))(lVar5,lVar8,lVar11);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(lVar11);
+  (*(code *)puVar2)(lVar5);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1ad3 ===
+// Address: 0x1000e1ad3
+// Namespace: Global
+// Name: FUN_1000e1ad3
+// Signature: undefined FUN_1000e1ad3(void)
+
+
+void FUN_1000e1ad3(long param_1,undefined8 param_2)
+
+{
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + LPRunnable::_miniIconSize) = param_2;
+                    /* WARNING: Could not recover jumptable at 0x0001000e1af5. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"setMiniIcon:");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1cd0 ===
+// Address: 0x1000e1cd0
+// Namespace: Global
+// Name: FUN_1000e1cd0
+// Signature: undefined FUN_1000e1cd0(void)
+
+
+void FUN_1000e1cd0(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:withItemProperties:",*(undefined8 *)(param_1 + 0x20),
+             &NSConstantArray);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1e35 ===
+// Address: 0x1000e1e35
+// Namespace: Global
+// Name: FUN_1000e1e35
+// Signature: undefined FUN_1000e1e35(void)
+
+
+void FUN_1000e1e35(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:withItemProperties:",*(undefined8 *)(param_1 + 0x20),
+             &NSConstantArray);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1f9a ===
+// Address: 0x1000e1f9a
+// Namespace: Global
+// Name: FUN_1000e1f9a
+// Signature: undefined FUN_1000e1f9a(void)
+
+
+void FUN_1000e1f9a(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:withItemProperties:",*(undefined8 *)(param_1 + 0x20),
+             &NSConstantArray);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e20ff ===
+// Address: 0x1000e20ff
+// Namespace: Global
+// Name: FUN_1000e20ff
+// Signature: undefined FUN_1000e20ff(void)
+
+
+void FUN_1000e20ff(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:withItemProperties:",*(undefined8 *)(param_1 + 0x20),
+             &NSConstantArray);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e2264 ===
+// Address: 0x1000e2264
+// Namespace: Global
+// Name: FUN_1000e2264
+// Signature: undefined FUN_1000e2264(void)
+
+
+void FUN_1000e2264(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateImageStorageForItem:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e23bd ===
+// Address: 0x1000e23bd
+// Namespace: Global
+// Name: FUN_1000e23bd
+// Signature: undefined FUN_1000e23bd(void)
+
+
+void FUN_1000e23bd(long param_1)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  uVar3 = _objc_loadWeakRetained(param_1 + 0x28);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar1 = *(undefined8 *)(param_1 + 0x20);
+  uVar4 = objc_msgSend(uVar1,"categoryUTI");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  (*(code *)puVar2)(uVar3,"_updateCategoryStorageForItem:withCategory:",uVar1,uVar4);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar2)(puVar2,uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e261d ===
+// Address: 0x1000e261d
+// Namespace: Global
+// Name: FUN_1000e261d
+// Signature: undefined FUN_1000e261d(void)
+
+
+void FUN_1000e261d(long param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(param_1 + 0x20) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x0001000e262e. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(UNRECOVERED_JUMPTABLE,*(long *)(param_1 + 0x20),0,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e2630 ===
+// Address: 0x1000e2630
+// Namespace: Global
+// Name: FUN_1000e2630
+// Signature: undefined FUN_1000e2630(void)
+
+
+void FUN_1000e2630(undefined8 param_1,long param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 in_R9;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(param_2 + 0x20),"invalidate");
+  uVar2 = _objc_loadWeakRetained(param_2 + 0x38);
+  (*(code *)puVar1)(uVar2,"_loadImage:fromApp:withBlock:",*(undefined1 *)(param_2 + 0x40),
+                    *(undefined8 *)(param_2 + 0x28),*(undefined8 *)(param_2 + 0x30),in_R9,param_1);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10004934d ===
+// Address: 0x10004934d
+// Namespace: Global
+// Name: FUN_10004934d
+// Signature: undefined FUN_10004934d(void)
+
+
+void FUN_10004934d(long param_1,long param_2,undefined8 param_3)
+
+{
+  byte *pbVar1;
+  byte bVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  
+  lVar4 = objc_retain(param_3);
+  if (lVar4 == 0) {
+LAB_1000493c0:
+    bVar2 = *(byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_reloadingFromDisk);
+    if ((bVar2 & 2) == 0) {
+      *(byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_reloadingFromDisk) = bVar2 | 2;
+      lVar6 = *(long *)(param_1 + 0x20);
+      objc_msgSend
+                (lVar6,"_retrieveImageOfLargeSize:andMiniSize:force:",
+                 *(undefined8 *)(lVar6 + LPRunnable::_largeIconSize),
+                 *(undefined8 *)(lVar6 + LPRunnable::_miniIconSize),1);
+    }
+  }
+  else {
+    uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"iconForStorage")
+    ;
+    lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (lVar6 != 0) {
+      lVar3 = *(long *)(*(long *)(param_1 + 0x20) + LPRunnable::_largeIconSize);
+      objc_release(lVar6);
+      if (lVar3 != param_2) goto LAB_1000493c0;
+    }
+    objc_msgSend(*(undefined8 *)(param_1 + 0x20),"setIcon:",lVar4);
+  }
+  pbVar1 = (byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_loadingLarge);
+  *pbVar1 = *pbVar1 & 0xfb;
+  objc_release(lVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10004955f ===
+// Address: 0x10004955f
+// Namespace: Global
+// Name: FUN_10004955f
+// Signature: undefined FUN_10004955f(void)
+
+
+void FUN_10004955f(long param_1,long param_2,undefined8 param_3)
+
+{
+  byte *pbVar1;
+  byte bVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  
+  lVar4 = objc_retain(param_3);
+  if (lVar4 == 0) {
+LAB_1000495d2:
+    bVar2 = *(byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_reloadingFromDisk);
+    if ((bVar2 & 2) == 0) {
+      *(byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_reloadingFromDisk) = bVar2 | 2;
+      lVar6 = *(long *)(param_1 + 0x20);
+      objc_msgSend
+                (lVar6,"_retrieveImageOfLargeSize:andMiniSize:force:",
+                 *(undefined8 *)(lVar6 + LPRunnable::_largeIconSize),
+                 *(undefined8 *)(lVar6 + LPRunnable::_miniIconSize),1);
+    }
+  }
+  else {
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 0x20),"miniIconForStorage");
+    lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (lVar6 != 0) {
+      lVar3 = *(long *)(*(long *)(param_1 + 0x20) + LPRunnable::_miniIconSize);
+      objc_release(lVar6);
+      if (lVar3 != param_2) goto LAB_1000495d2;
+    }
+    objc_msgSend(*(undefined8 *)(param_1 + 0x20),"setMiniIcon:",lVar4);
+  }
+  pbVar1 = (byte *)(*(long *)(param_1 + 0x20) + LPRunnable::_loadingMini);
+  *pbVar1 = *pbVar1 & 0xfe;
+  objc_release(lVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100118fc1 ===
+// Address: 0x100118fc1
+// Namespace: Global
+// Name: FUN_100118fc1
+// Signature: undefined FUN_100118fc1(void)
+
+
+ulong FUN_100118fc1(void)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  long lVar8;
+  undefined *unaff_R15;
+  ulong uVar9;
+  undefined7 uVar10;
+  
+  lVar4 = objc_retain();
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (DAT_10048bd30 == 0) {
+    uVar5 = objc_msgSend
+                      (UTType,"typeWithIdentifier:",
+                       &cf_public_app_category_games);
+    lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+    lVar8 = DAT_10048bd30;
+    puVar2 = PTR__objc_release_1003f1188;
+    DAT_10048bd30 = lVar6;
+    objc_release(lVar8);
+    uVar5 = (*(code *)puVar1)(UTType,"typeWithIdentifier:",
+                              &cf_public_app_category_board_games);
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = DAT_10048bd38;
+    DAT_10048bd38 = uVar7;
+    (*(code *)puVar2)(uVar5);
+    unaff_R15 = puVar1;
+  }
+  if (lVar4 == 0) {
+    uVar9 = 0;
+  }
+  else {
+    uVar5 = objc_msgSend
+                      (UTType,"typeWithIdentifier:",lVar4);
+    lVar8 = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (lVar8 == 0) {
+      uVar9 = 0;
+    }
+    else {
+      cVar3 = objc_msgSend(lVar8,"conformsToType:",DAT_10048bd30);
+      uVar10 = (undefined7)((ulong)unaff_R15 >> 8);
+      uVar9 = CONCAT71(uVar10,1);
+      if (cVar3 == '\0') {
+        cVar3 = objc_msgSend(lVar8,"conformsToType:",DAT_10048bd38);
+        uVar9 = CONCAT71(uVar10,cVar3 != '\0');
+      }
+    }
+    objc_release(lVar8);
+  }
+  objc_release(lVar4);
+  return uVar9 & 0xffffffff;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100049daa ===
+// Address: 0x100049daa
+// Namespace: Global
+// Name: FUN_100049daa
+// Signature: undefined FUN_100049daa(void)
+
+
+void FUN_100049daa(long param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  if (*(long *)(param_1 + 0x20) != 0) {
+    UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(param_1 + 0x20) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x000100049dbc. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*UNRECOVERED_JUMPTABLE)(UNRECOVERED_JUMPTABLE);
+    return;
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100049edf ===
+// Address: 0x100049edf
+// Namespace: Global
+// Name: FUN_100049edf
+// Signature: undefined FUN_100049edf(void)
+
+
+void FUN_100049edf(long param_1)
+
+{
+  undefined1 uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined *local_88;
+  undefined8 local_80;
+  code *local_78;
+  undefined *local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined1 local_48;
+  undefined1 local_47;
+  undefined1 local_46;
+  undefined1 local_45;
+  undefined1 local_44;
+  undefined8 local_40;
+  undefined1 local_32;
+  undefined1 local_31;
+  
+  puVar3 = PTR__objc_retain_1003f1190;
+  local_40 = objc_retain
+                       (*(undefined8 *)(*(long *)(param_1 + 0x20) + LPRunnable::_bookmarkData));
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  local_32 = objc_msgSend(*(undefined8 *)(param_1 + 0x20),"isSymlink");
+  local_31 = (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x20),"resolvesBookmarks");
+  uVar4 = (*(code *)puVar3)(*(undefined8 *)(*(long *)(param_1 + 0x20) + LPRunnable::_lastURL));
+  uVar1 = *(undefined1 *)(*(long *)(param_1 + 0x20) + LPRunnable::_hasMigratedLastURL);
+  uVar5 = (*(code *)puVar2)(&objc::class_t::LPApp,"application_info_queue");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar5 = local_40;
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_88 = PTR___NSConcreteStackBlock_1003f0278;
+  local_80 = 0xc2000000;
+  local_78 = FUN_10004a046;
+  local_70 = &DAT_1003f51f0 /* d=0 */;
+  local_48 = local_31;
+  local_60 = *(undefined8 *)(param_1 + 0x20);
+  local_58 = local_40;
+  local_46 = *(undefined1 *)(param_1 + 0x30);
+  local_45 = *(undefined1 *)(param_1 + 0x31);
+  local_44 = local_32;
+  local_68 = uVar4;
+  local_47 = uVar1;
+  local_50 = objc_retain(*(undefined8 *)(param_1 + 0x28));
+  uVar5 = (*(code *)puVar2)(uVar5);
+  uVar4 = (*(code *)puVar2)(uVar4);
+  _dispatch_async(uVar6,&local_88);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar2)(local_50);
+  (*(code *)puVar2)(local_58);
+  (*(code *)puVar2)(local_68);
+  (*(code *)puVar2)(uVar4);
+  (*(code *)puVar2)(uVar5);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10004a85c ===
+// Address: 0x10004a85c
+// Namespace: Global
+// Name: FUN_10004a85c
+// Signature: undefined FUN_10004a85c(void)
+
+
+void FUN_10004a85c(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010004a865. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034d459 ===
+// Address: 0x10034d459
+// Namespace: Global
+// Name: FUN_10034d459
+// Signature: undefined FUN_10034d459(void)
+
+
+void FUN_10034d459(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSAssertionHandler,"currentHandler");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(0,uVar2,"handleFailureInMethod:object:file:lineNumber:description:",param_1,
+                    param_2,&cf_LPRunnable_m,0x30d);
+  objc_release(&cf__snilnotvalid,uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10004b208 ===
+// Address: 0x10004b208
+// Namespace: Global
+// Name: FUN_10004b208
+// Signature: undefined FUN_10004b208(void)
+
+
+void FUN_10004b208(long param_1)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_d0;
+  undefined8 local_c8;
+  code *local_c0;
+  undefined *local_b8;
+  undefined8 local_b0;
+  undefined8 local_a8;
+  undefined8 local_a0;
+  undefined4 local_98;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  if (*(int *)(param_1 + 0x50) ==
+      *(int *)(*(long *)(param_1 + 0x20) + LPRunnable::_customImageCounter)) {
+    if (*(long *)(param_1 + 0x38) ==
+        *(long *)(*(long *)(param_1 + 0x20) + LPRunnable::_largeIconSize)) {
+      uVar2 = objc_retain(*(undefined8 *)(param_1 + 0x28));
+    }
+    else {
+      uVar2 = *(undefined8 *)(param_1 + 0x40);
+      local_90 = PTR___NSConcreteStackBlock_1003f0278;
+      local_88 = 0xc2000000;
+      local_80 = FUN_10004b3d7;
+      local_78 = &DAT_1003f5280 /* d=0 */;
+      local_68 = uVar2;
+      local_70 = objc_retain(*(undefined8 *)(param_1 + 0x30));
+      uVar2 = FUN_100010f6d(uVar2,uVar2,0,&local_90);
+      uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+      objc_release(local_70);
+    }
+    puVar1 = PTR__objc_retain_1003f1190;
+    uVar3 = *(undefined8 *)(param_1 + 0x48);
+    local_60 = PTR___NSConcreteStackBlock_1003f0278;
+    local_58 = 0xc2000000;
+    local_50 = FUN_10004b469;
+    local_48 = &DAT_1003f5280 /* d=0 */;
+    local_38 = uVar3;
+    local_40 = objc_retain(*(undefined8 *)(param_1 + 0x30));
+    uVar3 = FUN_100010f6d(uVar3,uVar3,0,&local_60);
+    local_a0 = _objc_retainAutoreleasedReturnValue(uVar3);
+    local_d0 = PTR___NSConcreteStackBlock_1003f0278;
+    local_c8 = 0xc2000000;
+    local_c0 = FUN_10004b4fb;
+    local_b8 = &DAT_1003f52b0 /* d=0 */;
+    local_98 = *(undefined4 *)(param_1 + 0x50);
+    local_b0 = *(undefined8 *)(param_1 + 0x20);
+    local_a8 = uVar2;
+    uVar3 = (*(code *)puVar1)(local_a0);
+    uVar2 = (*(code *)puVar1)(uVar2);
+    _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_d0);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(local_a0);
+    (*(code *)puVar1)(local_a8);
+    (*(code *)puVar1)(local_40);
+    (*(code *)puVar1)(uVar3);
+    (*(code *)puVar1)(uVar2);
+  }
+  return;
+}
+
+

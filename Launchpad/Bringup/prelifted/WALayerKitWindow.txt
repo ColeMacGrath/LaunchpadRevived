@@ -1,0 +1,1293 @@
+// ============================================================================
+// CLASS: WALayerKitWindow : WAWindow (size=208)
+// ============================================================================
+// Ivars:
+//   +0xb8: layer (, size=8)
+//   +0xc0: scaleFactor (, size=4)
+//   +0xc8: context (, size=8)
+
+// --- -[WALayerKitWindow layer]  types=@16@0:8  addr=0x100217fa1 ---
+// Address: 0x100217fa1
+// Namespace: WALayerKitWindow
+// Name: layer
+// Signature: ID layer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID WALayerKitWindow::layer(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = FUN_100217fbf();
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[WALayerKitWindow initWithFrame:connection:display:scaleFactor:tags:level:]  types=@72@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16I48I52f56Q60i68  addr=0x1002186c6 ---
+// Address: 0x1002186c6
+// Namespace: WALayerKitWindow
+// Name: initWithFrame:connection:display:scaleFactor:tags:level:
+// Signature: ID initWithFrame:connection:display:scaleFactor:tags:level:(ID param_1, SEL param_2, CGRect param_3, unsigned int param_4, unsigned int param_5, float param_6, unsigned long long param_7, int param_8)
+
+
+/* Function Stack Size: 0x48 bytes */
+
+ID WALayerKitWindow::initWithFrame_connection_display_scaleFactor_tags_level_
+             (ID param_1,SEL param_2,CGRect param_3,unsigned_int param_4,unsigned_int param_5,
+             float param_6,unsigned_long_long param_7,int param_8)
+
+{
+  ID IVar1;
+  undefined4 in_stack_0000000c;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_00000024;
+  
+  IVar1 = FUN_10021807f(CONCAT44(in_stack_0000000c,param_4),CONCAT44(in_stack_00000014,param_5),
+                        param_7,CONCAT44(in_stack_00000024,param_8),param_6,
+                        param_3.field0_0x0.field0_0x0._0_4_,param_3.field0_0x0.field1_0x8._0_4_,
+                        param_3.field1_0x10.field0_0x0,
+                        (ulong)param_3.field1_0x10.field1_0x8 & 0xffffffff);
+  return IVar1;
+}
+
+
+
+
+// --- -[WALayerKitWindow initWithFrame:connection:display:tags:level:]  types=@68@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16I48I52Q56i64  addr=0x100218833 ---
+// Address: 0x100218833
+// Namespace: WALayerKitWindow
+// Name: initWithFrame:connection:display:tags:level:
+// Signature: ID initWithFrame:connection:display:tags:level:(ID param_1, SEL param_2, CGRect param_3, unsigned int param_4, unsigned int param_5, unsigned long long param_6, int param_7)
+
+
+/* Function Stack Size: 0x44 bytes */
+
+ID WALayerKitWindow::initWithFrame_connection_display_tags_level_
+             (ID param_1,SEL param_2,CGRect param_3,unsigned_int param_4,unsigned_int param_5,
+             unsigned_long_long param_6,int param_7)
+
+{
+  ID IVar1;
+  undefined4 in_stack_0000000c;
+  undefined4 in_stack_00000014;
+  undefined4 in_stack_00000024;
+  
+  IVar1 = FUN_10021879d(CONCAT44(in_stack_0000000c,param_4),CONCAT44(in_stack_00000014,param_5),
+                        param_6,CONCAT44(in_stack_00000024,param_7),
+                        param_3.field0_0x0.field0_0x0._0_4_,param_3.field0_0x0.field1_0x8._0_4_,
+                        param_3.field1_0x10.field0_0x0,
+                        (ulong)param_3.field1_0x10.field1_0x8 & 0xffffffff);
+  return IVar1;
+}
+
+
+
+
+// --- -[WALayerKitWindow dealloc]  types=v16@0:8  addr=0x1002188d0 ---
+// Address: 0x1002188d0
+// Namespace: WALayerKitWindow
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void WALayerKitWindow::dealloc(ID param_1,SEL param_2)
+
+{
+  objc_retain();
+  FUN_100218868();
+  return;
+}
+
+
+
+
+// --- -[WALayerKitWindow setFrame:]  types=v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16  addr=0x100218a3d ---
+// Address: 0x100218a3d
+// Namespace: WALayerKitWindow
+// Name: setFrame:
+// Signature: void setFrame:(ID param_1, SEL param_2, CGRect param_3)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+void WALayerKitWindow::setFrame_(ID param_1,SEL param_2,CGRect param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  uVar1 = objc_retain
+                    (param_1,param_2,param_3.field0_0x0.field0_0x0,param_3.field0_0x0.field1_0x8,
+                     param_3.field1_0x10.field0_0x0,param_3.field1_0x10.field1_0x8);
+  FUN_100218920(in_stack_00000008,in_stack_00000010,in_stack_00000018,in_stack_00000020);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WALayerKitWindow setFrame:with:]  types=v56@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16^{_SLSTransaction=}48  addr=0x100218c40 ---
+// Address: 0x100218c40
+// Namespace: WALayerKitWindow
+// Name: setFrame:with:
+// Signature: void setFrame:with:(ID param_1, SEL param_2, CGRect param_3, _SLSTransaction * param_4)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+void WALayerKitWindow::setFrame_with_
+               (ID param_1,SEL param_2,CGRect param_3,_SLSTransaction *param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 in_stack_00000010;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain
+                    (param_3.field0_0x0.field0_0x0,param_2,param_3.field0_0x0.field0_0x0,
+                     param_3.field0_0x0.field1_0x8,param_3.field1_0x10.field0_0x0,
+                     param_3.field1_0x10.field1_0x8);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_100218aa1(param_4,in_stack_00000010,in_stack_00000018,in_stack_00000020,uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WALayerKitWindow setColorSpace:]  types=v24@0:8^{CGColorSpace=}16  addr=0x100218cef ---
+// Address: 0x100218cef
+// Namespace: WALayerKitWindow
+// Name: setColorSpace:
+// Signature: void setColorSpace:(ID param_1, SEL param_2, CGColorSpace * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void WALayerKitWindow::setColorSpace_(ID param_1,SEL param_2,CGColorSpace *param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_3);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_100218ccf(uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WALayerKitWindow convertRectFromGlobal:]  types={CGRect={CGPoint=dd}{CGSize=dd}}48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16  addr=0x100218d9e ---
+// Address: 0x100218d9e
+// Namespace: WALayerKitWindow
+// Name: convertRectFromGlobal:
+// Signature: CGRect convertRectFromGlobal:(ID param_1, SEL param_2, CGRect param_3)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+CGRect WALayerKitWindow::convertRectFromGlobal_(ID param_1,SEL param_2,CGRect param_3)
+
+{
+  double dVar1;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar2;
+  undefined4 in_stack_00000018;
+  undefined4 in_stack_0000001c;
+  
+  dVar1 = (double)FUN_100218fb8(param_1,param_2,param_3.field0_0x0.field0_0x0,FUN_100218d3a,
+                                param_3.field1_0x10.field0_0x0,param_3.field1_0x10.field1_0x8);
+  CVar2.field0_0x0.field1_0x8._4_4_ = in_stack_0000001c;
+  CVar2.field0_0x0.field1_0x8._0_4_ = in_stack_00000018;
+  CVar2.field0_0x0.field0_0x0 = dVar1;
+  CVar2.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar2.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar2;
+}
+
+
+
+
+// --- -[WALayerKitWindow convertPointFromGlobal:]  types={CGPoint=dd}32@0:8{CGPoint=dd}16  addr=0x100218e25 ---
+// Address: 0x100218e25
+// Namespace: WALayerKitWindow
+// Name: convertPointFromGlobal:
+// Signature: CGPoint convertPointFromGlobal:(ID param_1, SEL param_2, CGPoint param_3)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+CGPoint WALayerKitWindow::convertPointFromGlobal_(ID param_1,SEL param_2,CGPoint param_3)
+
+{
+  CGPoint CVar1;
+  undefined8 uVar2;
+  undefined8 in_XMM0_Qa;
+  double dVar3;
+  double in_XMM1_Qa;
+  
+  uVar2 = objc_retain
+                    (param_1,param_2,param_3.field0_0x0,param_3.field1_0x8);
+  dVar3 = (double)FUN_100218dd1(in_XMM0_Qa);
+  objc_release(uVar2);
+  CVar1.field1_0x8 = in_XMM1_Qa;
+  CVar1.field0_0x0 = dVar3;
+  return CVar1;
+}
+
+
+
+
+// --- -[WALayerKitWindow convertPointToGlobal:]  types={CGPoint=dd}32@0:8{CGPoint=dd}16  addr=0x100218ed0 ---
+// Address: 0x100218ed0
+// Namespace: WALayerKitWindow
+// Name: convertPointToGlobal:
+// Signature: CGPoint convertPointToGlobal:(ID param_1, SEL param_2, CGPoint param_3)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+CGPoint WALayerKitWindow::convertPointToGlobal_(ID param_1,SEL param_2,CGPoint param_3)
+
+{
+  CGPoint CVar1;
+  undefined8 uVar2;
+  undefined8 in_XMM0_Qa;
+  double dVar3;
+  double in_XMM1_Qa;
+  
+  uVar2 = objc_retain
+                    (param_1,param_2,param_3.field0_0x0,param_3.field1_0x8);
+  dVar3 = (double)FUN_100218e76(in_XMM0_Qa);
+  objc_release(uVar2);
+  CVar1.field1_0x8 = in_XMM1_Qa;
+  CVar1.field0_0x0 = dVar3;
+  return CVar1;
+}
+
+
+
+
+// --- -[WALayerKitWindow convertRectToGlobal:]  types={CGRect={CGPoint=dd}{CGSize=dd}}48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16  addr=0x100218f85 ---
+// Address: 0x100218f85
+// Namespace: WALayerKitWindow
+// Name: convertRectToGlobal:
+// Signature: CGRect convertRectToGlobal:(ID param_1, SEL param_2, CGRect param_3)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+CGRect WALayerKitWindow::convertRectToGlobal_(ID param_1,SEL param_2,CGRect param_3)
+
+{
+  double dVar1;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar2;
+  undefined4 in_stack_00000018;
+  undefined4 in_stack_0000001c;
+  
+  dVar1 = (double)FUN_100218fb8(param_1,param_2,param_3.field0_0x0.field0_0x0,FUN_100218f21,
+                                param_3.field1_0x10.field0_0x0,param_3.field1_0x10.field1_0x8);
+  CVar2.field0_0x0.field1_0x8._4_4_ = in_stack_0000001c;
+  CVar2.field0_0x0.field1_0x8._0_4_ = in_stack_00000018;
+  CVar2.field0_0x0.field0_0x0 = dVar1;
+  CVar2.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar2.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar2;
+}
+
+
+
+
+// --- -[WALayerKitWindow updateResolutionForScaleFactor:with:]  types=v28@0:8f16^{_SLSTransaction=}20  addr=0x1002190a4 ---
+// Address: 0x1002190a4
+// Namespace: WALayerKitWindow
+// Name: updateResolutionForScaleFactor:with:
+// Signature: void updateResolutionForScaleFactor:with:(ID param_1, SEL param_2, float param_3, _SLSTransaction * param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void WALayerKitWindow::updateResolutionForScaleFactor_with_
+               (ID param_1,SEL param_2,float param_3,_SLSTransaction *param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_4);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_100219068(param_3,uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WALayerKitWindow initWithLocal:frame:connection:]  types=@56@0:8I16{CGRect={CGPoint=dd}{CGSize=dd}}20I52  addr=0x1002191ad ---
+// Address: 0x1002191ad
+// Namespace: WALayerKitWindow
+// Name: initWithLocal:frame:connection:
+// Signature: ID initWithLocal:frame:connection:(ID param_1, SEL param_2, unsigned int param_3, CGRect param_4, unsigned int param_5)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+ID WALayerKitWindow::initWithLocal_frame_connection_
+             (ID param_1,SEL param_2,unsigned_int param_3,CGRect param_4,unsigned_int param_5)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  FUN_10021918b();
+  uVar1 = _swift_getObjCClassFromMetadata();
+  IVar2 = _objc_allocWithZone(uVar1);
+  IVar2 = _objc_msgSend(IVar2,"init");
+  return IVar2;
+}
+
+
+
+
+// --- -[WALayerKitWindow init]  types=@16@0:8  addr=0x1002191fc ---
+// Address: 0x1002191fc
+// Namespace: WALayerKitWindow
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID WALayerKitWindow::init(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  undefined4 extraout_EDX;
+  Region RVar5;
+  undefined4 in_R9D;
+  undefined8 unaff_retaddr;
+  undefined8 in_stack_00000008;
+  
+  FUN_1002191da();
+  RVar5.unknown = (undefined *)param_1;
+  uVar2 = CoreGraphics::Region::get_cgRegion((Region)param_1);
+  uVar3 = CoreGraphics::Region::get_cgRegion(RVar5);
+  _SLSNewWindowWithOpaqueShapeAndContext
+            (0,0,(ulong)param_2 & 0xffffffff,extraout_EDX,uVar2,uVar3,in_R9D,param_1,0x40,
+             unaff_retaddr,in_stack_00000008);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  IVar4 = (*(code *)puVar1)(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[WALayerKitWindow .cxx_destruct]  types=v16@0:8  addr=0x1002188ed ---
+// Address: 0x1002188ed
+// Namespace: WALayerKitWindow
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void WALayerKitWindow::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(*(undefined8 *)(param_1 + layer));
+  (*(code *)puVar1)(puVar1,*(undefined8 *)(param_1 + context));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100217fbf ===
+// Address: 0x100217fbf
+// Namespace: Global
+// Name: FUN_100217fbf
+// Signature: undefined FUN_100217fbf(void)
+
+
+void FUN_100217fbf(void)
+
+{
+  long unaff_R13;
+  
+  objc_retain(*(undefined8 *)(unaff_R13 + WALayerKitWindow::layer));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10021807f ===
+// Address: 0x10021807f
+// Namespace: Global
+// Name: FUN_10021807f
+// Signature: undefined FUN_10021807f(void)
+
+
+undefined8
+FUN_10021807f(undefined8 param_1,undefined8 param_2,undefined8 param_3,long param_4,float param_5,
+             uint param_6,undefined4 param_7,ulong param_8,undefined4 param_9)
+
+{
+  code *pcVar1;
+  void *pvVar2;
+  void *pvVar3;
+  long lVar4;
+  String SVar5;
+  undefined *puVar6;
+  undefined1 *puVar7;
+  undefined1 *puVar8;
+  float fVar9;
+  uint uVar10;
+  undefined4 uVar11;
+  undefined4 uVar12;
+  undefined4 uVar13;
+  undefined4 uVar14;
+  char cVar15;
+  uint uVar16;
+  undefined4 uVar17;
+  long lVar18;
+  long lVar19;
+  long lVar20;
+  undefined8 uVar21;
+  NSString *pNVar22;
+  ID IVar23;
+  undefined8 uVar24;
+  char *pcVar25;
+  ContiguousArray<__int8> CVar26;
+  CGFloat CVar27;
+  CGFloat extraout_RDX;
+  CGFloat CVar28;
+  CGFloat CVar29;
+  ulong uVar30;
+  long unaff_R13;
+  undefined4 uVar31;
+  undefined1 auVar32 [16];
+  String SVar33;
+  tuple2 y;
+  String SVar34;
+  String separator;
+  tuple2 x;
+  String SVar35;
+  undefined8 uStack_f0;
+  undefined1 auStack_e8 [8];
+  undefined8 local_d8;
+  undefined1 *local_d0;
+  undefined1 auStack_c8 [4];
+  undefined4 local_c4;
+  float local_c0 [2];
+  long local_b8 [4];
+  undefined *local_98;
+  double local_90;
+  uint local_84;
+  undefined8 local_80;
+  undefined8 local_78;
+  uint local_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_64;
+  undefined8 local_60;
+  undefined8 uStack_58;
+  objc_super local_50;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uStack_f0 = 0x1002180e9;
+  local_c4 = param_7;
+  local_c0[0] = param_5;
+  local_c0[1] = (float)param_9;
+  local_b8[0] = param_4;
+  local_b8[1] = param_3;
+  local_b8[2] = param_2;
+  local_b8[3] = param_1;
+  local_98 = (undefined *)CoreGraphics::Region::typeMetadataAccessor();
+  local_90 = *(double *)(local_98 + -8);
+  uVar21 = *(undefined8 *)((long)local_90 + 0x40);
+  uStack_f0 = 0x100218107;
+  lVar18 = FUN_100037f70(uVar21);
+  lVar18 = -(lVar18 + 0xfU & 0xfffffffffffffff0);
+  *(undefined8 *)(auStack_e8 + lVar18 + -8) = 0x10021811d;
+  lVar19 = FUN_100037f70(uVar21);
+  lVar19 = -(lVar19 + 0xfU & 0xfffffffffffffff0);
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x100218140;
+  FUN_1002192b2(0,&DAT_1004834f8,&CAContext);
+  CVar29.unknown = (undefined *)(ulong)param_6;
+  CVar28.unknown = (undefined *)0x0;
+  local_84 = param_6;
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x100218151;
+  lVar20 = FUN_100218643();
+  if (lVar20 == 0) {
+                    /* WARNING: Does not return */
+    pcVar1 = (code *)invalidInstructionException();
+    (*pcVar1)();
+  }
+  uVar30 = param_8 | 0x80000000801000;
+  CVar27.unknown = (undefined *)0xff7fffffff7fefff;
+  if ((param_8 & 0xff7fffffff7fefff) == 0) {
+    uVar30 = 0x80000000801000;
+  }
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x1002181a6;
+  CoreGraphics::Region::init((CGRect)CVar29.unknown);
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x1002181bf;
+  y.upper.unknown = CVar27.unknown;
+  y.lower.unknown = extraout_RDX.unknown;
+  x.upper.unknown = CVar28.unknown;
+  x.lower.unknown = CVar29.unknown;
+  CoreGraphics::Region::init(x,y);
+  local_d8 = auStack_e8 + lVar19 + lVar18;
+  local_70 = 0;
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x40;
+  uVar21 = *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8);
+  *(undefined8 *)(auStack_e8 + lVar19 + lVar18 + -8) = 0x1002181d8;
+  auVar32 = FUN_100037f70(uVar21);
+  lVar4 = -(auVar32._0_8_ + 0xfU & 0xfffffffffffffff0);
+  local_d0 = auStack_e8 + lVar19 + lVar18;
+  *(uint *)((long)&local_d8 + lVar4 + lVar19 + lVar18) = local_84;
+  *(undefined4 *)((long)&local_d8 + lVar4 + lVar19 + lVar18 + 4) = 5;
+  *(undefined1 **)(auStack_c8 + lVar4 + lVar19 + lVar18 + -8) = auStack_e8 + lVar19 + lVar18;
+  *(undefined1 **)(auStack_c8 + lVar4 + lVar19 + lVar18) = auStack_e8 + lVar18;
+  *(undefined4 *)((long)local_c0 + lVar4 + lVar19 + lVar18) = 0;
+  *(long *)((long)local_b8 + lVar4 + lVar19 + lVar18) = auVar32._8_8_;
+  *(long *)((long)local_b8 + lVar4 + lVar19 + lVar18 + 8) = lVar20;
+  *(undefined8 *)(auStack_e8 + lVar4 + lVar19 + lVar18 + -8) = 0x10021821d;
+  uVar21 = objc_retain(lVar20);
+  *(undefined8 *)(auStack_e8 + lVar4 + lVar19 + lVar18 + -8) = 0x100218240;
+  FUN_100347746(FUN_1001c30d7,auStack_e8 + lVar4 + lVar19 + lVar18,uVar30,
+                PTR___type_metadata_for____1003f3ff8 + 8);
+  *(undefined8 *)(auStack_e8 + lVar4 + lVar19 + lVar18 + -8) = 0x100218249;
+  objc_release(uVar21);
+  uVar10 = local_70;
+  puVar6 = local_98;
+  puVar7 = local_d8;
+  pcVar1 = *(code **)((long)local_90 + 8);
+  *(undefined8 *)(local_d8 + -8) = 0x100218271;
+  (*pcVar1)(auStack_e8 + lVar18,puVar6);
+  puVar8 = local_d0;
+  *(undefined8 *)(puVar7 + -8) = 0x10021827d;
+  (*pcVar1)(puVar8,puVar6);
+  *(undefined8 *)(puVar7 + -8) = 0x100218282;
+  uVar16 = FUN_100163813();
+  if (uVar10 != uVar16) {
+    *(undefined8 *)(unaff_R13 + WALayerKitWindow::context) = uVar21;
+    *(undefined8 *)(puVar7 + -8) = 0x1002182a7;
+    local_98 = (undefined *)objc_retain(uVar21);
+    *(undefined8 *)(puVar7 + -8) = 0x1002182b3;
+    uVar17 = FUN_100339df5();
+    fVar9 = local_c0[1];
+    *(undefined8 *)(puVar7 + -8) = 0x1002182c3;
+    _CGSSetWindowLevel(uVar17,uVar10,fVar9);
+    *(undefined8 *)(puVar7 + -8) = 0x1002182d4;
+    uVar17 = FUN_100339df5();
+    *(undefined8 *)(puVar7 + -8) = 0x1002182e9;
+    pNVar22 = (extension_Foundation)::Swift::String::_bridgeToObjectiveC();
+    local_70 = CONCAT31(local_70._1_3_,1);
+    *(undefined8 *)(puVar7 + -8) = 0x1002182ff;
+    uVar21 = Swift::__bridgeAnythingNonVerbatimToObjectiveC
+                       (&local_70,PTR___type_metadata_for_Swift_Bool_1003f3450);
+    *(undefined8 *)(puVar7 + -8) = 0x100218313;
+    _CGSSetWindowProperty(uVar17,uVar10,pNVar22,uVar21);
+    *(undefined8 *)(puVar7 + -8) = 0x10021831c;
+    objc_release(pNVar22);
+    *(undefined8 *)(puVar7 + -8) = 0x100218324;
+    _swift_unknownObjectRelease(uVar21);
+    *(float *)(unaff_R13 + WALayerKitWindow::scaleFactor) = local_c0[0];
+    if ((local_c0[0] != 1.0) || (NAN(local_c0[0]))) {
+      local_90 = (double)local_c0[0];
+      *(undefined8 *)(puVar7 + -8) = 0x100218356;
+      uVar17 = FUN_100339df5();
+      uVar31 = SUB84(local_90,0);
+      *(undefined8 *)(puVar7 + -8) = 0x100218368;
+      _CGSSetWindowResolution(uVar31,uVar17,uVar10);
+    }
+    *(undefined8 *)(puVar7 + -8) = 0x100218374;
+    IVar23 = _objc_allocWithZone(CALayer);
+    *(undefined8 *)(puVar7 + -8) = 0x100218383;
+    IVar23 = _objc_msgSend(IVar23,"init");
+    *(ID *)(unaff_R13 + WALayerKitWindow::layer) = IVar23;
+    local_50.super_class = &objc::class_t::WALayerKitWindow;
+    local_70 = (uint)local_b8[3];
+    uVar16 = local_70;
+    uStack_6c = (undefined4)((ulong)local_b8[3] >> 0x20);
+    uVar17 = uStack_6c;
+    uStack_68 = (undefined4)local_b8[2];
+    uVar31 = uStack_68;
+    uStack_64 = (undefined4)((ulong)local_b8[2] >> 0x20);
+    uVar11 = uStack_64;
+    local_60 = local_b8[1];
+    uVar21 = local_60;
+    uStack_58 = local_b8[0];
+    lVar18 = uStack_58;
+    local_60._0_4_ = (undefined4)local_b8[1];
+    local_60._4_4_ = (undefined4)((ulong)local_b8[1] >> 0x20);
+    uVar12 = local_60._4_4_;
+    uStack_58._0_4_ = (undefined4)local_b8[0];
+    uVar13 = (undefined4)uStack_58;
+    uStack_58._4_4_ = (undefined4)((ulong)local_b8[0] >> 0x20);
+    uVar14 = uStack_58._4_4_;
+    uStack_58 = lVar18;
+    *(undefined4 *)(puVar7 + -0x10) = (undefined4)local_60;
+    local_60 = uVar21;
+    *(undefined4 *)(puVar7 + -0xc) = uVar12;
+    *(undefined4 *)(puVar7 + -8) = uVar13;
+    *(undefined4 *)(puVar7 + -4) = uVar14;
+    *(uint *)(puVar7 + -0x20) = uVar16;
+    *(undefined4 *)(puVar7 + -0x1c) = uVar17;
+    *(undefined4 *)(puVar7 + -0x18) = uVar31;
+    *(undefined4 *)(puVar7 + -0x14) = uVar11;
+    uVar30 = (ulong)local_84;
+    *(undefined8 *)(puVar7 + -0x28) = 0x1002183fc;
+    IVar23 = _objc_msgSendSuper2(&local_50,"initWithLocal:frame:connection:",(ulong)uVar10,uVar30);
+    *(undefined8 *)(puVar7 + -8) = 0x100218418;
+    uVar21 = FUN_1002192b2(0,&DAT_10047eb80,&CATransaction);
+    *(undefined8 *)(puVar7 + -8) = 0x100218424;
+    uVar24 = objc_retain(IVar23);
+    puVar6 = local_98;
+    uVar17 = local_c4;
+    *(undefined8 *)(puVar7 + -8) = 0x10021843f;
+    FUN_100217ee0(uVar21,puVar6,uVar24,uVar17);
+    if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+      return uVar24;
+    }
+                    /* WARNING: Subroutine does not return */
+    *(undefined8 *)(puVar7 + -8) = 0x10021863b;
+    ___stack_chk_fail();
+  }
+  local_70 = 0;
+  uStack_6c = 0;
+  uStack_68 = 0;
+  uStack_64 = 0xe0000000;
+  *(undefined8 *)(puVar7 + -8) = 0x100218489;
+  uVar24 = FUN_10016e280(&DAT_100484810);
+  *(undefined8 *)(puVar7 + -8) = 7;
+  uVar21 = *(undefined8 *)(puVar7 + -8);
+  *(undefined8 *)(puVar7 + -8) = 0x100218499;
+  pcVar25 = (char *)_swift_allocObject(uVar24,0xa0,uVar21);
+  pcVar25[0x10] = '\x04';
+  pcVar25[0x11] = '\0';
+  pcVar25[0x12] = '\0';
+  pcVar25[0x13] = '\0';
+  pcVar25[0x14] = '\0';
+  pcVar25[0x15] = '\0';
+  pcVar25[0x16] = '\0';
+  pcVar25[0x17] = '\0';
+  pcVar25[0x18] = '\b';
+  puVar6 = PTR___type_metadata_for_Swift_String_1003f3248;
+  pcVar25[0x19] = '\0';
+  pcVar25[0x1a] = '\0';
+  pcVar25[0x1b] = '\0';
+  pcVar25[0x1c] = '\0';
+  pcVar25[0x1d] = '\0';
+  pcVar25[0x1e] = '\0';
+  pcVar25[0x1f] = '\0';
+  *(undefined **)(pcVar25 + 0x38) = PTR___type_metadata_for_Swift_String_1003f3248;
+  pcVar25[0x20] = 'C';
+  pcVar25[0x21] = 'G';
+  pcVar25[0x22] = 'S';
+  pcVar25[0x23] = 'W';
+  pcVar25[0x24] = 'i';
+  pcVar25[0x25] = 'n';
+  pcVar25[0x26] = 'd';
+  pcVar25[0x27] = 'o';
+  pcVar25[0x28] = 'w';
+  pcVar25[0x29] = '(';
+  pcVar25[0x2a] = 'c';
+  pcVar25[0x2b] = 'i';
+  pcVar25[0x2c] = 'd';
+  pcVar25[0x2d] = ':';
+  pcVar25[0x2e] = '\0';
+  pcVar25[0x2f] = -0x12;
+  local_80 = CONCAT44(local_80._4_4_,local_84);
+  *(undefined8 *)(puVar7 + -8) = 0x1002184e3;
+  uVar24 = FUN_100202bb0();
+  *(undefined8 *)(puVar7 + -8) = 0x10;
+  uVar21 = *(undefined8 *)(puVar7 + -8);
+  *(undefined8 *)(puVar7 + -8) = 0x1002184fa;
+  SVar33 = Swift::String::_init
+                     (&local_80,uVar21,0,PTR___type_metadata_for_Swift_UInt32_1003f3ef0,uVar24);
+  SVar34.str = SVar33.bridgeObject;
+  local_80 = 0x7830;
+  local_78 = 0xe200000000000000;
+  *(undefined8 *)(puVar7 + -8) = 0x100218523;
+  SVar34.bridgeObject = (void *)0xe200000000000000;
+  Swift::String::append(SVar33,SVar34);
+  *(undefined8 *)(puVar7 + -8) = 0x10021852b;
+  _swift_bridgeObjectRelease(SVar34.str);
+  *(undefined **)(pcVar25 + 0x58) = puVar6;
+  *(undefined8 *)(pcVar25 + 0x40) = local_80;
+  *(undefined8 *)(pcVar25 + 0x48) = local_78;
+  *(undefined **)(pcVar25 + 0x78) = puVar6;
+  pcVar25[0x60] = 'r';
+  pcVar25[0x61] = 'e';
+  pcVar25[0x62] = 'c';
+  pcVar25[99] = 't';
+  pcVar25[100] = ':';
+  pcVar25[0x65] = '\0';
+  pcVar25[0x66] = '\0';
+  pcVar25[0x67] = '\0';
+  pcVar25[0x68] = '\0';
+  pcVar25[0x69] = '\0';
+  pcVar25[0x6a] = '\0';
+  pcVar25[0x6b] = '\0';
+  pcVar25[0x6c] = '\0';
+  pcVar25[0x6d] = '\0';
+  pcVar25[0x6e] = '\0';
+  pcVar25[0x6f] = -0x1b;
+  *(undefined8 *)(puVar7 + -8) = 0x100218566;
+  uVar21 = FUN_100336464(0);
+  *(undefined8 *)(pcVar25 + 0x98) = uVar21;
+  *(undefined8 *)(puVar7 + -8) = 0x30;
+  uVar21 = *(undefined8 *)(puVar7 + -8);
+  *(undefined8 *)(puVar7 + -8) = 7;
+  uVar24 = *(undefined8 *)(puVar7 + -8);
+  *(undefined8 *)(puVar7 + -8) = 0x10021857f;
+  lVar18 = _swift_allocObject(&DAT_1004030e8,uVar21,uVar24);
+  *(long *)(pcVar25 + 0x80) = lVar18;
+  *(long *)(lVar18 + 0x10) = local_b8[3];
+  *(long *)(lVar18 + 0x18) = local_b8[2];
+  *(long *)(lVar18 + 0x20) = local_b8[1];
+  *(long *)(lVar18 + 0x28) = local_b8[0];
+  *(undefined8 *)(puVar7 + -8) = 0x20;
+  pvVar2 = *(void **)(puVar7 + -8);
+  *(undefined8 *)(puVar7 + -8) = 10;
+  pvVar3 = *(void **)(puVar7 + -8);
+  *(undefined **)(puVar7 + -8) =
+       PTR___protocol_witness_table_for_Swift_String___Swift_TextOutputStream_in_Swift_1003f3278;
+  *(undefined **)(puVar7 + -0x10) = puVar6;
+  *(undefined8 *)(puVar7 + -0x18) = 0x1002185e6;
+  separator.bridgeObject = pvVar3;
+  separator.str = (char *)0xe100000000000000;
+  SVar35.bridgeObject = pvVar2;
+  SVar35.str = pcVar25;
+  Swift::_print(SVar35,separator,(undefined *)0xe100000000000000);
+  *(undefined8 *)(puVar7 + -8) = 0x1002185f0;
+  _swift_bridgeObjectRelease(*(undefined8 *)(puVar7 + -0x10),pcVar25);
+  SVar5.str._4_4_ = uStack_6c;
+  SVar5.str._0_4_ = local_70;
+  SVar5.bridgeObject._0_4_ = uStack_68;
+  SVar5.bridgeObject._4_4_ = uStack_64;
+  SVar33.str._4_4_ = uStack_6c;
+  SVar33.str._0_4_ = local_70;
+  SVar33.bridgeObject._0_4_ = uStack_68;
+  SVar33.bridgeObject._4_4_ = uStack_64;
+  *(undefined8 *)(puVar7 + -8) = 0x100218609;
+  Foundation::_NSLog(SVar33);
+  *(undefined8 *)(puVar7 + -8) = 0x100218614;
+  CVar26 = Swift::String::get_utf8CString(SVar5);
+  *(undefined8 *)(puVar7 + -8) = 0x100218620;
+  FUN_100217b1f(CVar26.unknown + 0x20);
+  *(undefined8 *)(puVar7 + -8) = 0x100218628;
+  _swift_release(CVar26.unknown);
+  *(undefined8 *)(puVar7 + -8) = 0x10021862d;
+  cVar15 = FUN_10007fb4f();
+  if (cVar15 != '\0') {
+                    /* WARNING: Subroutine does not return */
+    *(undefined8 *)(puVar7 + -8) = 0x100218636;
+    _abort();
+  }
+  *(undefined8 *)(puVar7 + -8) = 0xffffffffffffffff;
+  uVar21 = *(undefined8 *)(puVar7 + -8);
+                    /* WARNING: Subroutine does not return */
+  *(code **)(puVar7 + -8) = FUN_100218643;
+  _exit((int)uVar21);
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10021879d ===
+// Address: 0x10021879d
+// Namespace: Global
+// Name: FUN_10021879d
+// Signature: undefined FUN_10021879d(void)
+
+
+void FUN_10021879d(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
+                  uint param_5,uint param_6,undefined8 param_7,ulong param_8)
+
+{
+  ID unaff_R13;
+  
+  FUN_100342389(param_6);
+  _objc_msgSend(unaff_R13,"initWithFrame:connection:display:scaleFactor:tags:level:",(ulong)param_5,
+                (ulong)param_6,param_7,param_8 & 0xffffffff,param_1,param_2,param_3,param_4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218868 ===
+// Address: 0x100218868
+// Namespace: Global
+// Name: FUN_100218868
+// Signature: undefined FUN_100218868(void)
+
+
+void FUN_100218868(void)
+
+{
+  undefined4 uVar1;
+  ID self;
+  ID IVar2;
+  objc_super local_28;
+  
+  self = objc_retain();
+  IVar2 = _objc_msgSend(self,"wid");
+  uVar1 = FUN_100339df5();
+  _CGSReleaseWindow(uVar1,IVar2 & 0xffffffff);
+  objc_release(self);
+  local_28.super_class = &objc::class_t::WALayerKitWindow;
+  local_28.receiver = self;
+  _objc_msgSendSuper2(&local_28,"dealloc");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218920 ===
+// Address: 0x100218920
+// Namespace: Global
+// Name: FUN_100218920
+// Signature: undefined FUN_100218920(void)
+
+
+void FUN_100218920(undefined4 param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  ID unaff_R13;
+  undefined4 local_58 [2];
+  undefined4 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_30;
+  undefined8 local_28;
+  undefined4 local_20;
+  undefined4 local_18;
+  
+  local_30 = param_4;
+  local_28 = param_3;
+  local_18 = param_1;
+  local_20 = param_2;
+  _objc_msgSend_stret((undefined *)local_58,unaff_R13,"frame");
+  local_58[0] = local_18;
+  uStack_50 = local_20;
+  local_48 = local_28;
+  uStack_40 = local_30;
+  cVar1 = _CGRectEqualToRect();
+  if (cVar1 != '\0') {
+    return;
+  }
+  uVar2 = _SLSTransactionCreate(*(undefined4 *)(unaff_R13 + WAWindow::_cid));
+  local_58[0] = local_18;
+  uStack_50 = local_20;
+  local_48 = local_28;
+  uStack_40 = local_30;
+  _objc_msgSend(unaff_R13,"setFrame:with:",uVar2);
+  _SLSTransactionCommit(uVar2,1);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218aa1 ===
+// Address: 0x100218aa1
+// Namespace: Global
+// Name: FUN_100218aa1
+// Signature: undefined FUN_100218aa1(void)
+
+
+void FUN_100218aa1(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5)
+
+{
+  long lVar1;
+  code *pcVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined8 uVar9;
+  undefined4 uVar10;
+  char cVar11;
+  Region RVar12;
+  long lVar13;
+  ID IVar14;
+  undefined8 uVar15;
+  Region unaff_R13;
+  undefined4 uVar16;
+  undefined4 uVar17;
+  undefined8 uStack_e0;
+  undefined4 auStack_d8 [8];
+  undefined8 auStack_b8 [4];
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  auStack_b8[3] = 0x100218ad4;
+  local_58 = param_5;
+  local_50 = param_2;
+  local_48 = param_1;
+  local_40 = param_3;
+  local_38 = param_4;
+  RVar12 = CoreGraphics::Region::typeMetadataAccessor();
+  lVar1 = *(long *)(RVar12.unknown + -8);
+  auStack_b8[3] = 0x100218ae4;
+  lVar13 = FUN_100037f70(*(undefined8 *)(lVar1 + 0x40));
+  lVar13 = -(lVar13 + 0xfU & 0xfffffffffffffff0);
+  *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218b0b;
+  _objc_msgSend_stret((undefined *)&local_98,(ID)unaff_R13.unknown,"frame");
+  uVar9 = uStack_80;
+  local_68 = local_88;
+  uVar15 = uStack_90;
+  uVar4 = local_98;
+  local_98 = local_48;
+  uStack_90 = local_50;
+  local_88 = local_40;
+  uStack_80 = local_38;
+  local_78 = uVar4;
+  uStack_70 = uVar15;
+  uStack_60 = uVar9;
+  *(undefined8 *)((long)auStack_b8 + lVar13 + 0x10) = local_68;
+  *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = uVar9;
+  *(undefined8 *)((long)auStack_b8 + lVar13) = uVar4;
+  *(undefined8 *)((long)auStack_b8 + lVar13 + 8) = uVar15;
+  uVar16 = (undefined4)local_98;
+  uVar17 = local_98._4_4_;
+  uVar5 = (undefined4)uStack_90;
+  uVar6 = uStack_90._4_4_;
+  uVar7 = local_88._4_4_;
+  uVar8 = (undefined4)uStack_80;
+  uVar10 = uStack_80._4_4_;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 0x10) = (undefined4)local_88;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 0x14) = uVar7;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 0x18) = uVar8;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 0x1c) = uVar10;
+  *(undefined4 *)((long)auStack_d8 + lVar13) = uVar16;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 4) = uVar17;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 8) = uVar5;
+  *(undefined4 *)((long)auStack_d8 + lVar13 + 0xc) = uVar6;
+  *(undefined8 *)((long)&uStack_e0 + lVar13) = 0x100218b7c;
+  cVar11 = _CGRectEqualToRect();
+  lVar3 = WAWindow::_frame;
+  if (cVar11 == '\0') {
+    *(undefined8 *)(unaff_R13.unknown + WAWindow::_frame) = local_48;
+    *(undefined8 *)(unaff_R13.unknown + lVar3 + 8) = local_50;
+    *(undefined8 *)(unaff_R13.unknown + lVar3 + 0x10) = local_40;
+    *(long *)(unaff_R13.unknown + lVar3 + 0x18) = local_38;
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218bcd;
+    IVar14 = _objc_msgSend((ID)unaff_R13.unknown,"wid");
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218be8;
+    CoreGraphics::Region::init((CGRect)unaff_R13.unknown);
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218bed;
+    uVar15 = CoreGraphics::Region::get_cgRegion(unaff_R13);
+    uVar4 = local_58;
+    local_38 = lVar1;
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218c06;
+    _SLSTransactionSetWindowShape(uVar4,IVar14 & 0xffffffff,uVar15);
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218c0f;
+    objc_release(uVar15);
+    uVar16 = (undefined4)local_48;
+    uVar17 = (undefined4)local_50;
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218c24;
+    _SLSTransactionMoveWindowWithGroup(uVar16,uVar17,uVar4,IVar14 & 0xffffffff);
+    pcVar2 = *(code **)(local_38 + 8);
+    *(undefined8 *)((long)auStack_b8 + lVar13 + 0x18) = 0x100218c31;
+    (*pcVar2)((long)&local_98 + lVar13,RVar12.unknown);
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218ccf ===
+// Address: 0x100218ccf
+// Namespace: Global
+// Name: FUN_100218ccf
+// Signature: undefined FUN_100218ccf(void)
+
+
+void FUN_100218ccf(undefined8 param_1)
+
+{
+  long unaff_R13;
+  
+  _objc_msgSend(*(ID *)(unaff_R13 + WALayerKitWindow::context),"setColorSpace:",param_1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218fb8 ===
+// Address: 0x100218fb8
+// Namespace: Global
+// Name: FUN_100218fb8
+// Signature: undefined FUN_100218fb8(void)
+
+
+undefined8 *
+FUN_100218fb8(undefined8 *param_1,undefined8 param_2,undefined8 param_3,code *param_4,
+             undefined8 param_5,undefined8 param_6,undefined8 param_7,undefined8 param_8,
+             undefined8 param_9,undefined8 param_10)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = objc_retain(param_2);
+  uVar2 = (*param_4)(param_7);
+  objc_release(uVar1);
+  *param_1 = uVar2;
+  param_1[1] = param_8;
+  param_1[2] = param_9;
+  param_1[3] = param_10;
+  return param_1;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218d3a ===
+// Address: 0x100218d3a
+// Namespace: Global
+// Name: FUN_100218d3a
+// Signature: undefined FUN_100218d3a(void)
+
+
+double FUN_100218d3a(double param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ID unaff_R13;
+  double local_50 [4];
+  undefined8 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  double local_18;
+  
+  local_30 = param_3;
+  local_28 = param_4;
+  local_20 = param_2;
+  local_18 = param_1;
+  _objc_msgSend_stret((undefined *)local_50,unaff_R13,"frame");
+  return local_18 - local_50[0];
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218dd1 ===
+// Address: 0x100218dd1
+// Namespace: Global
+// Name: FUN_100218dd1
+// Signature: undefined FUN_100218dd1(void)
+
+
+undefined1  [16] FUN_100218dd1(double param_1,double param_2)
+
+{
+  ID unaff_R13;
+  undefined1 auVar1 [16];
+  double local_40;
+  double local_38;
+  double local_28;
+  double local_20;
+  double local_18;
+  
+  local_20 = param_2;
+  local_18 = param_1;
+  _objc_msgSend_stret((undefined *)&local_40,unaff_R13,"frame");
+  auVar1._0_8_ = local_18 - local_40;
+  auVar1._8_8_ = (local_38 - local_20) + local_28 + -1.0;
+  return auVar1;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218e76 ===
+// Address: 0x100218e76
+// Namespace: Global
+// Name: FUN_100218e76
+// Signature: undefined FUN_100218e76(void)
+
+
+undefined1  [16] FUN_100218e76(double param_1,double param_2)
+
+{
+  ID unaff_R13;
+  undefined1 auVar1 [16];
+  double local_48;
+  double dStack_40;
+  double local_30;
+  double local_28;
+  double local_18;
+  
+  local_28 = param_1;
+  local_18 = param_2;
+  _objc_msgSend_stret((undefined *)&local_48,unaff_R13,"frame");
+  auVar1._8_8_ = ((local_30 + -1.0) - local_18) + dStack_40;
+  auVar1._0_8_ = local_28 + local_48;
+  return auVar1;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100218f21 ===
+// Address: 0x100218f21
+// Namespace: Global
+// Name: FUN_100218f21
+// Signature: undefined FUN_100218f21(void)
+
+
+double FUN_100218f21(double param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ID unaff_R13;
+  double local_50 [4];
+  undefined8 local_30;
+  double local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+  
+  local_30 = param_3;
+  local_28 = param_1;
+  local_20 = param_4;
+  local_18 = param_2;
+  _objc_msgSend_stret((undefined *)local_50,unaff_R13,"frame");
+  return local_28 + local_50[0];
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100219068 ===
+// Address: 0x100219068
+// Namespace: Global
+// Name: FUN_100219068
+// Signature: undefined FUN_100219068(void)
+
+
+void FUN_100219068(undefined4 param_1,undefined8 param_2)
+
+{
+  long lVar1;
+  ID IVar2;
+  ID unaff_R13;
+  
+  lVar1 = WALayerKitWindow::scaleFactor;
+  *(undefined4 *)(unaff_R13 + WALayerKitWindow::scaleFactor) = param_1;
+  IVar2 = _objc_msgSend(unaff_R13,"wid");
+  _SLSTransactionSetWindowResolution
+            ((double)*(float *)(unaff_R13 + lVar1),param_2,IVar2 & 0xffffffff);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10021918b ===
+// Address: 0x10021918b
+// Namespace: Global
+// Name: FUN_10021918b
+// Signature: undefined FUN_10021918b(void)
+
+
+void FUN_10021918b(void)
+
+{
+  code *pcVar1;
+  
+  __swift_stdlib_reportUnimplementedInitializer
+            ("DockCore.WALayerKitWindow",0x19,"init(local:frame:connection:)",0x1d,0);
+                    /* WARNING: Does not return */
+  pcVar1 = (code *)invalidInstructionException();
+  (*pcVar1)();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002191da ===
+// Address: 0x1002191da
+// Namespace: Global
+// Name: FUN_1002191da
+// Signature: undefined FUN_1002191da(void)
+
+
+void FUN_1002191da(void)
+
+{
+  code *pcVar1;
+  
+  __swift_stdlib_reportUnimplementedInitializer("DockCore.WALayerKitWindow",0x19,"init()",6,0);
+                    /* WARNING: Does not return */
+  pcVar1 = (code *)invalidInstructionException();
+  (*pcVar1)();
+}
+
+

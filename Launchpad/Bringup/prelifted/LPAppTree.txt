@@ -1,0 +1,737 @@
+// ============================================================================
+// CLASS: LPAppTree : LPAppTreeNode (size=48)
+// ============================================================================
+// Ivars:
+//   +0x28: _nodesByBundleIdentifier (@"NSMutableDictionary", size=8)
+
+// --- -[LPAppTree init]  types=@16@0:8  addr=0x10000fb0f ---
+// Address: 0x10000fb0f
+// Namespace: LPAppTree
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppTree::init(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  ID IVar3;
+  ID local_20;
+  class_t *local_18;
+  
+  local_18 = &objc::class_t::LPAppTree;
+  local_20 = param_1;
+  IVar2 = LPAppTreeNode::initWithName_((ID)&local_20,"initWithName:",0x100412da0);
+  if (IVar2 != 0) {
+    IVar3 = _objc_alloc(NSMutableDictionary);
+    IVar3 = NSMutableDictionary::initWithCapacity_(IVar3,"initWithCapacity:",0);
+    uVar1 = *(undefined8 *)(IVar2 + _nodesByBundleIdentifier);
+    *(ID *)(IVar2 + _nodesByBundleIdentifier) = IVar3;
+    objc_release(uVar1);
+  }
+  return IVar2;
+}
+
+
+
+
+// --- -[LPAppTree addAppsFromGroup:]  types=v24@0:8@16  addr=0x100089b25 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5fd8 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100089b25
+// Namespace: LPAppTree
+// Name: addAppsFromGroup:
+// Signature: void addAppsFromGroup:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppTree::addAppsFromGroup_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  undefined8 local_38;
+  ID local_30;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = objc_retain(&objc::protocol_t::LPLayoutItem);
+  local_58 = PTR___NSConcreteStackBlock_1003f0278;
+  local_50 = 0xc2000000;
+  local_48 = FUN_100089bbe;
+  local_40 = &DAT_1003f5fd8 /* d=0 */;
+  local_30 = param_1;
+  uVar2 = (*(code *)puVar1)(local_38);
+  objc_msgSend(param_3,"iterateChildren:",&local_58);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_38);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPAppTree addApp:]  types=@24@0:8@16  addr=0x100089c15 ---
+// Address: 0x100089c15
+// Namespace: LPAppTree
+// Name: addApp:
+// Signature: ID addApp:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppTree::addApp_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ulong uVar6;
+  long lVar7;
+  long lVar8;
+  ID IVar9;
+  
+  uVar2 = objc_retain(param_3);
+  uVar3 = _objc_alloc(&objc::class_t::LPAppTreeApp);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(uVar3,"initWithApp:",uVar2);
+  uVar3 = (*(code *)puVar1)(uVar4,"pathComponents");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+  uVar6 = (*(code *)puVar1)(uVar5,"count");
+  uVar3 = uVar5;
+  if (1 < uVar6) {
+    lVar7 = (*(code *)puVar1)(uVar5,"count");
+    uVar3 = (*(code *)puVar1)(uVar5,"subarrayWithRange:",1,lVar7 + -1);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    objc_release(uVar5);
+  }
+  (*(code *)puVar1)(param_1,"_insertNode:atPathComponents:",uVar4,uVar3);
+  uVar5 = (*(code *)puVar1)(uVar2,"bundleIdentifier");
+  lVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+  if (lVar7 != 0) {
+    uVar5 = objc_msgSend
+                      (*(undefined8 *)(param_1 + _nodesByBundleIdentifier),
+                       "objectForKeyedSubscript:",lVar7);
+    lVar8 = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (lVar8 == 0) {
+      uVar5 = (*(code *)puVar1)(NSMutableSet,"set");
+      lVar8 = _objc_retainAutoreleasedReturnValue(uVar5);
+      (*(code *)puVar1)(*(undefined8 *)(param_1 + _nodesByBundleIdentifier),
+                        "setObject:forKeyedSubscript:",lVar8,lVar7);
+    }
+    objc_msgSend(lVar8,"addObject:",uVar4);
+    objc_release(lVar8);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar7);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  IVar9 = _objc_autoreleaseReturnValue(uVar4);
+  return IVar9;
+}
+
+
+
+
+// --- -[LPAppTree addApps:]  types=v24@0:8@16  addr=0x100089da2 ---
+// Address: 0x100089da2
+// Namespace: LPAppTree
+// Name: addApps:
+// Signature: void addApps:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppTree::addApps_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  char *local_d0;
+  ID local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c8 = param_1;
+  uVar4 = objc_retain(param_3);
+  local_d8 = _objc_opt_class(&objc::class_t::LPGroup);
+  local_118 = 0;
+  lStack_110 = 0;
+  local_108 = (long *)0x0;
+  uStack_100 = 0;
+  local_f8 = 0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_c0 = (*(code *)puVar2)(uVar4);
+  lVar5 = objc_msgSend
+                    (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,0x10)
+  ;
+  if (lVar5 != 0) {
+    lVar1 = *local_108;
+    do {
+      local_d0 = "addApp:";
+      lVar6 = 0;
+      do {
+        if (*local_108 != lVar1) {
+          _objc_enumerationMutation(local_c0);
+        }
+        uVar4 = *(undefined8 *)(lStack_110 + lVar6 * 8);
+        cVar3 = _objc_opt_isKindOfClass(uVar4,local_d8);
+        if (cVar3 == '\0') {
+          uVar4 = objc_msgSend(local_c8,local_d0,uVar4);
+          _objc_unsafeClaimAutoreleasedReturnValue(uVar4);
+        }
+        else {
+          objc_msgSend(local_c8,"addAppsFromGroup:",uVar4);
+        }
+        lVar6 = lVar6 + 1;
+      } while (lVar5 != lVar6);
+      lVar5 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                         0x10);
+    } while (lVar5 != 0);
+  }
+  uVar4 = local_c0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_c0);
+  (*(code *)puVar2)(uVar4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppTree removeApp:]  types=v24@0:8@16  addr=0x100089f51 ---
+// Address: 0x100089f51
+// Namespace: LPAppTree
+// Name: removeApp:
+// Signature: void removeApp:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppTree::removeApp_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  ulong uVar5;
+  long lVar6;
+  long lVar7;
+  long lVar8;
+  
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(&objc::class_t::LPAppTreeApp,"_pathForApp:",uVar2);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  uVar4 = (*(code *)puVar1)(uVar3,"componentsSeparatedByString:",&cf__);
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  objc_release(uVar3);
+  uVar5 = (*(code *)puVar1)(uVar4,"count");
+  uVar3 = uVar4;
+  if (1 < uVar5) {
+    lVar6 = (*(code *)puVar1)(uVar4,"count");
+    uVar3 = (*(code *)puVar1)(uVar4,"subarrayWithRange:",1,lVar6 + -1);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    objc_release(uVar4);
+  }
+  (*(code *)puVar1)(param_1,"_deleteNodeAndPruneEmptyNodes:atPathComponents:",1,uVar3);
+  uVar4 = (*(code *)puVar1)(uVar2,"bundleIdentifier");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar4);
+  if (lVar6 != 0) {
+    uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + _nodesByBundleIdentifier),
+                              "objectForKeyedSubscript:",lVar6);
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar4);
+    (*(code *)puVar1)(lVar7,"removeObject:",uVar2);
+    if (lVar7 != 0) {
+      lVar8 = objc_msgSend(lVar7,"count");
+      if (lVar8 == 0) {
+        objc_msgSend
+                  (*(undefined8 *)(param_1 + _nodesByBundleIdentifier),"removeObjectForKey:",lVar6);
+      }
+    }
+    objc_release(lVar7);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar6);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(puVar1,uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPAppTree splitOutTreeAtPath:]  types=@24@0:8@16  addr=0x10008a0df ---
+// Address: 0x10008a0df
+// Namespace: LPAppTree
+// Name: splitOutTreeAtPath:
+// Signature: ID splitOutTreeAtPath:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppTree::splitOutTreeAtPath_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ulong uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  ID IVar8;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_3,"componentsSeparatedByString:",&cf__);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar4 = (*(code *)puVar1)(uVar3,"count");
+  uVar2 = uVar3;
+  if (1 < uVar4) {
+    lVar5 = (*(code *)puVar1)(uVar3,"count");
+    uVar2 = (*(code *)puVar1)(uVar3,"subarrayWithRange:",1,lVar5 + -1);
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    objc_release(uVar3);
+  }
+  uVar6 = 0;
+  uVar3 = objc_msgSend
+                    (param_1,"_nodeAtPathComponents:createIfNecessary:",uVar2,0);
+  lVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+  if (lVar5 != 0) {
+    uVar6 = _objc_opt_new(&objc::class_t::LPAppTree);
+    uVar4 = objc_msgSend(uVar2,"count");
+    if (uVar4 < 2) {
+      objc_msgSend(uVar6,"addChild:",lVar5);
+    }
+    else {
+      lVar7 = (*(code *)puVar1)(uVar2,"count");
+      uVar3 = (*(code *)puVar1)(uVar2,"subarrayWithRange:",0,lVar7 + -1);
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      objc_release(uVar2);
+      (*(code *)puVar1)(uVar6,"_insertNode:atPathComponents:",lVar5,uVar3);
+      uVar2 = uVar3;
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar5);
+  (*(code *)puVar1)(uVar2);
+  IVar8 = _objc_autoreleaseReturnValue(uVar6);
+  return IVar8;
+}
+
+
+
+
+// --- -[LPAppTree mergeTree:]  types=v24@0:8@16  addr=0x10008a232 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f6008 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008a232
+// Namespace: LPAppTree
+// Name: mergeTree:
+// Signature: void mergeTree:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppTree::mergeTree_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  ID local_38;
+  
+  puVar3 = NSMutableArray;
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = param_1;
+  uVar4 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(puVar3,"array");
+  local_40 = _objc_retainAutoreleasedReturnValue(uVar5);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_10008a308;
+  local_48 = &DAT_1003f6008 /* d=0 */;
+  uVar5 = (*(code *)puVar2)(local_40);
+  (*(code *)puVar1)(uVar4,"iterateAllAppsAtPath:matching:",&cf__,&local_60);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(local_38,"addApps:",uVar5);
+  (*(code *)puVar2)(local_40);
+  (*(code *)puVar2)(uVar5);
+  return;
+}
+
+
+
+
+// --- -[LPAppTree removeApps:]  types=v24@0:8@16  addr=0x10008a321 ---
+// Address: 0x10008a321
+// Namespace: LPAppTree
+// Name: removeApps:
+// Signature: void removeApps:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppTree::removeApps_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  long lVar2;
+  long lVar3;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_c0 = objc_retain(param_3);
+  local_108 = 0;
+  lStack_100 = 0;
+  local_f8 = (long *)0x0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  lVar2 = objc_msgSend
+                    (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,0x10)
+  ;
+  if (lVar2 != 0) {
+    lVar1 = *local_f8;
+    do {
+      lVar3 = 0;
+      do {
+        if (*local_f8 != lVar1) {
+          _objc_enumerationMutation(local_c0);
+        }
+        objc_msgSend
+                  (param_1,"removeApp:",*(undefined8 *)(lStack_100 + lVar3 * 8));
+        lVar3 = lVar3 + 1;
+      } while (lVar2 != lVar3);
+      lVar2 = objc_msgSend
+                        (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,
+                         0x10);
+    } while (lVar2 != 0);
+  }
+  objc_release(local_c0);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppTree subNodeAtPath:]  types=@24@0:8@16  addr=0x10008a44b ---
+// Address: 0x10008a44b
+// Namespace: LPAppTree
+// Name: subNodeAtPath:
+// Signature: ID subNodeAtPath:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppTree::subNodeAtPath_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ulong uVar1;
+  long lVar2;
+  ID IVar3;
+  undefined *puVar4;
+  char cVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  
+  uVar6 = objc_retain(param_3);
+  cVar5 = objc_msgSend(uVar6,"isEqualToString:",&cf__);
+  puVar4 = PTR__objc_msgSend_1003f1148;
+  if (cVar5 == '\0') {
+    uVar8 = objc_msgSend(uVar6,"componentsSeparatedByString:",&cf__);
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar8);
+    uVar1 = (*(code *)puVar4)(uVar7,"count");
+    uVar8 = uVar7;
+    if (1 < uVar1) {
+      lVar2 = (*(code *)puVar4)(uVar7,"count");
+      uVar8 = (*(code *)puVar4)(uVar7,"subarrayWithRange:",1,lVar2 + -1);
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      objc_release(uVar7);
+    }
+    uVar7 = objc_msgSend
+                      (param_1,"_nodeAtPathComponents:createIfNecessary:",uVar8,0);
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    objc_release(uVar8);
+  }
+  else {
+    uVar7 = objc_retain(param_1);
+  }
+  objc_release(uVar6);
+  IVar3 = _objc_autoreleaseReturnValue(uVar7);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPAppTree iterateAllAppsAtPath:matching:]  types=v32@0:8@16@?24  addr=0x10008a54e ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f6038 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10008a54e
+// Namespace: LPAppTree
+// Name: iterateAllAppsAtPath:matching:
+// Signature: void iterateAllAppsAtPath:matching:(ID param_1, SEL param_2, ID param_3, ID param_4, undefined4 param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPAppTree::iterateAllAppsAtPath_matching_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,undefined4 param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ulong uVar7;
+  long lVar8;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar1)(param_4);
+  cVar2 = objc_msgSend(uVar3,"isEqualToString:",&cf__);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (cVar2 == '\0') {
+    uVar6 = objc_msgSend(uVar3,"componentsSeparatedByString:",&cf__);
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar7 = (*(code *)puVar1)(uVar5,"count");
+    uVar6 = uVar5;
+    if (1 < uVar7) {
+      lVar8 = (*(code *)puVar1)(uVar5,"count");
+      uVar6 = (*(code *)puVar1)(uVar5,"subarrayWithRange:",1,lVar8 + -1);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      objc_release(uVar5);
+    }
+    uVar5 = objc_msgSend
+                      (param_1,"_nodeAtPathComponents:createIfNecessary:",uVar6,0);
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    objc_release(uVar6);
+  }
+  else {
+    uVar5 = objc_retain(param_1);
+  }
+  local_58 = PTR___NSConcreteStackBlock_1003f0278;
+  local_50 = 0xc2000000;
+  local_48 = FUN_10008a6ce;
+  local_40 = &DAT_1003f6038 /* d=0 */;
+  local_38 = uVar4;
+  uVar4 = objc_retain(uVar4);
+  objc_msgSend(uVar5,"_apps:",&local_58);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_38);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPAppTree nodesForBundleIdentifier:]  types=@24@0:8@16  addr=0x10008a6fa ---
+// Address: 0x10008a6fa
+// Namespace: LPAppTree
+// Name: nodesForBundleIdentifier:
+// Signature: ID nodesForBundleIdentifier:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppTree::nodesForBundleIdentifier_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010008a711. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend
+                    (*(undefined8 *)(param_1 + _nodesByBundleIdentifier),"objectForKeyedSubscript:")
+  ;
+  return IVar1;
+}
+
+
+
+
+// --- -[LPAppTree treeDescription]  types=@16@0:8  addr=0x10008a717 ---
+// Address: 0x10008a717
+// Namespace: LPAppTree
+// Name: treeDescription
+// Signature: ID treeDescription(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppTree::treeDescription(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSMutableString,"string");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(param_1,"_appendTreeDescriptionToString:atLevel:",uVar2,0);
+  IVar3 = _objc_autoreleaseReturnValue(uVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPAppTree .cxx_destruct]  types=v16@0:8  addr=0x10001363c ---
+// Address: 0x10001363c
+// Namespace: LPAppTree
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppTree::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + _nodesByBundleIdentifier,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100089bbe ===
+// Address: 0x100089bbe
+// Namespace: Global
+// Name: FUN_100089bbe
+// Signature: undefined FUN_100089bbe(void)
+
+
+void FUN_100089bbe(long param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  uVar3 = objc_retain(param_2);
+  cVar2 = objc_msgSend
+                    (uVar3,"conformsToProtocol:",*(undefined8 *)(param_1 + 0x20));
+  if (cVar2 != '\0') {
+    uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x28),"addApp:",uVar3);
+    _objc_unsafeClaimAutoreleasedReturnValue(uVar1);
+  }
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008a308 ===
+// Address: 0x10008a308
+// Namespace: Global
+// Name: FUN_10008a308
+// Signature: undefined FUN_10008a308(void)
+
+
+void FUN_10008a308(long param_1,undefined8 param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010008a31b. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"addObject:",param_2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10008a6ce ===
+// Address: 0x10008a6ce
+// Namespace: Global
+// Name: FUN_10008a6ce
+// Signature: undefined FUN_10008a6ce(void)
+
+
+/* WARNING: Removing unreachable block (ram,0x00010008a6f0) */
+
+void FUN_10008a6ce(long param_1)
+
+{
+  (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+  return;
+}
+
+

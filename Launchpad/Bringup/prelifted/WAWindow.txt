@@ -1,0 +1,2062 @@
+// ============================================================================
+// CLASS: WAWindow : NSObject (size=184)
+// ============================================================================
+// Ivars:
+//   +0x8: wid (, size=4)
+//   +0xc: _cid (, size=4)
+//   +0x10: _tags (, size=8)
+//   +0x18: _psn (, size=8)
+//   +0x20: _wmWindow (, size=8)
+//   +0x28: _frame (, size=32)
+//   +0x48: _systemFrame (, size=32)
+//   +0x68: cornerRadii (, size=32)
+//   +0x88: _systemAlpha (, size=4)
+//   +0x8c: _systemLevel (, size=4)
+//   +0x90: _brightness (, size=4)
+//   +0x98: _displayName (, size=16)
+//   +0xa8: _options (, size=1)
+//   +0xb0: _collection (, size=8)
+
+// --- +[WAWindow _animationComplete:type:wid:completion:]  types=^v40@0:8^v16I24I28@?32  addr=0x1002ea941 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10040ac60 = (u64=1024)
+// --------------------------------
+// Address: 0x1002ea941
+// Namespace: WAWindow
+// Name: _animationComplete:type:wid:completion:
+// Signature: void * _animationComplete:type:wid:completion:(ID param_1, SEL param_2, void * param_3, unsigned int param_4, unsigned int param_5, ID param_6, undefined4 param_7)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void * WAWindow::_animationComplete_type_wid_completion_
+                 (ID param_1,SEL param_2,void *param_3,unsigned_int param_4,unsigned_int param_5,
+                 ID param_6,undefined4 param_7)
+
+{
+  void *pvVar1;
+  long lVar2;
+  code *pcVar3;
+  
+  pvVar1 = __Block_copy((void *)param_6);
+  if (pvVar1 == (void *)0x0) {
+    pcVar3 = (code *)0x0;
+    lVar2 = 0;
+  }
+  else {
+    lVar2 = _swift_allocObject(&DAT_10040ac60,0x18,7);
+    *(void **)(lVar2 + 0x10) = pvVar1;
+    pcVar3 = FUN_1002e2bad;
+  }
+  _swift_getObjCClassMetadata(param_1);
+  pvVar1 = (void *)FUN_1002ea582(param_3,param_4,param_5,pcVar3,lVar2);
+  FUN_1000360fa(pcVar3,lVar2);
+  return pvVar1;
+}
+
+
+
+
+// --- +[WAWindow cachedWindowWithExternal:includeAttached:]  types=@24@0:8I16c20  addr=0x1002e8cbe ---
+// Address: 0x1002e8cbe
+// Namespace: WAWindow
+// Name: cachedWindowWithExternal:includeAttached:
+// Signature: ID cachedWindowWithExternal:includeAttached:(ID param_1, SEL param_2, unsigned int param_3, char param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID WAWindow::cachedWindowWithExternal_includeAttached_
+             (ID param_1,SEL param_2,unsigned_int param_3,char param_4)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  _swift_getObjCClassMetadata();
+  uVar1 = FUN_1002e8a8e(param_3,param_4 != '\0');
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- +[WAWindow setSafeApertureOverride:force:]  types=v28@0:8d16c24  addr=0x1002ea520 ---
+// Address: 0x1002ea520
+// Namespace: WAWindow
+// Name: setSafeApertureOverride:force:
+// Signature: void setSafeApertureOverride:force:(ID param_1, SEL param_2, double param_3, char param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void WAWindow::setSafeApertureOverride_force_(ID param_1,SEL param_2,double param_3,char param_4)
+
+{
+  FUN_1002ea310(param_4 != '\0');
+  return;
+}
+
+
+
+
+// --- -[WAWindow description]  types=@16@0:8  addr=0x1002eb465 ---
+// Address: 0x1002eb465
+// Namespace: WAWindow
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID WAWindow::description(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  NSString *pNVar2;
+  ID IVar3;
+  undefined8 extraout_RDX;
+  
+  uVar1 = objc_retain();
+  FUN_1002eb4b4();
+  objc_release(uVar1);
+  pNVar2 = (extension_Foundation)::Swift::String::_bridgeToObjectiveC();
+  _swift_bridgeObjectRelease(extraout_RDX);
+  IVar3 = _objc_autoreleaseReturnValue(pNVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[WAWindow wid]  types=I16@0:8  addr=0x1002e7c30 ---
+// Address: 0x1002e7c30
+// Namespace: WAWindow
+// Name: wid
+// Signature: unsigned int wid(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int WAWindow::wid(ID param_1,SEL param_2)
+
+{
+  unsigned_int uVar1;
+  
+  uVar1 = FUN_1002e7c47();
+  return uVar1;
+}
+
+
+
+
+// --- -[WAWindow frame]  types={CGRect={CGPoint=dd}{CGSize=dd}}16@0:8  addr=0x1002e7c59 ---
+// Address: 0x1002e7c59
+// Namespace: WAWindow
+// Name: frame
+// Signature: CGRect frame(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGRect WAWindow::frame(ID param_1,SEL param_2)
+
+{
+  double in_XMM1_Qa;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar1;
+  
+  CVar1.field0_0x0.field0_0x0 = (double)FUN_1002d9014();
+  CVar1.field0_0x0.field1_0x8 = in_XMM1_Qa;
+  CVar1.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar1.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar1;
+}
+
+
+
+
+// --- -[WAWindow initWithLocal:frame:connection:]  types=@56@0:8I16{CGRect={CGPoint=dd}{CGSize=dd}}20I52  addr=0x1002e85c5 ---
+// Address: 0x1002e85c5
+// Namespace: WAWindow
+// Name: initWithLocal:frame:connection:
+// Signature: ID initWithLocal:frame:connection:(ID param_1, SEL param_2, unsigned int param_3, CGRect param_4, unsigned int param_5)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+ID WAWindow::initWithLocal_frame_connection_
+             (ID param_1,SEL param_2,unsigned_int param_3,CGRect param_4,unsigned_int param_5)
+
+{
+  ID IVar1;
+  undefined4 in_stack_00000014;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  IVar1 = FUN_1002e8461(param_4.field1_0x10.field1_0x8,CONCAT44(in_stack_00000014,param_5),
+                        in_stack_00000018,in_stack_00000020,param_3,
+                        param_4.field0_0x0.field0_0x0._0_4_,param_3,
+                        param_4.field0_0x0.field0_0x0._0_4_,param_4.field0_0x0.field1_0x8,
+                        param_4.field1_0x10.field0_0x0);
+  return IVar1;
+}
+
+
+
+
+// --- -[WAWindow dealloc]  types=v16@0:8  addr=0x1002e8a30 ---
+// Address: 0x1002e8a30
+// Namespace: WAWindow
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void WAWindow::dealloc(ID param_1,SEL param_2)
+
+{
+  objc_retain();
+  FUN_1002e85f4();
+  return;
+}
+
+
+
+
+// --- -[WAWindow systemFrame]  types={CGRect={CGPoint=dd}{CGSize=dd}}16@0:8  addr=0x1002e8cf7 ---
+// Address: 0x1002e8cf7
+// Namespace: WAWindow
+// Name: systemFrame
+// Signature: CGRect systemFrame(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGRect WAWindow::systemFrame(ID param_1,SEL param_2)
+
+{
+  double in_XMM1_Qa;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar1;
+  
+  CVar1.field0_0x0.field0_0x0 = (double)FUN_1002d9014();
+  CVar1.field0_0x0.field1_0x8 = in_XMM1_Qa;
+  CVar1.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar1.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar1;
+}
+
+
+
+
+// --- -[WAWindow setSystemFrame:]  types=v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16  addr=0x1002e8d49 ---
+// Address: 0x1002e8d49
+// Namespace: WAWindow
+// Name: setSystemFrame:
+// Signature: void setSystemFrame:(ID param_1, SEL param_2, CGRect param_3)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+void WAWindow::setSystemFrame_(ID param_1,SEL param_2,CGRect param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 in_stack_00000008;
+  undefined8 in_stack_00000010;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  uVar1 = objc_retain
+                    (param_1,param_2,param_3.field0_0x0.field0_0x0,param_3.field0_0x0.field1_0x8,
+                     param_3.field1_0x10.field0_0x0,param_3.field1_0x10.field1_0x8);
+  FUN_1002e8dad(in_stack_00000008,in_stack_00000010,in_stack_00000018,in_stack_00000020);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow systemAlpha]  types=f16@0:8  addr=0x1002e8db9 ---
+// Address: 0x1002e8db9
+// Namespace: WAWindow
+// Name: systemAlpha
+// Signature: float systemAlpha(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+float WAWindow::systemAlpha(ID param_1,SEL param_2)
+
+{
+  float fVar1;
+  
+  fVar1 = (float)FUN_1002e8dd0();
+  return fVar1;
+}
+
+
+
+
+// --- -[WAWindow setSystemAlpha:]  types=v20@0:8f16  addr=0x1002e8de4 ---
+// Address: 0x1002e8de4
+// Namespace: WAWindow
+// Name: setSystemAlpha:
+// Signature: void setSystemAlpha:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void WAWindow::setSystemAlpha_(ID param_1,SEL param_2,float param_3)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_retain();
+  FUN_1002e8e13(param_3);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow genieTo:direction:genie:]  types=v56@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16C48c52  addr=0x1002e919a ---
+// Address: 0x1002e919a
+// Namespace: WAWindow
+// Name: genieTo:direction:genie:
+// Signature: void genieTo:direction:genie:(ID param_1, SEL param_2, CGRect param_3, unsigned char param_4, char param_5)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+void WAWindow::genieTo_direction_genie_
+               (ID param_1,SEL param_2,CGRect param_3,unsigned_char param_4,char param_5)
+
+{
+  undefined8 uVar1;
+  undefined7 in_stack_00000009;
+  undefined7 in_stack_00000011;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  uVar1 = objc_retain();
+  FUN_1002e8e1f(CONCAT71(in_stack_00000009,param_4),CONCAT71(in_stack_00000011,param_5),
+                in_stack_00000018,in_stack_00000020,param_3.field0_0x0.field0_0x0._0_4_,
+                param_3.field0_0x0.field1_0x8._0_1_ != '\0');
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow suckTo:suck:]  types=v52@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16c48  addr=0x1002e9583 ---
+// Address: 0x1002e9583
+// Namespace: WAWindow
+// Name: suckTo:suck:
+// Signature: void suckTo:suck:(ID param_1, SEL param_2, CGRect param_3, char param_4)
+
+
+/* Function Stack Size: 0x34 bytes */
+
+void WAWindow::suckTo_suck_(ID param_1,SEL param_2,CGRect param_3,char param_4)
+
+{
+  undefined8 uVar1;
+  undefined7 in_stack_00000009;
+  undefined8 in_stack_00000010;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  uVar1 = objc_retain();
+  FUN_1002e9214(CONCAT71(in_stack_00000009,param_4),in_stack_00000010,in_stack_00000018,
+                in_stack_00000020,param_3.field0_0x0.field0_0x0._0_1_ != '\0');
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow removeWarp]  types=v16@0:8  addr=0x1002e969c ---
+// Address: 0x1002e969c
+// Namespace: WAWindow
+// Name: removeWarp
+// Signature: void removeWarp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void WAWindow::removeWarp(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_retain();
+  FUN_1002e95f2();
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow order:otherWindow:]  types=v24@0:8i16I20  addr=0x1002e990f ---
+// Address: 0x1002e990f
+// Namespace: WAWindow
+// Name: order:otherWindow:
+// Signature: void order:otherWindow:(ID param_1, SEL param_2, int param_3, unsigned int param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void WAWindow::order_otherWindow_(ID param_1,SEL param_2,int param_3,unsigned_int param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_retain();
+  FUN_1002e96c1(param_3,param_4);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow setSystemFrame:from:]  types=v80@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16{CGRect={CGPoint=dd}{CGSize=dd}}48  addr=0x1002ea0c2 ---
+// Address: 0x1002ea0c2
+// Namespace: WAWindow
+// Name: setSystemFrame:from:
+// Signature: void setSystemFrame:from:(ID param_1, SEL param_2, CGRect param_3, CGRect param_4)
+
+
+/* Function Stack Size: 0x50 bytes */
+
+void WAWindow::setSystemFrame_from_(ID param_1,SEL param_2,CGRect param_3,CGRect param_4)
+
+{
+  undefined8 uVar1;
+  undefined8 in_stack_00000028;
+  undefined8 in_stack_00000030;
+  undefined8 in_stack_00000038;
+  undefined8 in_stack_00000040;
+  
+  uVar1 = objc_retain
+                    (param_1,param_2,param_3.field0_0x0.field0_0x0,param_3.field0_0x0.field1_0x8,
+                     param_3.field1_0x10.field0_0x0,param_3.field1_0x10.field1_0x8);
+  FUN_1002e9944(param_4.field0_0x0.field0_0x0,param_4.field0_0x0.field1_0x8,
+                param_4.field1_0x10.field0_0x0,param_4.field1_0x10.field1_0x8,in_stack_00000028,
+                in_stack_00000030,in_stack_00000038,in_stack_00000040);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[WAWindow orderImmediate:otherWindow:with:]  types=v32@0:8i16I20^{_SLSTransaction=}24  addr=0x1002ea19e ---
+// Address: 0x1002ea19e
+// Namespace: WAWindow
+// Name: orderImmediate:otherWindow:with:
+// Signature: void orderImmediate:otherWindow:with:(ID param_1, SEL param_2, int param_3, unsigned int param_4, _SLSTransaction * param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void WAWindow::orderImmediate_otherWindow_with_
+               (ID param_1,SEL param_2,int param_3,unsigned_int param_4,_SLSTransaction *param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_5);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_1002ea162(param_3,param_4,uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WAWindow setSystemFrameImmediate:with:check:]  types=v60@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16^{_SLSTransaction=}48c56  addr=0x1002ea208 ---
+// Address: 0x1002ea208
+// Namespace: WAWindow
+// Name: setSystemFrameImmediate:with:check:
+// Signature: void setSystemFrameImmediate:with:check:(ID param_1, SEL param_2, CGRect param_3, _SLSTransaction * param_4, char param_5)
+
+
+/* Function Stack Size: 0x3c bytes */
+
+void WAWindow::setSystemFrameImmediate_with_check_
+               (ID param_1,SEL param_2,CGRect param_3,_SLSTransaction *param_4,char param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined7 in_stack_00000011;
+  undefined8 in_stack_00000018;
+  undefined8 in_stack_00000020;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_3.field0_0x0.field0_0x0);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_1002ea1fc(param_4,CONCAT71(in_stack_00000011,param_5),in_stack_00000018,in_stack_00000020,
+                uVar2,param_3.field0_0x0.field1_0x8._0_1_ != '\0');
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WAWindow setSystemAlphaImmediate:with:]  types=v28@0:8f16^{_SLSTransaction=}20  addr=0x1002ea2b3 ---
+// Address: 0x1002ea2b3
+// Namespace: WAWindow
+// Name: setSystemAlphaImmediate:with:
+// Signature: void setSystemAlphaImmediate:with:(ID param_1, SEL param_2, float param_3, _SLSTransaction * param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void WAWindow::setSystemAlphaImmediate_with_
+               (ID param_1,SEL param_2,float param_3,_SLSTransaction *param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_4);
+  uVar3 = (*(code *)puVar1)(param_1);
+  FUN_1002ea2a7(param_3,uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[WAWindow init]  types=@16@0:8  addr=0x1002ea579 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10047d0d0 = (u64=0)
+// --------------------------------
+// Address: 0x1002ea579
+// Namespace: WAWindow
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID WAWindow::init(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  code *in_RCX;
+  code *pcVar2;
+  ulong extraout_RDX;
+  ulong uVar3;
+  undefined8 in_R8;
+  undefined1 auVar4 [16];
+  
+  FUN_1002ea557();
+  if ((int)param_2 == 0x77617374) {
+    IVar1 = FUN_1002ea64e(param_1,in_RCX,in_R8);
+    return IVar1;
+  }
+  pcVar2 = in_RCX;
+  if (DAT_10047d0d0 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  auVar4 = FUN_1002ea760(param_1,extraout_RDX & 0xffffffff,(ulong)param_2 & 0xffffffff);
+  uVar3 = auVar4._8_8_;
+  IVar1 = auVar4._0_8_;
+  if (pcVar2 != (code *)0x2) {
+    if ((uVar3 & 1) == 0) {
+      FUN_1002ef04b(IVar1,uVar3,pcVar2);
+      return IVar1;
+    }
+    if (in_RCX != (code *)0x0) {
+      (*in_RCX)(pcVar2);
+    }
+    FUN_1002ef04b(IVar1,uVar3,pcVar2);
+  }
+  return 0;
+}
+
+
+
+
+// --- -[WAWindow .cxx_destruct]  types=v16@0:8  addr=0x1002e8a4d ---
+// Address: 0x1002e8a4d
+// Namespace: WAWindow
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void WAWindow::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  objc_release(*(undefined8 *)(param_1 + _wmWindow));
+  _swift_bridgeObjectRelease(*(undefined8 *)(param_1 + 8 /* self->wid () */ + _displayName));
+  _swift_release(*(undefined8 *)(param_1 + _collection));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e2bad ===
+// Address: 0x1002e2bad
+// Namespace: Global
+// Name: FUN_1002e2bad
+// Signature: undefined FUN_1002e2bad(void)
+
+
+void FUN_1002e2bad(undefined8 param_1)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  long unaff_R13;
+  
+  UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(unaff_R13 + 0x10) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x0001002e2bbd. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(UNRECOVERED_JUMPTABLE,*(long *)(unaff_R13 + 0x10),param_1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea582 ===
+// Address: 0x1002ea582
+// Namespace: Global
+// Name: FUN_1002ea582
+// Signature: undefined FUN_1002ea582(void)
+
+
+undefined8
+FUN_1002ea582(undefined8 param_1,int param_2,undefined4 param_3,code *param_4,undefined8 param_5)
+
+{
+  undefined8 uVar1;
+  code *pcVar2;
+  ulong uVar3;
+  undefined1 auVar4 [16];
+  
+  if (param_2 == 0x77617374) {
+    uVar1 = FUN_1002ea64e(param_1,param_4,param_5);
+    return uVar1;
+  }
+  pcVar2 = param_4;
+  if (DAT_10047d0d0 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  auVar4 = FUN_1002ea760(param_1,param_3,param_2);
+  uVar3 = auVar4._8_8_;
+  uVar1 = auVar4._0_8_;
+  if (pcVar2 != (code *)0x2) {
+    if ((uVar3 & 1) == 0) {
+      FUN_1002ef04b(uVar1,uVar3,pcVar2);
+      return uVar1;
+    }
+    if (param_4 != (code *)0x0) {
+      (*param_4)(pcVar2);
+    }
+    FUN_1002ef04b(uVar1,uVar3,pcVar2);
+  }
+  return 0;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000360fa ===
+// Address: 0x1000360fa
+// Namespace: Global
+// Name: FUN_1000360fa
+// Signature: undefined FUN_1000360fa(void)
+
+
+void FUN_1000360fa(long param_1,undefined8 param_2)
+
+{
+  if (param_1 != 0) {
+    _swift_release(param_2);
+    return;
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8a8e ===
+// Address: 0x1002e8a8e
+// Namespace: Global
+// Name: FUN_1002e8a8e
+// Signature: undefined FUN_1002e8a8e(void)
+
+
+long FUN_1002e8a8e(int param_1,undefined4 param_2)
+
+{
+  code *pcVar1;
+  ulong uVar2;
+  long lVar3;
+  long lVar4;
+  undefined1 *puVar5;
+  undefined1 *puVar6;
+  undefined1 *puVar7;
+  undefined4 uVar8;
+  int iVar9;
+  long lVar10;
+  long lVar11;
+  long lVar12;
+  long lVar13;
+  long lVar14;
+  undefined8 uVar15;
+  uint uVar16;
+  ulong uStack_60;
+  undefined1 *local_58;
+  undefined1 *local_50;
+  undefined1 *local_48;
+  uint local_3c;
+  undefined8 local_38;
+  
+  local_38 = CONCAT44(local_38._4_4_,param_2);
+  uStack_60 = 0x1002e8ab1;
+  lVar10 = FUN_10016e280(&DAT_100485c60);
+  uStack_60 = 0x1002e8abe;
+  lVar10 = FUN_100037f70(*(undefined8 *)(*(long *)(lVar10 + -8) + 0x40));
+  lVar3 = -(lVar10 + 0xfU & 0xfffffffffffffff0);
+  local_58 = (undefined1 *)((long)&local_58 + lVar3);
+  *(undefined8 *)((long)&uStack_60 + lVar3) = 0x1002e8ad9;
+  lVar10 = FUN_10016e280(&DAT_100484a00);
+  uVar15 = *(undefined8 *)(*(long *)(lVar10 + -8) + 0x40);
+  *(undefined8 *)((long)&uStack_60 + lVar3) = 0x1002e8ae6;
+  lVar10 = FUN_100037f70(uVar15);
+  lVar4 = -(lVar10 + 0xfU & 0xfffffffffffffff0);
+  lVar14 = 0;
+  *(undefined8 *)((long)&uStack_60 + lVar4 + lVar3) = 0x1002e8afe;
+  lVar11 = FUN_100336ae6(0);
+  lVar10 = *(long *)(lVar11 + -8);
+  uVar15 = *(undefined8 *)(lVar10 + 0x40);
+  *(undefined8 *)((long)&uStack_60 + lVar4 + lVar3) = 0x1002e8b11;
+  lVar12 = FUN_100037f70(uVar15);
+  lVar12 = -(lVar12 + 0xfU & 0xfffffffffffffff0);
+  local_50 = (undefined1 *)((long)&local_58 + lVar12 + lVar4 + lVar3);
+  *(undefined8 *)((long)&uStack_60 + lVar12 + lVar4 + lVar3) = 0x1002e8b28;
+  lVar13 = FUN_100037f70(uVar15);
+  lVar13 = -(lVar13 + 0xfU & 0xfffffffffffffff0);
+  local_48 = (undefined1 *)((long)&local_58 + lVar13 + lVar12 + lVar4 + lVar3);
+  if (param_1 != 0) {
+    *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8b48;
+    lVar14 = FUN_1002e8c1f(param_1);
+    if (lVar14 == 0) {
+      local_3c = (uint)(byte)local_38;
+      uVar16 = local_3c & 1;
+      *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8b6c;
+      local_38 = FUN_100164c08(0);
+      *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8b75;
+      uVar8 = FUN_100339df5();
+      *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8b89;
+      FUN_100347184((long)&local_58 + lVar4 + lVar3,uVar8,param_1,uVar16 * 2);
+      *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 1;
+      uVar15 = *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3);
+      *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8b97;
+      iVar9 = FUN_1002807c0((long)&local_58 + lVar4 + lVar3,uVar15,lVar11);
+      puVar7 = local_48;
+      if (iVar9 == 1) {
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bab;
+        FUN_10017061d((long)&local_58 + lVar4 + lVar3,&DAT_100484a00);
+        lVar14 = 0;
+      }
+      else {
+        pcVar1 = *(code **)(lVar10 + 0x20);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bc1;
+        (*pcVar1)(puVar7,(long)&local_58 + lVar4 + lVar3,lVar11);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bc6;
+        FUN_1002ec535();
+        puVar6 = local_50;
+        pcVar1 = *(code **)(lVar10 + 0x10);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bd7;
+        (*pcVar1)(puVar6,puVar7,lVar11);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bde;
+        uVar15 = FUN_1001d471b(0);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 1;
+        puVar5 = local_58;
+        uVar2 = *(ulong *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8bf2;
+        FUN_1001c2d00(puVar5,uVar2 & 0xffffffff,uVar2,uVar15);
+        uVar16 = local_3c;
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8c00;
+        lVar14 = FUN_1002e6a98(puVar6,puVar5,uVar16);
+        pcVar1 = *(code **)(lVar10 + 8);
+        *(undefined8 *)((long)&uStack_60 + lVar13 + lVar12 + lVar4 + lVar3) = 0x1002e8c0d;
+        (*pcVar1)(puVar7,lVar11);
+      }
+    }
+  }
+  return lVar14;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea310 ===
+// Address: 0x1002ea310
+// Namespace: Global
+// Name: FUN_1002ea310
+// Signature: undefined FUN_1002ea310(void)
+
+
+void FUN_1002ea310(double param_1,ulong param_2)
+
+{
+  undefined1 uVar1;
+  undefined4 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  Dictionary<undefined,undefined> DVar6;
+  undefined1 auVar7 [16];
+  undefined1 local_78 [48];
+  long local_48;
+  long local_40;
+  double local_38;
+  
+  if ((param_2 & 1) == 0) {
+    if ((DAT_100488a30 == param_1) && (!NAN(DAT_100488a30) && !NAN(param_1))) {
+      return;
+    }
+  }
+  local_38 = param_1;
+  if (DAT_10047d0d0 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  uVar2 = FUN_100163813();
+  lVar4 = DAT_100488a18;
+  if (*(long *)(DAT_100488a18 + 0x10) != 0) {
+    auVar7 = FUN_1002ed02d(uVar2,0);
+    if ((auVar7._8_8_ & 1) != 0) {
+      auVar7 = FUN_1002eb2e2(&local_48,auVar7._0_8_,*(undefined4 *)(lVar4 + 0x24),0,lVar4);
+      uVar3 = FUN_1001c5ef7(0x77617361,local_48);
+      uVar3 = FUN_1000c7e2a(DAT_100488a30,local_38,uVar3);
+      uVar1 = _swift_isUniquelyReferenced_nonNull_native(local_48);
+      local_40 = local_48;
+      FUN_1001cea68(uVar3,0x77617361,uVar1);
+      lVar4 = local_40;
+      _swift_retain(local_40);
+      uVar1 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+      local_40 = DAT_100488a18;
+      FUN_1001ce96e(lVar4,auVar7._0_8_ & 0xffffffff,auVar7._8_8_,uVar1);
+      DAT_100488a18 = local_40;
+      _swift_release(lVar4);
+      objc_release(auVar7._8_8_);
+      DAT_100488a30 = local_38;
+      return;
+    }
+  }
+  uVar3 = FUN_10016e280(&DAT_100488a98);
+  lVar4 = _swift_initStackObject(uVar3,local_78);
+  *(undefined8 *)(lVar4 + 0x10) = 1;
+  *(undefined8 *)(lVar4 + 0x18) = 2;
+  *(undefined4 *)(lVar4 + 0x20) = 0x77617361;
+  uVar3 = FUN_1000c7e2a(DAT_100488a30,local_38,0);
+  *(undefined8 *)(lVar4 + 0x28) = uVar3;
+  uVar3 = FUN_100164a46(0);
+  uVar5 = FUN_100164c5b(&DAT_100488aa0,FUN_100164a46,&TargetProtocolConformanceDescriptor_10035911c)
+  ;
+  DVar6 = Swift::Dictionary::_init
+                    (lVar4,uVar3,PTR___type_metadata_for_Swift_UnsafeRawPointer_1003f3328,uVar5);
+  uVar1 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+  local_48 = DAT_100488a18;
+  FUN_1001ce96e(DVar6.unknown,uVar2,0,uVar1);
+  DAT_100488a18 = local_48;
+  DAT_100488a30 = local_38;
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002eb4b4 ===
+// Address: 0x1002eb4b4
+// Namespace: Global
+// Name: FUN_1002eb4b4
+// Signature: undefined FUN_1002eb4b4(void)
+
+
+undefined1  [16] FUN_1002eb4b4(void)
+
+{
+  code *pcVar1;
+  undefined1 auVar2 [16];
+  bool bVar3;
+  long lVar4;
+  long lVar5;
+  NSObject *pNVar6;
+  void *in_RCX;
+  char *extraout_RDX;
+  NSObject *unaff_R13;
+  long lVar7;
+  _ArrayBuffer _Var8;
+  String SVar9;
+  String SVar10;
+  
+  lVar4 = _swift_allocObject(&DAT_10040abb8,0x20,7);
+  *(undefined8 *)(lVar4 + 0x10) = 0;
+  *(undefined8 *)(lVar4 + 0x18) = 0xe000000000000000;
+  FUN_1002eb606();
+  _Var8.unknown = PTR___swiftEmptyArrayStorage_1003f4008;
+  if (*(long *)(unaff_R13 + WAWindow::_collection) != 0) {
+    _Var8.unknown = *(undefined **)(*(long *)(unaff_R13 + WAWindow::_collection) + 0x10);
+    _swift_bridgeObjectRetain(_Var8.unknown);
+  }
+  lVar5 = FUN_10003628f(_Var8.unknown);
+  if (lVar5 != 0) {
+    FUN_1002ec535();
+    if (lVar5 < 1) {
+                    /* WARNING: Does not return */
+      pcVar1 = (code *)invalidInstructionException();
+      (*pcVar1)();
+    }
+    lVar7 = 0;
+    do {
+      if (((ulong)_Var8.unknown & 0xc000000000000003) == 0) {
+        pNVar6 = (NSObject *)
+                 objc_retain
+                           (*(undefined8 *)(_Var8.unknown + lVar7 * 8 + 0x20));
+      }
+      else {
+        pNVar6 = (NSObject *)Swift::_ArrayBuffer::__getElementSlowPath(lVar7,_Var8);
+      }
+      bVar3 = (extension_ObjectiveC)::__C::NSObject::___infix(pNVar6,unaff_R13);
+      if (!bVar3) {
+        SVar9.bridgeObject = in_RCX;
+        SVar9.str = extraout_RDX;
+        SVar10.bridgeObject = (void *)0xe200000000000000;
+        SVar10.str = (char *)0x90a;
+        Swift::String::append(SVar10,SVar9);
+        FUN_1002eb606(pNVar6,lVar4);
+      }
+      lVar7 = lVar7 + 1;
+      objc_release(pNVar6);
+    } while (lVar5 != lVar7);
+  }
+  _swift_bridgeObjectRelease(_Var8.unknown);
+  auVar2 = *(undefined1 (*) [16])(lVar4 + 0x10);
+  _swift_bridgeObjectRetain(*(undefined8 *)(lVar4 + 0x18));
+  _swift_release(lVar4);
+  return auVar2;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e7c47 ===
+// Address: 0x1002e7c47
+// Namespace: Global
+// Name: FUN_1002e7c47
+// Signature: undefined FUN_1002e7c47(void)
+
+
+undefined4 FUN_1002e7c47(void)
+
+{
+  long unaff_R13;
+  
+  return *(undefined4 *)(unaff_R13 + WAWindow::wid);
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002d9014 ===
+// Address: 0x1002d9014
+// Namespace: Global
+// Name: FUN_1002d9014
+// Signature: undefined FUN_1002d9014(void)
+
+
+undefined8 *
+FUN_1002d9014(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+             undefined8 *param_5,undefined8 param_6,undefined8 param_7,code *param_8)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = (*param_8)();
+  *param_5 = uVar1;
+  param_5[1] = param_2;
+  param_5[2] = param_3;
+  param_5[3] = param_4;
+  return param_5;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8461 ===
+// Address: 0x1002e8461
+// Namespace: Global
+// Name: FUN_1002e8461
+// Signature: undefined FUN_1002e8461(void)
+
+
+void FUN_1002e8461(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined4 param_5,undefined4 param_6)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  long unaff_R13;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  *(undefined8 *)(unaff_R13 + WAWindow::_wmWindow) = 0;
+  lVar3 = WAWindow::cornerRadii;
+  uVar4 = param_2;
+  uVar5 = param_3;
+  uVar6 = param_4;
+  uVar2 = FUN_100163f74();
+  *(undefined8 *)(unaff_R13 + lVar3) = uVar2;
+  *(undefined8 *)(unaff_R13 + 8 + lVar3) = uVar4;
+  *(undefined8 *)(unaff_R13 + 0x10 + lVar3) = uVar5;
+  *(undefined8 *)(unaff_R13 + 0x18 + lVar3) = uVar6;
+  *(undefined4 *)(unaff_R13 + WAWindow::_systemAlpha) = 0x3f800000;
+  *(undefined4 *)(unaff_R13 + WAWindow::_systemLevel) = 0;
+  *(undefined4 *)(unaff_R13 + WAWindow::_brightness) = 0;
+  puVar1 = (undefined8 *)(unaff_R13 + WAWindow::_displayName);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  *(undefined8 *)(unaff_R13 + WAWindow::_collection) = 0;
+  *(undefined4 *)(unaff_R13 + WAWindow::wid) = param_5;
+  *(undefined4 *)(unaff_R13 + WAWindow::_cid) = param_6;
+  *(undefined8 *)(unaff_R13 + WAWindow::_tags) = 0;
+  lVar3 = WAWindow::_frame;
+  *(undefined8 *)(unaff_R13 + WAWindow::_frame) = param_1;
+  *(undefined8 *)(unaff_R13 + 8 + lVar3) = param_2;
+  *(undefined8 *)(unaff_R13 + 0x10 + lVar3) = param_3;
+  *(undefined8 *)(unaff_R13 + 0x18 + lVar3) = param_4;
+  lVar3 = WAWindow::_systemFrame;
+  *(undefined8 *)(unaff_R13 + WAWindow::_systemFrame) = param_1;
+  *(undefined8 *)(unaff_R13 + 8 + lVar3) = param_2;
+  *(undefined8 *)(unaff_R13 + 0x10 + lVar3) = param_3;
+  *(undefined8 *)(unaff_R13 + 0x18 + lVar3) = param_4;
+  *(undefined8 *)(unaff_R13 + WAWindow::_psn) = 0;
+  *(undefined1 *)(unaff_R13 + WAWindow::_options) = 0;
+  _objc_msgSendSuper2((objc_super *)&stack0xffffffffffffffb0,"init");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e85f4 ===
+// Address: 0x1002e85f4
+// Namespace: Global
+// Name: FUN_1002e85f4
+// Signature: undefined FUN_1002e85f4(void)
+
+
+void FUN_1002e85f4(void)
+
+{
+  code *pcVar1;
+  undefined *puVar2;
+  undefined1 *puVar3;
+  OS_dispatch_queue *pOVar4;
+  DispatchWorkItemFlags DVar5;
+  undefined8 uVar6;
+  DispatchWorkItemFlags DVar7;
+  long lVar8;
+  long lVar9;
+  ID IVar10;
+  undefined8 uVar11;
+  void *aBlock;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  OS_dispatch_queue *pOVar14;
+  DispatchQoS DVar15;
+  ID unaff_R13;
+  undefined8 uStack_c0;
+  undefined *local_b8;
+  undefined8 local_b0;
+  code *local_a8;
+  undefined *local_a0;
+  code *local_98;
+  undefined *local_90;
+  objc_super local_88;
+  long local_78;
+  undefined1 *local_70;
+  undefined *local_68;
+  long local_60;
+  OS_dispatch_queue *local_58;
+  undefined8 local_50;
+  DispatchWorkItemFlags local_48;
+  undefined *local_40;
+  
+  uStack_c0 = 0x1002e8613;
+  uVar6 = _swift_getObjectType();
+  uStack_c0 = 0x1002e861e;
+  DVar7 = Dispatch::DispatchWorkItemFlags::typeMetadataAccessor();
+  local_60 = *(long *)(DVar7.unknown + -8);
+  uStack_c0 = 0x1002e8632;
+  lVar8 = FUN_100037f70(*(undefined8 *)(local_60 + 0x40));
+  lVar8 = -(lVar8 + 0xfU & 0xfffffffffffffff0);
+  local_70 = (undefined1 *)((long)&local_b8 + lVar8);
+  *(undefined8 *)((long)&uStack_c0 + lVar8) = 0x1002e8648;
+  local_68 = (undefined *)Dispatch::DispatchQoS::typeMetadataAccessor();
+  local_78 = *(long *)(local_68 + -8);
+  uVar12 = *(undefined8 *)(local_78 + 0x40);
+  *(undefined8 *)((long)&uStack_c0 + lVar8) = 0x1002e865d;
+  lVar9 = FUN_100037f70(uVar12);
+  lVar9 = -(lVar9 + 0xfU & 0xfffffffffffffff0);
+  local_48.unknown = (undefined *)((long)&local_b8 + lVar9 + lVar8);
+  DVar5.unknown = (undefined1 *)((long)&local_b8 + lVar9 + lVar8);
+  if (DAT_10047d0c8 != -1) {
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e885d;
+    _swift_once(&DAT_10047d0c8,FUN_1002eb7c8);
+    DVar5.unknown = local_48.unknown;
+  }
+  local_48.unknown = DVar5.unknown;
+  *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e8689;
+  IVar10 = _objc_msgSend(unaff_R13,"wid");
+  *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e8697;
+  FUN_1002e8862(IVar10 & 0xffffffff);
+  pOVar14 = *(OS_dispatch_queue **)(unaff_R13 + WAWindow::_wmWindow);
+  if (pOVar14 != (OS_dispatch_queue *)0x0) {
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e86c0;
+    FUN_100037e61(0,&DAT_10047e650,&OS_dispatch_queue);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e86cc;
+    uVar11 = objc_retain();
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e86d4;
+    local_58 = (extension_Dispatch)::__C::OS_dispatch_queue::get_main(pOVar14);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x20;
+    uVar12 = *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 7;
+    uVar13 = *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e86ea;
+    local_90 = (undefined *)_swift_allocObject(&DAT_10040ac88,uVar12,uVar13);
+    *(undefined8 *)(local_90 + 0x10) = uVar11;
+    *(undefined8 *)(local_90 + 0x18) = uVar6;
+    local_98 = FUN_1002ef06e;
+    local_b8 = PTR___NSConcreteStackBlock_1003f0278;
+    local_b0 = 0x42000000;
+    local_a8 = FUN_1001d6730;
+    local_a0 = &DAT_10040aca0;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e873d;
+    aBlock = __Block_copy(&local_b8);
+    DVar15.unknown = local_90;
+    local_40 = DVar7.unknown;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e8755;
+    local_50 = objc_retain(uVar11);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e8761;
+    _swift_release();
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e876a;
+    Dispatch::DispatchQoS::get_unspecified(DVar15);
+    local_b8 = PTR___swiftEmptyArrayStorage_1003f4008;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e878f;
+    uVar12 = FUN_100164c5b(&DAT_100483c20,PTR_typeMetadataAccessor_1003f4388,
+                           PTR_Dispatch__Dispatch__DispatchWorkItemFlags_>Swift__SetAlgebra_1003f4398
+                          );
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e879e;
+    uVar6 = FUN_10016e280(&DAT_100480490);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e87a6;
+    uVar13 = FUN_1001c30a0();
+    puVar2 = local_40;
+    puVar3 = local_70;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e87c9;
+    Swift::SetAlgebra::_init(puVar3,&local_b8,uVar6,uVar13,puVar2,uVar12);
+    DVar5.unknown = local_48.unknown;
+    pOVar4 = local_58;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e87e1;
+    (extension_Dispatch)::__C::OS_dispatch_queue::_async((DispatchQoS)0x0,DVar5);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e87ed;
+    __Block_release(aBlock);
+    uVar12 = local_50;
+    puVar2 = PTR__objc_release_1003f1188;
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e87fb;
+    objc_release(uVar12);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e8801;
+    (*(code *)puVar2)(pOVar4);
+    puVar2 = local_40;
+    pcVar1 = *(code **)(local_60 + 8);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e880f;
+    (*pcVar1)(puVar3,puVar2);
+    puVar2 = local_68;
+    pcVar1 = *(code **)(local_78 + 8);
+    *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e881d;
+    (*pcVar1)(DVar5.unknown,puVar2);
+  }
+  local_88.super_class = &objc::class_t::WAWindow;
+  *(undefined8 *)((long)&uStack_c0 + lVar9 + lVar8) = 0x1002e883b;
+  _objc_msgSendSuper2(&local_88,"dealloc");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8dad ===
+// Address: 0x1002e8dad
+// Namespace: Global
+// Name: FUN_1002e8dad
+// Signature: undefined FUN_1002e8dad(void)
+
+
+void FUN_1002e8dad(void)
+
+{
+  FUN_1002e5865(0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8dd0 ===
+// Address: 0x1002e8dd0
+// Namespace: Global
+// Name: FUN_1002e8dd0
+// Signature: undefined FUN_1002e8dd0(void)
+
+
+undefined4 FUN_1002e8dd0(void)
+
+{
+  long unaff_R13;
+  
+  return *(undefined4 *)(unaff_R13 + WAWindow::_systemAlpha);
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8e13 ===
+// Address: 0x1002e8e13
+// Namespace: Global
+// Name: FUN_1002e8e13
+// Signature: undefined FUN_1002e8e13(void)
+
+
+void FUN_1002e8e13(void)
+
+{
+  FUN_1002e616c(0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e8e1f ===
+// Address: 0x1002e8e1f
+// Namespace: Global
+// Name: FUN_1002e8e1f
+// Signature: undefined FUN_1002e8e1f(void)
+
+
+void FUN_1002e8e1f(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  undefined1 param_5,ulong param_6)
+
+{
+  undefined8 *puVar1;
+  undefined *puVar2;
+  undefined1 uVar3;
+  ID self;
+  ID IVar4;
+  undefined8 uVar5;
+  long lVar6;
+  ID IVar7;
+  undefined8 uVar8;
+  Dictionary<undefined,undefined> DVar9;
+  undefined8 extraout_RDX;
+  undefined1 auVar10 [16];
+  undefined1 local_e8 [48];
+  long local_b8;
+  undefined8 uStack_b0;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined8 local_70;
+  undefined8 uStack_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined4 local_3c;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  lVar6 = DAT_10047d0d0;
+  if ((param_6 & 1) == 0) {
+    local_3c = 0;
+    local_38 = 0x3f800000;
+  }
+  else {
+    local_38 = 0;
+    local_3c = 0x3f800000;
+  }
+  local_60 = param_4;
+  local_58 = param_3;
+  local_50 = param_2;
+  local_48 = param_1;
+  self = objc_retain();
+  if (lVar6 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  IVar4 = _objc_msgSend(self,"wid");
+  lVar6 = DAT_100488a18;
+  if (*(long *)(DAT_100488a18 + 0x10) != 0) {
+    auVar10 = FUN_1002ed02d(IVar4 & 0xffffffff,0);
+    if ((auVar10._8_8_ & 1) != 0) {
+      local_34 = FUN_1002eb2e2(&local_90,auVar10._0_8_,*(undefined4 *)(lVar6 + 0x24),0,lVar6);
+      local_88 = extraout_RDX;
+      uVar5 = FUN_1001c5ef7(0x77616765,local_90);
+      IVar4 = _objc_msgSend(self,"wid");
+      local_b8 = *(undefined8 *)(self + WAWindow::_frame);
+      uStack_b0 = ((undefined8 *)(self + WAWindow::_frame))[1];
+      puVar1 = (undefined8 *)(self + 0x10 + WAWindow::_frame);
+      local_a8 = *puVar1;
+      uStack_a0 = puVar1[1];
+      local_80 = local_48;
+      uStack_78 = local_50;
+      local_70 = local_58;
+      uStack_68 = local_60;
+      uVar5 = FUN_1000c7be2(local_38,local_3c,IVar4 & 0xffffffff,param_5,uVar5);
+      uVar3 = _swift_isUniquelyReferenced_nonNull_native(local_90);
+      local_b8 = local_90;
+      FUN_1001cea68(uVar5,0x77616765,uVar3);
+      lVar6 = local_b8;
+      _swift_retain(local_b8);
+      uVar3 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+      uVar5 = local_88;
+      local_b8 = DAT_100488a18;
+      FUN_1001ce96e(lVar6,local_34,local_88,uVar3);
+      _swift_release(lVar6);
+      puVar2 = PTR__objc_release_1003f1188;
+      objc_release(uVar5);
+      DAT_100488a18 = local_b8;
+      (*(code *)puVar2)(self);
+      return;
+    }
+  }
+  uVar5 = FUN_10016e280(&DAT_100488a98);
+  lVar6 = _swift_initStackObject(uVar5,local_e8);
+  *(undefined8 *)(lVar6 + 0x10) = 1;
+  *(undefined8 *)(lVar6 + 0x18) = 2;
+  *(undefined4 *)(lVar6 + 0x20) = 0x77616765;
+  local_34 = (int)IVar4;
+  IVar4 = objc_retain(self);
+  IVar7 = _objc_msgSend(IVar4,"wid");
+  local_b8 = *(undefined8 *)(IVar4 + WAWindow::_frame);
+  uStack_b0 = ((undefined8 *)(IVar4 + WAWindow::_frame))[1];
+  puVar1 = (undefined8 *)(IVar4 + 0x10 + WAWindow::_frame);
+  local_a8 = *puVar1;
+  uStack_a0 = puVar1[1];
+  local_80 = local_48;
+  uStack_78 = local_50;
+  local_70 = local_58;
+  uStack_68 = local_60;
+  uVar5 = FUN_1000c7be2(local_38,local_3c,IVar7 & 0xffffffff,param_5,0);
+  *(undefined8 *)(lVar6 + 0x28) = uVar5;
+  uVar5 = FUN_100164a46(0);
+  uVar8 = FUN_100164c5b(&DAT_100488aa0,FUN_100164a46,&TargetProtocolConformanceDescriptor_10035911c)
+  ;
+  DVar9 = Swift::Dictionary::_init
+                    (lVar6,uVar5,PTR___type_metadata_for_Swift_UnsafeRawPointer_1003f3328,uVar8);
+  uVar3 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+  local_b8 = DAT_100488a18;
+  FUN_1001ce96e(DVar9.unknown,local_34,self,uVar3);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(IVar4);
+  DAT_100488a18 = local_b8;
+  (*(code *)puVar2)(IVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e9214 ===
+// Address: 0x1002e9214
+// Namespace: Global
+// Name: FUN_1002e9214
+// Signature: undefined FUN_1002e9214(void)
+
+
+void FUN_1002e9214(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+                  ulong param_5)
+
+{
+  undefined8 *puVar1;
+  undefined *puVar2;
+  undefined1 uVar3;
+  ID self;
+  ID IVar4;
+  undefined8 uVar5;
+  long lVar6;
+  ID self_00;
+  ID IVar7;
+  undefined8 uVar8;
+  Dictionary<undefined,undefined> DVar9;
+  undefined8 extraout_RDX;
+  undefined1 auVar10 [16];
+  undefined1 local_e8 [48];
+  long local_b8;
+  undefined8 uStack_b0;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined4 local_44;
+  undefined8 local_40;
+  undefined4 local_34;
+  
+  lVar6 = DAT_10047d0d0;
+  if ((param_5 & 1) == 0) {
+    local_40 = (ulong)local_40._4_4_ << 0x20;
+    local_34 = 0x3f800000;
+  }
+  else {
+    local_34 = 0;
+    local_40 = CONCAT44(local_40._4_4_,0x3f800000);
+  }
+  local_68 = param_4;
+  local_60 = param_3;
+  local_58 = param_2;
+  local_50 = param_1;
+  self = objc_retain();
+  if (lVar6 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  IVar4 = _objc_msgSend(self,"wid");
+  lVar6 = DAT_100488a18;
+  if (*(long *)(DAT_100488a18 + 0x10) != 0) {
+    auVar10 = FUN_1002ed02d(IVar4 & 0xffffffff,0);
+    if ((auVar10._8_8_ & 1) != 0) {
+      local_44 = FUN_1002eb2e2(&local_90,auVar10._0_8_,*(undefined4 *)(lVar6 + 0x24),0,lVar6);
+      uVar5 = FUN_1001c5ef7(0x77616765,local_90);
+      IVar4 = _objc_msgSend(self,"wid");
+      local_b8 = *(undefined8 *)(self + WAWindow::_frame);
+      uStack_b0 = ((undefined8 *)(self + WAWindow::_frame))[1];
+      puVar1 = (undefined8 *)(self + 0x10 + WAWindow::_frame);
+      local_a8 = *puVar1;
+      uStack_a0 = puVar1[1];
+      local_88 = local_50;
+      uStack_80 = local_58;
+      local_78 = local_60;
+      uStack_70 = local_68;
+      uVar5 = FUN_1000c7cb0(local_34,(undefined4)local_40,IVar4 & 0xffffffff,uVar5);
+      uVar3 = _swift_isUniquelyReferenced_nonNull_native(local_90);
+      local_b8 = local_90;
+      FUN_1001cea68(uVar5,0x77616765,uVar3);
+      lVar6 = local_b8;
+      _swift_retain(local_b8);
+      uVar3 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+      local_b8 = DAT_100488a18;
+      FUN_1001ce96e(lVar6,local_44,extraout_RDX,uVar3);
+      _swift_release(lVar6);
+      puVar2 = PTR__objc_release_1003f1188;
+      objc_release(extraout_RDX);
+      DAT_100488a18 = local_b8;
+      (*(code *)puVar2)(self);
+      return;
+    }
+  }
+  uVar5 = FUN_10016e280(&DAT_100488a98);
+  lVar6 = _swift_initStackObject(uVar5,local_e8);
+  *(undefined8 *)(lVar6 + 0x10) = 1;
+  *(undefined8 *)(lVar6 + 0x18) = 2;
+  *(undefined4 *)(lVar6 + 0x20) = 0x77616765;
+  self_00 = objc_retain(self);
+  IVar7 = _objc_msgSend(self_00,"wid");
+  local_b8 = *(undefined8 *)(self_00 + WAWindow::_frame);
+  uStack_b0 = ((undefined8 *)(self_00 + WAWindow::_frame))[1];
+  puVar1 = (undefined8 *)(self_00 + 0x10 + WAWindow::_frame);
+  local_a8 = *puVar1;
+  uStack_a0 = puVar1[1];
+  local_88 = local_50;
+  uStack_80 = local_58;
+  local_78 = local_60;
+  uStack_70 = local_68;
+  uVar5 = FUN_1000c7cb0(local_34,(undefined4)local_40,IVar7 & 0xffffffff,0);
+  *(undefined8 *)(lVar6 + 0x28) = uVar5;
+  uVar5 = FUN_100164a46(0);
+  local_40 = self;
+  uVar8 = FUN_100164c5b(&DAT_100488aa0,FUN_100164a46,&TargetProtocolConformanceDescriptor_10035911c)
+  ;
+  DVar9 = Swift::Dictionary::_init
+                    (lVar6,uVar5,PTR___type_metadata_for_Swift_UnsafeRawPointer_1003f3328,uVar8);
+  uVar3 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+  local_b8 = DAT_100488a18;
+  FUN_1001ce96e(DVar9.unknown,IVar4 & 0xffffffff,local_40,uVar3);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(self_00);
+  DAT_100488a18 = local_b8;
+  (*(code *)puVar2)(self_00);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e95f2 ===
+// Address: 0x1002e95f2
+// Namespace: Global
+// Name: FUN_1002e95f2
+// Signature: undefined FUN_1002e95f2(void)
+
+
+void FUN_1002e95f2(void)
+
+{
+  ID IVar1;
+  void *aBlock;
+  ID unaff_R13;
+  undefined *local_48;
+  undefined8 local_40;
+  code *local_38;
+  undefined *local_30;
+  code *local_28;
+  long local_20;
+  
+  IVar1 = _objc_msgSend(unaff_R13,"wid");
+  local_20 = _swift_allocObject(&DAT_10040ab68,0x14,7);
+  *(int *)(local_20 + 0x10) = (int)IVar1;
+  local_28 = FUN_1002eefda;
+  local_48 = PTR___NSConcreteStackBlock_1003f0278;
+  local_40 = 0x42000000;
+  local_38 = FUN_1001fb1cf;
+  local_30 = &DAT_10040ab80;
+  aBlock = __Block_copy(&local_48);
+  _swift_release(local_20);
+  FUN_1000c7ec1(aBlock);
+  __Block_release(aBlock);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e96c1 ===
+// Address: 0x1002e96c1
+// Namespace: Global
+// Name: FUN_1002e96c1
+// Signature: undefined FUN_1002e96c1(void)
+
+
+void FUN_1002e96c1(undefined4 param_1,undefined4 param_2)
+
+{
+  undefined *puVar1;
+  undefined1 uVar2;
+  ID self;
+  ID IVar3;
+  undefined8 uVar4;
+  long lVar5;
+  ID self_00;
+  ID IVar6;
+  undefined8 uVar7;
+  Dictionary<undefined,undefined> DVar8;
+  undefined8 extraout_RDX;
+  undefined1 auVar9 [16];
+  undefined1 local_80 [48];
+  long local_50;
+  long local_48;
+  undefined8 local_40;
+  undefined4 local_38;
+  undefined4 local_34;
+  
+  lVar5 = DAT_10047d0d0;
+  local_34 = param_2;
+  self = objc_retain();
+  if (lVar5 != -1) {
+    _swift_once(&DAT_10047d0d0,FUN_1002ec374);
+  }
+  IVar3 = _objc_msgSend(self,"wid");
+  lVar5 = DAT_100488a18;
+  if (*(long *)(DAT_100488a18 + 0x10) != 0) {
+    auVar9 = FUN_1002ed02d(IVar3 & 0xffffffff,0);
+    if ((auVar9._8_8_ & 1) != 0) {
+      local_38 = FUN_1002eb2e2(&local_50,auVar9._0_8_,*(undefined4 *)(lVar5 + 0x24),0,lVar5);
+      local_40 = extraout_RDX;
+      uVar4 = FUN_1001c5ef7(0x77616f72,local_50);
+      IVar3 = _objc_msgSend(self,"wid");
+      uVar4 = FUN_1000213d9(IVar3 & 0xffffffff,param_1,local_34,uVar4);
+      uVar2 = _swift_isUniquelyReferenced_nonNull_native(local_50);
+      local_48 = local_50;
+      FUN_1001cea68(uVar4,0x77616f72,uVar2);
+      lVar5 = local_48;
+      _swift_retain(local_48);
+      uVar2 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+      uVar4 = local_40;
+      local_48 = DAT_100488a18;
+      FUN_1001ce96e(lVar5,local_38,local_40,uVar2);
+      _swift_release(lVar5);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar4);
+      DAT_100488a18 = local_48;
+      (*(code *)puVar1)(self);
+      return;
+    }
+  }
+  uVar4 = FUN_10016e280(&DAT_100488a98);
+  lVar5 = _swift_initStackObject(uVar4,local_80);
+  *(undefined8 *)(lVar5 + 0x10) = 1;
+  *(undefined8 *)(lVar5 + 0x18) = 2;
+  *(undefined4 *)(lVar5 + 0x20) = 0x77616f72;
+  self_00 = objc_retain(self);
+  IVar6 = _objc_msgSend(self_00,"wid");
+  uVar4 = FUN_1000213d9(IVar6 & 0xffffffff,param_1,local_34,0);
+  *(undefined8 *)(lVar5 + 0x28) = uVar4;
+  uVar4 = FUN_100164a46(0);
+  uVar7 = FUN_100164c5b(&DAT_100488aa0,FUN_100164a46,&TargetProtocolConformanceDescriptor_10035911c)
+  ;
+  DVar8 = Swift::Dictionary::_init
+                    (lVar5,uVar4,PTR___type_metadata_for_Swift_UnsafeRawPointer_1003f3328,uVar7);
+  uVar2 = _swift_isUniquelyReferenced_nonNull_native(DAT_100488a18);
+  local_50 = DAT_100488a18;
+  FUN_1001ce96e(DVar8.unknown,IVar3 & 0xffffffff,self,uVar2);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(self_00);
+  DAT_100488a18 = local_50;
+  (*(code *)puVar1)(self_00);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002e9944 ===
+// Address: 0x1002e9944
+// Namespace: Global
+// Name: FUN_1002e9944
+// Signature: undefined FUN_1002e9944(void)
+
+
+void FUN_1002e9944(void)
+
+{
+  double *pdVar1;
+  long lVar2;
+  _ArrayBuffer _Var3;
+  code *pcVar4;
+  undefined1 auVar5 [16];
+  double dVar6;
+  double dVar7;
+  double dVar8;
+  double dVar9;
+  undefined1 auVar10 [16];
+  double dVar11;
+  double dVar12;
+  double dVar13;
+  double dVar14;
+  long lVar15;
+  char cVar16;
+  long lVar17;
+  long lVar18;
+  long lVar19;
+  ID unaff_R13;
+  undefined8 extraout_XMM1_Qa;
+  undefined1 auVar20 [16];
+  double dVar21;
+  double dVar22;
+  double in_XMM4_Qa;
+  undefined8 uVar23;
+  double in_XMM5_Qa;
+  undefined8 uVar24;
+  double in_XMM6_Qa;
+  double in_XMM7_Qa;
+  double local_b8;
+  undefined4 local_88;
+  double dStack_60;
+  
+  lVar2 = WAWindow::_systemFrame;
+  *(double *)(unaff_R13 + WAWindow::_systemFrame) = in_XMM4_Qa;
+  *(double *)(unaff_R13 + 8 + lVar2) = in_XMM5_Qa;
+  *(double *)(unaff_R13 + 0x10 + lVar2) = in_XMM6_Qa;
+  *(double *)(unaff_R13 + 0x18 + lVar2) = in_XMM7_Qa;
+  lVar2 = *(long *)(unaff_R13 + WAWindow::_collection);
+  if (lVar2 != 0) {
+    _swift_retain(lVar2);
+    cVar16 = _CGRectEqualToRect();
+    dVar13 = *(double *)(lVar2 + 0x18);
+    dVar11 = *(double *)(lVar2 + 0x18);
+    dVar14 = *(double *)(lVar2 + 0x20);
+    dVar12 = *(double *)(lVar2 + 0x20);
+    dVar6 = *(double *)(lVar2 + 0x28);
+    dVar7 = *(double *)(lVar2 + 0x30);
+    uVar23 = *(undefined8 *)(unaff_R13 + WAWindow::_frame);
+    uVar24 = *(undefined8 *)(unaff_R13 + 8 + WAWindow::_frame);
+    dVar22 = *(double *)(unaff_R13 + 0x10 + WAWindow::_frame);
+    dVar21 = *(double *)(unaff_R13 + 0x18 + WAWindow::_frame);
+    local_88 = SUB84(in_XMM4_Qa,0);
+    if (cVar16 == '\0') {
+      dVar22 = in_XMM6_Qa;
+      dVar21 = in_XMM7_Qa;
+      uVar23 = FUN_1002e9e0d(local_88,in_XMM5_Qa);
+      uVar24 = extraout_XMM1_Qa;
+    }
+    *(undefined8 *)(lVar2 + 0x38) = uVar23;
+    *(undefined8 *)(lVar2 + 0x40) = uVar24;
+    *(double *)(lVar2 + 0x48) = dVar22;
+    *(double *)(lVar2 + 0x50) = dVar21;
+    _Var3.unknown = *(undefined **)(lVar2 + 0x10);
+    lVar17 = FUN_10003628f(_Var3.unknown);
+    if (lVar17 == 0) {
+      _swift_release(lVar2);
+    }
+    else {
+      if (lVar17 < 1) {
+                    /* WARNING: Does not return */
+        pcVar4 = (code *)invalidInstructionException();
+        (*pcVar4)();
+      }
+      _swift_bridgeObjectRetain(_Var3.unknown);
+      lVar19 = 0;
+      do {
+        if (((ulong)_Var3.unknown & 0xc000000000000003) == 0) {
+          lVar18 = objc_retain
+                             (*(undefined8 *)(_Var3.unknown + lVar19 * 8 + 0x20));
+        }
+        else {
+          lVar18 = Swift::_ArrayBuffer::__getElementSlowPath(lVar19,_Var3);
+        }
+        dVar8 = *(double *)(lVar18 + WAWindow::_frame);
+        dStack_60 = ((double *)(lVar18 + WAWindow::_frame))[1];
+        pdVar1 = (double *)(lVar18 + 0x10 + WAWindow::_frame);
+        local_b8 = *pdVar1;
+        dVar22 = pdVar1[1];
+        dVar21 = dVar8;
+        if (cVar16 == '\0') {
+          dVar21 = dVar8 - dVar11;
+          dVar22 = dStack_60 - dVar12;
+          if (dVar6 == in_XMM6_Qa && dVar7 == in_XMM7_Qa) {
+            dVar21 = dVar21 + in_XMM4_Qa;
+            dStack_60 = dVar22 + in_XMM5_Qa;
+            local_b8 = (double)_CGRectGetWidth();
+            dVar22 = (double)_CGRectGetHeight();
+          }
+          else {
+            local_b8 = (double)_CGRectGetWidth();
+            uVar23 = _CGRectGetHeight();
+            auVar10._8_4_ = SUB84(in_XMM7_Qa,0);
+            auVar10._0_8_ = in_XMM6_Qa;
+            auVar10._12_4_ = (int)((ulong)in_XMM7_Qa >> 0x20);
+            auVar20._8_8_ = uVar23;
+            auVar20._0_8_ = local_b8;
+            auVar20 = divpd(auVar10,auVar20);
+            dVar21 = dVar21 * auVar20._0_8_ + in_XMM4_Qa;
+            dVar22 = dVar22 * auVar20._8_8_ + in_XMM5_Qa;
+            auVar5._8_4_ = SUB84(dVar22,0);
+            auVar5._0_8_ = dVar21;
+            auVar5._12_4_ = (int)((ulong)dVar22 >> 0x20);
+            dVar9 = (double)_CGRectGetWidth();
+            dVar22 = (double)_CGRectGetHeight();
+            dVar22 = dVar22 + dStack_60;
+            dStack_60 = auVar5._8_8_;
+            local_b8 = (((dVar9 + dVar8) - dVar13) * auVar20._0_8_ + in_XMM4_Qa) - dVar21;
+            dVar22 = ((dVar22 - dVar14) * auVar20._8_8_ + in_XMM5_Qa) - dStack_60;
+          }
+        }
+        lVar15 = WAWindow::_systemFrame;
+        lVar19 = lVar19 + 1;
+        pdVar1 = (double *)(lVar18 + WAWindow::_systemFrame);
+        *pdVar1 = dVar21;
+        pdVar1[1] = dStack_60;
+        pdVar1 = (double *)(lVar18 + 0x10 + lVar15);
+        *pdVar1 = local_b8;
+        pdVar1[1] = dVar22;
+        objc_release(lVar18);
+      } while (lVar17 != lVar19);
+      _swift_release(lVar2);
+      _swift_bridgeObjectRelease(_Var3.unknown);
+    }
+  }
+  _objc_msgSend(unaff_R13,"setSystemFrame:");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea162 ===
+// Address: 0x1002ea162
+// Namespace: Global
+// Name: FUN_1002ea162
+// Signature: undefined FUN_1002ea162(void)
+
+
+void FUN_1002ea162(undefined4 param_1,undefined4 param_2,undefined8 param_3)
+
+{
+  ID IVar1;
+  ID unaff_R13;
+  
+  IVar1 = _objc_msgSend(unaff_R13,"wid");
+  _SLSTransactionOrderWindowGroup(param_3,IVar1 & 0xffffffff,param_1,param_2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea1fc ===
+// Address: 0x1002ea1fc
+// Namespace: Global
+// Name: FUN_1002ea1fc
+// Signature: undefined FUN_1002ea1fc(void)
+
+
+void FUN_1002ea1fc(undefined8 param_1,undefined8 param_2)
+
+{
+  FUN_1002e38fb(param_1,param_2,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea2a7 ===
+// Address: 0x1002ea2a7
+// Namespace: Global
+// Name: FUN_1002ea2a7
+// Signature: undefined FUN_1002ea2a7(void)
+
+
+void FUN_1002ea2a7(undefined8 param_1)
+
+{
+  FUN_1002e62e2(param_1,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea557 ===
+// Address: 0x1002ea557
+// Namespace: Global
+// Name: FUN_1002ea557
+// Signature: undefined FUN_1002ea557(void)
+
+
+void FUN_1002ea557(void)
+
+{
+  code *pcVar1;
+  
+  __swift_stdlib_reportUnimplementedInitializer("DockCore.WAWindow",0x11,"init()",6,0);
+                    /* WARNING: Does not return */
+  pcVar1 = (code *)invalidInstructionException();
+  (*pcVar1)();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea64e ===
+// Address: 0x1002ea64e
+// Namespace: Global
+// Name: FUN_1002ea64e
+// Signature: undefined FUN_1002ea64e(void)
+
+
+long FUN_1002ea64e(long param_1,code *param_2,undefined8 param_3)
+
+{
+  uint uVar1;
+  long lVar2;
+  long lVar3;
+  undefined1 auVar4 [16];
+  undefined1 local_50 [8];
+  long local_48;
+  undefined8 local_40;
+  ulong local_38;
+  
+  lVar3 = FUN_1000c8004();
+  if (lVar3 != 0) {
+    if (DAT_10047d0d8 != -1) {
+      _swift_once(&DAT_10047d0d8,FUN_1002ec388);
+    }
+    lVar2 = DAT_100488a20;
+    if (*(long *)(DAT_100488a20 + 0x10) != 0) {
+      local_40 = param_3;
+      _swift_bridgeObjectRetain(DAT_100488a20);
+      auVar4 = FUN_1002ecf88(lVar3);
+      if ((auVar4._8_8_ & 1) != 0) {
+        uVar1 = *(uint *)(lVar2 + 0x24);
+        _swift_bridgeObjectRelease(lVar2);
+        local_38 = (ulong)uVar1;
+        FUN_1002eb413(&local_48,auVar4._0_8_,(ulong)uVar1,0,DAT_100488a20);
+        if (local_48 != param_1) {
+          return local_48;
+        }
+        FUN_10016e280(&DAT_100488be0);
+        Swift::Dictionary::_Variant::_remove((Index)local_50,(_Variant)&local_48);
+        if (param_2 == (code *)0x0) {
+          return 0;
+        }
+        (*param_2)(0);
+        return 0;
+      }
+      _swift_bridgeObjectRelease(lVar2);
+    }
+  }
+  return 0;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ec374 ===
+// Address: 0x1002ec374
+// Namespace: Global
+// Name: FUN_1002ec374
+// Signature: undefined FUN_1002ec374(void)
+
+
+void FUN_1002ec374(void)
+
+{
+  DAT_100488a18 = PTR___swiftEmptyDictionarySingleton_1003f4010;
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ea760 ===
+// Address: 0x1002ea760
+// Namespace: Global
+// Name: FUN_1002ea760
+// Signature: undefined FUN_1002ea760(void)
+
+
+long FUN_1002ea760(long param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  long lVar1;
+  undefined1 uVar2;
+  undefined8 uVar3;
+  undefined8 extraout_RDX;
+  long *unaff_R13;
+  undefined1 auVar4 [16];
+  long local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  ulong local_60;
+  ulong local_58;
+  long local_50;
+  undefined8 local_48;
+  long local_40;
+  undefined4 local_34;
+  
+  lVar1 = *unaff_R13;
+  if (*(long *)(lVar1 + 0x10) != 0) {
+    auVar4 = FUN_1002ed02d(param_2,0);
+    local_68 = auVar4._0_8_;
+    if ((auVar4._8_8_ & 1) != 0) {
+      local_60 = (ulong)*(uint *)(lVar1 + 0x24);
+      local_40 = param_1;
+      local_34 = FUN_1002eb2e2(&local_78,local_68,local_60,0,lVar1);
+      lVar1 = local_78;
+      if (*(long *)(local_78 + 0x10) != 0) {
+        auVar4 = FUN_1002ed07d(param_3,FUN_1002ed45a);
+        if ((auVar4._8_8_ & 1) != 0) {
+          local_58 = (ulong)*(uint *)(lVar1 + 0x24);
+          FUN_1002eb3c2(&local_50,auVar4._0_8_,local_58,0,lVar1);
+          if (local_50 != local_40) {
+            _swift_bridgeObjectRelease(lVar1);
+            objc_release(extraout_RDX);
+            return local_50;
+          }
+          FUN_10016e280(&DAT_100488be8);
+          Swift::Dictionary::_Variant::_remove((Index)&local_70,(_Variant)&local_50);
+          if (*(long *)(local_78 + 0x10) == 0) {
+            FUN_10016e280(&DAT_100488bf0);
+            Swift::Dictionary::_Variant::_remove((Index)&local_50,(_Variant)&local_70);
+            _swift_bridgeObjectRelease(local_70);
+            _swift_bridgeObjectRelease(local_78);
+            objc_release(local_48);
+            return local_40;
+          }
+          uVar3 = objc_retain(extraout_RDX);
+          _swift_bridgeObjectRetain(local_78);
+          uVar2 = _swift_isUniquelyReferenced_nonNull_native(*unaff_R13);
+          local_50 = *unaff_R13;
+          FUN_1001ce96e(local_78,local_34,extraout_RDX,uVar2);
+          _swift_bridgeObjectRelease(local_78);
+          objc_release(uVar3);
+          *unaff_R13 = local_50;
+          return local_40;
+        }
+      }
+      _swift_bridgeObjectRelease(lVar1);
+      objc_release(extraout_RDX);
+    }
+  }
+  return 0;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1002ef04b ===
+// Address: 0x1002ef04b
+// Namespace: Global
+// Name: FUN_1002ef04b
+// Signature: undefined FUN_1002ef04b(void)
+
+
+void FUN_1002ef04b(undefined8 param_1,undefined8 param_2,long param_3)
+
+{
+  if (param_3 == 2) {
+    return;
+  }
+  objc_release(param_3);
+  return;
+}
+
+

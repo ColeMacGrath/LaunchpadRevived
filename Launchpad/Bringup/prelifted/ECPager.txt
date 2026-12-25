@@ -1,0 +1,739 @@
+// ============================================================================
+// CLASS: ECPager : NSObject (size=34)
+// ============================================================================
+// Ivars:
+//   +0x8: _layer (@"ECPagerLayer", size=8)
+//   +0x10: _pagerSource (@"<ECPagerSource>", size=8)
+//   +0x18: _pages (@"NSMutableArray", size=8)
+//   +0x20: _disableScrolling (B, size=1)
+//   +0x21: _layoutRTL (B, size=1)
+
+// --- -[ECPager initWithPagerSource:layoutRTL:]  types=@28@0:8@16B24  addr=0x100130ad5 ---
+// Address: 0x100130ad5
+// Namespace: ECPager
+// Name: initWithPagerSource:layoutRTL:
+// Signature: ID initWithPagerSource:layoutRTL:(ID param_1, SEL param_2, ID param_3, bool param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+ID ECPager::initWithPagerSource_layoutRTL_(ID param_1,SEL param_2,ID param_3,bool param_4)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  objc_super local_38;
+  
+  uVar3 = objc_retain(param_3);
+  local_38.super_class = &objc::class_t::ECPager;
+  local_38.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_38,"init");
+  if (IVar4 != 0) {
+    _objc_storeWeak(IVar4 + 0x10,uVar3);
+    *(char *)(IVar4 + 0x21) = (char)param_4;
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar5 = objc_msgSend(IVar4,"pagerLayerClass");
+    uVar5 = _objc_alloc(uVar5);
+    uVar6 = (*(code *)puVar1)(uVar5,"initWithPager:layoutRTL:",IVar4,param_4 & 0xff);
+    uVar5 = *(undefined8 *)(IVar4 + 8);
+    *(undefined8 *)(IVar4 + 8) = uVar6;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = _objc_alloc(NSMutableArray);
+    uVar6 = (*(code *)puVar1)(uVar5,"initWithCapacity:",0);
+    uVar5 = *(undefined8 *)(IVar4 + 0x18);
+    *(undefined8 *)(IVar4 + 0x18) = uVar6;
+    (*(code *)puVar2)(uVar5);
+    *(undefined1 *)(IVar4 + 0x20) = 0;
+  }
+  objc_release(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECPager currentPageIndex]  types=Q16@0:8  addr=0x1000153b2 ---
+// Address: 0x1000153b2
+// Namespace: ECPager
+// Name: currentPageIndex
+// Signature: unsigned long long currentPageIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECPager::currentPageIndex(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x0001000153c2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"currentPageIndex");
+  return uVar1;
+}
+
+
+
+
+// --- -[ECPager setCurrentPageIndex:]  types=v24@0:8Q16  addr=0x100130bb9 ---
+// Address: 0x100130bb9
+// Namespace: ECPager
+// Name: setCurrentPageIndex:
+// Signature: void setCurrentPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setCurrentPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130bc9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setCurrentPageIndex:");
+  return;
+}
+
+
+
+
+// --- -[ECPager leftPageMargin]  types=d16@0:8  addr=0x100130bcf ---
+// Address: 0x100130bcf
+// Namespace: ECPager
+// Name: leftPageMargin
+// Signature: double leftPageMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPager::leftPageMargin(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100130bdf. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  dVar1 = (double)objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"leftMargin");
+  return dVar1;
+}
+
+
+
+
+// --- -[ECPager setLeftPageMargin:]  types=v24@0:8d16  addr=0x100130be5 ---
+// Address: 0x100130be5
+// Namespace: ECPager
+// Name: setLeftPageMargin:
+// Signature: void setLeftPageMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setLeftPageMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130bf5. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setLeftMargin:");
+  return;
+}
+
+
+
+
+// --- -[ECPager rightPageMargin]  types=d16@0:8  addr=0x100130bfb ---
+// Address: 0x100130bfb
+// Namespace: ECPager
+// Name: rightPageMargin
+// Signature: double rightPageMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPager::rightPageMargin(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100130c0b. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  dVar1 = (double)objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"rightMargin")
+  ;
+  return dVar1;
+}
+
+
+
+
+// --- -[ECPager setRightPageMargin:]  types=v24@0:8d16  addr=0x100130c11 ---
+// Address: 0x100130c11
+// Namespace: ECPager
+// Name: setRightPageMargin:
+// Signature: void setRightPageMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setRightPageMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130c21. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setRightMargin:");
+  return;
+}
+
+
+
+
+// --- -[ECPager topPageMargin]  types=d16@0:8  addr=0x100130c27 ---
+// Address: 0x100130c27
+// Namespace: ECPager
+// Name: topPageMargin
+// Signature: double topPageMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPager::topPageMargin(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100130c37. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  dVar1 = (double)objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"topMargin");
+  return dVar1;
+}
+
+
+
+
+// --- -[ECPager setTopPageMargin:]  types=v24@0:8d16  addr=0x100130c3d ---
+// Address: 0x100130c3d
+// Namespace: ECPager
+// Name: setTopPageMargin:
+// Signature: void setTopPageMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setTopPageMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130c4d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setTopMargin:");
+  return;
+}
+
+
+
+
+// --- -[ECPager bottomPageMargin]  types=d16@0:8  addr=0x100130c53 ---
+// Address: 0x100130c53
+// Namespace: ECPager
+// Name: bottomPageMargin
+// Signature: double bottomPageMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPager::bottomPageMargin(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100130c63. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  dVar1 = (double)objc_msgSend
+                            (*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"bottomMargin");
+  return dVar1;
+}
+
+
+
+
+// --- -[ECPager setBottomPageMargin:]  types=v24@0:8d16  addr=0x100130c69 ---
+// Address: 0x100130c69
+// Namespace: ECPager
+// Name: setBottomPageMargin:
+// Signature: void setBottomPageMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setBottomPageMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130c79. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setBottomMargin:");
+  return;
+}
+
+
+
+
+// --- -[ECPager pagerLayerClass]  types=#16@0:8  addr=0x100130c7f ---
+// Address: 0x100130c7f
+// Namespace: ECPager
+// Name: pagerLayerClass
+// Signature: CLASS pagerLayerClass(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CLASS ECPager::pagerLayerClass(ID param_1,SEL param_2)
+
+{
+  CLASS CVar1;
+  
+  CVar1 = _objc_opt_class(&objc::class_t::ECPagerLayer);
+  return CVar1;
+}
+
+
+
+
+// --- -[ECPager pagerControlVisibility]  types=q16@0:8  addr=0x100130c90 ---
+// Address: 0x100130c90
+// Namespace: ECPager
+// Name: pagerControlVisibility
+// Signature: long long pagerControlVisibility(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECPager::pagerControlVisibility(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x000100130ca0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  lVar1 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"pagerControlVisibility");
+  return lVar1;
+}
+
+
+
+
+// --- -[ECPager setPagerControlVisibility:]  types=v24@0:8q16  addr=0x100130ca6 ---
+// Address: 0x100130ca6
+// Namespace: ECPager
+// Name: setPagerControlVisibility:
+// Signature: void setPagerControlVisibility:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setPagerControlVisibility_(ID param_1,SEL param_2,long_long param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130cb6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setPagerControlVisibility:");
+  return;
+}
+
+
+
+
+// --- -[ECPager setLayoutRTL:]  types=v20@0:8B16  addr=0x100130cbc ---
+// Address: 0x100130cbc
+// Namespace: ECPager
+// Name: setLayoutRTL:
+// Signature: void setLayoutRTL:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECPager::setLayoutRTL_(ID param_1,SEL param_2,bool param_3)
+
+{
+  char cVar1;
+  
+  cVar1 = (char)param_3;
+  if (*(char *)(param_1 + 0x21 /* self->_layoutRTL (B) */) == cVar1) {
+    return;
+  }
+  *(char *)(param_1 + 0x21 /* self->_layoutRTL (B) */) = cVar1;
+                    /* WARNING: Could not recover jumptable at 0x000100130cd9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"setLayoutRTL:",cVar1);
+  return;
+}
+
+
+
+
+// --- -[ECPager layout]  types=v16@0:8  addr=0x100130cdf ---
+// Address: 0x100130cdf
+// Namespace: ECPager
+// Name: layout
+// Signature: void layout(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPager::layout(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100130cef. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */),"layout");
+  return;
+}
+
+
+
+
+// --- -[ECPager invalidate]  types=v16@0:8  addr=0x100015a37 ---
+// Address: 0x100015a37
+// Namespace: ECPager
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPager::invalidate(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 local_138;
+  long lStack_130;
+  long *local_128;
+  undefined8 uStack_120;
+  undefined8 local_118;
+  undefined8 uStack_110;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  char *local_f0;
+  char *local_e8;
+  long local_e0;
+  ID local_d8;
+  long local_d0;
+  undefined8 local_c8;
+  char local_b9;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_b9 = ECDisableActionsBegin();
+  local_138 = 0;
+  lStack_130 = 0;
+  local_128 = (long *)0x0;
+  uStack_120 = 0;
+  local_118 = 0;
+  uStack_110 = 0;
+  local_108 = 0;
+  uStack_100 = 0;
+  local_d8 = param_1;
+  local_c8 = objc_retain(*(undefined8 *)(param_1 + 0x18 /* self->_pages (@"NSMutableArray") */));
+  local_d0 = objc_msgSend
+                       (local_c8,"countByEnumeratingWithState:objects:count:",&local_138,local_b8,
+                        0x10);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (local_d0 != 0) {
+    local_e0 = *local_128;
+    do {
+      local_f0 = "layer";
+      local_e8 = "removeFromSuperlayer";
+      lVar5 = 0;
+      do {
+        if (*local_128 != local_e0) {
+          _objc_enumerationMutation(local_c8);
+        }
+        uVar1 = *(undefined8 *)(lStack_130 + lVar5 * 8);
+        uVar4 = (*(code *)puVar2)(uVar1,local_f0);
+        uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+        (*(code *)puVar2)(uVar4,local_e8);
+        objc_release(uVar4);
+        (*(code *)puVar2)(uVar1,"setLayer:",0);
+        lVar5 = lVar5 + 1;
+      } while (local_d0 != lVar5);
+      local_d0 = (*(code *)puVar2)(local_c8,"countByEnumeratingWithState:objects:count:",&local_138,
+                                   local_b8,0x10);
+    } while (local_d0 != 0);
+  }
+  objc_release(local_c8);
+  if (local_b9 != '\0') {
+    CATransaction::setDisableActions_
+              ((ID)CATransaction,"setDisableActions:",0);
+  }
+  IVar3 = local_d8;
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(local_d8 + 0x18),"removeAllObjects");
+  (*(code *)puVar2)(*(undefined8 *)(IVar3 + 8),"invalidate");
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECPager willChangeToPageIndex:]  types=v24@0:8Q16  addr=0x100130cf5 ---
+// Address: 0x100130cf5
+// Namespace: ECPager
+// Name: willChangeToPageIndex:
+// Signature: void willChangeToPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::willChangeToPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECPager didChangeToPageIndex:]  types=v24@0:8Q16  addr=0x100130cfb ---
+// Address: 0x100130cfb
+// Namespace: ECPager
+// Name: didChangeToPageIndex:
+// Signature: void didChangeToPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::didChangeToPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECPager leftMouseDragged:in:]  types=B32@0:8@16@24  addr=0x100130d01 ---
+// Address: 0x100130d01
+// Namespace: ECPager
+// Name: leftMouseDragged:in:
+// Signature: bool leftMouseDragged:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECPager::leftMouseDragged_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[ECPager navigate:withEvent:]  types=B32@0:8q16@24  addr=0x100130d09 ---
+// Address: 0x100130d09
+// Namespace: ECPager
+// Name: navigate:withEvent:
+// Signature: bool navigate:withEvent:(ID param_1, SEL param_2, long long param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECPager::navigate_withEvent_(ID param_1,SEL param_2,long_long param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ulong uVar4;
+  long lVar5;
+  
+  uVar2 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_pagerSource (@"<ECPagerSource>") */,param_2,param_3,(char)param_4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  lVar3 = objc_msgSend(uVar2,"numberOfPagesForPager:",param_1);
+  objc_release(uVar2);
+  uVar4 = (*(code *)puVar1)(param_1,"currentPageIndex");
+  if (param_3 == 3) {
+    lVar5 = 1;
+    if (lVar3 - 1U <= uVar4 || lVar3 == 0) {
+      return 0;
+    }
+  }
+  else if ((param_3 != 2) || (lVar5 = -1, uVar4 == 0)) {
+    return 0;
+  }
+  lVar3 = (*(code *)puVar1)(param_1,"currentPageIndex");
+  uVar2 = (*(code *)puVar1)(param_1,"setCurrentPageIndex:",lVar5 + lVar3);
+  return (bool)CONCAT71((int7)((ulong)uVar2 >> 8),1);
+}
+
+
+
+
+// --- -[ECPager layer]  types=@16@0:8  addr=0x1000086c7 ---
+// Address: 0x1000086c7
+// Namespace: ECPager
+// Name: layer
+// Signature: ID layer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPager::layer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_layer (@"ECPagerLayer") */);
+}
+
+
+
+
+// --- -[ECPager pagerSource]  types=@16@0:8  addr=0x100014aca ---
+// Address: 0x100014aca
+// Namespace: ECPager
+// Name: pagerSource
+// Signature: ID pagerSource(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPager::pagerSource(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_pagerSource (@"<ECPagerSource>") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECPager setPagerSource:]  types=v24@0:8@16  addr=0x100130dbe ---
+// Address: 0x100130dbe
+// Namespace: ECPager
+// Name: setPagerSource:
+// Signature: void setPagerSource:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPager::setPagerSource_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x10 /* self->_pagerSource (@"<ECPagerSource>") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECPager pages]  types=@16@0:8  addr=0x100014ae0 ---
+// Address: 0x100014ae0
+// Namespace: ECPager
+// Name: pages
+// Signature: ID pages(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPager::pages(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x18 /* self->_pages (@"NSMutableArray") */);
+}
+
+
+
+
+// --- -[ECPager disableScrolling]  types=B16@0:8  addr=0x100015c6c ---
+// Address: 0x100015c6c
+// Namespace: ECPager
+// Name: disableScrolling
+// Signature: bool disableScrolling(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECPager::disableScrolling(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x20 /* self->_disableScrolling (B) */));
+}
+
+
+
+
+// --- -[ECPager setDisableScrolling:]  types=v20@0:8B16  addr=0x100130dcf ---
+// Address: 0x100130dcf
+// Namespace: ECPager
+// Name: setDisableScrolling:
+// Signature: void setDisableScrolling:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECPager::setDisableScrolling_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + 0x20 /* self->_disableScrolling (B) */) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPager layoutRTL]  types=B16@0:8  addr=0x100130dd8 ---
+// Address: 0x100130dd8
+// Namespace: ECPager
+// Name: layoutRTL
+// Signature: bool layoutRTL(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECPager::layoutRTL(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x21 /* self->_layoutRTL (B) */));
+}
+
+
+
+
+// --- -[ECPager .cxx_destruct]  types=v16@0:8  addr=0x100130de1 ---
+// Address: 0x100130de1
+// Namespace: ECPager
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPager::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_pages (@"NSMutableArray") */,0);
+  _objc_destroyWeak(param_1 + 0x10 /* self->_pagerSource (@"<ECPagerSource>") */);
+  _objc_storeStrong(param_1 + 8 /* self->_layer (@"ECPagerLayer") */,0);
+  return;
+}
+
+
+

@@ -1,0 +1,167 @@
+// ============================================================================
+// CLASS: ECEventObserver : NSObject (size=40)
+// ============================================================================
+// Ivars:
+//   +0x8: _block (@?, size=8)
+//   +0x10: _stage (Q, size=8)
+//   +0x18: _session (@, size=8)
+//   +0x20: _type (q, size=8)
+
+// --- -[ECEventObserver initWithSession:stage:type:andBlock:]  types=@48@0:8@16Q24q32@?40  addr=0x100128241 ---
+// Address: 0x100128241
+// Namespace: ECEventObserver
+// Name: initWithSession:stage:type:andBlock:
+// Signature: ID initWithSession:stage:type:andBlock:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4, long long param_5, ID param_6, undefined4 param_7)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECEventObserver::initWithSession_stage_type_andBlock_
+             (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4,long_long param_5,
+             ID param_6,undefined4 param_7)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  undefined8 uVar6;
+  objc_super local_48;
+  long_long local_38;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_38 = param_5;
+  uVar3 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar2)(param_6);
+  local_48.super_class = &objc::class_t::ECEventObserver;
+  local_48.receiver = param_1;
+  IVar5 = _objc_msgSendSuper2(&local_48,"init");
+  if (IVar5 != 0) {
+    uVar6 = _objc_retainBlock(uVar4);
+    uVar1 = *(undefined8 *)(IVar5 + 8);
+    *(undefined8 *)(IVar5 + 8) = uVar6;
+    objc_release(uVar1);
+    *(unsigned_long_long *)(IVar5 + 0x10) = param_4;
+    _objc_storeWeak(IVar5 + 0x18,uVar3);
+    *(long_long *)(IVar5 + 0x20) = local_38;
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar2)(uVar3);
+  return IVar5;
+}
+
+
+
+
+// --- -[ECEventObserver perform:]  types=v24@0:8@16  addr=0x1001282f0 ---
+// Address: 0x1001282f0
+// Namespace: ECEventObserver
+// Name: perform:
+// Signature: void perform:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECEventObserver::perform_(ID param_1,SEL param_2,ID param_3)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(param_1 + 8 /* self->_block (@?) */) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x000100128306. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(*(long *)(param_1 + 8 /* self->_block (@?) */),param_3,param_1,UNRECOVERED_JUMPTABLE);
+  return;
+}
+
+
+
+
+// --- -[ECEventObserver invalidate]  types=v16@0:8  addr=0x100128308 ---
+// Address: 0x100128308
+// Namespace: ECEventObserver
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECEventObserver::invalidate(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (&objc::class_t::ECModalEventController,"sharedController");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(param_1 + 0x18 /* self->_session (@) */);
+  (*(code *)puVar1)(uVar2,"removeObserver:forSession:",param_1,uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(puVar1,uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECEventObserver stage]  types=Q16@0:8  addr=0x100128374 ---
+// Address: 0x100128374
+// Namespace: ECEventObserver
+// Name: stage
+// Signature: unsigned long long stage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEventObserver::stage(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x10 /* self->_stage (Q) */);
+}
+
+
+
+
+// --- -[ECEventObserver type]  types=q16@0:8  addr=0x10012837e ---
+// Address: 0x10012837e
+// Namespace: ECEventObserver
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEventObserver::type(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + 0x20 /* self->_type (q) */);
+}
+
+
+
+
+// --- -[ECEventObserver .cxx_destruct]  types=v16@0:8  addr=0x100128388 ---
+// Address: 0x100128388
+// Namespace: ECEventObserver
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECEventObserver::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + 0x18 /* self->_session (@) */);
+  _objc_storeStrong(param_1 + 8 /* self->_block (@?) */,0);
+  return;
+}
+
+
+

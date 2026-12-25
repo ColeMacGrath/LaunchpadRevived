@@ -1,0 +1,1465 @@
+// ============================================================================
+// CLASS: ECPagerLayer : CALayer (size=153)
+// ============================================================================
+// Ivars:
+//   +0x8: _pager (@"ECPager", size=8)
+//   +0x10: _controlLayer (@"ECPagerControlLayer", size=8)
+//   +0x18: _scrollLayer (@"CAScrollLayer", size=8)
+//   +0x20: _currentPageIndex (Q, size=8)
+//   +0x28: _leftMargin (d, size=8)
+//   +0x30: _rightMargin (d, size=8)
+//   +0x38: _topMargin (d, size=8)
+//   +0x40: _bottomMargin (d, size=8)
+//   +0x48: _startScrollValue (d, size=8)
+//   +0x50: _startLocation ({CGPoint="x"d"y"d}, size=16)
+//   +0x60: _lastLocation ({CGPoint="x"d"y"d}, size=16)
+//   +0x70: _cummulativeDelta (d, size=8)
+//   +0x78: _lastTime (Q, size=8)
+//   +0x80: _pagerControlVisibility (q, size=8)
+//   +0x88: _isDragScrolling (b1, size=1)
+//   +0x88: _isGestureScrolling (b1, size=1)
+//   +0x90: _scrollWheelTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x98: _layoutRTL (B, size=1)
+
+// --- -[ECPagerLayer initWithPager:layoutRTL:]  types=@28@0:8@16B24  addr=0x1000d10bc ---
+// --- Resolved Constants/Strings ---
+//   gEyeCandyShowBorders = (u64=0)
+// --------------------------------
+// Address: 0x1000d10bc
+// Namespace: ECPagerLayer
+// Name: initWithPager:layoutRTL:
+// Signature: ID initWithPager:layoutRTL:(ID param_1, SEL param_2, ID param_3, bool param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+ID ECPagerLayer::initWithPager_layoutRTL_(ID param_1,SEL param_2,ID param_3,bool param_4)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  long lVar3;
+  undefined8 uVar4;
+  ID IVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  objc_super local_58;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar4 = objc_retain(param_3);
+  local_58.super_class = &objc::class_t::ECPagerLayer;
+  local_58.receiver = param_1;
+  IVar5 = _objc_msgSendSuper2(&local_58,"init");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (IVar5 != 0) {
+    objc_msgSend(IVar5,"setMasksToBounds:",1);
+    _objc_storeWeak(IVar5 + _pager,uVar4);
+    *(char *)(IVar5 + _layoutRTL) = (char)param_4;
+    uVar6 = _objc_opt_new(CAScrollLayer);
+    lVar2 = _scrollLayer;
+    uVar7 = *(undefined8 *)(IVar5 + _scrollLayer);
+    *(undefined8 *)(IVar5 + _scrollLayer) = uVar6;
+    objc_release(uVar7);
+    (*(code *)puVar1)(*(undefined8 *)(IVar5 + lVar2),"setScrollMode:",@"horizontally");
+    uVar7 = _objc_alloc(&objc::class_t::ECPagerControlLayer);
+    uVar6 = (*(code *)puVar1)(uVar7,"initWithPager:layoutRTL:",uVar4,param_4 & 0xff);
+    lVar3 = _controlLayer;
+    uVar7 = *(undefined8 *)(IVar5 + _controlLayer);
+    *(undefined8 *)(IVar5 + _controlLayer) = uVar6;
+    objc_release(uVar7);
+    local_48 = *(undefined8 *)(IVar5 + lVar2);
+    local_40 = *(undefined8 *)(IVar5 + lVar3);
+    uVar7 = (*(code *)puVar1)(NSArray,"arrayWithObjects:count:",
+                              &local_48,2);
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    (*(code *)puVar1)(IVar5,"setSublayers:",uVar7);
+    objc_release(uVar7);
+    *(undefined8 *)(IVar5 + _leftMargin) = 0x4024000000000000;
+    *(undefined8 *)(IVar5 + _rightMargin) = 0x4024000000000000;
+    *(undefined8 *)(IVar5 + _topMargin) = 0x4024000000000000;
+    *(undefined8 *)(IVar5 + _bottomMargin) = 0x4024000000000000;
+    *(undefined8 *)(IVar5 + _currentPageIndex) = 0;
+    *(byte *)(IVar5 + _isGestureScrolling) = *(byte *)(IVar5 + _isGestureScrolling) & 0xfd;
+    *(undefined8 *)(IVar5 + _pagerControlVisibility) = 2;
+    if (gEyeCandyShowBorders == '\x01') {
+      (*(code *)puVar1)(0x3ff0000000000000,IVar5,"setBorderWidth:");
+      uVar7 = _CGColorCreateGenericRGB(0,0,0x3ff0000000000000,0);
+      uVar7 = _objc_autorelease(uVar7);
+      (*(code *)puVar1)(IVar5,"setBorderColor:",uVar7);
+    }
+  }
+  objc_release(uVar4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return IVar5;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECPagerLayer dealloc]  types=v16@0:8  addr=0x1000209b1 ---
+// Address: 0x1000209b1
+// Namespace: ECPagerLayer
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerLayer::dealloc(ID param_1,SEL param_2)
+
+{
+  ID local_20;
+  class_t *local_18;
+  
+  if (*(dispatch_source_t *)(param_1 + _scrollWheelTimer) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + _scrollWheelTimer));
+  }
+  local_18 = &objc::class_t::ECPagerLayer;
+  local_20 = param_1;
+  CALayer::dealloc((ID)&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer scrollValue]  types=d16@0:8  addr=0x1000d12e7 ---
+// Address: 0x1000d12e7
+// Namespace: ECPagerLayer
+// Name: scrollValue
+// Signature: double scrollValue(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPagerLayer::scrollValue(ID param_1,SEL param_2)
+
+{
+  double local_30 [4];
+  
+  if (*(ID *)(param_1 + _scrollLayer) != 0) {
+    _objc_msgSend_stret((undefined *)local_30,*(ID *)(param_1 + _scrollLayer),"bounds");
+    return local_30[0];
+  }
+  return 0.0;
+}
+
+
+
+
+// --- -[ECPagerLayer setScrollValue:]  types=v24@0:8d16  addr=0x1000d1322 ---
+// Address: 0x1000d1322
+// Namespace: ECPagerLayer
+// Name: setScrollValue:
+// Signature: void setScrollValue:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setScrollValue_(ID param_1,SEL param_2,double param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  double dVar6;
+  undefined1 auVar7 [16];
+  undefined local_58 [16];
+  double local_48;
+  double local_38;
+  
+  lVar5 = _pager + param_1;
+  local_38 = param_3;
+  uVar3 = _objc_loadWeakRetained(lVar5);
+  cVar2 = objc_msgSend(uVar3,"disableScrolling");
+  objc_release(uVar3);
+  if (cVar2 == '\0') {
+    uVar3 = _objc_loadWeakRetained(lVar5);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar4 = objc_msgSend(uVar3,"pages");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    lVar5 = (*(code *)puVar1)(uVar4,"count");
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar4);
+    (*(code *)puVar1)(uVar3);
+    _objc_msgSend_stret(local_58,param_1,"bounds");
+    if (0.0 <= local_38) {
+      lVar5 = lVar5 + -1;
+      auVar7._8_4_ = (int)((ulong)lVar5 >> 0x20);
+      auVar7._0_8_ = lVar5;
+      auVar7._12_4_ = 0x45300000;
+      local_48 = (((double)CONCAT44(0x43300000,(int)lVar5) - 4503599627370496.0) +
+                 (auVar7._8_8_ - 1.9342813113834067e+25)) * local_48;
+      dVar6 = local_38;
+      if (local_48 < local_38) {
+        dVar6 = (local_38 - local_48) * 0.25 + local_48;
+      }
+    }
+    else {
+      dVar6 = local_38 * 0.25;
+    }
+    objc_msgSend
+              (dVar6,0,*(undefined8 *)(param_1 + _scrollLayer),"scrollToPoint:");
+  }
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer setCurrentPageIndex:]  types=v24@0:8Q16  addr=0x1000d1454 ---
+// Address: 0x1000d1454
+// Namespace: ECPagerLayer
+// Name: setCurrentPageIndex:
+// Signature: void setCurrentPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setCurrentPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  ulong uVar5;
+  long lVar6;
+  
+  lVar6 = _pager + param_1;
+  uVar3 = _objc_loadWeakRetained(lVar6);
+  cVar2 = objc_msgSend(uVar3,"disableScrolling");
+  objc_release(uVar3);
+  if (cVar2 == '\0') {
+    uVar3 = _objc_loadWeakRetained(lVar6);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar4 = objc_msgSend(uVar3,"pages");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar5 = (*(code *)puVar1)(uVar4,"count");
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar4);
+    (*(code *)puVar1)(uVar3);
+    if (param_3 < uVar5) {
+      if (*(unsigned_long_long *)(param_1 + _currentPageIndex) == param_3) {
+                    /* WARNING: Could not recover jumptable at 0x0001000d1529. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        objc_msgSend(param_1,"scrollToPageIndex:",param_3);
+        return;
+      }
+      uVar3 = _objc_loadWeakRetained(lVar6);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      objc_msgSend(uVar3,"willChangeToPageIndex:",param_3);
+      objc_release(uVar3);
+      *(unsigned_long_long *)(param_1 + _currentPageIndex) = param_3;
+      (*(code *)puVar1)(param_1,"scrollToPageIndex:",param_3);
+      uVar3 = _objc_loadWeakRetained(lVar6);
+      (*(code *)puVar1)(uVar3,"didChangeToPageIndex:",param_3);
+      objc_release(PTR__objc_release_1003f1188,uVar3);
+      return;
+    }
+    if (param_3 == 0) {
+      *(undefined8 *)(param_1 + _currentPageIndex) = 0;
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer setLayoutRTL:]  types=v20@0:8B16  addr=0x1000d15d4 ---
+// Address: 0x1000d15d4
+// Namespace: ECPagerLayer
+// Name: setLayoutRTL:
+// Signature: void setLayoutRTL:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECPagerLayer::setLayoutRTL_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  
+  cVar2 = (char)param_3;
+  if (*(char *)(param_1 + _layoutRTL) == cVar2) {
+    return;
+  }
+  *(char *)(param_1 + _layoutRTL) = cVar2;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend
+            (*(undefined8 *)(param_1 + _controlLayer),"setLayoutRTL:",cVar2);
+  (*(code *)puVar1)(puVar1,param_1,"layout");
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer layout]  types=v16@0:8  addr=0x1000d1620 ---
+// Address: 0x1000d1620
+// Namespace: ECPagerLayer
+// Name: layout
+// Signature: void layout(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerLayer::layout(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  double dVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  ID IVar5;
+  char cVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  ulong uVar9;
+  ulong uVar10;
+  long lVar11;
+  undefined8 uVar12;
+  code *pcVar13;
+  undefined8 in_R9;
+  long lVar14;
+  double dVar15;
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined4 uVar18;
+  undefined4 uVar19;
+  double dVar20;
+  double local_1d8 [2];
+  double local_1c8;
+  double dStack_1c0;
+  undefined8 local_1b8;
+  long lStack_1b0;
+  long *local_1a8;
+  undefined8 uStack_1a0;
+  undefined8 local_198;
+  undefined8 uStack_190;
+  undefined8 local_188;
+  undefined8 uStack_180;
+  ulong local_170;
+  undefined1 local_168 [16];
+  double local_158;
+  double dStack_150;
+  long local_140;
+  double local_138;
+  double dStack_130;
+  char *local_128;
+  ID local_120;
+  double local_118;
+  undefined8 uStack_110;
+  double local_108;
+  double dStack_100;
+  double local_f8;
+  double dStack_f0;
+  double local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  char *local_d0;
+  char *local_c8;
+  long local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  lVar14 = _pager + param_1;
+  uVar7 = _objc_loadWeakRetained(lVar14);
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  uVar8 = objc_msgSend(uVar7,"pagerSource");
+  local_d8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  puVar4 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  uVar7 = _objc_loadWeakRetained(lVar14);
+  uVar8 = (*(code *)puVar3)(uVar7,"pages");
+  local_c0 = _objc_retainAutoreleasedReturnValue(uVar8);
+  (*(code *)puVar4)(uVar7);
+  uVar7 = _objc_loadWeakRetained(lVar14);
+  uVar8 = (*(code *)puVar3)(uVar7,"pages");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  uVar9 = (*(code *)puVar3)(uVar8,"count");
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar8);
+  (*(code *)puVar3)(uVar7);
+  local_140 = lVar14;
+  uVar7 = _objc_loadWeakRetained(lVar14);
+  uVar10 = objc_msgSend(local_d8,"numberOfPagesForPager:",uVar7);
+  pcVar13 = (code *)PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  local_170 = uVar10 ^ 1;
+  local_118 = *(double *)(param_1 + _bottomMargin) + -15.0;
+  dVar15 = local_118;
+  if (*(long *)(param_1 + _pagerControlVisibility) != 1) {
+    dVar15 = *(double *)(param_1 + _bottomMargin);
+  }
+  if (*(long *)(param_1 + _pagerControlVisibility) != 3 || local_170 != 0) {
+    local_118 = dVar15;
+  }
+  uStack_110 = 0;
+  local_120 = param_1;
+  local_e8 = (double)uVar10;
+  if ((long)uVar9 < (long)uVar10) {
+    if (uVar9 < uVar10) {
+      local_d0 = "makePageForPager:atIndex:";
+      local_c8 = "layer";
+      local_168._0_8_ = "addObject:";
+      local_158 = _scrollLayer;
+      local_128 = "addSublayer:";
+      do {
+        uVar7 = _objc_loadWeakRetained(local_140);
+        puVar3 = PTR__objc_msgSend_1003f1148;
+        uVar8 = objc_msgSend(local_d8,local_d0,uVar7,uVar9);
+        uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+        (*pcVar13)(uVar7);
+        lVar14 = local_c0;
+        uVar7 = (*(code *)puVar3)(uVar8,local_c8);
+        lVar11 = _objc_retainAutoreleasedReturnValue(uVar7);
+        if (lVar11 != 0) {
+          (*(code *)puVar3)(lVar14,local_168._0_8_,uVar8);
+          (*(code *)puVar3)(*(undefined8 *)(local_120 + (long)local_158),local_128,lVar11);
+        }
+        pcVar13 = (code *)PTR__objc_release_1003f1188;
+        objc_release(lVar11);
+        (*pcVar13)(uVar8);
+        uVar9 = uVar9 + 1;
+      } while (local_e8 != (double)uVar9);
+    }
+  }
+  else if ((long)uVar10 < (long)uVar9) {
+    local_d0 = "layer";
+    local_c8 = "removeFromSuperlayer";
+    lVar14 = local_c0;
+    do {
+      uVar9 = uVar9 - 1;
+      uVar7 = objc_msgSend(lVar14,"objectAtIndexedSubscript:",uVar9);
+      lVar11 = _objc_retainAutoreleasedReturnValue(uVar7);
+      puVar3 = PTR__objc_msgSend_1003f1148;
+      if (lVar11 != 0) {
+        uVar7 = objc_msgSend(lVar11,local_d0);
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        (*(code *)puVar3)(uVar7,local_c8);
+        pcVar13 = (code *)PTR__objc_release_1003f1188;
+        objc_release(uVar7);
+        (*(code *)puVar3)(local_c0,"removeObjectAtIndex:",uVar9);
+        lVar14 = local_c0;
+      }
+      (*pcVar13)(lVar11);
+    } while ((long)local_e8 < (long)uVar9);
+  }
+  IVar5 = local_120;
+  cVar6 = *(char *)(local_120 + _layoutRTL);
+  _objc_msgSend_stret((undefined *)local_1d8,local_120,"bounds");
+  local_108 = local_1d8[0];
+  dStack_100 = local_118;
+  local_138 = local_1c8;
+  dStack_130 = dStack_1c0;
+  dStack_f0 = dStack_1c0 - local_118;
+  local_f8 = local_1c8;
+  dVar15 = local_f8;
+  local_f8._0_4_ = SUB84(local_1c8,0);
+  dVar20 = local_118;
+  uVar18 = local_f8._0_4_;
+  uVar19 = dStack_f0._0_4_;
+  local_f8 = dVar15;
+  objc_msgSend(*(undefined8 *)(IVar5 + (long)_scrollLayer),"setFrame:");
+  dVar15 = *(double *)(IVar5 + _leftMargin);
+  dVar1 = local_138 - (*(double *)(IVar5 + _rightMargin) + dVar15);
+  dVar2 = dStack_130 - (*(double *)(IVar5 + _topMargin) + local_118);
+  local_168._8_4_ = SUB84(dVar2,0);
+  local_168._0_8_ = dVar1;
+  local_168._12_4_ = (int)((ulong)dVar2 >> 0x20);
+  if (cVar6 == '\x01') {
+    dVar15 = (double)(long)local_e8 * local_138 - (*(double *)(IVar5 + _rightMargin) + dVar1);
+  }
+  uStack_e0 = 0;
+  local_188 = 0;
+  uStack_180 = 0;
+  local_198 = 0;
+  uStack_190 = 0;
+  local_1a8 = (long *)0x0;
+  uStack_1a0 = 0;
+  local_1b8 = 0;
+  lStack_1b0 = 0;
+  local_e8 = dVar15;
+  local_118 = (double)objc_retain(local_c0);
+  local_c0 = objc_msgSend
+                       (local_118,"countByEnumeratingWithState:objects:count:",&local_1b8,local_b8,
+                        0x10,in_R9,local_1d8[0],dVar20,uVar18,uVar19);
+  pcVar13 = (code *)PTR__objc_msgSend_1003f1148;
+  if (local_c0 != 0) {
+    local_158 = local_138;
+    dStack_150 = dStack_130;
+    if (cVar6 != '\0') {
+      local_158 = -local_138;
+      dStack_150 = -dStack_130;
+    }
+    local_128 = (char *)*local_1a8;
+    do {
+      local_d0 = "layer";
+      local_c8 = "layoutPage:forPager:";
+      lVar14 = 0;
+      do {
+        if ((char *)*local_1a8 != local_128) {
+          _objc_enumerationMutation(local_118);
+        }
+        puVar3 = PTR__objc_msgSend_1003f1148;
+        uVar7 = *(undefined8 *)(lStack_1b0 + lVar14 * 8);
+        uVar8 = objc_msgSend(uVar7,local_d0);
+        uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+        local_108 = local_e8;
+        dStack_100 = 0.0;
+        local_f8 = (double)local_168._0_8_;
+        dStack_f0 = (double)local_168._8_8_;
+        (*(code *)puVar3)(uVar8,"setFrame:");
+        uVar12 = _objc_loadWeakRetained(local_140);
+        (*(code *)puVar3)(local_d8,local_c8,uVar7,uVar12);
+        puVar3 = PTR__objc_release_1003f1188;
+        objc_release(uVar12);
+        local_e8 = local_e8 + local_158;
+        (*(code *)puVar3)(uVar8);
+        pcVar13 = (code *)PTR__objc_msgSend_1003f1148;
+        lVar14 = lVar14 + 1;
+      } while (local_c0 != lVar14);
+      local_c0 = objc_msgSend
+                           (local_118,"countByEnumeratingWithState:objects:count:",&local_1b8,
+                            local_b8,0x10);
+    } while (local_c0 != 0);
+  }
+  objc_release(local_118);
+  IVar5 = local_120;
+  auVar17._0_8_ = (double)CONCAT44(0x43300000,(int)*(undefined8 *)(local_120 + _currentPageIndex));
+  auVar17._8_4_ = (int)((ulong)*(undefined8 *)(local_120 + _currentPageIndex) >> 0x20);
+  auVar17._12_4_ = 0x45300000;
+  (*pcVar13)(((auVar17._0_8_ - 4503599627370496.0) + (auVar17._8_8_ - 1.9342813113834067e+25)) *
+             local_138,*(undefined8 *)(local_120 + (long)_scrollLayer),"scrollToPoint:");
+  cVar6 = ECDisableActionsBegin();
+  lVar14 = _controlLayer;
+  local_170 = local_170 | *(ulong *)(IVar5 + _pagerControlVisibility) & 0xfffffffffffffffe ^ 2;
+  (*pcVar13)(*(undefined8 *)(IVar5 + _controlLayer),"setHidden:",
+             *(ulong *)(IVar5 + _pagerControlVisibility) == 1 || local_170 == 0);
+  auVar16._0_8_ = *(double *)(IVar5 + _bottomMargin) * 0.5 + -7.5;
+  auVar16._8_8_ = 0;
+  auVar17 = roundsd(auVar16,auVar16,9);
+  uVar18 = 0;
+  uVar19 = 0;
+  if (0.0 <= auVar17._0_8_) {
+    uVar18 = auVar17._0_4_;
+    uVar19 = auVar17._4_4_;
+  }
+  local_108 = 0.0;
+  dStack_100 = (double)CONCAT44(uVar19,uVar18);
+  local_f8 = local_138;
+  dStack_f0 = 15.0;
+  (*pcVar13)(*(undefined8 *)(IVar5 + lVar14),"setFrame:");
+  (*pcVar13)(*(undefined8 *)(IVar5 + lVar14),"layout");
+  if (cVar6 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(local_118);
+  (*(code *)puVar3)(local_d8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer invalidate]  types=v16@0:8  addr=0x100015c2c ---
+// Address: 0x100015c2c
+// Namespace: ECPagerLayer
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerLayer::invalidate(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(0,param_1,"setScrollValue:");
+  setCurrentPageIndex_(param_1,"setCurrentPageIndex:",0);
+  (*(code *)puVar1)(puVar1,param_1,"layout");
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer scrollToPageIndex:]  types=v24@0:8Q16  addr=0x1000d1df4 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+//   DAT_1003f5250 /* d=0 */ = (u64=0)
+//   DAT_10047c5d0 = (float=-1)
+// --------------------------------
+// Address: 0x1000d1df4
+// Namespace: ECPagerLayer
+// Name: scrollToPageIndex:
+// Signature: void scrollToPageIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::scrollToPageIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  char cVar4;
+  char cVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ulong uVar8;
+  ID IVar9;
+  double dVar10;
+  undefined1 auVar11 [16];
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  double local_58;
+  undefined8 uStack_50;
+  unsigned_long_long local_48;
+  ulong local_40;
+  ID local_38;
+  
+  local_38 = param_1;
+  uVar6 = _objc_loadWeakRetained(_pager + param_1);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(uVar6,"pages");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar8 = (*(code *)puVar2)(uVar7,"count");
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar2)(uVar6);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (param_3 < uVar8) {
+    local_48 = param_3;
+    local_40 = uVar8;
+    objc_msgSend(CATransaction,"begin");
+    cVar4 = (*(code *)puVar2)(gDockGlobals,"perfLogLaunchPad");
+    cVar5 = (*(code *)puVar2)(gDockGlobals,"perfLogWithPerfAnalysisFW");
+    uVar6 = FUN_100057a98(cVar4 != '\0',cVar5 != '\0',"LaunchPad",@"scroll");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    puVar1 = CATransaction;
+    local_90 = PTR___NSConcreteStackBlock_1003f0278;
+    local_88 = 0xc2000000;
+    local_80 = FUN_1000d20d6;
+    local_78 = &DAT_1003f5250 /* d=0 */;
+    uVar6 = objc_retain(uVar6);
+    local_70 = uVar6;
+    (*(code *)puVar2)(puVar1,"setCompletionBlock:",&local_90);
+    puVar1 = CATransaction;
+    cVar4 = (*(code *)puVar2)(gDockGlobals,"slowMotionAllowed");
+    if ((cVar4 == '\0') ||
+       (cVar4 = objc_msgSend
+                          (&objc::class_t::ECModalEventController,"shiftKeyDown"), cVar4 == '\0')) {
+      IVar9 = local_38;
+      if (DAT_10047c5d0 < 0.0) {
+        DAT_10047c5d0 = (float)LPDockPrefFloat(&cf_springboard_page_duration);
+      }
+      dVar10 = (double)DAT_10047c5d0;
+    }
+    else {
+      dVar10 = 5.0;
+      IVar9 = local_38;
+    }
+    (*(code *)puVar2)(dVar10,puVar1,"setAnimationDuration:");
+    puVar1 = CATransaction;
+    uVar7 = (*(code *)puVar2)(CAMediaTimingFunction,
+                              "functionWithControlPoints::::");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    (*(code *)puVar2)(puVar1,"setAnimationTimingFunction:",uVar7);
+    objc_release(uVar7);
+    lVar3 = _scrollLayer;
+    if (*(ID *)(IVar9 + _scrollLayer) == 0) {
+      local_58 = 0.0;
+      uStack_50 = 0;
+      local_68 = 0;
+      uStack_60 = 0;
+      uVar7 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_68,*(ID *)(IVar9 + _scrollLayer),"bounds");
+      uVar7 = *(undefined8 *)(IVar9 + lVar3);
+    }
+    uVar8 = local_40 + ~local_48;
+    if (*(char *)(IVar9 + _layoutRTL) == '\0') {
+      uVar8 = local_48;
+    }
+    auVar11._8_4_ = (int)(uVar8 >> 0x20);
+    auVar11._0_8_ = uVar8;
+    auVar11._12_4_ = 0x45300000;
+    (*(code *)puVar2)((((double)CONCAT44(0x43300000,(int)uVar8) - 4503599627370496.0) +
+                      (auVar11._8_8_ - 1.9342813113834067e+25)) * local_58,0,uVar7,"scrollToPoint:")
+    ;
+    (*(code *)puVar2)(*(undefined8 *)(IVar9 + _controlLayer),"layout");
+    (*(code *)puVar2)(CATransaction,"commit");
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(local_70);
+    (*(code *)puVar2)(uVar6);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer leftMouseDown:]  types=B24@0:8@16  addr=0x1000d20eb ---
+// Address: 0x1000d20eb
+// Namespace: ECPagerLayer
+// Name: leftMouseDown:
+// Signature: bool leftMouseDown:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECPagerLayer::leftMouseDown_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 *puVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  undefined *puVar6;
+  long lVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
+  undefined8 in_XMM1_Qa;
+  
+  uVar8 = objc_retain(param_3);
+  puVar6 = PTR__objc_msgSend_1003f1148;
+  uVar9 = objc_msgSend(param_1,"scrollValue");
+  *(undefined8 *)(param_1 + _startScrollValue) = uVar9;
+  lVar7 = _startLocation;
+  uVar9 = (*(code *)puVar6)(uVar8,"location");
+  *(undefined8 *)(param_1 + lVar7) = uVar9;
+  *(undefined8 *)(param_1 + 8 /* self->_pager (@"ECPager") */ + lVar7) = in_XMM1_Qa;
+  puVar1 = (undefined4 *)(param_1 + lVar7);
+  uVar3 = puVar1[1];
+  uVar4 = puVar1[2];
+  uVar5 = puVar1[3];
+  puVar2 = (undefined4 *)(param_1 + _lastLocation);
+  *puVar2 = *puVar1;
+  puVar2[1] = uVar3;
+  puVar2[2] = uVar4;
+  puVar2[3] = uVar5;
+  uVar9 = (*(code *)puVar6)(uVar8,"time");
+  objc_release(uVar8);
+  *(undefined8 *)(param_1 + _lastTime) = uVar9;
+  lVar7 = _isDragScrolling;
+  *(byte *)(param_1 + _isDragScrolling) = *(byte *)(param_1 + _isDragScrolling) & 0xfe;
+  return (bool)CONCAT71((int7)((ulong)lVar7 >> 8),1);
+}
+
+
+
+
+// --- -[ECPagerLayer leftMouseDragged:]  types=B24@0:8@16  addr=0x1000d2193 ---
+// Address: 0x1000d2193
+// Namespace: ECPagerLayer
+// Name: leftMouseDragged:
+// Signature: bool leftMouseDragged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECPagerLayer::leftMouseDragged_(ID param_1,SEL param_2,ID param_3)
+
+{
+  double dVar1;
+  undefined *puVar2;
+  long lVar3;
+  byte bVar4;
+  char cVar5;
+  undefined8 uVar6;
+  double dVar7;
+  double dVar8;
+  
+  uVar6 = objc_retain(param_3);
+  lVar3 = _isDragScrolling;
+  bVar4 = *(byte *)(param_1 + _isDragScrolling);
+  if ((bVar4 & 1) == 0) {
+    dVar1 = *(double *)(param_1 + _startLocation);
+    dVar7 = (double)objc_msgSend(uVar6,"location");
+    bVar4 = *(byte *)(param_1 + lVar3);
+    if (3.0 <= ABS(dVar1 - dVar7)) {
+      bVar4 = bVar4 | 1;
+      *(byte *)(param_1 + lVar3) = bVar4;
+    }
+  }
+  if ((bVar4 & 1) != 0) {
+    cVar5 = ECDisableActionsBegin();
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    dVar1 = *(double *)(param_1 + _startScrollValue);
+    dVar7 = *(double *)(param_1 + _startLocation);
+    dVar8 = (double)objc_msgSend(uVar6,"location");
+    (*(code *)puVar2)((dVar7 - dVar8) + dVar1,param_1,"setScrollValue:");
+    if (cVar5 != '\0') {
+      objc_msgSend
+                (CATransaction,"setDisableActions:",0);
+    }
+  }
+  uVar6 = objc_release(uVar6);
+  return (bool)CONCAT71((int7)((ulong)uVar6 >> 8),1);
+}
+
+
+
+
+// --- -[ECPagerLayer leftMouseUp:]  types=B24@0:8@16  addr=0x1000d229d ---
+// Address: 0x1000d229d
+// Namespace: ECPagerLayer
+// Name: leftMouseUp:
+// Signature: bool leftMouseUp:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECPagerLayer::leftMouseUp_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 in_RAX;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  ulong uVar6;
+  undefined **ppuVar7;
+  ulong uVar8;
+  ulong uVar9;
+  long lVar10;
+  double dVar11;
+  double dVar12;
+  undefined1 auVar13 [16];
+  double in_XMM1_Qa;
+  
+  lVar10 = _isDragScrolling;
+  if ((*(byte *)(param_1 + _isDragScrolling) & 1) != 0) {
+    uVar3 = objc_retain(param_3);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    dVar11 = (double)objc_msgSend(param_1,"scrollValue");
+    dVar12 = (double)(*(code *)puVar1)(uVar3,"location");
+    dVar12 = dVar12 - *(double *)(param_1 + _lastLocation);
+    in_XMM1_Qa = in_XMM1_Qa - ((double *)(param_1 + _lastLocation))[1];
+    lVar4 = (*(code *)puVar1)(uVar3,"time");
+    objc_release(uVar3);
+    lVar4 = lVar4 - *(long *)(param_1 + _lastTime);
+    auVar13._8_4_ = (int)((ulong)lVar4 >> 0x20);
+    auVar13._0_8_ = lVar4;
+    auVar13._12_4_ = 0x45300000;
+    if ((SQRT(dVar12 * dVar12 + in_XMM1_Qa * in_XMM1_Qa) /
+        (((double)CONCAT44(0x43300000,(int)lVar4) - 4503599627370496.0) +
+        (auVar13._8_8_ - 1.9342813113834067e+25))) * 10000000.0 <= 2.0) {
+      uVar8 = objc_msgSend(param_1,"currentPageIndex");
+      ppuVar7 = &PTR_s_scrollToPageIndex__10045f1e8;
+    }
+    else {
+      cVar2 = (*(code *)puVar1)(param_1,"layoutRTL");
+      uVar3 = _objc_loadWeakRetained(_pager + param_1);
+      uVar5 = (*(code *)puVar1)(uVar3,"pages");
+      uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+      uVar6 = (*(code *)puVar1)(uVar5,"count");
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar5);
+      in_RAX = (*(code *)puVar1)(uVar3);
+      lVar10 = _isDragScrolling;
+      if (0.0 <= dVar11) {
+        if (uVar6 == 0) goto LAB_1000d24a5;
+        lVar4 = objc_msgSend(param_1,"currentPageIndex");
+        if (cVar2 == '\0') {
+          uVar9 = (lVar4 + (ulong)(*(double *)(param_1 + _startScrollValue) < dVar11) * 2) - 1;
+          uVar8 = uVar6 - 1;
+          if (uVar9 < uVar6) {
+            uVar8 = uVar9;
+          }
+        }
+        else {
+          uVar6 = (lVar4 + (ulong)(dVar11 <= *(double *)(param_1 + _startScrollValue)) * 2) - 1;
+          uVar8 = 0;
+          if (0 < (long)uVar6) {
+            uVar8 = uVar6;
+          }
+        }
+        ppuVar7 = &PTR_s_setCurrentPageIndex__10045f1c8;
+      }
+      else {
+        uVar8 = 0;
+        if (cVar2 != '\0') {
+          uVar8 = uVar6 - 1;
+        }
+        ppuVar7 = &PTR_s_setCurrentPageIndex__10045f1c8;
+      }
+    }
+    in_RAX = objc_msgSend(param_1,*ppuVar7,uVar8);
+  }
+LAB_1000d24a5:
+  *(byte *)(param_1 + lVar10) = *(byte *)(param_1 + lVar10) & 0xfe;
+  return (bool)CONCAT71((int7)((ulong)in_RAX >> 8),1);
+}
+
+
+
+
+// --- -[ECPagerLayer gesture:]  types=B24@0:8@16  addr=0x1000d24bb ---
+// Address: 0x1000d24bb
+// Namespace: ECPagerLayer
+// Name: gesture:
+// Signature: bool gesture:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECPagerLayer::gesture_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  ulong uVar7;
+  undefined8 uVar8;
+  ulong uVar9;
+  ulong uVar10;
+  double dVar11;
+  double dVar12;
+  undefined1 auVar13 [16];
+  undefined8 in_XMM1_Qa;
+  
+  uVar4 = objc_retain(param_3);
+  lVar5 = objc_msgSend(uVar4,"gestureType");
+  if (lVar5 == 6) {
+    uVar7 = objc_msgSend(uVar4,"gesturePhase");
+    if ((uVar7 & 1) == 0) {
+      if ((uVar7 & 4) != 0) {
+        *(byte *)(param_1 + _isGestureScrolling) = *(byte *)(param_1 + _isGestureScrolling) & 0xfd;
+        puVar2 = PTR__objc_msgSend_1003f1148;
+        dVar11 = (double)objc_msgSend(param_1,"scrollValue");
+        dVar12 = dVar11 - *(double *)(param_1 + _startScrollValue);
+        lVar5 = (*(code *)puVar2)(uVar4,"time");
+        lVar5 = lVar5 - *(long *)(param_1 + _lastTime);
+        auVar13._8_4_ = (int)((ulong)lVar5 >> 0x20);
+        auVar13._0_8_ = lVar5;
+        auVar13._12_4_ = 0x45300000;
+        if ((SQRT(dVar12 * dVar12) /
+            (((double)CONCAT44(0x43300000,(int)lVar5) - 4503599627370496.0) +
+            (auVar13._8_8_ - 1.9342813113834067e+25))) * 10000000.0 <= 2.0) {
+          uVar6 = (*(code *)puVar2)(param_1,"currentPageIndex");
+          (*(code *)puVar2)(param_1,"scrollToPageIndex:",uVar6);
+        }
+        else {
+          cVar3 = (*(code *)puVar2)(param_1,"layoutRTL");
+          uVar6 = _objc_loadWeakRetained(_pager + param_1);
+          uVar8 = (*(code *)puVar2)(uVar6,"pages");
+          uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+          uVar7 = (*(code *)puVar2)(uVar8,"count");
+          objc_release(uVar8);
+          objc_release(uVar6);
+          if (0.0 <= dVar11) {
+            if (uVar7 == 0) goto switchD_1000d2523_default;
+            lVar5 = objc_msgSend(param_1,"currentPageIndex");
+            if (cVar3 == '\0') {
+              uVar9 = (lVar5 + (ulong)(*(double *)(param_1 + _startScrollValue) < dVar11) * 2) - 1;
+              uVar10 = uVar7 - 1;
+              if (uVar9 < uVar7) {
+                uVar10 = uVar9;
+              }
+            }
+            else {
+              uVar7 = (lVar5 + (ulong)(dVar11 <= *(double *)(param_1 + _startScrollValue)) * 2) - 1;
+              uVar10 = 0;
+              if (0 < (long)uVar7) {
+                uVar10 = uVar7;
+              }
+            }
+          }
+          else {
+            uVar10 = 0;
+            if (cVar3 != '\0') {
+              uVar10 = uVar7 - 1;
+            }
+          }
+          objc_msgSend(param_1,"setCurrentPageIndex:",uVar10);
+        }
+      }
+    }
+    else {
+      *(byte *)(param_1 + _isGestureScrolling) = *(byte *)(param_1 + _isGestureScrolling) | 2;
+      puVar2 = PTR__objc_msgSend_1003f1148;
+      uVar6 = objc_msgSend(param_1,"scrollValue");
+      *(undefined8 *)(param_1 + _startScrollValue) = uVar6;
+      lVar5 = _startLocation;
+      uVar6 = (*(code *)puVar2)(uVar4,"location");
+      *(undefined8 *)(param_1 + lVar5) = uVar6;
+      *(undefined8 *)(param_1 + 8 /* self->_pager (@"ECPager") */ + lVar5) = in_XMM1_Qa;
+      uVar6 = ((undefined8 *)(param_1 + lVar5))[1];
+      puVar1 = (undefined8 *)(param_1 + _lastLocation);
+      *puVar1 = *(undefined8 *)(param_1 + lVar5);
+      puVar1[1] = uVar6;
+      uVar6 = (*(code *)puVar2)(uVar4,"time");
+      *(undefined8 *)(param_1 + _lastTime) = uVar6;
+      *(undefined8 *)(param_1 + _cummulativeDelta) = 0;
+    }
+  }
+  else if (lVar5 == 0x10) {
+    uVar6 = objc_msgSend(uVar4,"navigationGestureType");
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    switch(uVar6) {
+    case 0:
+    case 2:
+      lVar5 = objc_msgSend(param_1,"currentPageIndex");
+      lVar5 = lVar5 + -1;
+      break;
+    case 1:
+    case 3:
+      lVar5 = objc_msgSend(param_1,"currentPageIndex");
+      lVar5 = lVar5 + 1;
+      break;
+    default:
+      goto switchD_1000d2523_default;
+    }
+    (*(code *)puVar2)(param_1,"setCurrentPageIndex:",lVar5);
+  }
+switchD_1000d2523_default:
+  objc_release(uVar4);
+  return 0;
+}
+
+
+
+
+// --- -[ECPagerLayer scrollWheel:]  types=B24@0:8@16  addr=0x1000d27ec ---
+// Address: 0x1000d27ec
+// Namespace: ECPagerLayer
+// Name: scrollWheel:
+// Signature: bool scrollWheel:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECPagerLayer::scrollWheel_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  double dVar4;
+  double dVar5;
+  
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  dVar4 = (double)objc_msgSend(uVar3,"deviceDeltaX");
+  dVar5 = (double)(*(code *)puVar1)(uVar3,"deviceDeltaY");
+  if ((*(byte *)(param_1 + _isGestureScrolling) & 2) != 0) {
+    cVar2 = objc_msgSend(uVar3,"isMomentum");
+    if (cVar2 == '\0') {
+      if ((((dVar4 != 0.0) || (NAN(dVar4))) || (dVar5 != 0.0)) || (NAN(dVar5))) {
+        cVar2 = ECDisableActionsBegin();
+        dVar5 = (double)(*(code *)puVar1)(param_1,"scrollValue");
+        (*(code *)puVar1)(dVar5 + dVar4,param_1,"setScrollValue:");
+        if (cVar2 != '\0') {
+          objc_msgSend
+                    (CATransaction,"setDisableActions:",0);
+        }
+      }
+    }
+  }
+  uVar3 = objc_release(uVar3);
+  return (bool)CONCAT71((int7)((ulong)uVar3 >> 8),1);
+}
+
+
+
+
+// --- -[ECPagerLayer controlLayer]  types=@16@0:8  addr=0x1000d28cf ---
+// Address: 0x1000d28cf
+// Namespace: ECPagerLayer
+// Name: controlLayer
+// Signature: ID controlLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPagerLayer::controlLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _controlLayer);
+}
+
+
+
+
+// --- -[ECPagerLayer scrollLayer]  types=@16@0:8  addr=0x1000d28e0 ---
+// Address: 0x1000d28e0
+// Namespace: ECPagerLayer
+// Name: scrollLayer
+// Signature: ID scrollLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECPagerLayer::scrollLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _scrollLayer);
+}
+
+
+
+
+// --- -[ECPagerLayer leftMargin]  types=d16@0:8  addr=0x1000d28f1 ---
+// Address: 0x1000d28f1
+// Namespace: ECPagerLayer
+// Name: leftMargin
+// Signature: double leftMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPagerLayer::leftMargin(ID param_1,SEL param_2)
+
+{
+  return *(double *)(param_1 + _leftMargin);
+}
+
+
+
+
+// --- -[ECPagerLayer setLeftMargin:]  types=v24@0:8d16  addr=0x1000d2903 ---
+// Address: 0x1000d2903
+// Namespace: ECPagerLayer
+// Name: setLeftMargin:
+// Signature: void setLeftMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setLeftMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  *(double *)(param_1 + _leftMargin) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer rightMargin]  types=d16@0:8  addr=0x1000d2915 ---
+// Address: 0x1000d2915
+// Namespace: ECPagerLayer
+// Name: rightMargin
+// Signature: double rightMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPagerLayer::rightMargin(ID param_1,SEL param_2)
+
+{
+  return *(double *)(param_1 + _rightMargin);
+}
+
+
+
+
+// --- -[ECPagerLayer setRightMargin:]  types=v24@0:8d16  addr=0x1000d2927 ---
+// Address: 0x1000d2927
+// Namespace: ECPagerLayer
+// Name: setRightMargin:
+// Signature: void setRightMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setRightMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  *(double *)(param_1 + _rightMargin) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer topMargin]  types=d16@0:8  addr=0x1000d2939 ---
+// Address: 0x1000d2939
+// Namespace: ECPagerLayer
+// Name: topMargin
+// Signature: double topMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPagerLayer::topMargin(ID param_1,SEL param_2)
+
+{
+  return *(double *)(param_1 + _topMargin);
+}
+
+
+
+
+// --- -[ECPagerLayer setTopMargin:]  types=v24@0:8d16  addr=0x1000d294b ---
+// Address: 0x1000d294b
+// Namespace: ECPagerLayer
+// Name: setTopMargin:
+// Signature: void setTopMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setTopMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  *(double *)(param_1 + _topMargin) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer bottomMargin]  types=d16@0:8  addr=0x1000d295d ---
+// Address: 0x1000d295d
+// Namespace: ECPagerLayer
+// Name: bottomMargin
+// Signature: double bottomMargin(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECPagerLayer::bottomMargin(ID param_1,SEL param_2)
+
+{
+  return *(double *)(param_1 + _bottomMargin);
+}
+
+
+
+
+// --- -[ECPagerLayer setBottomMargin:]  types=v24@0:8d16  addr=0x1000d296f ---
+// Address: 0x1000d296f
+// Namespace: ECPagerLayer
+// Name: setBottomMargin:
+// Signature: void setBottomMargin:(ID param_1, SEL param_2, double param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setBottomMargin_(ID param_1,SEL param_2,double param_3)
+
+{
+  *(double *)(param_1 + _bottomMargin) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer currentPageIndex]  types=Q16@0:8  addr=0x1000153c9 ---
+// Address: 0x1000153c9
+// Namespace: ECPagerLayer
+// Name: currentPageIndex
+// Signature: unsigned long long currentPageIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECPagerLayer::currentPageIndex(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _currentPageIndex);
+}
+
+
+
+
+// --- -[ECPagerLayer pagerControlVisibility]  types=q16@0:8  addr=0x1000d2982 ---
+// Address: 0x1000d2982
+// Namespace: ECPagerLayer
+// Name: pagerControlVisibility
+// Signature: long long pagerControlVisibility(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECPagerLayer::pagerControlVisibility(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _pagerControlVisibility);
+}
+
+
+
+
+// --- -[ECPagerLayer setPagerControlVisibility:]  types=v24@0:8q16  addr=0x1000d2993 ---
+// Address: 0x1000d2993
+// Namespace: ECPagerLayer
+// Name: setPagerControlVisibility:
+// Signature: void setPagerControlVisibility:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECPagerLayer::setPagerControlVisibility_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  *(long_long *)(param_1 + _pagerControlVisibility) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECPagerLayer layoutRTL]  types=B16@0:8  addr=0x1000d29a4 ---
+// Address: 0x1000d29a4
+// Namespace: ECPagerLayer
+// Name: layoutRTL
+// Signature: bool layoutRTL(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECPagerLayer::layoutRTL(ID param_1,SEL param_2)
+
+{
+  return (bool)CONCAT71((int7)((ulong)_layoutRTL >> 8),*(undefined1 *)(param_1 + _layoutRTL));
+}
+
+
+
+
+// --- -[ECPagerLayer .cxx_destruct]  types=v16@0:8  addr=0x100020a6c ---
+// Address: 0x100020a6c
+// Namespace: ECPagerLayer
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECPagerLayer::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_scrollWheelTimer + param_1,0);
+  _objc_storeStrong(_scrollLayer + param_1,0);
+  _objc_storeStrong(_controlLayer + param_1,0);
+  _objc_destroyWeak(param_1 + _pager);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100057a98 ===
+// Address: 0x100057a98
+// Namespace: Global
+// Name: FUN_100057a98
+// Signature: undefined FUN_100057a98(void)
+
+
+void FUN_100057a98(int param_1,char param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  uVar2 = objc_retain(param_4);
+  if (param_1 == 0) {
+    if (param_2 == '\0') {
+      uVar3 = 0;
+    }
+    else {
+      uVar3 = objc_msgSend
+                        (NSString,"stringWithUTF8String:",param_3);
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      _PAMarkOperationStart(uVar3,uVar2);
+      puVar1 = PTR__objc_retain_1003f1190;
+      local_60 = PTR___NSConcreteStackBlock_1003f0278;
+      local_58 = 0xc2000000;
+      local_50 = FUN_100057bf2;
+      local_48 = &DAT_1003f5430 /* d=0 */;
+      local_40 = uVar3;
+      local_38 = objc_retain(uVar2);
+      uVar4 = (*(code *)puVar1)(uVar3);
+      uVar3 = _objc_retainBlock(&local_60);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(local_38);
+      (*(code *)puVar1)(local_40);
+      (*(code *)puVar1)(uVar4);
+    }
+  }
+  else {
+    uVar3 = objc_msgSend
+                      (0,NSString,"stringWithFormat:",&cf__s___,param_3,
+                       uVar2);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = FUN_1000207ca(uVar4);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    objc_release(uVar4);
+  }
+  uVar4 = _objc_retainBlock(uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(uVar2);
+  _objc_autoreleaseReturnValue(uVar4);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000d20d6 ===
+// Address: 0x1000d20d6
+// Namespace: Global
+// Name: FUN_1000d20d6
+// Signature: undefined FUN_1000d20d6(void)
+
+
+void FUN_1000d20d6(long param_1)
+
+{
+  if (*(long *)(param_1 + 0x20) != 0) {
+                    /* WARNING: Could not recover jumptable at 0x0001000d20e4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(*(long *)(param_1 + 0x20) + 0x10))();
+    return;
+  }
+  return;
+}
+
+

@@ -1,0 +1,2442 @@
+// ============================================================================
+// CLASS: ECSBDragCapture : NSObject (size=242)
+// ============================================================================
+// Ivars:
+//   +0x8: _eventHandler (@"ECSBEventHandler", size=8)
+//   +0x10: _modalEventHandler (@"<ECModalEventHandler>", size=8)
+//   +0x18: _item (@"ECSBItem", size=8)
+//   +0x20: _itemLayer (@"ECSBItemLayer", size=8)
+//   +0x28: _pager (@"ECSBPager", size=8)
+//   +0x30: _pagerHandler (@"<ECSBDelegate><ECSBDataSource>", size=8)
+//   +0x38: _pagerScrollLayer (@"CAScrollLayer", size=8)
+//   +0x40: _mainPager (@"ECSBPager", size=8)
+//   +0x48: _mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>", size=8)
+//   +0x50: _mainPagerScrollLayer (@"CAScrollLayer", size=8)
+//   +0x58: _rootLayer (@"CALayer", size=8)
+//   +0x60: _lastLocation ({CGPoint="x"d"y"d}, size=16)
+//   +0x70: _lastTime (Q, size=8)
+//   +0x78: _stateStack (@"NSMutableArray", size=8)
+//   +0x80: _beginningState (@"ECSBBeginningDragState", size=8)
+//   +0x88: _newGroupIndex (Q, size=8)
+//   +0x90: _minimizedItemLayer (@"ECSBItemLayer", size=8)
+//   +0x98: _removedGroupItem (@"ECSBGroupItem", size=8)
+//   +0xa0: _lastItemInGroup (@"ECSBItem", size=8)
+//   +0xa8: _lastGroupIndex (Q, size=8)
+//   +0xb0: _groupsToProcess (@"NSMutableArray", size=8)
+//   +0xb8: _imageFrame ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}, size=32)
+//   +0xd8: _velocityTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0xe0: _closeGroupTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0xe8: _openGroupTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0xf0: _dragging (b1, size=1)
+//   +0xf0: _dragStarted (b1, size=1)
+//   +0xf0: _dragCanceled (b1, size=1)
+//   +0xf0: _fromInLockedRange (b1, size=1)
+//   +0xf0: _removingFilter (b1, size=1)
+//   +0xf0: _didDragIntoGroup (b1, size=1)
+//   +0xf0: _canStartGroup (b1, size=1)
+//   +0xf0: _madeNewGroup (b1, size=1)
+//   +0xf1: _shouldCallDragComplete (b1, size=1)
+//   +0xf1: _dragCanceledWhileFiltering (b1, size=1)
+//   +0xf1: _externalDrag (b1, size=1)
+//   +0xf1: _removeWhenClosed (b1, size=1)
+
+// --- -[ECSBDragCapture initWithItemLayer:fromPage:usingEventHandler:]  types=@40@0:8@16@24@32  addr=0x1000cd49c ---
+// Address: 0x1000cd49c
+// Namespace: ECSBDragCapture
+// Name: initWithItemLayer:fromPage:usingEventHandler:
+// Signature: ID initWithItemLayer:fromPage:usingEventHandler:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+ID ECSBDragCapture::initWithItemLayer_fromPage_usingEventHandler_
+             (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  undefined8 uVar7;
+  ID self;
+  objc_super local_88;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  ID local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  ID local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = param_3;
+  local_50 = objc_retain(param_3);
+  uVar4 = (*(code *)puVar1)(param_4);
+  uVar5 = (*(code *)puVar1)(param_5);
+  local_88.super_class = &objc::class_t::ECSBDragCapture;
+  local_88.receiver = param_1;
+  IVar6 = _objc_msgSendSuper2(&local_88,"init");
+  if (IVar6 != 0) {
+    _objc_storeWeak(IVar6 + 8,uVar5);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar7 = objc_msgSend
+                      (&objc::class_t::ECModalEventController,"sharedController");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    local_48 = uVar5;
+    uVar5 = (*(code *)puVar1)(uVar7,"currentHandler");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    local_58 = IVar6;
+    local_40 = uVar4;
+    _objc_storeWeak(IVar6 + 0x10,uVar5);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    (*(code *)puVar2)(uVar7);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar5 = objc_msgSend(local_50,"item");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x18);
+    *(undefined8 *)(IVar6 + 0x18) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    _objc_storeStrong(IVar6 + 0x20,local_38);
+    uVar5 = (*(code *)puVar1)(local_40,"pager");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x28);
+    *(undefined8 *)(IVar6 + 0x28) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x28),"layer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = (*(code *)puVar1)(uVar4,"scrollLayer");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x38);
+    *(undefined8 *)(IVar6 + 0x38) = uVar7;
+    (*(code *)puVar2)(uVar5);
+    (*(code *)puVar2)(uVar4);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x28),"handler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x30);
+    *(undefined8 *)(IVar6 + 0x30) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = (*(code *)puVar1)(local_48,"springboard");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = (*(code *)puVar1)(uVar4,"pager");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x40);
+    *(undefined8 *)(IVar6 + 0x40) = uVar7;
+    (*(code *)puVar2)(uVar5);
+    (*(code *)puVar2)(uVar4);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x40),"layer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = (*(code *)puVar1)(uVar4,"scrollLayer");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x50);
+    *(undefined8 *)(IVar6 + 0x50) = uVar7;
+    (*(code *)puVar2)(uVar5);
+    (*(code *)puVar2)(uVar4);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x40),"handler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x48);
+    *(undefined8 *)(IVar6 + 0x48) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x40),"layer");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar6 + 0x58);
+    *(undefined8 *)(IVar6 + 0x58) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    uVar4 = _objc_alloc(&objc::class_t::ECSBBeginningDragState);
+    uVar5 = *(undefined8 *)(IVar6 + 0x28);
+    uVar7 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x40),"shownGroup");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar4 = (*(code *)puVar1)(uVar4,"initWithDragCapture:pager:page:group:item:rootLayer:",IVar6,
+                              uVar5,local_40,uVar7,*(undefined8 *)(IVar6 + 0x18),
+                              *(undefined8 *)(IVar6 + 0x58));
+    IVar3 = local_58;
+    local_38 = local_58 + 0x80;
+    uVar5 = *(undefined8 *)(IVar6 + 0x80);
+    *(undefined8 *)(IVar6 + 0x80) = uVar4;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    (*(code *)puVar2)(uVar7);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x40),"currentPage");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x80),"setGroupPage:",uVar5);
+    (*(code *)puVar2)(uVar5);
+    uVar5 = _objc_alloc(NSMutableArray);
+    uVar4 = (*(code *)puVar1)(uVar5,"initWithObjects:count:",local_38,1);
+    uVar5 = *(undefined8 *)(IVar6 + 0x78);
+    *(undefined8 *)(IVar6 + 0x78) = uVar4;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(IVar6 + 0x20),"imageLayer");
+    self = _objc_retainAutoreleasedReturnValue(uVar5);
+    if (self == 0) {
+      local_68 = 0;
+      uStack_60 = 0;
+      local_78 = 0;
+      uStack_70 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_78,self,"frame");
+    }
+    *(undefined4 *)(IVar3 + 200) = (undefined4)local_68;
+    *(undefined4 *)(IVar3 + 0xcc) = local_68._4_4_;
+    *(undefined4 *)(IVar3 + 0xd0) = (undefined4)uStack_60;
+    *(undefined4 *)(IVar3 + 0xd4) = uStack_60._4_4_;
+    *(undefined4 *)(IVar3 + 0xb8) = (undefined4)local_78;
+    *(undefined4 *)(IVar3 + 0xbc) = local_78._4_4_;
+    *(undefined4 *)(IVar3 + 0xc0) = (undefined4)uStack_70;
+    *(undefined4 *)(IVar3 + 0xc4) = uStack_70._4_4_;
+    objc_release(self);
+    uVar5 = local_48;
+    uVar4 = local_40;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(local_50);
+  return IVar6;
+}
+
+
+
+
+// --- -[ECSBDragCapture dealloc]  types=v16@0:8  addr=0x1000cd889 ---
+// Address: 0x1000cd889
+// Namespace: ECSBDragCapture
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragCapture::dealloc(ID param_1,SEL param_2)
+
+{
+  objc_super local_20;
+  
+  if (*(dispatch_source_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */));
+  }
+  if (*(dispatch_source_t *)(param_1 + 0xe0 /* self->_closeGroupTimer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0xe0 /* self->_closeGroupTimer (@"NSObject<OS_dispatch_source>") */));
+  }
+  if (*(dispatch_source_t *)(param_1 + 0xe8 /* self->_openGroupTimer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0xe8 /* self->_openGroupTimer (@"NSObject<OS_dispatch_source>") */));
+  }
+  local_20.super_class = &objc::class_t::ECSBDragCapture;
+  local_20.receiver = param_1;
+  _objc_msgSendSuper2(&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture _switchToPager:]  types=v24@0:8@16  addr=0x1000cd8ed ---
+// Address: 0x1000cd8ed
+// Namespace: ECSBDragCapture
+// Name: _switchToPager:
+// Signature: void _switchToPager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::_switchToPager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  lVar3 = objc_retain(param_3);
+  if (*(long *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */) != lVar3) {
+    _objc_storeStrong(param_1 + 0x28 /* self->_pager (@"ECSBPager") */,param_3);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar4 = objc_msgSend(lVar3,"handler");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar4 = *(undefined8 *)(param_1 + 0x30 /* self->_pagerHandler (@"<ECSBDelegate><ECSBDataSource>") */);
+    *(undefined8 *)(param_1 + 0x30 /* self->_pagerHandler (@"<ECSBDelegate><ECSBDataSource>") */) = uVar5;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar4);
+    uVar4 = (*(code *)puVar1)(lVar3,"layer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar4 = (*(code *)puVar1)(uVar5,"scrollLayer");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar4 = *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */);
+    *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */) = uVar6;
+    (*(code *)puVar2)(uVar4);
+    (*(code *)puVar2)(uVar5);
+  }
+  objc_release(lVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture _cancelFiltering]  types=v16@0:8  addr=0x1000cd9a2 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5430 /* d=0 */ = (u64=0)
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x1000cd9a2
+// Namespace: ECSBDragCapture
+// Name: _cancelFiltering
+// Signature: void _cancelFiltering(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragCapture::_cancelFiltering(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  ID local_40;
+  undefined8 local_38;
+  
+  *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) | 0x10;
+  uVar4 = objc_retain(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */));
+  uVar5 = objc_msgSend(uVar4,"handler");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  cVar3 = _objc_opt_respondsToSelector(uVar5,"searchTextCleared");
+  objc_release(uVar5);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (cVar3 != '\0') {
+    objc_msgSend(CATransaction,"begin");
+    puVar1 = CATransaction;
+    local_60 = PTR___NSConcreteStackBlock_1003f0278;
+    local_58 = 0xc2000000;
+    local_50 = FUN_1000cdb4e;
+    local_48 = &DAT_1003f5430 /* d=0 */;
+    local_40 = param_1;
+    uVar5 = objc_retain(uVar4);
+    local_38 = uVar5;
+    (*(code *)puVar2)(puVar1,"setCompletionBlock:",&local_60);
+    cVar3 = (*(code *)puVar2)(gDockGlobals,"slowMotionAllowed");
+    if (cVar3 != '\0') {
+      cVar3 = objc_msgSend
+                        (&objc::class_t::ECModalEventController,"shiftKeyDown");
+      if (cVar3 != '\0') {
+        objc_msgSend
+                  (0x4014000000000000,CATransaction,
+                   "setAnimationDuration:");
+      }
+    }
+    uVar5 = (*(code *)puVar2)(uVar5,"layer");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar6 = (*(code *)puVar2)(uVar5,"scrollLayer");
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    (*(code *)puVar2)(0,uVar6,"setOpacity:");
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    (*(code *)puVar1)(uVar5);
+    (*(code *)puVar2)(CATransaction,"commit");
+    (*(code *)puVar1)(local_38);
+  }
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture _beginDragOfItemLayerWithEvent:itemFrame:]  types=v56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24  addr=0x1000ce8bc ---
+// Address: 0x1000ce8bc
+// Namespace: ECSBDragCapture
+// Name: _beginDragOfItemLayerWithEvent:itemFrame:
+// Signature: void _beginDragOfItemLayerWithEvent:itemFrame:(ID param_1, SEL param_2, ID param_3, CGRect param_4)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+void ECSBDragCapture::_beginDragOfItemLayerWithEvent_itemFrame_
+               (ID param_1,SEL param_2,ID param_3,CGRect param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  
+  uVar4 = objc_retain(param_3);
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"setMagnified:",1);
+  cVar2 = _objc_opt_respondsToSelector
+                    (*(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */),"beginDragOfItem:withEvent:andLayer:");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (cVar2 != '\0') {
+    uVar6 = *(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */);
+    uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_item (@"ECSBItem") */),"clientItem");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar6,"beginDragOfItem:withEvent:andLayer:",uVar5,uVar4,
+                      *(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+    objc_release(uVar5);
+  }
+  cVar2 = _objc_opt_respondsToSelector(*(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */),"rootLayerForDragging");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (cVar2 != '\0') {
+    uVar6 = objc_msgSend
+                      (*(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */),"rootLayerForDragging");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar6);
+    uVar6 = *(undefined8 *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */);
+    *(undefined8 *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */) = uVar5;
+    objc_release(uVar6);
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"setRootLayer:",
+                      *(undefined8 *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */));
+  }
+  cVar2 = ECDisableActionsBegin();
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"removeFromSuperlayer");
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */),"addSublayer:",*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+  if (*(ID *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */) == 0) {
+    local_48 = 0;
+    uStack_40 = 0;
+    local_58 = 0;
+    uStack_50 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_58,*(ID *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */),"convertRect:fromLayer:",
+                        *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */));
+  }
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"setFrame:");
+  cVar3 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"deleting");
+  if (cVar3 != '\0') {
+    objc_msgSend(*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"setJittering:",0);
+  }
+  if (cVar2 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  cVar2 = _objc_opt_respondsToSelector
+                    (*(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */),"didBeginDragOfItem:withEvent:andLayer:");
+  if (cVar2 != '\0') {
+    uVar6 = *(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */);
+    uVar5 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x18 /* self->_item (@"ECSBItem") */),"clientItem");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar6,"didBeginDragOfItem:withEvent:andLayer:",uVar5,uVar4,
+                      *(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+    objc_release(uVar5);
+  }
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture _dragItemLayerWithEvent:itemFrame:]  types=v56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24  addr=0x1000ceae0 ---
+// Address: 0x1000ceae0
+// Namespace: ECSBDragCapture
+// Name: _dragItemLayerWithEvent:itemFrame:
+// Signature: void _dragItemLayerWithEvent:itemFrame:(ID param_1, SEL param_2, ID param_3, CGRect param_4)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+void ECSBDragCapture::_dragItemLayerWithEvent_itemFrame_
+               (ID param_1,SEL param_2,ID param_3,CGRect param_4)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  
+  uVar4 = objc_retain(param_3);
+  cVar3 = ECDisableActionsBegin();
+  if (*(ID *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */) == 0) {
+    local_48 = 0;
+    uStack_40 = 0;
+    local_58 = 0;
+    uStack_50 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_58,*(ID *)(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */),"convertRect:fromLayer:",
+                        *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */));
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"setFrame:");
+  if (cVar3 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  cVar3 = _objc_opt_respondsToSelector
+                    (*(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */),"didDragItem:withEvent:andLayer:");
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (cVar3 != '\0') {
+    uVar1 = *(undefined8 *)(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */);
+    uVar5 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_item (@"ECSBItem") */),"clientItem");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    cVar3 = (*(code *)puVar2)(uVar1,"didDragItem:withEvent:andLayer:",uVar5,uVar4,
+                              *(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+    *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) = *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 0xfb | cVar3 << 2;
+    objc_release(uVar5);
+  }
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture _endDragOfItemLayerWithEvent:]  types=v24@0:8@16  addr=0x1000cec0b ---
+// Address: 0x1000cec0b
+// Namespace: ECSBDragCapture
+// Name: _endDragOfItemLayerWithEvent:
+// Signature: void _endDragOfItemLayerWithEvent:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::_endDragOfItemLayerWithEvent_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  long lVar10;
+  undefined8 local_118;
+  long lStack_110;
+  long *local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar5 = objc_retain(param_3);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar6 = objc_msgSend(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"lastObject");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar7 = (*(code *)puVar2)(uVar6,"pager");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = (*(code *)puVar2)(uVar8,"handler");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(uVar8);
+  if ((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 2) != 0) {
+    cVar3 = _objc_opt_respondsToSelector(uVar7,"willEndDragOfItem:withEvent:andLayer:");
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      uVar8 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_item (@"ECSBItem") */),"clientItem");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      uVar4 = (*(code *)puVar2)(uVar7,"willEndDragOfItem:withEvent:andLayer:",uVar8,uVar5,
+                                *(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+      local_c0 = CONCAT71(local_c0._1_7_,uVar4);
+      objc_release(uVar8);
+      if ((char)local_c0 != '\0') {
+        objc_msgSend(param_1,"cancelDrag:",0);
+        goto LAB_1000ced46;
+      }
+    }
+  }
+  objc_msgSend
+            (uVar6,"endDrag:withEvent:",*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),uVar5);
+LAB_1000ced46:
+  if ((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 2) != 0) {
+    cVar3 = _objc_opt_respondsToSelector(uVar7,"didEndDragOfItem:withEvent:andLayer:");
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      uVar8 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_item (@"ECSBItem") */),"clientItem");
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      (*(code *)puVar2)(uVar7,"didEndDragOfItem:withEvent:andLayer:",uVar8,uVar5,
+                        *(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+      objc_release(uVar8);
+    }
+  }
+  if ((*(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 1) != 0) {
+    cVar3 = _objc_opt_respondsToSelector(uVar7,"dragOfItemCompleted");
+    if (cVar3 != '\0') {
+      cVar3 = objc_msgSend(param_1,"dragging");
+      if (cVar3 == '\0') {
+        objc_msgSend(uVar7,"dragOfItemCompleted");
+      }
+    }
+  }
+  if (*(long *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */) != 0) {
+    lVar9 = objc_msgSend(*(long *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */),"count");
+    if (lVar9 != 0) {
+      local_e8 = 0;
+      uStack_e0 = 0;
+      local_f8 = 0;
+      uStack_f0 = 0;
+      local_108 = (long *)0x0;
+      uStack_100 = 0;
+      local_118 = 0;
+      lStack_110 = 0;
+      local_d0 = uVar6;
+      local_c8 = uVar7;
+      local_c0 = uVar5;
+      uVar6 = objc_retain(*(undefined8 *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */));
+      lVar9 = objc_msgSend
+                        (uVar6,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,0x10
+                        );
+      if (lVar9 != 0) {
+        lVar1 = *local_108;
+        do {
+          lVar10 = 0;
+          do {
+            if (*local_108 != lVar1) {
+              _objc_enumerationMutation(uVar6);
+            }
+            objc_msgSend
+                      (*(undefined8 *)(lStack_110 + lVar10 * 8),"removeEmptyPages");
+            lVar10 = lVar10 + 1;
+          } while (lVar9 != lVar10);
+          lVar9 = objc_msgSend
+                            (uVar6,"countByEnumeratingWithState:objects:count:",&local_118,local_b8,
+                             0x10);
+        } while (lVar9 != 0);
+      }
+      objc_release(uVar6);
+      uVar6 = local_d0;
+      uVar5 = local_c0;
+      uVar7 = local_c8;
+    }
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar2)(uVar6);
+  (*(code *)puVar2)(uVar5);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECSBDragCapture _dragStateForEvent:itemFrame:]  types=@56@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24  addr=0x1000cef52 ---
+// Address: 0x1000cef52
+// Namespace: ECSBDragCapture
+// Name: _dragStateForEvent:itemFrame:
+// Signature: ID _dragStateForEvent:itemFrame:(ID param_1, SEL param_2, ID param_3, CGRect param_4)
+
+
+/* Function Stack Size: 0x38 bytes */
+
+ID ECSBDragCapture::_dragStateForEvent_itemFrame_(ID param_1,SEL param_2,ID param_3,CGRect param_4)
+
+{
+  byte *pbVar1;
+  bool bVar2;
+  bool bVar3;
+  undefined *puVar4;
+  char cVar5;
+  undefined4 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  ID IVar9;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  ID self;
+  long lVar12;
+  long lVar13;
+  ulong uVar14;
+  ulong uVar15;
+  ulong uVar16;
+  ID IVar17;
+  ulong uVar18;
+  code *pcVar19;
+  double dVar20;
+  undefined1 auVar21 [16];
+  undefined4 in_stack_00000010;
+  undefined4 in_stack_00000014;
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  ID local_c0;
+  undefined8 local_b8;
+  undefined8 uStack_b0;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
+  undefined1 local_98 [16];
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  ulong local_68;
+  undefined8 local_60;
+  long local_58;
+  ID local_50;
+  long local_48;
+  ID local_40;
+  double local_38;
+  
+  local_c8 = objc_retain(param_3);
+  puVar4 = PTR__objc_msgSend_1003f1148;
+  uVar7 = objc_msgSend(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"lastObject");
+  lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+  local_40 = param_1;
+  uVar7 = (*(code *)puVar4)(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"currentPage");
+  local_78 = _objc_retainAutoreleasedReturnValue(uVar7);
+  uVar7 = (*(code *)puVar4)(local_78,"layer");
+  IVar9 = _objc_retainAutoreleasedReturnValue(uVar7);
+  local_38 = (double)_CGRectGetMidX();
+  _CGRectGetMidY();
+  if (IVar9 == 0) {
+    local_d8 = 0;
+    uStack_d0 = 0;
+    local_e8 = 0;
+    uStack_e0 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_e8,IVar9,"frame");
+  }
+  cVar5 = objc_msgSend(*(undefined8 *)(local_40 + 0x40),"groupShown");
+  IVar17 = local_40;
+  local_50 = IVar9;
+  if (cVar5 == '\0') {
+    local_60 = local_60 & 0xffffffff00000000;
+    bVar2 = false;
+  }
+  else {
+    local_48 = lVar8;
+    uVar7 = (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x40),"shownGroup");
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    uVar10 = (*(code *)puVar4)(uVar7,"layer");
+    uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+    uVar11 = (*(code *)puVar4)(uVar10,"backdropLayer");
+    self = _objc_retainAutoreleasedReturnValue(uVar11);
+    objc_release(uVar10);
+    dVar20 = *(double *)(IVar17 + 0xc0) + (double)CONCAT44(in_stack_00000014,in_stack_00000010);
+    local_98._8_4_ = SUB84(dVar20,0);
+    local_98._0_8_ = *(double *)(IVar17 + 0xb8) + param_4.field1_0x10.field1_0x8;
+    local_98._12_4_ = (int)((ulong)dVar20 >> 0x20);
+    local_88 = *(undefined8 *)(IVar17 + 200);
+    uStack_80 = *(undefined8 *)(IVar17 + 0xd0);
+    IVar9 = *(ID *)(IVar17 + 0x38);
+    if (self == 0) {
+      local_f8 = 0;
+      uStack_f0 = 0;
+      local_108 = 0;
+      uStack_100 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_108,self,"frame");
+    }
+    uVar10 = objc_msgSend(self,"superlayer");
+    uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+    if (IVar9 == 0) {
+      local_a8 = 0;
+      uStack_a0 = 0;
+      local_b8 = 0;
+      uStack_b0 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_b8,IVar9,"convertRect:fromLayer:",uVar10);
+    }
+    objc_release(uVar10);
+    cVar5 = _CGRectIntersectsRect();
+    if (cVar5 == '\0') {
+      if ((*(byte *)(local_40 + 0xf0) & 0x20) == 0) goto LAB_1000cf29c;
+      uVar6 = objc_msgSend(uVar7,"canBeRemoved");
+      local_60 = CONCAT44(local_60._4_4_,uVar6);
+      bVar2 = true;
+    }
+    else {
+      *(byte *)(local_40 + 0xf0) = *(byte *)(local_40 + 0xf0) | 0x20;
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      objc_msgSend(*(undefined8 *)(local_40 + 0x28),"setRemovingGroup:",0)
+      ;
+      lVar8 = local_48;
+      lVar12 = (*(code *)puVar4)(local_48,"type");
+      if ((lVar12 == 5) &&
+         (cVar5 = objc_msgSend(lVar8,"hasTransitioned"), cVar5 == '\0')) {
+        (*(code *)puVar4)(lVar8,"cancelTransition");
+        IVar9 = local_40;
+        (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x78),"removeLastObject");
+        uVar10 = (*(code *)puVar4)(*(undefined8 *)(IVar9 + 0x78),"lastObject");
+        lVar12 = _objc_retainAutoreleasedReturnValue(uVar10);
+        objc_release(lVar8);
+        local_48 = lVar12;
+      }
+      uVar10 = (*(code *)puVar4)(uVar7,"groupPager");
+      uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+      (*(code *)puVar4)(local_40,"_switchToPager:",uVar10);
+      objc_release(uVar10);
+LAB_1000cf29c:
+      local_60 = (ulong)local_60._4_4_ << 0x20;
+      bVar2 = false;
+    }
+    puVar4 = PTR__objc_release_1003f1188;
+    objc_release(self);
+    (*(code *)puVar4)(uVar7);
+    lVar8 = local_48;
+  }
+  IVar9 = local_50;
+  lVar13 = objc_msgSend(lVar8,"type");
+  lVar12 = 0;
+  if (lVar13 == 2) {
+    lVar12 = lVar8;
+  }
+  uVar14 = objc_retain(lVar12);
+  dVar20 = (double)_CGRectGetMinX();
+  local_68 = uVar14;
+  if (dVar20 <= local_38) {
+    dVar20 = (double)_CGRectGetMaxX();
+    puVar4 = PTR__objc_msgSend_1003f1148;
+    if (local_38 <= dVar20) {
+      local_48 = lVar8;
+      if (uVar14 == 0) {
+LAB_1000cf438:
+        uVar7 = 0;
+        bVar3 = false;
+      }
+      else {
+        uVar7 = objc_msgSend(uVar14,"timer");
+        lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+        objc_release(lVar8);
+        if (lVar8 == 0) {
+          uVar7 = 0;
+          bVar3 = false;
+        }
+        else {
+          (*(code *)puVar4)(uVar14,"cancelTransition");
+          cVar5 = (*(code *)puVar4)(uVar14,"hasTransitioned");
+          IVar17 = local_40;
+          lVar8 = local_48;
+          if (cVar5 != '\0') goto LAB_1000cf438;
+          (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x78),"removeLastObject");
+          uVar7 = (*(code *)puVar4)(*(undefined8 *)(IVar17 + 0x78),"lastObject");
+          lVar12 = _objc_retainAutoreleasedReturnValue(uVar7);
+          objc_release(lVar8);
+          uVar7 = 0;
+          bVar3 = false;
+          local_48 = lVar12;
+        }
+      }
+    }
+    else {
+      if (uVar14 != 0) {
+        uVar7 = objc_msgSend(uVar14,"timer");
+        lVar12 = _objc_retainAutoreleasedReturnValue(uVar7);
+        objc_release(lVar12);
+        local_48 = lVar8;
+        if (lVar12 != 0) goto LAB_1000cf438;
+      }
+      bVar3 = true;
+      uVar7 = 1;
+      local_48 = lVar8;
+    }
+  }
+  else {
+    if (uVar14 != 0) {
+      uVar7 = objc_msgSend(uVar14,"timer");
+      lVar12 = _objc_retainAutoreleasedReturnValue(uVar7);
+      objc_release(lVar12);
+      local_48 = lVar8;
+      if (lVar12 != 0) goto LAB_1000cf438;
+    }
+    bVar3 = true;
+    uVar7 = 0xffffffffffffffff;
+    local_48 = lVar8;
+  }
+  if (bVar2) {
+    local_38 = (double)_objc_alloc(&objc::class_t::ECSBCloseGroupDragState);
+    IVar9 = local_40;
+    puVar4 = PTR__objc_msgSend_1003f1148;
+    uVar7 = *(undefined8 *)(local_40 + 0x40);
+    uVar10 = objc_msgSend(uVar7,"currentPage");
+    uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+    uVar11 = (*(code *)puVar4)(*(undefined8 *)(IVar9 + 0x40),"shownGroup");
+    uVar11 = _objc_retainAutoreleasedReturnValue(uVar11);
+    uVar14 = (*(code *)puVar4)(local_38,"initWithDragCapture:pager:page:group:item:rootLayer:",IVar9
+                               ,uVar7,uVar10,uVar11,*(undefined8 *)(IVar9 + 0x18),
+                               *(undefined8 *)(IVar9 + 0x58));
+    puVar4 = PTR__objc_release_1003f1188;
+    objc_release(uVar11);
+    IVar9 = local_50;
+    (*(code *)puVar4)(uVar10);
+    pcVar19 = (code *)PTR__objc_msgSend_1003f1148;
+    objc_msgSend(uVar14,"setRemoveWhenClosed:",local_60 & 0xff);
+    local_38 = (double)uVar14;
+    (*pcVar19)(uVar14,"setFinishedBlock:");
+    uVar14 = local_68;
+  }
+  else if (bVar3) {
+    uVar10 = *(undefined8 *)(local_40 + 0x28);
+    local_38 = (double)uVar7;
+    uVar7 = _objc_opt_class(&objc::class_t::ECSBGroupPager);
+    cVar5 = _objc_opt_isKindOfClass(uVar10,uVar7);
+    uVar14 = local_68;
+    if (cVar5 != '\0') {
+      uVar7 = objc_retain(*(undefined8 *)(local_40 + 0x28));
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      uVar10 = objc_msgSend(uVar7,"group");
+      local_60 = _objc_retainAutoreleasedReturnValue(uVar10);
+      uVar10 = (*(code *)puVar4)(local_60,"item");
+      uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+      uVar11 = (*(code *)puVar4)(uVar10,"clientItem");
+      lVar8 = _objc_retainAutoreleasedReturnValue(uVar11);
+      puVar4 = PTR__objc_release_1003f1188;
+      objc_release(uVar7);
+      (*(code *)puVar4)(lVar8);
+      IVar9 = local_50;
+      (*(code *)puVar4)(uVar10);
+      (*(code *)puVar4)(local_60);
+      if (lVar8 == 0) {
+        local_38 = 0.0;
+        pcVar19 = (code *)PTR__objc_msgSend_1003f1148;
+        goto LAB_1000cf687;
+      }
+    }
+    uVar7 = _objc_alloc(&objc::class_t::ECSBChangePageDragState);
+    pcVar19 = (code *)PTR__objc_msgSend_1003f1148;
+    uVar7 = objc_msgSend
+                      (uVar7,"initWithDragCapture:pager:page:group:item:rootLayer:",local_40,
+                       *(undefined8 *)(local_40 + 0x28),local_78,0,*(undefined8 *)(local_40 + 0x18),
+                       *(undefined8 *)(local_40 + 0x58));
+    objc_release(uVar14);
+    (*pcVar19)(uVar7,"setValue:",local_38);
+    local_38 = (double)objc_retain(uVar7);
+    uVar14 = (ulong)local_38;
+  }
+  else {
+    local_38 = 0.0;
+    uVar14 = local_68;
+    pcVar19 = (code *)PTR__objc_msgSend_1003f1148;
+  }
+LAB_1000cf687:
+  IVar17 = local_40;
+  uVar15 = objc_msgSend
+                     (IVar9,"itemIndexForLayer:",*(undefined8 *)(local_40 + 0x20));
+  local_68 = uVar14;
+  if (*(ID *)(IVar17 + 0x38) == 0) {
+    local_88 = 0;
+    uStack_80 = 0;
+    local_98 = ZEXT816(0);
+  }
+  else {
+    _objc_msgSend_stret(local_98,*(ID *)(IVar17 + 0x38),"convertRect:toLayer:",IVar9);
+  }
+  uVar16 = (*pcVar19)(IVar9,"itemIndexWithFrame:relativeToItemIndex:usingHysteresis:",uVar15,0);
+  auVar21 = (*pcVar19)(IVar9,"lockedRange");
+  lVar8 = local_48;
+  lVar12 = auVar21._0_8_;
+  uVar14 = lVar12 + auVar21._8_8_;
+  uVar18 = lVar12 + 1 + auVar21._8_8_;
+  if (uVar14 <= uVar16) {
+    uVar18 = uVar16;
+  }
+  if (lVar12 == 0x7fffffffffffffff) {
+    uVar18 = uVar16;
+  }
+  IVar9 = local_50;
+  dVar20 = local_38;
+  if (local_38 != 0.0) goto LAB_1000cfef3;
+  cVar5 = '\x01';
+  local_60 = uVar15;
+  if (uVar18 == uVar15) {
+    dVar20 = 0.0;
+  }
+  else {
+    lVar12 = objc_msgSend(local_48,"type");
+    if (lVar12 == 4) {
+      lVar12 = objc_retain(lVar8);
+      uVar15 = objc_msgSend(lVar12,"targetItemIndex");
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      local_38 = (double)CONCAT44(local_38._4_4_,(int)CONCAT71((int7)(uVar14 >> 8),1));
+      lVar8 = lVar12;
+      if (uVar18 == uVar15) {
+        dVar20 = 0.0;
+        IVar9 = local_50;
+      }
+      else {
+        uVar7 = objc_msgSend(lVar12,"targetItem");
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        uVar10 = (*(code *)puVar4)(uVar7,"itemLayer");
+        lVar13 = _objc_retainAutoreleasedReturnValue(uVar10);
+        puVar4 = PTR__objc_release_1003f1188;
+        objc_release(lVar13);
+        (*(code *)puVar4)(uVar7);
+        IVar9 = local_50;
+        if ((lVar13 != 0) &&
+           (cVar5 = objc_msgSend(lVar12,"hasTransitioned"),
+           IVar9 = local_50, puVar4 = PTR__objc_msgSend_1003f1148, cVar5 == '\0')) {
+          objc_msgSend(lVar12,"cancelTransition");
+          IVar17 = local_40;
+          (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x78),"removeLastObject");
+          uVar7 = (*(code *)puVar4)(*(undefined8 *)(IVar17 + 0x78),"lastObject");
+          lVar8 = _objc_retainAutoreleasedReturnValue(uVar7);
+          objc_release(lVar12);
+          pbVar1 = (byte *)(IVar17 + 0xf0);
+          *pbVar1 = *pbVar1 | 0x40;
+        }
+        dVar20 = 0.0;
+      }
+    }
+    else {
+      if (((*(byte *)(local_40 + 0xf0) & 0x40) == 0) ||
+         (cVar5 = objc_msgSend
+                            (*(undefined8 *)(local_40 + 0x40),"groupShown"), cVar5 != '\0')) {
+        dVar20 = 0.0;
+        cVar5 = '\x01';
+        lVar8 = local_48;
+        IVar9 = local_50;
+        goto LAB_1000cfd39;
+      }
+      uVar7 = objc_msgSend(local_50,"itemLayerForIndex:",uVar18);
+      local_58 = _objc_retainAutoreleasedReturnValue(uVar7);
+      local_38 = (double)CONCAT44(local_38._4_4_,(int)CONCAT71((int7)(uVar14 >> 8),1));
+      if ((local_58 == 0) ||
+         (cVar5 = objc_msgSend
+                            (*(undefined8 *)(local_40 + 0x20),"isGroupItem"), cVar5 != '\0')) {
+        dVar20 = 0.0;
+        lVar12 = local_58;
+        lVar8 = local_48;
+        IVar9 = local_50;
+      }
+      else {
+        uVar7 = objc_msgSend(local_58,"imageLayer");
+        IVar17 = _objc_retainAutoreleasedReturnValue(uVar7);
+        local_38 = (double)_CGRectGetMidX();
+        local_70 = _CGRectGetMidY();
+        IVar9 = *(ID *)(local_40 + 0x38);
+        if (IVar17 == 0) {
+          local_a8 = 0;
+          uStack_a0 = 0;
+          local_b8 = 0;
+          uStack_b0 = 0;
+        }
+        else {
+          _objc_msgSend_stret((undefined *)&local_b8,IVar17,"frame");
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if (IVar9 == 0) {
+          local_88 = 0;
+          uStack_80 = 0;
+          local_98 = ZEXT816(0);
+        }
+        else {
+          _objc_msgSend_stret(local_98,IVar9,"convertRect:fromLayer:",local_58);
+        }
+        cVar5 = _CGRectContainsPoint(SUB84(local_38,0),(int)local_70);
+        local_c0 = IVar17;
+        if ((cVar5 == '\0') ||
+           (cVar5 = objc_msgSend
+                              (*(undefined8 *)(local_40 + 0x28),"supportsGroups"), lVar8 = local_58,
+           cVar5 == '\0')) {
+          lVar8 = local_48;
+          lVar12 = objc_msgSend(local_48,"type");
+          IVar9 = local_50;
+          if ((lVar12 == 4) &&
+             (cVar5 = objc_msgSend(lVar8,"hasTransitioned"),
+             IVar9 = local_50, puVar4 = PTR__objc_msgSend_1003f1148, cVar5 == '\0')) {
+            objc_msgSend(lVar8,"cancelTransition");
+            IVar17 = local_40;
+            (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x78),"removeLastObject");
+            uVar7 = (*(code *)puVar4)(*(undefined8 *)(IVar17 + 0x78),"lastObject");
+            lVar12 = _objc_retainAutoreleasedReturnValue(uVar7);
+            objc_release(lVar8);
+            local_48 = lVar12;
+          }
+          lVar12 = local_58;
+          dVar20 = 0.0;
+          uVar7 = objc_msgSend
+                            (*(undefined8 *)(local_40 + 0x40),"setWillBeOpeningGroup:",0);
+          local_38 = (double)CONCAT44(local_38._4_4_,(int)CONCAT71((int7)((ulong)uVar7 >> 8),1));
+        }
+        else {
+          cVar5 = objc_msgSend(local_58,"isGroupItem");
+          if (cVar5 == '\0') {
+            local_70 = 0;
+            local_38 = 0.0;
+          }
+          else {
+            local_70 = objc_retain(lVar8);
+            uVar7 = objc_msgSend(local_70,"group");
+            local_38 = (double)_objc_retainAutoreleasedReturnValue(uVar7);
+          }
+          uVar7 = _objc_alloc(&objc::class_t::ECSBOpenGroupDragState);
+          dVar20 = (double)(*(code *)puVar4)(uVar7,
+                                             "initWithDragCapture:pager:page:group:item:rootLayer:",
+                                             local_40,*(undefined8 *)(local_40 + 0x40),local_78,
+                                             local_38,*(undefined8 *)(local_40 + 0x18),
+                                             *(undefined8 *)(local_40 + 0x58));
+          (*(code *)puVar4)(dVar20,"setItemIndex:",local_60);
+          uVar7 = (*(code *)puVar4)(local_58,"item");
+          uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+          (*(code *)puVar4)(dVar20,"setTargetItem:",uVar7);
+          objc_release(uVar7);
+          (*(code *)puVar4)(dVar20,"setTargetItemIndex:",uVar18);
+          uVar7 = (*(code *)puVar4)(*(undefined8 *)(local_40 + 0x40),"currentPage");
+          uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+          (*(code *)puVar4)(dVar20,"setGroupPage:",uVar7);
+          puVar4 = PTR__objc_release_1003f1188;
+          objc_release(uVar7);
+          objc_msgSend(dVar20,"setFinishedBlock:");
+          (*(code *)puVar4)(local_38);
+          (*(code *)puVar4)(local_70);
+          local_38 = (double)((ulong)local_38 & 0xffffffff00000000);
+          lVar12 = local_58;
+          IVar9 = local_50;
+        }
+        objc_release(local_c0);
+        lVar8 = local_48;
+      }
+    }
+    objc_release(lVar12);
+    cVar5 = SUB81(local_38,0);
+  }
+LAB_1000cfd39:
+  IVar17 = local_40;
+  puVar4 = PTR__objc_msgSend_1003f1148;
+  if ((cVar5 != '\0') && (dVar20 == 0.0)) {
+    local_48 = lVar8;
+    objc_msgSend
+              (*(undefined8 *)(local_40 + 0x40),"setWillBeOpeningGroup:",0);
+    auVar21 = (*(code *)puVar4)(IVar9,"lockedRange");
+    lVar8 = auVar21._0_8_;
+    if (*(ID *)(IVar17 + 0x38) == 0) {
+      local_88 = 0;
+      uStack_80 = 0;
+      local_98 = ZEXT816(0);
+    }
+    else {
+      _objc_msgSend_stret(local_98,*(ID *)(IVar17 + 0x38),"convertRect:toLayer:",IVar9);
+    }
+    uVar14 = local_60;
+    uVar18 = objc_msgSend
+                       (IVar9,"itemIndexWithFrame:relativeToItemIndex:usingHysteresis:",local_60,1);
+    uVar15 = lVar8 + 1 + auVar21._8_8_;
+    if ((ulong)(lVar8 + auVar21._8_8_) <= uVar18) {
+      uVar15 = uVar18;
+    }
+    if (lVar8 == 0x7fffffffffffffff) {
+      uVar15 = uVar18;
+    }
+    if (uVar15 == uVar14) {
+      local_38 = 0.0;
+      lVar8 = local_48;
+      IVar9 = local_50;
+      dVar20 = local_38;
+    }
+    else {
+      uVar10 = _objc_alloc(&objc::class_t::ECSBMoveItemDragState);
+      IVar9 = local_40;
+      uVar7 = *(undefined8 *)(local_40 + 0x28);
+      uVar11 = objc_msgSend(*(undefined8 *)(local_40 + 0x40),"shownGroup")
+      ;
+      uVar11 = _objc_retainAutoreleasedReturnValue(uVar11);
+      uVar14 = objc_msgSend
+                         (uVar10,"initWithDragCapture:pager:page:group:item:rootLayer:",IVar9,uVar7,
+                          local_78,uVar11,*(undefined8 *)(IVar9 + 0x18),
+                          *(undefined8 *)(IVar9 + 0x58));
+      objc_release(uVar11);
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      uVar7 = objc_msgSend(*(undefined8 *)(IVar9 + 0x40),"currentPage");
+      uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+      (*(code *)puVar4)(uVar14,"setGroupPage:",uVar7);
+      objc_release(uVar7);
+      local_38 = (double)uVar14;
+      (*(code *)puVar4)(uVar14,"setItemIndex:",uVar15);
+      lVar8 = local_48;
+      IVar9 = local_50;
+      dVar20 = local_38;
+    }
+  }
+LAB_1000cfef3:
+  local_38 = dVar20;
+  puVar4 = PTR__objc_release_1003f1188;
+  objc_release(local_68);
+  (*(code *)puVar4)(IVar9);
+  (*(code *)puVar4)(local_78);
+  (*(code *)puVar4)(lVar8);
+  (*(code *)puVar4)(local_c8);
+  IVar9 = _objc_autoreleaseReturnValue(local_38);
+  return IVar9;
+}
+
+
+
+
+// --- -[ECSBDragCapture _groupActionInProgress]  types=B16@0:8  addr=0x1000cffe4 ---
+// Address: 0x1000cffe4
+// Namespace: ECSBDragCapture
+// Name: _groupActionInProgress
+// Signature: bool _groupActionInProgress(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::_groupActionInProgress(ID param_1,SEL param_2)
+
+{
+  undefined4 uVar1;
+  bool bVar2;
+  
+  uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */),"openingGroup");
+  if ((char)uVar1 == '\0') {
+    uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */),"closingGroup");
+    if ((char)uVar1 == '\0') {
+                    /* WARNING: Could not recover jumptable at 0x0001000d0031. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      bVar2 = objc_msgSend
+                        (*(undefined8 *)(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */),"removingGroup");
+      return bVar2;
+    }
+  }
+  return CONCAT31((int3)((uint)uVar1 >> 8),1);
+}
+
+
+
+
+// --- -[ECSBDragCapture cancelDrag:]  types=v20@0:8B16  addr=0x1000d0037 ---
+// Address: 0x1000d0037
+// Namespace: ECSBDragCapture
+// Name: cancelDrag:
+// Signature: void cancelDrag:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragCapture::cancelDrag_(ID param_1,SEL param_2,bool param_3)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  if ((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 0x10) == 0) {
+    uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"lastObject");
+    lVar2 = _objc_retainAutoreleasedReturnValue(uVar1);
+    if (lVar2 != 0) {
+      objc_msgSend
+                (lVar2,"cancelDrag:animateSlideBack:",*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),param_3 & 0xff
+                );
+    }
+    objc_release(lVar2);
+    return;
+  }
+  *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) = *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) | 2;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture addGroupToProcess:]  types=v24@0:8@16  addr=0x1000d00b0 ---
+// Address: 0x1000d00b0
+// Namespace: ECSBDragCapture
+// Name: addGroupToProcess:
+// Signature: void addGroupToProcess:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::addGroupToProcess_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  
+  uVar1 = objc_retain(param_3);
+  lVar4 = *(long *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */);
+  if (lVar4 == 0) {
+    uVar2 = _objc_alloc(NSMutableArray);
+    uVar3 = objc_msgSend(uVar2,"initWithCapacity:",0);
+    uVar2 = *(undefined8 *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */);
+    *(undefined8 *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */) = uVar3;
+    objc_release(uVar2);
+    lVar4 = *(long *)(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */);
+  }
+  objc_msgSend(lVar4,"addObject:",uVar1);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture shouldRemoveGroup:]  types=B24@0:8@16  addr=0x1000d0128 ---
+// Address: 0x1000d0128
+// Namespace: ECSBDragCapture
+// Name: shouldRemoveGroup:
+// Signature: bool shouldRemoveGroup:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBDragCapture::shouldRemoveGroup_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  bool bVar10;
+  
+  lVar3 = objc_retain(param_3);
+  lVar4 = objc_msgSend(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"count");
+  if (lVar4 == 0) {
+    if ((*(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 8) != 0) {
+      bVar10 = (bool)CONCAT71((int7)(param_1 >> 8),*(long *)(param_1 + 0x98 /* self->_removedGroupItem (@"ECSBGroupItem") */) == lVar3);
+      goto LAB_1000d026a;
+    }
+  }
+  else {
+    uVar5 = _objc_opt_class(&objc::class_t::ECSBCloseGroupDragState);
+    puVar1 = PTR__objc_release_1003f1188;
+    if (-1 < lVar4 + -1) {
+      do {
+        lVar4 = lVar4 + -1;
+        uVar6 = objc_msgSend
+                          (*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"objectAtIndexedSubscript:",lVar4);
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        cVar2 = _objc_opt_isKindOfClass(uVar6,uVar5);
+        if (cVar2 != '\0') {
+          uVar7 = objc_retain(uVar6);
+          cVar2 = objc_msgSend(uVar7,"removeWhenClosed");
+          if (cVar2 != '\0') {
+            uVar8 = objc_msgSend(uVar7,"groupItem");
+            lVar9 = _objc_retainAutoreleasedReturnValue(uVar8);
+            (*(code *)puVar1)(lVar9);
+            if (lVar9 == lVar3) {
+              (*(code *)puVar1)(uVar7);
+              (*(code *)puVar1)(uVar7);
+              bVar10 = (bool)CONCAT71((int7)((ulong)uVar7 >> 8),1);
+              goto LAB_1000d026a;
+            }
+          }
+          (*(code *)puVar1)(uVar7);
+        }
+        (*(code *)puVar1)(uVar6);
+      } while (0 < lVar4);
+    }
+  }
+  bVar10 = 0;
+LAB_1000d026a:
+  objc_release(lVar3);
+  return bVar10;
+}
+
+
+
+
+// --- -[ECSBDragCapture leftMouseDown:in:]  types=B32@0:8@16@24  addr=0x1000d0285 ---
+// Address: 0x1000d0285
+// Namespace: ECSBDragCapture
+// Name: leftMouseDown:in:
+// Signature: bool leftMouseDown:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBDragCapture::leftMouseDown_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined4 in_XMM1_Da;
+  undefined4 uVar7;
+  undefined4 uVar8;
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_50;
+  ID local_48;
+  undefined8 local_40;
+  undefined4 local_38;
+  
+  uVar3 = objc_retain(param_3);
+  *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 0xfd;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"pager");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  (*(code *)puVar1)(uVar4,"setSelectedItem:",0);
+  objc_release(uVar4);
+  local_40 = (*(code *)puVar1)(uVar3,"location");
+  local_38 = in_XMM1_Da;
+  uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"page");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar1)(uVar4,"layer");
+  IVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(uVar4);
+  local_48 = IVar6;
+  uVar4 = (*(code *)puVar1)(IVar6,"itemIndexForLayer:",*(undefined8 *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */));
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"setItemIndex:",uVar4);
+  uVar4 = *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */);
+  local_50 = uVar3;
+  uVar3 = (*(code *)puVar1)(uVar3,"hitWindow");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  (*(code *)puVar1)((int)local_40,local_38,uVar3,"convertPointFromGlobal:");
+  puVar2 = PTR__objc_release_1003f1188;
+  (*(code *)puVar1)(uVar4,"convertPoint:fromLayer:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"setLocation:");
+  (*(code *)puVar2)(uVar3);
+  if (*(ID *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */) == 0) {
+    local_68 = 0;
+    uStack_60 = 0;
+    local_78 = 0;
+    uStack_70 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_78,*(ID *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */),"frame");
+  }
+  IVar6 = local_48;
+  if (local_48 == 0) {
+    local_88 = 0;
+    uStack_80 = 0;
+    local_98 = 0;
+    uStack_90 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_98,local_48,"convertRect:toLayer:",
+                        *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */),in_R8,in_R9,(undefined4)local_78,
+                        (undefined4)uStack_70,(undefined4)local_68,(undefined4)uStack_60);
+  }
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar7 = (undefined4)local_88;
+  uVar8 = local_88._4_4_;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"setFrame:");
+  uVar4 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"location");
+  uVar3 = local_50;
+  *(undefined8 *)(param_1 + 0x60 /* self->_lastLocation ({CGPoint="x"d"y"d}) */) = uVar4;
+  *(ulong *)(param_1 + 0x68) = CONCAT44(uVar8,uVar7);
+  uVar4 = (*(code *)puVar1)(local_50,"time");
+  *(undefined8 *)(param_1 + 0x70 /* self->_lastTime (Q) */) = uVar4;
+  *(undefined8 *)(param_1 + 0xa8 /* self->_lastGroupIndex (Q) */) = 0x7fffffffffffffff;
+  *(undefined8 *)(param_1 + 0x88 /* self->_newGroupIndex (Q) */) = 0x7fffffffffffffff;
+  *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 0xf | 0x40;
+  *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) = (*(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 0xfc) + 1;
+  (*(code *)puVar2)(IVar6);
+  uVar4 = (*(code *)puVar2)(uVar3);
+  return (bool)CONCAT71((int7)((ulong)uVar4 >> 8),1);
+}
+
+
+
+
+// --- -[ECSBDragCapture leftMouseDragged:in:]  types=B32@0:8@16@24  addr=0x1000d04ed ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5310 /* d=0 */ = (u64=0)
+//   DAT_1003f7040 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000d04ed
+// Namespace: ECSBDragCapture
+// Name: leftMouseDragged:in:
+// Signature: bool leftMouseDragged:in:(ECSBDragCapture * this, ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool __thiscall
+ECSBDragCapture::leftMouseDragged_in_
+          (ECSBDragCapture *this,ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  dispatch_source_t source;
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined1 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  int64_t delta;
+  double dVar9;
+  undefined1 auVar10 [16];
+  double in_XMM1_Qa;
+  undefined8 uVar11;
+  double dVar12;
+  undefined *local_1a0;
+  undefined8 local_198;
+  code *local_190;
+  undefined *local_188;
+  ID local_180;
+  undefined8 local_178;
+  undefined *local_170;
+  undefined8 local_168;
+  code *local_160;
+  undefined *local_158;
+  undefined8 local_150;
+  undefined8 local_148;
+  ID local_140;
+  double local_138 [6];
+  undefined8 local_108;
+  undefined8 uStack_100;
+  undefined8 local_f8;
+  undefined8 uStack_f0;
+  double local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  double dStack_c0;
+  undefined8 local_b8;
+  double dStack_b0;
+  undefined8 local_a8;
+  double dStack_a0;
+  double local_98;
+  undefined8 uStack_90;
+  double local_88;
+  double dStack_80;
+  double local_78;
+  double dStack_70;
+  double local_68;
+  double local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  double local_40;
+  double local_38;
+  
+  uVar5 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_38 = (double)objc_msgSend(uVar5,"location");
+  local_68 = in_XMM1_Qa;
+  uVar6 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"lastObject");
+  local_50 = _objc_retainAutoreleasedReturnValue(uVar6);
+  uVar6 = *(undefined8 *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */);
+  local_48 = uVar5;
+  uVar5 = (*(code *)puVar1)(uVar5,"hitWindow");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar11 = 0;
+  (*(code *)puVar1)(local_38,uVar5,"convertPointFromGlobal:");
+  dVar9 = (double)(*(code *)puVar1)(uVar6,"convertPoint:fromLayer:",0);
+  local_98 = local_68;
+  uStack_90 = uVar11;
+  local_68 = dVar9;
+  objc_release(uVar5);
+  if (*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */) == 0) {
+    local_138[2] = 0.0;
+    local_138[3] = 0.0;
+    local_138[1] = 0.0;
+    local_38 = 0.0;
+    uVar6 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)local_138,*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"frame");
+    local_38 = local_138[0];
+    uVar6 = *(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */);
+  }
+  local_138[0] = local_38;
+  dVar9 = (double)objc_msgSend(uVar6,"location");
+  dVar9 = local_68 - dVar9;
+  if (*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */) == 0) {
+    local_108 = 0;
+    uStack_100 = 0;
+    local_138[4] = 0.0;
+    local_40 = 0.0;
+    uVar6 = 0;
+  }
+  else {
+    local_58 = dVar9;
+    _objc_msgSend_stret((undefined *)(local_138 + 4),*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"frame");
+    local_40 = local_138[5];
+    uVar6 = *(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */);
+    dVar9 = local_58;
+  }
+  local_38 = local_38 + dVar9;
+  local_138[5] = local_40;
+  objc_msgSend(uVar6,"location");
+  local_40 = (local_98 - dVar9) + local_40;
+  if (*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */) == 0) {
+    local_e8 = 0.0;
+    uStack_e0 = 0;
+    local_f8 = 0;
+    uStack_f0 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_f8,*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"frame");
+    if (*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */) != 0) {
+      local_58 = local_e8;
+      _objc_msgSend_stret((undefined *)&local_d8,*(ID *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */),"frame");
+      local_78 = local_58;
+      goto LAB_1000d072b;
+    }
+  }
+  local_c8 = 0;
+  dStack_c0 = 0.0;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  local_78 = local_e8;
+LAB_1000d072b:
+  local_88 = local_38;
+  dStack_80 = local_40;
+  dStack_70 = dStack_c0;
+  local_38 = dStack_c0;
+  cVar3 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"restrictDragsToPager");
+  dVar9 = dStack_80;
+  if (cVar3 != '\0') {
+    if (*(ID *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */) == 0) {
+      local_a8 = 0;
+      dStack_a0 = 0.0;
+      local_b8 = 0;
+      dStack_b0 = 0.0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_b8,*(ID *)(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */),"bounds");
+    }
+    dVar9 = dStack_b0;
+    if ((dStack_b0 <= local_40) && (dVar9 = dStack_80, dStack_b0 + dStack_a0 < local_40 + local_38))
+    {
+      dVar9 = (dStack_b0 + dStack_a0) - local_38;
+    }
+  }
+  dStack_80 = dVar9;
+  if (((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 2) == 0) &&
+     (cVar3 = objc_msgSend(*(undefined8 *)(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */),"isFiltering"),
+     cVar3 != '\0')) {
+    objc_msgSend(param_1,"_cancelFiltering");
+  }
+  if ((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 2) == 0) {
+    objc_msgSend
+              (param_1,"_beginDragOfItemLayerWithEvent:itemFrame:",local_48);
+    *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) | 3;
+    uVar6 = 0;
+  }
+  else {
+    cVar3 = objc_msgSend(param_1,"_groupActionInProgress");
+    if ((cVar3 == '\0') &&
+       (cVar3 = objc_msgSend(local_50,"transitioning"), cVar3 == '\0')) {
+      uVar6 = objc_msgSend
+                        (param_1,"_dragStateForEvent:itemFrame:",local_48);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    }
+    else {
+      uVar6 = 0;
+    }
+    objc_msgSend(param_1,"_dragItemLayerWithEvent:itemFrame:",local_48);
+  }
+  cVar3 = objc_msgSend(param_1,"_groupActionInProgress");
+  if ((cVar3 == '\0') &&
+     (cVar3 = objc_msgSend(local_50,"transitioning"),
+     puVar2 = PTR__objc_retain_1003f1190, puVar1 = PTR___NSConcreteStackBlock_1003f0278,
+     cVar3 == '\0')) {
+    local_170 = PTR___NSConcreteStackBlock_1003f0278;
+    local_168 = 0xc2000000;
+    local_160 = FUN_1000d0b65;
+    local_158 = &DAT_1003f5310 /* d=0 */;
+    local_150 = objc_retain(uVar6);
+    local_148 = (*(code *)puVar2)(local_50);
+    local_140 = param_1;
+    lVar7 = _objc_retainBlock(&local_170);
+    dVar9 = local_68 - *(double *)(param_1 + 0x60 /* self->_lastLocation ({CGPoint="x"d"y"d}) */);
+    dVar12 = local_98 - *(double *)(param_1 + 0x68);
+    local_38 = SQRT(dVar9 * dVar9 + dVar12 * dVar12);
+    lVar8 = objc_msgSend(local_48,"time");
+    lVar8 = lVar8 - *(long *)(param_1 + 0x70 /* self->_lastTime (Q) */);
+    auVar10._8_4_ = (int)((ulong)lVar8 >> 0x20);
+    auVar10._0_8_ = lVar8;
+    auVar10._12_4_ = 0x45300000;
+    source = *(dispatch_source_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */);
+    if (0.75 <= (local_38 /
+                (((double)CONCAT44(0x43300000,(int)lVar8) - 4503599627370496.0) +
+                (auVar10._8_8_ - 1.9342813113834067e+25))) * 10000000.0) {
+      if (source != (dispatch_source_t)0x0) {
+        _dispatch_source_cancel(source);
+      }
+      uVar5 = *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */);
+      *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */) = 0;
+      objc_release(uVar5);
+      uVar4 = objc_msgSend(&objc::class_t::ECModalEventController);
+      local_38 = (double)CONCAT71(local_38._1_7_,uVar4);
+      local_1a0 = puVar1;
+      local_198 = 0xc2000000;
+      local_190 = FUN_1000d0c39;
+      local_188 = &DAT_1003f7040 /* d=0 */;
+      local_180 = param_1;
+      local_178 = objc_retain(lVar7);
+      object._os_obj =
+           (_os_object_s *)
+           _dispatch_source_create
+                     ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                      (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+      _dispatch_source_set_event_handler(object._os_obj,&local_1a0);
+      delta = 150000000;
+      if (local_38._0_1_ != '\0') {
+        delta = 750000000;
+      }
+      start = _dispatch_time(0,delta);
+      _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,0xffffffffffffffff,0);
+      _dispatch_resume(object);
+      uVar5 = *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */);
+      ((dispatch_object_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */))->_os_obj = (_os_object_s *)object;
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar5);
+      (*(code *)puVar1)(local_178);
+    }
+    else {
+      if (source != (dispatch_source_t)0x0) {
+        _dispatch_source_cancel(source);
+      }
+      uVar5 = *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */);
+      *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */) = 0;
+      objc_release(uVar5);
+      (**(code **)(lVar7 + 0x10))(lVar7);
+    }
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(lVar7);
+    (*(code *)puVar1)(local_148);
+    (*(code *)puVar1)(local_150);
+  }
+  uVar5 = local_48;
+  *(double *)(param_1 + 0x60 /* self->_lastLocation ({CGPoint="x"d"y"d}) */) = local_68;
+  *(double *)(param_1 + 0x68) = local_98;
+  uVar11 = objc_msgSend(local_48,"time");
+  *(undefined8 *)(param_1 + 0x70 /* self->_lastTime (Q) */) = uVar11;
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  (*(code *)puVar1)(local_50);
+  uVar6 = (*(code *)puVar1)(uVar5);
+  return (bool)CONCAT71((int7)((ulong)uVar6 >> 8),1);
+}
+
+
+
+
+// --- -[ECSBDragCapture leftMouseUp:in:]  types=B32@0:8@16@24  addr=0x1000d0c80 ---
+// Address: 0x1000d0c80
+// Namespace: ECSBDragCapture
+// Name: leftMouseUp:in:
+// Signature: bool leftMouseUp:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBDragCapture::leftMouseUp_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined *puVar5;
+  undefined4 uVar6;
+  
+  puVar5 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain(param_3);
+  uVar3 = (*(code *)puVar5)(param_4);
+  if (*(dispatch_source_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */));
+  }
+  uVar1 = *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */);
+  *(undefined8 *)(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */) = 0;
+  objc_release(uVar1);
+  *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 0xfe;
+  uVar1 = objc_msgSend(*(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */),"lastObject");
+  lVar4 = _objc_retainAutoreleasedReturnValue(uVar1);
+  if ((*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 2) != 0) {
+    if ((lVar4 == *(long *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */)) && ((*(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 4) == 0)) {
+      objc_msgSend(param_1,"cancelDrag:",1);
+    }
+    else if (lVar4 != 0) {
+      objc_msgSend(param_1,"_endDragOfItemLayerWithEvent:",uVar2);
+    }
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */),"removeEmptyPages");
+  uVar1 = *(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */);
+  *(undefined8 *)(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */) = 0;
+  puVar5 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  uVar1 = *(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */);
+  *(undefined8 *)(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */) = 0;
+  (*(code *)puVar5)(uVar1);
+  (*(code *)puVar5)(lVar4);
+  (*(code *)puVar5)(uVar3);
+  uVar6 = (*(code *)puVar5)(uVar2);
+  return CONCAT31((int3)((uint)uVar6 >> 8),1);
+}
+
+
+
+
+// --- -[ECSBDragCapture itemLayer]  types=@16@0:8  addr=0x1000d0da2 ---
+// Address: 0x1000d0da2
+// Namespace: ECSBDragCapture
+// Name: itemLayer
+// Signature: ID itemLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::itemLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture dragging]  types=B16@0:8  addr=0x1000d0dac ---
+// Address: 0x1000d0dac
+// Namespace: ECSBDragCapture
+// Name: dragging
+// Signature: bool dragging(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::dragging(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */)) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECSBDragCapture dragCanceled]  types=B16@0:8  addr=0x1000d0dba ---
+// Address: 0x1000d0dba
+// Namespace: ECSBDragCapture
+// Name: dragCanceled
+// Signature: bool dragCanceled(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::dragCanceled(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */)) & 0xffffff04;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 2);
+}
+
+
+
+
+// --- -[ECSBDragCapture fromInLockedRange]  types=B16@0:8  addr=0x1000d0dcb ---
+// Address: 0x1000d0dcb
+// Namespace: ECSBDragCapture
+// Name: fromInLockedRange
+// Signature: bool fromInLockedRange(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::fromInLockedRange(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */)) & 0xffffff08;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 3);
+}
+
+
+
+
+// --- -[ECSBDragCapture modalEventHandler]  types=@16@0:8  addr=0x1000d0ddc ---
+// Address: 0x1000d0ddc
+// Namespace: ECSBDragCapture
+// Name: modalEventHandler
+// Signature: ID modalEventHandler(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::modalEventHandler(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_modalEventHandler (@"<ECModalEventHandler>") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragCapture eventHandler]  types=@16@0:8  addr=0x1000d0df2 ---
+// Address: 0x1000d0df2
+// Namespace: ECSBDragCapture
+// Name: eventHandler
+// Signature: ID eventHandler(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::eventHandler(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 8 /* self->_eventHandler (@"ECSBEventHandler") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragCapture pager]  types=@16@0:8  addr=0x1000d0e08 ---
+// Address: 0x1000d0e08
+// Namespace: ECSBDragCapture
+// Name: pager
+// Signature: ID pager(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::pager(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x28 /* self->_pager (@"ECSBPager") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture mainPager]  types=@16@0:8  addr=0x1000d0e12 ---
+// Address: 0x1000d0e12
+// Namespace: ECSBDragCapture
+// Name: mainPager
+// Signature: ID mainPager(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::mainPager(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture lastGroupIndex]  types=Q16@0:8  addr=0x1000d0e1c ---
+// Address: 0x1000d0e1c
+// Namespace: ECSBDragCapture
+// Name: lastGroupIndex
+// Signature: unsigned long long lastGroupIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECSBDragCapture::lastGroupIndex(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0xa8 /* self->_lastGroupIndex (Q) */);
+}
+
+
+
+
+// --- -[ECSBDragCapture setLastGroupIndex:]  types=v24@0:8Q16  addr=0x1000d0e29 ---
+// Address: 0x1000d0e29
+// Namespace: ECSBDragCapture
+// Name: setLastGroupIndex:
+// Signature: void setLastGroupIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::setLastGroupIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + 0xa8 /* self->_lastGroupIndex (Q) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture newGroupIndex]  types=Q16@0:8  addr=0x1000d0e36 ---
+// Address: 0x1000d0e36
+// Namespace: ECSBDragCapture
+// Name: newGroupIndex
+// Signature: unsigned long long newGroupIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECSBDragCapture::newGroupIndex(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x88 /* self->_newGroupIndex (Q) */);
+}
+
+
+
+
+// --- -[ECSBDragCapture setNewGroupIndex:]  types=v24@0:8Q16  addr=0x1000d0e43 ---
+// Address: 0x1000d0e43
+// Namespace: ECSBDragCapture
+// Name: setNewGroupIndex:
+// Signature: void setNewGroupIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::setNewGroupIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + 0x88 /* self->_newGroupIndex (Q) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture minimizedItemLayer]  types=@16@0:8  addr=0x1000d0e50 ---
+// Address: 0x1000d0e50
+// Namespace: ECSBDragCapture
+// Name: minimizedItemLayer
+// Signature: ID minimizedItemLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::minimizedItemLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x90 /* self->_minimizedItemLayer (@"ECSBItemLayer") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture setMinimizedItemLayer:]  types=v24@0:8@16  addr=0x1000d0e5d ---
+// Address: 0x1000d0e5d
+// Namespace: ECSBDragCapture
+// Name: setMinimizedItemLayer:
+// Signature: void setMinimizedItemLayer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::setMinimizedItemLayer_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x90 /* self->_minimizedItemLayer (@"ECSBItemLayer") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture removedGroupItem]  types=@16@0:8  addr=0x1000d0e71 ---
+// Address: 0x1000d0e71
+// Namespace: ECSBDragCapture
+// Name: removedGroupItem
+// Signature: ID removedGroupItem(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::removedGroupItem(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x98 /* self->_removedGroupItem (@"ECSBGroupItem") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture setRemovedGroupItem:]  types=v24@0:8@16  addr=0x1000d0e7e ---
+// Address: 0x1000d0e7e
+// Namespace: ECSBDragCapture
+// Name: setRemovedGroupItem:
+// Signature: void setRemovedGroupItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::setRemovedGroupItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x98 /* self->_removedGroupItem (@"ECSBGroupItem") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture removeWhenClosed]  types=B16@0:8  addr=0x1000d0e92 ---
+// Address: 0x1000d0e92
+// Namespace: ECSBDragCapture
+// Name: removeWhenClosed
+// Signature: bool removeWhenClosed(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::removeWhenClosed(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */)) & 0xffffff08;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 3);
+}
+
+
+
+
+// --- -[ECSBDragCapture setRemoveWhenClosed:]  types=v20@0:8B16  addr=0x1000d0ea3 ---
+// Address: 0x1000d0ea3
+// Namespace: ECSBDragCapture
+// Name: setRemoveWhenClosed:
+// Signature: void setRemoveWhenClosed:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragCapture::setRemoveWhenClosed_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) = *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 0xf7 | (char)param_3 << 3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture lastItemInGroup]  types=@16@0:8  addr=0x1000d0ebc ---
+// Address: 0x1000d0ebc
+// Namespace: ECSBDragCapture
+// Name: lastItemInGroup
+// Signature: ID lastItemInGroup(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragCapture::lastItemInGroup(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0xa0 /* self->_lastItemInGroup (@"ECSBItem") */);
+}
+
+
+
+
+// --- -[ECSBDragCapture setLastItemInGroup:]  types=v24@0:8@16  addr=0x1000d0ec9 ---
+// Address: 0x1000d0ec9
+// Namespace: ECSBDragCapture
+// Name: setLastItemInGroup:
+// Signature: void setLastItemInGroup:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragCapture::setLastItemInGroup_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0xa0 /* self->_lastItemInGroup (@"ECSBItem") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture madeNewGroup]  types=B16@0:8  addr=0x1000d0edd ---
+// Address: 0x1000d0edd
+// Namespace: ECSBDragCapture
+// Name: madeNewGroup
+// Signature: bool madeNewGroup(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::madeNewGroup(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) >> 7);
+}
+
+
+
+
+// --- -[ECSBDragCapture setMadeNewGroup:]  types=v20@0:8B16  addr=0x1000d0eec ---
+// Address: 0x1000d0eec
+// Namespace: ECSBDragCapture
+// Name: setMadeNewGroup:
+// Signature: void setMadeNewGroup:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragCapture::setMadeNewGroup_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) = *(byte *)(param_1 + 0xf0 /* self->_madeNewGroup (b1) */) & 0x7f | (char)param_3 << 7;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture shouldCallDragComplete]  types=B16@0:8  addr=0x1000d0f05 ---
+// Address: 0x1000d0f05
+// Namespace: ECSBDragCapture
+// Name: shouldCallDragComplete
+// Signature: bool shouldCallDragComplete(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragCapture::shouldCallDragComplete(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */)) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECSBDragCapture setShouldCallDragComplete:]  types=v20@0:8B16  addr=0x1000d0f13 ---
+// Address: 0x1000d0f13
+// Namespace: ECSBDragCapture
+// Name: setShouldCallDragComplete:
+// Signature: void setShouldCallDragComplete:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragCapture::setShouldCallDragComplete_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) = *(byte *)(param_1 + 0xf1 /* self->_removeWhenClosed (b1) */) & 0xfe | (byte)param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragCapture .cxx_destruct]  types=v16@0:8  addr=0x1000d0f29 ---
+// Address: 0x1000d0f29
+// Namespace: ECSBDragCapture
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragCapture::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0xe8 /* self->_openGroupTimer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0xe0 /* self->_closeGroupTimer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0xd8 /* self->_velocityTimer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0xb0 /* self->_groupsToProcess (@"NSMutableArray") */,0);
+  _objc_storeStrong(param_1 + 0xa0 /* self->_lastItemInGroup (@"ECSBItem") */,0);
+  _objc_storeStrong(param_1 + 0x98 /* self->_removedGroupItem (@"ECSBGroupItem") */,0);
+  _objc_storeStrong(param_1 + 0x90 /* self->_minimizedItemLayer (@"ECSBItemLayer") */,0);
+  _objc_storeStrong(param_1 + 0x80 /* self->_beginningState (@"ECSBBeginningDragState") */,0);
+  _objc_storeStrong(param_1 + 0x78 /* self->_stateStack (@"NSMutableArray") */,0);
+  _objc_storeStrong(param_1 + 0x58 /* self->_rootLayer (@"CALayer") */,0);
+  _objc_storeStrong(param_1 + 0x50 /* self->_mainPagerScrollLayer (@"CAScrollLayer") */,0);
+  _objc_storeStrong(param_1 + 0x48 /* self->_mainPagerHandler (@"<ECSBDelegate><ECSBDataSource>") */,0);
+  _objc_storeStrong(param_1 + 0x40 /* self->_mainPager (@"ECSBPager") */,0);
+  _objc_storeStrong(param_1 + 0x38 /* self->_pagerScrollLayer (@"CAScrollLayer") */,0);
+  _objc_storeStrong(param_1 + 0x30 /* self->_pagerHandler (@"<ECSBDelegate><ECSBDataSource>") */,0);
+  _objc_storeStrong(param_1 + 0x28 /* self->_pager (@"ECSBPager") */,0);
+  _objc_storeStrong(param_1 + 0x20 /* self->_itemLayer (@"ECSBItemLayer") */,0);
+  _objc_storeStrong(param_1 + 0x18 /* self->_item (@"ECSBItem") */,0);
+  _objc_destroyWeak(param_1 + 0x10 /* self->_modalEventHandler (@"<ECModalEventHandler>") */);
+  _objc_destroyWeak(param_1 + 8 /* self->_eventHandler (@"ECSBEventHandler") */);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000cdb4e ===
+// Address: 0x1000cdb4e
+// Namespace: Global
+// Name: FUN_1000cdb4e
+// Signature: undefined FUN_1000cdb4e(void)
+
+
+void FUN_1000cdb4e(long param_1)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(CATransaction,"begin");
+  puVar1 = CATransaction;
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_1000cdc2f;
+  local_50 = &DAT_1003f5430 /* d=0 */;
+  local_38 = *(undefined4 *)(param_1 + 0x20);
+  uStack_34 = *(undefined4 *)(param_1 + 0x24);
+  uStack_30 = *(undefined4 *)(param_1 + 0x28);
+  uStack_2c = *(undefined4 *)(param_1 + 0x2c);
+  objc_retain(*(undefined8 *)(param_1 + 0x28));
+  local_48 = local_38;
+  uStack_44 = uStack_34;
+  uStack_40 = uStack_30;
+  uStack_3c = uStack_2c;
+  (*(code *)puVar2)(puVar1,"setCompletionBlock:",&local_68);
+  uVar3 = (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x28),"handler");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  (*(code *)puVar2)(uVar3,"searchTextCleared");
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar2)(CATransaction,"commit");
+  (*(code *)puVar1)(CONCAT44(uStack_3c,uStack_40));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000d0b65 ===
+// Address: 0x1000d0b65
+// Namespace: Global
+// Name: FUN_1000d0b65
+// Signature: undefined FUN_1000d0b65(void)
+
+
+void FUN_1000d0b65(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  if (*(long *)(param_1 + 0x20) == 0) {
+    return;
+  }
+  cVar2 = objc_msgSend
+                    (*(long *)(param_1 + 0x20),"isSimilarToState:",*(undefined8 *)(param_1 + 0x28));
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (cVar2 == '\0') {
+    if (*(long *)(param_1 + 0x20) == *(long *)(param_1 + 0x28)) goto LAB_1000d0c1e;
+    cVar2 = objc_msgSend(*(long *)(param_1 + 0x28),"hasTransitioned");
+    (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x28),"endTransition");
+    uVar3 = *(undefined8 *)(*(long *)(param_1 + 0x30) + 0x78);
+    if (cVar2 == '\0') goto LAB_1000d0bf9;
+  }
+  else {
+    objc_msgSend(*(long *)(param_1 + 0x20),"cancelTransition");
+    uVar3 = *(undefined8 *)(*(long *)(param_1 + 0x30) + 0x78);
+LAB_1000d0bf9:
+    objc_msgSend(uVar3,"removeLastObject");
+    uVar3 = *(undefined8 *)(*(long *)(param_1 + 0x30) + 0x78);
+  }
+  objc_msgSend(uVar3,"addObject:",*(undefined8 *)(param_1 + 0x20));
+LAB_1000d0c1e:
+                    /* WARNING: Could not recover jumptable at 0x0001000d0c33. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"beginTransition");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000d0c39 ===
+// Address: 0x1000d0c39
+// Namespace: Global
+// Name: FUN_1000d0c39
+// Signature: undefined FUN_1000d0c39(void)
+
+
+void FUN_1000d0c39(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined8 uVar1;
+  
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + 0xd8);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar1 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xd8);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xd8) = 0;
+  objc_release(uVar1);
+                    /* WARNING: Could not recover jumptable at 0x0001000d0c7d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*(long *)(param_1 + 0x28) + 0x10))();
+  return;
+}
+
+

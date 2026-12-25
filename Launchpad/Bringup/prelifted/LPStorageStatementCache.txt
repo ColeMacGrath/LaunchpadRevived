@@ -1,0 +1,309 @@
+// ============================================================================
+// CLASS: LPStorageStatementCache : NSObject (size=32)
+// ============================================================================
+// Ivars:
+//   +0x8: _statements (@"NSMapTable", size=8)
+//   +0x10: _clearTimer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x18: _queue (@"NSObject<OS_dispatch_queue>", size=8)
+
+// --- -[LPStorageStatementCache initWithQueue:]  types=@24@0:8@16  addr=0x10013c4a6 ---
+// Address: 0x10013c4a6
+// Namespace: LPStorageStatementCache
+// Name: initWithQueue:
+// Signature: ID initWithQueue:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPStorageStatementCache::initWithQueue_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  objc_super local_30;
+  
+  uVar1 = objc_retain(param_3);
+  local_30.super_class = &objc::class_t::LPStorageStatementCache;
+  local_30.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_30,"init");
+  if (IVar2 != 0) {
+    _objc_storeStrong(IVar2 + 0x18,param_3);
+    uVar3 = _objc_alloc(NSMapTable);
+    uVar4 = objc_msgSend
+                      (uVar3,"initWithKeyOptions:valueOptions:capacity:",0,0x102,0);
+    uVar3 = *(undefined8 *)(IVar2 + 8);
+    *(undefined8 *)(IVar2 + 8) = uVar4;
+    objc_release(uVar3);
+  }
+  objc_release(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPStorageStatementCache dealloc]  types=v16@0:8  addr=0x10013c545 ---
+// Address: 0x10013c545
+// Namespace: LPStorageStatementCache
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPStorageStatementCache::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  objc_super local_20;
+  
+  if (*(dispatch_source_t *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */));
+  }
+  uVar1 = *(undefined8 *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */);
+  *(undefined8 *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */) = 0;
+  objc_release(uVar1);
+  objc_msgSend(param_1,"clearStatements");
+  local_20.super_class = &objc::class_t::LPStorageStatementCache;
+  local_20.receiver = param_1;
+  _objc_msgSendSuper2(&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPStorageStatementCache statmentWithNSString:database:statement:]  types=i40@0:8@16^{sqlite3=}24^^{sqlite3_stmt}32  addr=0x10013c5a6 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4ce0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10013c5a6
+// Namespace: LPStorageStatementCache
+// Name: statmentWithNSString:database:statement:
+// Signature: int statmentWithNSString:database:statement:(ID param_1, SEL param_2, ID param_3, sqlite3 * param_4, sqlite3_stmt * * param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+int LPStorageStatementCache::statmentWithNSString_database_statement_
+              (ID param_1,SEL param_2,ID param_3,sqlite3 *param_4,sqlite3_stmt **param_5)
+
+{
+  dispatch_source_t source;
+  int iVar1;
+  undefined8 uVar2;
+  dispatch_time_t dVar3;
+  undefined8 uVar4;
+  char *zSql;
+  dispatch_object_t object;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  ID local_40;
+  sqlite3_stmt *local_38;
+  
+  uVar2 = objc_retain(param_3);
+  local_38 = (sqlite3_stmt *)
+             objc_msgSend
+                       (*(undefined8 *)(param_1 + 8 /* self->_statements (@"NSMapTable") */),"objectForKey:",uVar2);
+  if (local_38 == (sqlite3_stmt *)0x0) {
+    uVar4 = _objc_retainAutorelease(uVar2);
+    zSql = (char *)objc_msgSend(uVar4,"UTF8String");
+    iVar1 = _sqlite3_prepare_v2((sqlite3 *)param_4,zSql,-1,&local_38,(char **)0x0);
+    if (iVar1 != 0) goto LAB_10013c718;
+    objc_msgSend
+              (*(undefined8 *)(param_1 + 8 /* self->_statements (@"NSMapTable") */),"setObject:forKey:",local_38);
+  }
+  else {
+    _sqlite3_reset(local_38);
+  }
+  if (param_5 != (sqlite3_stmt **)0x0) {
+    *param_5 = (sqlite3_stmt *)local_38;
+  }
+  source = *(dispatch_source_t *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */);
+  if (source == (dispatch_source_t)0x0) {
+    local_60 = PTR___NSConcreteStackBlock_1003f0278;
+    local_58 = 0xc2000000;
+    local_50 = FUN_10013c733;
+    local_48 = &DAT_1003f4ce0 /* d=0 */;
+    iVar1 = 0;
+    local_40 = param_1;
+    object._os_obj =
+         (_os_object_s *)
+         _dispatch_source_create
+                   ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                    *(dispatch_queue_t *)(param_1 + 0x18 /* self->_queue (@"NSObject<OS_dispatch_queue>") */));
+    _dispatch_source_set_event_handler(object._os_obj,&local_60);
+    dVar3 = _dispatch_time(0,3000000000);
+    _dispatch_source_set_timer((dispatch_source_t)object._os_obj,dVar3,0xffffffffffffffff,0);
+    _dispatch_resume(object);
+    uVar4 = *(undefined8 *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */);
+    ((dispatch_object_t *)(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */))->_os_obj = (_os_object_s *)object;
+    objc_release(uVar4);
+  }
+  else {
+    iVar1 = 0;
+    dVar3 = _dispatch_time(0,3000000000);
+    _dispatch_source_set_timer(source,dVar3,0xffffffffffffffff,0);
+  }
+LAB_10013c718:
+  objc_release(uVar2);
+  return iVar1;
+}
+
+
+
+
+// --- -[LPStorageStatementCache statementWithString:database:statement:]  types=i40@0:8r*16^{sqlite3=}24^^{sqlite3_stmt}32  addr=0x10013c77b ---
+// Address: 0x10013c77b
+// Namespace: LPStorageStatementCache
+// Name: statementWithString:database:statement:
+// Signature: int statementWithString:database:statement:(ID param_1, SEL param_2, const char * param_3, sqlite3 * param_4, sqlite3_stmt * * param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+int LPStorageStatementCache::statementWithString_database_statement_
+              (ID param_1,SEL param_2,const_char__ param_3,sqlite3 *param_4,sqlite3_stmt **param_5)
+
+{
+  undefined *puVar1;
+  int iVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend
+                    (NSString,"stringWithUTF8String:");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  iVar2 = (*(code *)puVar1)(param_1,"statmentWithNSString:database:statement:",uVar3,param_4,param_5
+                           );
+  objc_release(uVar3);
+  return iVar2;
+}
+
+
+
+
+// --- -[LPStorageStatementCache clearStatements]  types=v16@0:8  addr=0x10001ee14 ---
+// Address: 0x10001ee14
+// Namespace: LPStorageStatementCache
+// Name: clearStatements
+// Signature: void clearStatements(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPStorageStatementCache::clearStatements(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  long lVar4;
+  long lVar5;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  ID local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_108 = 0;
+  lStack_100 = 0;
+  local_f8 = (long *)0x0;
+  uStack_f0 = 0;
+  local_e8 = 0;
+  uStack_e0 = 0;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  local_c0 = param_1;
+  uVar3 = objc_msgSend(*(undefined8 *)(param_1 + 8 /* self->_statements (@"NSMapTable") */),"objectEnumerator");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  lVar4 = (*(code *)puVar2)(uVar3,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,
+                            0x10);
+  if (lVar4 != 0) {
+    lVar1 = *local_f8;
+    do {
+      lVar5 = 0;
+      do {
+        if (*local_f8 != lVar1) {
+          _objc_enumerationMutation(uVar3);
+        }
+        _sqlite3_finalize(*(sqlite3_stmt **)(lStack_100 + lVar5 * 8));
+        lVar5 = lVar5 + 1;
+      } while (lVar4 != lVar5);
+      lVar4 = objc_msgSend
+                        (uVar3,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,0x10
+                        );
+    } while (lVar4 != 0);
+  }
+  objc_release(uVar3);
+  objc_msgSend(*(undefined8 *)(local_c0 + 8),"removeAllObjects");
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPStorageStatementCache .cxx_destruct]  types=v16@0:8  addr=0x10013c7e7 ---
+// Address: 0x10013c7e7
+// Namespace: LPStorageStatementCache
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPStorageStatementCache::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_queue (@"NSObject<OS_dispatch_queue>") */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_clearTimer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_statements (@"NSMapTable") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10013c733 ===
+// Address: 0x10013c733
+// Namespace: Global
+// Name: FUN_10013c733
+// Signature: undefined FUN_10013c733(void)
+
+
+void FUN_10013c733(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined8 uVar1;
+  
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + 0x10);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar1 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x10);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x10) = 0;
+  objc_release(uVar1);
+                    /* WARNING: Could not recover jumptable at 0x00010013c775. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"clearStatements");
+  return;
+}
+
+

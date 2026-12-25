@@ -1,0 +1,68 @@
+// ============================================================================
+// CLASS: ECSBPlaceholderItem : ECSBItem (size=32)
+// ============================================================================
+
+// --- -[ECSBPlaceholderItem valueForKey:withHandler:andInfo:]  types=@40@0:8@16@24@32  addr=0x10007b866 ---
+// Address: 0x10007b866
+// Namespace: ECSBPlaceholderItem
+// Name: valueForKey:withHandler:andInfo:
+// Signature: ID valueForKey:withHandler:andInfo:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+ID ECSBPlaceholderItem::valueForKey_withHandler_andInfo_
+             (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  objc_super local_60;
+  cfstringStruct *local_50;
+  cfstringStruct *local_48;
+  undefined8 local_40;
+  cfstringStruct *local_38;
+  long local_30;
+  
+  local_30 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar3 = objc_retain(param_3);
+  local_60.super_class = &objc::class_t::ECSBPlaceholderItem;
+  local_60.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_60,"valueForKey:withHandler:andInfo:",uVar3,param_4,param_5);
+  lVar5 = _objc_retainAutoreleasedReturnValue(IVar4);
+  if (lVar5 == 0) {
+    cVar2 = objc_msgSend(uVar3,"isEqualToString:",@"progress");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar2 == '\0') {
+      lVar5 = 0;
+    }
+    else {
+      local_50 = @"progressValue";
+      uVar6 = objc_msgSend
+                        (0xbf800000,NSNumber,"numberWithFloat:");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      local_48 = @"progressString";
+      local_38 = &cf___;
+      local_40 = uVar6;
+      uVar7 = (*(code *)puVar1)(NSDictionary,
+                                "dictionaryWithObjects:forKeys:count:",&local_40,&local_50,2);
+      lVar5 = _objc_retainAutoreleasedReturnValue(uVar7);
+      objc_release(uVar6);
+    }
+  }
+  objc_release(uVar3);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_30) {
+    IVar4 = _objc_autoreleaseReturnValue(lVar5);
+    return IVar4;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+

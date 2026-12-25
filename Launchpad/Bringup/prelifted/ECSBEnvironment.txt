@@ -1,0 +1,231 @@
+// ============================================================================
+// CLASS: ECSBEnvironment : NSObject (size=32)
+// ============================================================================
+// Ivars:
+//   +0x8: _labelFont (@, size=8)
+//   +0x10: _labelFontType (I, size=4)
+//   +0x18: _labelFontSize (q, size=8)
+
+// --- +[ECSBEnvironment shared]  types=@16@0:8  addr=0x1000b2227 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bac8 = (u64=0)
+// --------------------------------
+// Address: 0x1000b2227
+// Namespace: ECSBEnvironment
+// Name: shared
+// Signature: ID shared(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBEnvironment::shared(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  
+  if (DAT_10048bac8 == 0) {
+    uVar2 = _objc_alloc_init(&objc::class_t::ECSBEnvironment);
+    lVar1 = DAT_10048bac8;
+    DAT_10048bac8 = uVar2;
+    objc_release(lVar1);
+    IVar3 = _objc_retainAutoreleaseReturnValue(DAT_10048bac8);
+    return IVar3;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001003565f0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar3 = (*(code *)PTR__objc_retainAutoreleaseReturnValue_1003f11a0)();
+  return IVar3;
+}
+
+
+
+
+// --- -[ECSBEnvironment init]  types=@16@0:8  addr=0x1000b2268 ---
+// Address: 0x1000b2268
+// Namespace: ECSBEnvironment
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBEnvironment::init(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  objc_super local_20;
+  
+  local_20.super_class = &objc::class_t::ECSBEnvironment;
+  local_20.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_20,"init");
+  if (IVar1 != 0) {
+    *(undefined8 *)(IVar1 + 0x18) = 0xd;
+    *(undefined4 *)(IVar1 + 0x10) = 0x69;
+    objc_msgSend(IVar1,"_createFont");
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSBEnvironment setLabelFontType:]  types=v20@0:8I16  addr=0x1000b22c3 ---
+// Address: 0x1000b22c3
+// Namespace: ECSBEnvironment
+// Name: setLabelFontType:
+// Signature: void setLabelFontType:(ID param_1, SEL param_2, unsigned int param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBEnvironment::setLabelFontType_(ID param_1,SEL param_2,unsigned_int param_3)
+
+{
+  if (*(unsigned_int *)(param_1 + 0x10 /* self->_labelFontType (I) */) == param_3) {
+    return;
+  }
+  *(unsigned_int *)(param_1 + 0x10 /* self->_labelFontType (I) */) = param_3;
+                    /* WARNING: Could not recover jumptable at 0x0001000b22d9. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"_createFont");
+  return;
+}
+
+
+
+
+// --- -[ECSBEnvironment setLabelFontSize:]  types=v24@0:8q16  addr=0x1000b22df ---
+// Address: 0x1000b22df
+// Namespace: ECSBEnvironment
+// Name: setLabelFontSize:
+// Signature: void setLabelFontSize:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBEnvironment::setLabelFontSize_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  if (*(long_long *)(param_1 + 0x18 /* self->_labelFontSize (q) */) == param_3) {
+    return;
+  }
+  *(long_long *)(param_1 + 0x18 /* self->_labelFontSize (q) */) = param_3;
+                    /* WARNING: Could not recover jumptable at 0x0001000b22f7. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"_createFont");
+  return;
+}
+
+
+
+
+// --- -[ECSBEnvironment labelFont]  types=^{__CTFont=}16@0:8  addr=0x1000b22fd ---
+// Address: 0x1000b22fd
+// Namespace: ECSBEnvironment
+// Name: labelFont
+// Signature: __CTFont * labelFont(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+__CTFont * ECSBEnvironment::labelFont(ID param_1,SEL param_2)
+
+{
+  return *(__CTFont **)(param_1 + 8 /* self->_labelFont (@) */);
+}
+
+
+
+
+// --- -[ECSBEnvironment _createFont]  types=v16@0:8  addr=0x1000b2307 ---
+// Address: 0x1000b2307
+// Namespace: ECSBEnvironment
+// Name: _createFont
+// Signature: void _createFont(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBEnvironment::_createFont(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  uVar1 = _CTFontDescriptorCreateForUIType
+                    ((double)*(long *)(param_1 + 0x18 /* self->_labelFontSize (q) */),*(undefined4 *)(param_1 + 0x10 /* self->_labelFontType (I) */),0);
+  uVar2 = _CFNumberCreate(0,9);
+  uVar3 = _CFNumberCreate(0,9);
+  uVar4 = _CTFontDescriptorCreateCopyWithFeature(uVar1,uVar2,uVar3);
+  _CFRelease(uVar1);
+  _CFRelease(uVar2);
+  _CFRelease(uVar3);
+  uVar2 = _CTFontCreateWithFontDescriptor(0,uVar4,0);
+  _CFRelease(uVar4);
+  uVar1 = *(undefined8 *)(param_1 + 8 /* self->_labelFont (@) */);
+  *(undefined8 *)(param_1 + 8 /* self->_labelFont (@) */) = uVar2;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[ECSBEnvironment labelFontType]  types=I16@0:8  addr=0x1000b23bc ---
+// Address: 0x1000b23bc
+// Namespace: ECSBEnvironment
+// Name: labelFontType
+// Signature: unsigned int labelFontType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int ECSBEnvironment::labelFontType(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_int *)(param_1 + 0x10 /* self->_labelFontType (I) */);
+}
+
+
+
+
+// --- -[ECSBEnvironment labelFontSize]  types=q16@0:8  addr=0x1000b23c5 ---
+// Address: 0x1000b23c5
+// Namespace: ECSBEnvironment
+// Name: labelFontSize
+// Signature: long long labelFontSize(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBEnvironment::labelFontSize(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + 0x18 /* self->_labelFontSize (q) */);
+}
+
+
+
+
+// --- -[ECSBEnvironment .cxx_destruct]  types=v16@0:8  addr=0x1000b23cf ---
+// Address: 0x1000b23cf
+// Namespace: ECSBEnvironment
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBEnvironment::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 8 /* self->_labelFont (@) */,0);
+  return;
+}
+
+
+

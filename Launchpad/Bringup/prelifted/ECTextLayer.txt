@@ -1,0 +1,62 @@
+// ============================================================================
+// CLASS: ECTextLayer : CATextLayer (size=16)
+// ============================================================================
+
+// --- -[ECTextLayer init]  types=@16@0:8  addr=0x1001167d1 ---
+// --- Resolved Constants/Strings ---
+//   gRightToLeft = (u64=0)
+// --------------------------------
+// Address: 0x1001167d1
+// Namespace: ECTextLayer
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECTextLayer::init(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  undefined8 *puVar2;
+  objc_super local_20;
+  
+  local_20.super_class = &objc::class_t::ECTextLayer;
+  local_20.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_20,"init");
+  if (IVar1 != 0) {
+    puVar2 = (undefined8 *)PTR__kCAAlignmentLeft_1003efed0;
+    if (gRightToLeft != '\0') {
+      puVar2 = (undefined8 *)PTR__kCAAlignmentRight_1003efed8;
+    }
+    objc_msgSend(IVar1,"setAlignmentMode:",*puVar2);
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[ECTextLayer drawInContext:]  types=v24@0:8^{CGContext=}16  addr=0x10011683c ---
+// Address: 0x10011683c
+// Namespace: ECTextLayer
+// Name: drawInContext:
+// Signature: void drawInContext:(ID param_1, SEL param_2, CGContext * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECTextLayer::drawInContext_(ID param_1,SEL param_2,CGContext *param_3)
+
+{
+  objc_super local_28;
+  
+  _CGContextSetAllowsFontSubpixelQuantization(param_3,1);
+  local_28.super_class = &objc::class_t::ECTextLayer;
+  local_28.receiver = param_1;
+  _objc_msgSendSuper2(&local_28,"drawInContext:",param_3);
+  return;
+}
+
+
+

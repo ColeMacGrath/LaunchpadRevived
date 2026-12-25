@@ -1,0 +1,47 @@
+// ============================================================================
+// CLASS: ECSBProgressLabelLayer : ECSBLabelLayer (size=20)
+// ============================================================================
+
+// --- -[ECSBProgressLabelLayer initWithString:andScaleFactor:]  types=@28@0:8@16f24  addr=0x10015a2a4 ---
+// Address: 0x10015a2a4
+// Namespace: ECSBProgressLabelLayer
+// Name: initWithString:andScaleFactor:
+// Signature: ID initWithString:andScaleFactor:(ID param_1, SEL param_2, ID param_3, float param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+ID ECSBProgressLabelLayer::initWithString_andScaleFactor_
+             (ID param_1,SEL param_2,ID param_3,float param_4)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined4 in_XMM0_Db;
+  objc_super local_30;
+  
+  local_30.super_class = &objc::class_t::ECSBProgressLabelLayer;
+  local_30.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_30,"initWithString:andScaleFactor:",
+                              CONCAT44(in_XMM0_Db,param_4));
+  lVar2 = ECSBLabelLayer::_textLayer;
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if (IVar3 != 0) {
+    objc_msgSend
+              (0x4026000000000000,*(undefined8 *)(IVar3 + ECSBLabelLayer::_textLayer),"setFontSize:"
+              );
+    uVar4 = _CGColorCreateGenericGray(0x3ff0000000000000,0x3fe3333333333333);
+    uVar4 = _objc_autorelease(uVar4);
+    (*(code *)puVar1)(*(undefined8 *)(IVar3 + lVar2),"setForegroundColor:",uVar4);
+    (*(code *)puVar1)(*(undefined8 *)(IVar3 + lVar2),"setTruncationMode:",
+                      *(undefined8 *)PTR__kCATruncationEnd_1003f00a8);
+    (*(code *)puVar1)(*(undefined8 *)(IVar3 + lVar2),"setAlignmentMode:",
+                      *(undefined8 *)PTR__kCAAlignmentCenter_1003efec8);
+  }
+  return IVar3;
+}
+
+
+

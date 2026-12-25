@@ -1,0 +1,120 @@
+// ============================================================================
+// CLASS: _LPGroupPromise : NSObject (size=32)
+// ============================================================================
+// Ivars:
+//   +0x8: _children (@"NSMutableArray", size=8)
+//   +0x10: _title (@"NSString", size=8)
+//   +0x18: _kind (Q, size=8)
+
+// --- -[_LPGroupPromise initWithTitle:kind:]  types=@32@0:8@16Q24  addr=0x1000fef93 ---
+// Address: 0x1000fef93
+// Namespace: _LPGroupPromise
+// Name: initWithTitle:kind:
+// Signature: ID initWithTitle:kind:(ID param_1, SEL param_2, ID param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID _LPGroupPromise::initWithTitle_kind_
+             (ID param_1,SEL param_2,ID param_3,unsigned_long_long param_4)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  objc_super local_38;
+  
+  uVar1 = objc_retain(param_3);
+  local_38.super_class = &objc::class_t::_LPGroupPromise;
+  local_38.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_38,"init");
+  if (IVar2 != 0) {
+    _objc_storeStrong(IVar2 + 0x10,param_3);
+    uVar3 = _objc_alloc(NSMutableArray);
+    uVar4 = objc_msgSend(uVar3,"initWithCapacity:",0);
+    uVar3 = *(undefined8 *)(IVar2 + 8);
+    *(undefined8 *)(IVar2 + 8) = uVar4;
+    objc_release(uVar3);
+    *(unsigned_long_long *)(IVar2 + 0x18) = param_4;
+  }
+  objc_release(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[_LPGroupPromise title]  types=@16@0:8  addr=0x1000ff035 ---
+// Address: 0x1000ff035
+// Namespace: _LPGroupPromise
+// Name: title
+// Signature: ID title(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID _LPGroupPromise::title(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_title (@"NSString") */);
+}
+
+
+
+
+// --- -[_LPGroupPromise children]  types=@16@0:8  addr=0x1000ff03f ---
+// Address: 0x1000ff03f
+// Namespace: _LPGroupPromise
+// Name: children
+// Signature: ID children(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID _LPGroupPromise::children(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_children (@"NSMutableArray") */);
+}
+
+
+
+
+// --- -[_LPGroupPromise kind]  types=Q16@0:8  addr=0x1000ff049 ---
+// Address: 0x1000ff049
+// Namespace: _LPGroupPromise
+// Name: kind
+// Signature: unsigned long long kind(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long _LPGroupPromise::kind(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x18 /* self->_kind (Q) */);
+}
+
+
+
+
+// --- -[_LPGroupPromise .cxx_destruct]  types=v16@0:8  addr=0x1000ff053 ---
+// Address: 0x1000ff053
+// Namespace: _LPGroupPromise
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void _LPGroupPromise::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_title (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_children (@"NSMutableArray") */,0);
+  return;
+}
+
+
+

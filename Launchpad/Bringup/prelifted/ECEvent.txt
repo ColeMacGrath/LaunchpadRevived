@@ -1,0 +1,1223 @@
+// ============================================================================
+// CLASS: ECEvent : NSObject (size=64)
+// ============================================================================
+// Ivars:
+//   +0x8: _event (@, size=8)
+//   +0x10: _hitLayer (@"CALayer", size=8)
+//   +0x18: _hitWindow (@"WALayerKitWindow", size=8)
+//   +0x20: _draggedDelta ({CGPoint="x"d"y"d}, size=16)
+//   +0x30: _characters (@"NSString", size=8)
+//   +0x38: _session (@, size=8)
+
+// --- -[ECEvent initWithEvent:hitLayer:hitWindow:session:]  types=@48@0:8@16@24@32@40  addr=0x100144814 ---
+// Address: 0x100144814
+// Namespace: ECEvent
+// Name: initWithEvent:hitLayer:hitWindow:session:
+// Signature: ID initWithEvent:hitLayer:hitWindow:session:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5, ID param_6)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECEvent::initWithEvent_hitLayer_hitWindow_session_
+             (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5,ID param_6)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  objc_super local_68;
+  undefined8 local_58;
+  undefined8 local_50;
+  ID local_48;
+  ID local_40;
+  ID local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = param_3;
+  local_58 = objc_retain(param_3);
+  local_40 = param_4;
+  local_50 = (*(code *)puVar1)(param_4);
+  local_48 = param_5;
+  uVar2 = (*(code *)puVar1)(param_5);
+  uVar3 = (*(code *)puVar1)(param_6);
+  local_68.super_class = &objc::class_t::ECEvent;
+  local_68.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_68,"init");
+  if (IVar4 != 0) {
+    _objc_storeStrong(IVar4 + 8,local_38);
+    _objc_storeStrong(IVar4 + 0x10,local_40);
+    _objc_storeStrong(IVar4 + 0x18,local_48);
+    _objc_storeWeak(IVar4 + 0x38,uVar3);
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(uVar2);
+  (*(code *)puVar1)(local_50);
+  (*(code *)puVar1)(local_58);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECEvent invalidate]  types=v16@0:8  addr=0x100020e79 ---
+// Address: 0x100020e79
+// Namespace: ECEvent
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECEvent::invalidate(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  
+  uVar1 = *(undefined8 *)(param_1 + 0x10 /* self->_hitLayer (@"CALayer") */);
+  *(undefined8 *)(param_1 + 0x10 /* self->_hitLayer (@"CALayer") */) = 0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  uVar1 = *(undefined8 *)(param_1 + 0x18 /* self->_hitWindow (@"WALayerKitWindow") */);
+  *(undefined8 *)(param_1 + 0x18 /* self->_hitWindow (@"WALayerKitWindow") */) = 0;
+  (*(code *)puVar2)(uVar1);
+  uVar1 = *(undefined8 *)(param_1 + 8 /* self->_event (@) */);
+  *(undefined8 *)(param_1 + 8 /* self->_event (@) */) = 0;
+  (*(code *)puVar2)(uVar1);
+  _objc_storeWeak(param_1 + 0x38 /* self->_session (@) */,0);
+  return;
+}
+
+
+
+
+// --- -[ECEvent type]  types=q16@0:8  addr=0x100027b15 ---
+// Address: 0x100027b15
+// Namespace: ECEvent
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::type(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = _CGEventGetType(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return (ulong)uVar1;
+}
+
+
+
+
+// --- -[ECEvent charCode]  types=S16@0:8  addr=0x1001448fa ---
+// Address: 0x1001448fa
+// Namespace: ECEvent
+// Name: charCode
+// Signature: unsigned short charCode(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_short ECEvent::charCode(ID param_1,SEL param_2)
+
+{
+  unsigned_short uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x4d);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent keyRepeat]  types=B16@0:8  addr=0x100144911 ---
+// Address: 0x100144911
+// Namespace: ECEvent
+// Name: keyRepeat
+// Signature: bool keyRepeat(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::keyRepeat(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),8);
+  return CONCAT31((int3)((ulong)lVar1 >> 8),0 < lVar1);
+}
+
+
+
+
+// --- -[ECEvent keyData]  types=S16@0:8  addr=0x10014492b ---
+// Address: 0x10014492b
+// Namespace: ECEvent
+// Name: keyData
+// Signature: unsigned short keyData(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_short ECEvent::keyData(ID param_1,SEL param_2)
+
+{
+  unsigned_short uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x4e);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent characters]  types=@16@0:8  addr=0x100144942 ---
+// Address: 0x100144942
+// Namespace: ECEvent
+// Name: characters
+// Signature: void characters(void * ctx, xmlChar * ch, int len)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECEvent::characters(void *ctx,xmlChar *ch,int len)
+
+{
+  undefined8 uVar1;
+  cfstringStruct *pcVar2;
+  long lVar3;
+  long local_50;
+  undefined1 local_48 [40];
+  long local_20;
+  
+  local_20 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  lVar3 = *(long *)((long)ctx + 0x30);
+  if (lVar3 == 0) {
+    local_50 = 0;
+    _CGEventKeyboardGetUnicodeString(*(undefined8 *)((long)ctx + 8),0x14,&local_50,local_48);
+    if (local_50 == 0) {
+      pcVar2 = &cf___;
+    }
+    else {
+      uVar1 = _objc_alloc(NSString);
+      pcVar2 = (cfstringStruct *)
+               objc_msgSend
+                         (uVar1,"initWithCharacters:length:",local_48,local_50);
+    }
+    uVar1 = *(undefined8 *)((long)ctx + 0x30);
+    *(cfstringStruct **)((long)ctx + 0x30) = pcVar2;
+    objc_release(uVar1);
+    lVar3 = *(long *)((long)ctx + 0x30);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_20) {
+    _objc_retainAutoreleaseReturnValue();
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail(lVar3);
+}
+
+
+
+
+// --- -[ECEvent time]  types=Q16@0:8  addr=0x1001449ee ---
+// Address: 0x1001449ee
+// Namespace: ECEvent
+// Name: time
+// Signature: time_t time(time_t * param_1)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+time_t ECEvent::time(time_t *param_1)
+
+{
+  time_t tVar1;
+  
+  tVar1 = _CGEventGetTimestamp(param_1[1]);
+  return tVar1;
+}
+
+
+
+
+// --- -[ECEvent flags]  types=Q16@0:8  addr=0x1001449fc ---
+// Address: 0x1001449fc
+// Namespace: ECEvent
+// Name: flags
+// Signature: unsigned long long flags(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEvent::flags(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = _CGEventGetFlags(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent shiftKeyDown]  types=B16@0:8  addr=0x100144a0a ---
+// Address: 0x100144a0a
+// Namespace: ECEvent
+// Name: shiftKeyDown
+// Signature: bool shiftKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::shiftKeyDown(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = _CGEventGetFlags(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return uVar1 >> 0x11 & 1;
+}
+
+
+
+
+// --- -[ECEvent commandKeyDown]  types=B16@0:8  addr=0x100144a1f ---
+// Address: 0x100144a1f
+// Namespace: ECEvent
+// Name: commandKeyDown
+// Signature: bool commandKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::commandKeyDown(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = _CGEventGetFlags(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return uVar1 >> 0x14 & 1;
+}
+
+
+
+
+// --- -[ECEvent alternateKeyDown]  types=B16@0:8  addr=0x100144a34 ---
+// Address: 0x100144a34
+// Namespace: ECEvent
+// Name: alternateKeyDown
+// Signature: bool alternateKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::alternateKeyDown(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = _CGEventGetFlags(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return uVar1 >> 0x13 & 1;
+}
+
+
+
+
+// --- -[ECEvent controlKeyDown]  types=B16@0:8  addr=0x100144a49 ---
+// Address: 0x100144a49
+// Namespace: ECEvent
+// Name: controlKeyDown
+// Signature: bool controlKeyDown(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::controlKeyDown(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  
+  uVar1 = _CGEventGetFlags(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  return uVar1 >> 0x12 & 1;
+}
+
+
+
+
+// --- -[ECEvent clickCount]  types=q16@0:8  addr=0x100144a5e ---
+// Address: 0x100144a5e
+// Namespace: ECEvent
+// Name: clickCount
+// Signature: long long clickCount(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::clickCount(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),1);
+  return lVar1;
+}
+
+
+
+
+// --- -[ECEvent scrollCount]  types=q16@0:8  addr=0x100144a71 ---
+// Address: 0x100144a71
+// Namespace: ECEvent
+// Name: scrollCount
+// Signature: long long scrollCount(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::scrollCount(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),100);
+  return lVar1;
+}
+
+
+
+
+// --- -[ECEvent location]  types={CGPoint=dd}16@0:8  addr=0x100144a84 ---
+// Address: 0x100144a84
+// Namespace: ECEvent
+// Name: location
+// Signature: CGPoint location(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGPoint ECEvent::location(ID param_1,SEL param_2)
+
+{
+  double in_XMM1_Qa;
+  CGPoint CVar1;
+  
+  CVar1.field0_0x0 = (double)_CGEventGetLocation(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  CVar1.field1_0x8 = in_XMM1_Qa;
+  return CVar1;
+}
+
+
+
+
+// --- -[ECEvent windowLocation]  types={CGPoint=dd}16@0:8  addr=0x100144a92 ---
+// Address: 0x100144a92
+// Namespace: ECEvent
+// Name: windowLocation
+// Signature: CGPoint windowLocation(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGPoint ECEvent::windowLocation(ID param_1,SEL param_2)
+
+{
+  double in_XMM1_Qa;
+  CGPoint CVar1;
+  
+  CVar1.field0_0x0 = (double)_CGEventGetWindowLocation(*(undefined8 *)(param_1 + 8 /* self->_event (@) */));
+  CVar1.field1_0x8 = in_XMM1_Qa;
+  return CVar1;
+}
+
+
+
+
+// --- -[ECEvent deltaX]  types=d16@0:8  addr=0x100144aa0 ---
+// Address: 0x100144aa0
+// Namespace: ECEvent
+// Name: deltaX
+// Signature: double deltaX(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deltaX(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x5e);
+  return (double)lVar1 * 1.52587890625e-05;
+}
+
+
+
+
+// --- -[ECEvent deltaY]  types=d16@0:8  addr=0x100144ac1 ---
+// Address: 0x100144ac1
+// Namespace: ECEvent
+// Name: deltaY
+// Signature: double deltaY(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deltaY(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x5d);
+  return (double)lVar1 * 1.52587890625e-05;
+}
+
+
+
+
+// --- -[ECEvent mouseDeltaX]  types=d16@0:8  addr=0x100144ae2 ---
+// Address: 0x100144ae2
+// Namespace: ECEvent
+// Name: mouseDeltaX
+// Signature: double mouseDeltaX(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::mouseDeltaX(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),4);
+  return (double)lVar1;
+}
+
+
+
+
+// --- -[ECEvent mouseDeltaY]  types=d16@0:8  addr=0x100144afb ---
+// Address: 0x100144afb
+// Namespace: ECEvent
+// Name: mouseDeltaY
+// Signature: double mouseDeltaY(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::mouseDeltaY(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),5);
+  return (double)lVar1;
+}
+
+
+
+
+// --- -[ECEvent deltaZ]  types=d16@0:8  addr=0x100144b14 ---
+// Address: 0x100144b14
+// Namespace: ECEvent
+// Name: deltaZ
+// Signature: double deltaZ(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deltaZ(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0xd);
+  return (double)lVar1 * 1.52587890625e-05;
+}
+
+
+
+
+// --- -[ECEvent deviceDeltaX]  types=d16@0:8  addr=0x100144b35 ---
+// Address: 0x100144b35
+// Namespace: ECEvent
+// Name: deviceDeltaX
+// Signature: double deviceDeltaX(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deviceDeltaX(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x61);
+  return (double)lVar1;
+}
+
+
+
+
+// --- -[ECEvent deviceDeltaY]  types=d16@0:8  addr=0x100144b4e ---
+// Address: 0x100144b4e
+// Namespace: ECEvent
+// Name: deviceDeltaY
+// Signature: double deviceDeltaY(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deviceDeltaY(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x60);
+  return (double)lVar1;
+}
+
+
+
+
+// --- -[ECEvent deviceDeltaZ]  types=d16@0:8  addr=0x100144b67 ---
+// Address: 0x100144b67
+// Namespace: ECEvent
+// Name: deviceDeltaZ
+// Signature: double deviceDeltaZ(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::deviceDeltaZ(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x62);
+  return (double)lVar1;
+}
+
+
+
+
+// --- -[ECEvent zoomValue]  types=d16@0:8  addr=0x100144b80 ---
+// Address: 0x100144b80
+// Namespace: ECEvent
+// Name: zoomValue
+// Signature: double zoomValue(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::zoomValue(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  
+  dVar1 = (double)_CGEventGetDoubleValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x71);
+  return dVar1;
+}
+
+
+
+
+// --- -[ECEvent isContinuous]  types=B16@0:8  addr=0x100144b93 ---
+// Address: 0x100144b93
+// Namespace: ECEvent
+// Name: isContinuous
+// Signature: bool isContinuous(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::isContinuous(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x58);
+  return CONCAT31((int3)((ulong)lVar1 >> 8),lVar1 != 0);
+}
+
+
+
+
+// --- -[ECEvent isMomentum]  types=B16@0:8  addr=0x100144bad ---
+// Address: 0x100144bad
+// Namespace: ECEvent
+// Name: isMomentum
+// Signature: bool isMomentum(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::isMomentum(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x7b);
+  return CONCAT31((int3)((ulong)lVar1 >> 8),lVar1 != 0);
+}
+
+
+
+
+// --- -[ECEvent scrollWheelReversed]  types=B16@0:8  addr=0x100144bc7 ---
+// Address: 0x100144bc7
+// Namespace: ECEvent
+// Name: scrollWheelReversed
+// Signature: bool scrollWheelReversed(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECEvent::scrollWheelReversed(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x89);
+  return CONCAT31((int3)((ulong)lVar1 >> 8),lVar1 != 0);
+}
+
+
+
+
+// --- -[ECEvent gestureType]  types=q16@0:8  addr=0x1000240fd ---
+// Address: 0x1000240fd
+// Namespace: ECEvent
+// Name: gestureType
+// Signature: long long gestureType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::gestureType(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x6e);
+  return lVar1;
+}
+
+
+
+
+// --- -[ECEvent navigationGestureType]  types=q16@0:8  addr=0x100144be4 ---
+// Address: 0x100144be4
+// Namespace: ECEvent
+// Name: navigationGestureType
+// Signature: long long navigationGestureType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::navigationGestureType(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  long lVar2;
+  long_long lVar3;
+  
+  lVar3 = 0x7fffffffffffffff;
+  lVar2 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x6e);
+  if (lVar2 == 0x10) {
+    uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x88);
+    lVar2 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x73);
+    if (lVar2 - 1U < 8) {
+      switch(lVar2) {
+      case 1:
+        lVar3 = 1;
+        break;
+      case 2:
+        lVar3 = 0;
+        break;
+      case 4:
+        lVar3 = (ulong)(uVar1 & 1) | 2;
+        break;
+      case 8:
+        lVar3 = (ulong)(uVar1 & 1) ^ 3;
+      }
+    }
+  }
+  return lVar3;
+}
+
+
+
+
+// --- -[ECEvent gesturePhase]  types=Q16@0:8  addr=0x100144c94 ---
+// --- Resolved Constants/Strings ---
+//   DAT_100357ef0 = (u64=1)
+// --------------------------------
+// Address: 0x100144c94
+// Namespace: ECEvent
+// Name: gesturePhase
+// Signature: unsigned long long gesturePhase(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEvent::gesturePhase(ID param_1,SEL param_2)
+
+{
+  char cVar1;
+  unsigned_long_long uVar2;
+  
+  cVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x84);
+  if ((byte)(cVar1 - 1U) < 8) {
+    uVar2 = *(unsigned_long_long *)(&DAT_100357ef0 + (ulong)(byte)(cVar1 - 1U) * 8);
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+
+
+// --- -[ECEvent scrollWheelPhase]  types=Q16@0:8  addr=0x100144cc0 ---
+// Address: 0x100144cc0
+// Namespace: ECEvent
+// Name: scrollWheelPhase
+// Signature: unsigned long long scrollWheelPhase(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEvent::scrollWheelPhase(ID param_1,SEL param_2)
+
+{
+  byte bVar1;
+  unsigned_long_long uVar2;
+  
+  bVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),99);
+  switch(bVar1) {
+  case 1:
+    uVar2 = (unsigned_long_long)bVar1;
+    break;
+  case 2:
+    uVar2 = 2;
+    break;
+  case 4:
+    uVar2 = 4;
+    break;
+  case 8:
+    uVar2 = 8;
+    break;
+  default:
+    if (bVar1 == 0x80) {
+      return 0x10;
+    }
+  case 3:
+  case 5:
+  case 6:
+  case 7:
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+
+
+// --- -[ECEvent momentumPhase]  types=Q16@0:8  addr=0x100144d3c ---
+// --- Resolved Constants/Strings ---
+//   DAT_100357f30 = (u64=4)
+// --------------------------------
+// Address: 0x100144d3c
+// Namespace: ECEvent
+// Name: momentumPhase
+// Signature: unsigned long long momentumPhase(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEvent::momentumPhase(ID param_1,SEL param_2)
+
+{
+  uint uVar1;
+  unsigned_long_long uVar2;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x7b);
+  if ((uVar1 & 0xfffffffc) == 0) {
+    uVar2 = *(unsigned_long_long *)(&DAT_100357f30 + (ulong)(uVar1 & 3) * 8);
+  }
+  else {
+    uVar2 = 0;
+  }
+  return uVar2;
+}
+
+
+
+
+// --- -[ECEvent connection]  types=I16@0:8  addr=0x100144d69 ---
+// Address: 0x100144d69
+// Namespace: ECEvent
+// Name: connection
+// Signature: unsigned int connection(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int ECEvent::connection(ID param_1,SEL param_2)
+
+{
+  unsigned_int uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x34);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent window]  types=I16@0:8  addr=0x100144d7c ---
+// Address: 0x100144d7c
+// Namespace: ECEvent
+// Name: window
+// Signature: unsigned int window(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int ECEvent::window(ID param_1,SEL param_2)
+
+{
+  unsigned_int uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x33);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent notifyCode]  types=S16@0:8  addr=0x100144d8f ---
+// Address: 0x100144d8f
+// Namespace: ECEvent
+// Name: notifyCode
+// Signature: unsigned short notifyCode(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_short ECEvent::notifyCode(ID param_1,SEL param_2)
+
+{
+  unsigned_short uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x40);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent drag]  types=^{OpaqueCoreDrag=II{DragTarget=QiI}{DragTarget=QiI}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}{CGPoint=dd}III{AEDesc=I^^{OpaqueAEDataStorageType}}IIIIiIIII{CGPoint=dd}C^{CGSRegionObject}{CGPoint=dd}^v^v^v{CGRect={CGPoint=dd}{CGSize=dd}}{CGRect={CGPoint=dd}{CGSize=dd}}ssss^{__CFRunLoopTimer}^{__CFRunLoopTimer}^{__CFRunLoopTimer}dfdiI{CGPoint=dd}^{__CFString}^{__CFDictionary}^{__CFDictionary}^v^?^?^vI^{OpaquePasteboardRef}^{OpaqueCoreDrag}^{__CFString}I^?^vq^{__CFDictionary}^{__CFDictionary}I{CGPoint=dd}^{__CFRunLoopTimer}^{__CFRunLoopTimer}ddq{CoreEnsembleInfo=^vi^{__CFRunLoop}III}{CoreWindowManagerInfo=^vI}^?^v^{__CFRunLoopTimer}d^?^v{CPSProcessSerNum=II}}16@0:8  addr=0x100144da6 ---
+// Address: 0x100144da6
+// Namespace: ECEvent
+// Name: drag
+// Signature: OpaqueCoreDrag * drag(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+OpaqueCoreDrag * ECEvent::drag(ID param_1,SEL param_2)
+
+{
+  return (OpaqueCoreDrag *)0x0;
+}
+
+
+
+
+// --- -[ECEvent deviceID]  types=Q16@0:8  addr=0x100144dae ---
+// Address: 0x100144dae
+// Namespace: ECEvent
+// Name: deviceID
+// Signature: unsigned long long deviceID(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECEvent::deviceID(ID param_1,SEL param_2)
+
+{
+  unsigned_long_long uVar1;
+  
+  uVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x57);
+  return uVar1;
+}
+
+
+
+
+// --- -[ECEvent timestamp]  types=d16@0:8  addr=0x100144dc1 ---
+// Address: 0x100144dc1
+// Namespace: ECEvent
+// Name: timestamp
+// Signature: double timestamp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+double ECEvent::timestamp(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined1 auVar2 [16];
+  
+  uVar1 = objc_msgSend(param_1,"time");
+  auVar2._8_4_ = (int)((ulong)uVar1 >> 0x20);
+  auVar2._0_8_ = uVar1;
+  auVar2._12_4_ = 0x45300000;
+  return (((double)CONCAT44(0x43300000,(int)uVar1) - 4503599627370496.0) +
+         (auVar2._8_8_ - 1.9342813113834067e+25)) / 1000000000.0;
+}
+
+
+
+
+// --- -[ECEvent stage]  types=q16@0:8  addr=0x100144df5 ---
+// Address: 0x100144df5
+// Namespace: ECEvent
+// Name: stage
+// Signature: long long stage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::stage(ID param_1,SEL param_2)
+
+{
+  long_long lVar1;
+  
+  lVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x8f);
+  return lVar1;
+}
+
+
+
+
+// --- -[ECEvent gestureBehaviorType]  types=q16@0:8  addr=0x100144e08 ---
+// --- Resolved Constants/Strings ---
+//   DAT_100357f50 = (u64=2)
+// --------------------------------
+// Address: 0x100144e08
+// Namespace: ECEvent
+// Name: gestureBehaviorType
+// Signature: long long gestureBehaviorType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECEvent::gestureBehaviorType(ID param_1,SEL param_2)
+
+{
+  char cVar1;
+  long_long lVar2;
+  
+  cVar1 = _CGEventGetIntegerValueField(*(undefined8 *)(param_1 + 8 /* self->_event (@) */),0x90);
+  if ((byte)(cVar1 - 1U) < 10) {
+    lVar2 = *(long_long *)(&DAT_100357f50 + (ulong)(byte)(cVar1 - 1U) * 8);
+  }
+  else {
+    lVar2 = 0;
+  }
+  return lVar2;
+}
+
+
+
+
+// --- -[ECEvent event]  types=@16@0:8  addr=0x1000240f0 ---
+// Address: 0x1000240f0
+// Namespace: ECEvent
+// Name: event
+// Signature: ID event(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECEvent::event(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_event (@) */);
+}
+
+
+
+
+// --- -[ECEvent session]  types=@16@0:8  addr=0x100144e36 ---
+// Address: 0x100144e36
+// Namespace: ECEvent
+// Name: session
+// Signature: ID session(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECEvent::session(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x38 /* self->_session (@) */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECEvent hitLayer]  types=@16@0:8  addr=0x100027b08 ---
+// Address: 0x100027b08
+// Namespace: ECEvent
+// Name: hitLayer
+// Signature: ID hitLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECEvent::hitLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_hitLayer (@"CALayer") */);
+}
+
+
+
+
+// --- -[ECEvent setHitLayer:]  types=v24@0:8@16  addr=0x100144e4e ---
+// Address: 0x100144e4e
+// Namespace: ECEvent
+// Name: setHitLayer:
+// Signature: void setHitLayer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECEvent::setHitLayer_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_hitLayer (@"CALayer") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECEvent hitWindow]  types=@16@0:8  addr=0x100144e5f ---
+// Address: 0x100144e5f
+// Namespace: ECEvent
+// Name: hitWindow
+// Signature: ID hitWindow(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECEvent::hitWindow(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x18 /* self->_hitWindow (@"WALayerKitWindow") */);
+}
+
+
+
+
+// --- -[ECEvent setHitWindow:]  types=v24@0:8@16  addr=0x100144e69 ---
+// Address: 0x100144e69
+// Namespace: ECEvent
+// Name: setHitWindow:
+// Signature: void setHitWindow:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECEvent::setHitWindow_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_hitWindow (@"WALayerKitWindow") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECEvent draggedDelta]  types={CGPoint=dd}16@0:8  addr=0x100144e7a ---
+// Address: 0x100144e7a
+// Namespace: ECEvent
+// Name: draggedDelta
+// Signature: CGPoint draggedDelta(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CGPoint ECEvent::draggedDelta(ID param_1,SEL param_2)
+
+{
+  return *(CGPoint *)(param_1 + 0x20 /* self->_draggedDelta ({CGPoint="x"d"y"d}) */);
+}
+
+
+
+
+// --- -[ECEvent setDraggedDelta:]  types=v32@0:8{CGPoint=dd}16  addr=0x100144e8a ---
+// Address: 0x100144e8a
+// Namespace: ECEvent
+// Name: setDraggedDelta:
+// Signature: void setDraggedDelta:(ID param_1, SEL param_2, CGPoint param_3)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECEvent::setDraggedDelta_(ID param_1,SEL param_2,CGPoint param_3)
+
+{
+  undefined8 in_XMM0_Qa;
+  undefined8 in_XMM1_Qa;
+  
+  *(undefined8 *)(param_1 + 0x20 /* self->_draggedDelta ({CGPoint="x"d"y"d}) */) = in_XMM0_Qa;
+  *(undefined8 *)(param_1 + 0x28) = in_XMM1_Qa;
+  return;
+}
+
+
+
+
+// --- -[ECEvent .cxx_destruct]  types=v16@0:8  addr=0x100020eca ---
+// Address: 0x100020eca
+// Namespace: ECEvent
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECEvent::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + 0x38 /* self->_session (@) */);
+  _objc_storeStrong(param_1 + 0x30 /* self->_characters (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 0x18 /* self->_hitWindow (@"WALayerKitWindow") */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_hitLayer (@"CALayer") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_event (@) */,0);
+  return;
+}
+
+
+

@@ -1,0 +1,1127 @@
+// ============================================================================
+// CLASS: ECGridLayer : CALayer (size=118)
+// ============================================================================
+// Ivars:
+//   +0x8: _layerSource (@"<ECLayerSource>", size=8)
+//   +0x10: _rowHeight (Q, size=8)
+//   +0x18: _columnWidth (Q, size=8)
+//   +0x20: _rowSpacing (Q, size=8)
+//   +0x28: _columnSpacing (Q, size=8)
+//   +0x30: _rows (q, size=8)
+//   +0x38: _columns (q, size=8)
+//   +0x40: _numberOfItems (Q, size=8)
+//   +0x48: _itemLayers (@"NSMutableArray", size=8)
+//   +0x50: _itemRange ({_NSRange="location"Q"length"Q}, size=16)
+//   +0x60: _clipLayer (@"CALayer", size=8)
+//   +0x68: _itemsLayer (@"CALayer", size=8)
+//   +0x70: _scaleFactor (f, size=4)
+//   +0x74: _autoCalcSizes (B, size=1)
+//   +0x75: _layoutRTL (B, size=1)
+
+// --- -[ECGridLayer initWithLayerSource:scaleFactor:layoutRTL:]  types=@32@0:8@16f24B28  addr=0x1000d41bd ---
+// --- Resolved Constants/Strings ---
+//   gEyeCandyShowBorders = (u64=0)
+// --------------------------------
+// Address: 0x1000d41bd
+// Namespace: ECGridLayer
+// Name: initWithLayerSource:scaleFactor:layoutRTL:
+// Signature: ID initWithLayerSource:scaleFactor:layoutRTL:(ID param_1, SEL param_2, ID param_3, float param_4, bool param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECGridLayer::initWithLayerSource_scaleFactor_layoutRTL_
+             (ID param_1,SEL param_2,ID param_3,float param_4,bool param_5)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  long lVar9;
+  objc_super local_50;
+  bool local_3c;
+  undefined8 local_38;
+  
+  local_38 = CONCAT44(local_38._4_4_,param_4);
+  uVar5 = objc_retain(param_3);
+  local_50.super_class = &objc::class_t::ECGridLayer;
+  local_50.receiver = param_1;
+  IVar6 = _objc_msgSendSuper2(&local_50,"init");
+  if (IVar6 != 0) {
+    lVar9 = IVar6 + _layerSource;
+    _objc_storeWeak(lVar9,uVar5);
+    *(undefined4 *)(IVar6 + _scaleFactor) = (undefined4)local_38;
+    uVar7 = _objc_opt_new(CALayer);
+    lVar3 = _clipLayer;
+    uVar8 = *(undefined8 *)(IVar6 + _clipLayer);
+    *(undefined8 *)(IVar6 + _clipLayer) = uVar7;
+    local_3c = param_5;
+    local_38 = uVar5;
+    objc_release(uVar8);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(IVar6 + lVar3),"setMasksToBounds:",1);
+    (*(code *)puVar1)(IVar6,"addSublayer:",*(undefined8 *)(IVar6 + lVar3));
+    uVar8 = _objc_opt_new(CALayer);
+    lVar4 = _itemsLayer;
+    uVar5 = *(undefined8 *)(IVar6 + _itemsLayer);
+    *(undefined8 *)(IVar6 + _itemsLayer) = uVar8;
+    objc_release(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar6 + lVar3),"addSublayer:",*(undefined8 *)(IVar6 + lVar4));
+    uVar5 = _objc_loadWeakRetained(lVar9);
+    uVar8 = (*(code *)puVar1)(uVar5,"numberOfItemsForLayer:",IVar6);
+    *(undefined8 *)(IVar6 + _numberOfItems) = uVar8;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = _objc_alloc(NSMutableArray);
+    uVar8 = (*(code *)puVar1)(uVar5,"initWithCapacity:",0);
+    uVar5 = *(undefined8 *)(IVar6 + _itemLayers);
+    *(undefined8 *)(IVar6 + _itemLayers) = uVar8;
+    (*(code *)puVar2)(uVar5);
+    uVar5 = local_38;
+    *(char *)(IVar6 + _layoutRTL) = (char)local_3c;
+    if (gEyeCandyShowBorders == '\x01') {
+      (*(code *)puVar1)(0x3ff0000000000000,*(undefined8 *)(IVar6 + lVar4),"setBorderWidth:");
+      uVar8 = _CGColorCreateGenericRGB(0,0,0x3ff0000000000000,0);
+      uVar8 = _objc_autorelease(uVar8);
+      (*(code *)puVar1)(*(undefined8 *)(IVar6 + lVar4),"setBorderColor:",uVar8);
+      lVar3 = _clipLayer;
+      (*(code *)puVar1)(0x3ff0000000000000,*(undefined8 *)(IVar6 + _clipLayer),"setBorderWidth:");
+      uVar8 = _CGColorCreateGenericRGB(0,0x3ff0000000000000,0x3ff0000000000000,0);
+      uVar8 = _objc_autorelease(uVar8);
+      (*(code *)puVar1)(*(undefined8 *)(IVar6 + lVar3),"setBorderColor:",uVar8);
+    }
+  }
+  objc_release(uVar5);
+  return IVar6;
+}
+
+
+
+
+// --- -[ECGridLayer initWithLayerSource:rows:columns:scaleFactor:layoutRTL:]  types=@48@0:8@16q24q32f40B44  addr=0x1000d43ec ---
+// Address: 0x1000d43ec
+// Namespace: ECGridLayer
+// Name: initWithLayerSource:rows:columns:scaleFactor:layoutRTL:
+// Signature: ID initWithLayerSource:rows:columns:scaleFactor:layoutRTL:(ID param_1, SEL param_2, ID param_3, long long param_4, long long param_5, float param_6, bool param_7)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECGridLayer::initWithLayerSource_rows_columns_scaleFactor_layoutRTL_
+             (ID param_1,SEL param_2,ID param_3,long_long param_4,long_long param_5,float param_6,
+             bool param_7)
+
+{
+  ID IVar1;
+  
+  IVar1 = objc_msgSend
+                    (param_1,"initWithLayerSource:scaleFactor:layoutRTL:",param_3,param_7);
+  if (IVar1 != 0) {
+    *(long_long *)(IVar1 + _rows) = param_4;
+    *(long_long *)(IVar1 + _columns) = param_5;
+    *(undefined1 *)(IVar1 + _autoCalcSizes) = 1;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[ECGridLayer setColumns:]  types=v24@0:8q16  addr=0x1000d4434 ---
+// Address: 0x1000d4434
+// Namespace: ECGridLayer
+// Name: setColumns:
+// Signature: void setColumns:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECGridLayer::setColumns_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  undefined8 *puVar1;
+  long lVar2;
+  undefined *puVar3;
+  ID IVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  ID local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  if (*(long_long *)(param_1 + _columns) != param_3) {
+    *(long_long *)(param_1 + _columns) = param_3;
+    local_d8 = 0;
+    uStack_d0 = 0;
+    local_e8 = 0;
+    uStack_e0 = 0;
+    local_f8 = (long *)0x0;
+    uStack_f0 = 0;
+    local_108 = 0;
+    lStack_100 = 0;
+    local_c8 = param_1;
+    local_c0 = objc_retain(*(undefined8 *)(param_1 + _itemLayers));
+    lVar5 = objc_msgSend
+                      (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,
+                       0x10);
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    if (lVar5 != 0) {
+      lVar2 = *local_f8;
+      do {
+        lVar6 = 0;
+        do {
+          if (*local_f8 != lVar2) {
+            _objc_enumerationMutation(local_c0);
+          }
+          (*(code *)puVar3)(*(undefined8 *)(lStack_100 + lVar6 * 8),"removeFromSuperlayer");
+          lVar6 = lVar6 + 1;
+        } while (lVar5 != lVar6);
+        lVar5 = (*(code *)puVar3)(local_c0,"countByEnumeratingWithState:objects:count:",&local_108,
+                                  local_b8,0x10);
+      } while (lVar5 != 0);
+    }
+    objc_release(local_c0);
+    IVar4 = local_c8;
+    objc_msgSend
+              (*(undefined8 *)(local_c8 + _itemLayers),"removeAllObjects");
+    puVar1 = (undefined8 *)(IVar4 + _itemRange);
+    *puVar1 = 0;
+    puVar1[1] = 0;
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECGridLayer update]  types=v16@0:8  addr=0x100025338 ---
+// --- Resolved Constants/Strings ---
+//   _DAT_100357040 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100025338
+// Namespace: ECGridLayer
+// Name: update
+// Signature: void update(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+void ECGridLayer::update(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  long lVar3;
+  undefined8 in_R9;
+  long lVar4;
+  undefined1 auVar5 [16];
+  undefined8 uVar6;
+  undefined8 uVar7;
+  double dVar8;
+  double dVar9;
+  undefined8 local_158;
+  long lStack_150;
+  long *local_148;
+  undefined8 uStack_140;
+  undefined8 local_138;
+  undefined8 uStack_130;
+  undefined8 local_128;
+  undefined8 uStack_120;
+  undefined8 local_118;
+  undefined8 uStack_110;
+  double local_108;
+  double dStack_100;
+  ulong local_f8;
+  undefined8 uStack_f0;
+  ID local_e0;
+  double local_d8;
+  double dStack_d0;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_f8 = *(ulong *)(param_1 + _rowHeight);
+  uStack_f0 = 0;
+  local_d8 = *(double *)(param_1 + _columnWidth);
+  dStack_d0 = 0.0;
+  local_158 = 0;
+  lStack_150 = 0;
+  local_148 = (long *)0x0;
+  uStack_140 = 0;
+  local_138 = 0;
+  uStack_130 = 0;
+  local_128 = 0;
+  uStack_120 = 0;
+  local_e0 = param_1;
+  local_c0 = objc_retain(*(undefined8 *)(param_1 + _itemLayers));
+  lVar3 = objc_msgSend
+                    (local_c0,"countByEnumeratingWithState:objects:count:",&local_158,local_b8,0x10)
+  ;
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  if (lVar3 != 0) {
+    auVar5._8_8_ = local_f8;
+    auVar5._0_8_ = local_d8;
+    auVar5 = pblendw(auVar5,_DAT_100357040 /* d=0 */,0xcc);
+    local_d8 = ((double)((ulong)local_d8 >> 0x20 | 0x4530000000000000) - 1.9342813118337666e+25) +
+               SUB168(auVar5 | _DAT_100356ed0,0);
+    dStack_d0 = ((double)(local_f8 >> 0x20 | 0x4530000000000000) - 1.9342813118337666e+25) +
+                SUB168(auVar5 | _DAT_100356ed0,8);
+    lVar1 = *local_148;
+    do {
+      lVar4 = 0;
+      do {
+        if (*local_148 != lVar1) {
+          _objc_enumerationMutation(local_c0);
+        }
+        local_118 = 0;
+        uStack_110 = 0;
+        local_108 = local_d8;
+        dStack_100 = dStack_d0;
+        uVar6 = 0;
+        uVar7 = 0;
+        dVar8 = local_d8;
+        dVar9 = dStack_d0;
+        (*(code *)puVar2)(*(undefined8 *)(lStack_150 + lVar4 * 8),"setBounds:");
+        lVar4 = lVar4 + 1;
+      } while (lVar3 != lVar4);
+      lVar3 = (*(code *)puVar2)(local_c0,"countByEnumeratingWithState:objects:count:",&local_158,
+                                local_b8,0x10,in_R9,uVar6,uVar7,dVar8,dVar9);
+    } while (lVar3 != 0);
+  }
+  objc_release(local_c0);
+  objc_msgSend(local_e0,"_layoutItemLayers");
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECGridLayer itemLayerForIndex:]  types=@24@0:8Q16  addr=0x1000d45ad ---
+// Address: 0x1000d45ad
+// Namespace: ECGridLayer
+// Name: itemLayerForIndex:
+// Signature: ID itemLayerForIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECGridLayer::itemLayerForIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  long lVar1;
+  ulong uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  ulong uVar5;
+  
+  lVar1 = _itemLayers;
+  uVar5 = param_3 - *(long *)(param_1 + _itemRange);
+  uVar2 = objc_msgSend(*(undefined8 *)(param_1 + _itemLayers),"count");
+  if (uVar5 < uVar2) {
+    uVar3 = objc_msgSend
+                      (*(undefined8 *)(param_1 + lVar1),"objectAtIndexedSubscript:",uVar5);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  }
+  else {
+    uVar3 = 0;
+  }
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECGridLayer itemLayersForRange:]  types=@32@0:8{_NSRange=QQ}16  addr=0x1000d4617 ---
+// Address: 0x1000d4617
+// Namespace: ECGridLayer
+// Name: itemLayersForRange:
+// Signature: ID itemLayersForRange:(ECGridLayer * this, ID param_1, SEL param_2, _NSRange param_3)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID __thiscall
+ECGridLayer::itemLayersForRange_(ECGridLayer *this,ID param_1,SEL param_2,_NSRange param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  unsigned_long_long uVar5;
+  ulong uVar6;
+  
+  uVar5 = param_3.field1_0x8;
+  uVar6 = param_3.field0_0x0;
+  uVar1 = objc_msgSend
+                    (NSMutableArray,"arrayWithCapacity:",0);
+  uVar1 = _objc_retainAutoreleasedReturnValue(uVar1);
+  if (uVar6 < uVar5 + uVar6) {
+    do {
+      uVar2 = objc_msgSend(param_1,"itemLayerForIndex:",uVar6);
+      lVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+      if (lVar3 != 0) {
+        objc_msgSend(uVar1,"addObject:",lVar3);
+      }
+      objc_release(lVar3);
+      uVar6 = uVar6 + 1;
+      uVar5 = uVar5 - 1;
+    } while (uVar5 != 0);
+  }
+  IVar4 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECGridLayer itemIndexForLayer:]  types=Q24@0:8@16  addr=0x1000d46bb ---
+// Address: 0x1000d46bb
+// Namespace: ECGridLayer
+// Name: itemIndexForLayer:
+// Signature: unsigned long long itemIndexForLayer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+unsigned_long_long ECGridLayer::itemIndexForLayer_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  long lVar2;
+  unsigned_long_long uVar3;
+  
+  uVar3 = 0x7fffffffffffffff;
+  lVar1 = objc_retain(param_3);
+  if (lVar1 != 0) {
+    lVar2 = objc_msgSend
+                      (*(undefined8 *)(param_1 + _itemLayers),"indexOfObject:",lVar1);
+    if (lVar2 != 0x7fffffffffffffff) {
+      uVar3 = lVar2 + *(long *)(param_1 + _itemRange);
+    }
+  }
+  objc_release(lVar1);
+  return uVar3;
+}
+
+
+
+
+// --- -[ECGridLayer layerSourceInvalidated:]  types=v24@0:8@16  addr=0x1000d4728 ---
+// Address: 0x1000d4728
+// Namespace: ECGridLayer
+// Name: layerSourceInvalidated:
+// Signature: void layerSourceInvalidated:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECGridLayer::layerSourceInvalidated_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = (undefined8 *)(param_1 + _itemRange);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+                    /* WARNING: Could not recover jumptable at 0x0001000d4742. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"_layoutItemLayers");
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer layerSourceInvalidated:forRange:]  types=v40@0:8@16{_NSRange=QQ}24  addr=0x1000d4748 ---
+// Address: 0x1000d4748
+// Namespace: ECGridLayer
+// Name: layerSourceInvalidated:forRange:
+// Signature: void layerSourceInvalidated:forRange:(ID param_1, SEL param_2, ID param_3, _NSRange param_4)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void ECGridLayer::layerSourceInvalidated_forRange_
+               (ID param_1,SEL param_2,ID param_3,_NSRange param_4)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined1 auVar6 [16];
+  
+  auVar6 = _NSIntersectionRange
+                     (param_4.field0_0x0,param_4.field1_0x8,*(undefined8 *)(param_1 + _itemRange),
+                      *(undefined8 *)(param_1 + 8 /* self->_layerSource (@"<ECLayerSource>") */ + _itemRange));
+  lVar5 = auVar6._8_8_;
+  if (lVar5 != 0) {
+    uVar3 = objc_msgSend(param_1,"itemLayersForRange:",auVar6._0_8_,lVar5)
+    ;
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar4 = _objc_loadWeakRetained(_layerSource + param_1);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend
+              (*(undefined4 *)(param_1 + _scaleFactor),uVar4,
+               "setContentInLayers:withDataRange:forLayer:usingScaleFactor:",uVar3,auVar6._0_8_,
+               lVar5,param_1);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar4);
+    (*(code *)puVar1)(param_1,"_layoutItemLayers");
+    (*(code *)puVar2)(puVar2,uVar3);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer layout]  types=v16@0:8  addr=0x100015cc5 ---
+// Address: 0x100015cc5
+// Namespace: ECGridLayer
+// Name: layout
+// Signature: void layout(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECGridLayer::layout(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined local_68 [16];
+  undefined8 local_58;
+  double dStack_50;
+  undefined8 local_38;
+  double dStack_30;
+  
+  _objc_msgSend_stret(local_68,param_1,"bounds");
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  dStack_30 = dStack_50 + 10.0;
+  local_38 = local_58;
+  objc_msgSend(*(undefined8 *)(param_1 + _clipLayer),"setFrame:");
+  local_38 = local_58;
+  dStack_30 = dStack_50;
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + _itemsLayer),"setFrame:");
+  _layoutItemLayers(param_1,"_layoutItemLayers");
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer _layoutItemLayers]  types=v16@0:8  addr=0x1000d4827 ---
+// Address: 0x1000d4827
+// Namespace: ECGridLayer
+// Name: _layoutItemLayers
+// Signature: void _layoutItemLayers(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+void ECGridLayer::_layoutItemLayers(ID param_1,SEL param_2)
+
+{
+  ulong uVar1;
+  undefined *puVar2;
+  undefined *puVar3;
+  char *pcVar4;
+  ulong uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  long lVar8;
+  int iVar9;
+  long lVar10;
+  long lVar11;
+  double dVar12;
+  double dVar13;
+  undefined1 auVar14 [16];
+  double extraout_XMM0_Qb;
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  undefined1 local_1c8 [16];
+  undefined1 local_1b8 [16];
+  undefined1 local_1a8 [16];
+  undefined1 local_198 [16];
+  long local_180;
+  undefined8 local_178;
+  undefined8 uStack_170;
+  double local_168;
+  double dStack_160;
+  undefined1 local_158 [16];
+  double local_148;
+  double dStack_140;
+  char *local_138;
+  double dStack_130;
+  double local_128;
+  double dStack_120;
+  char *local_110;
+  long local_108;
+  char *local_100;
+  undefined8 local_f8;
+  double local_f0;
+  char *local_e8;
+  double dStack_e0;
+  char *local_d8;
+  ID local_d0;
+  double local_c8;
+  char local_ba;
+  char local_b9;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  if (*(ID *)(param_1 + _itemsLayer) == 0) {
+    local_168 = 0.0;
+    dStack_160 = 0.0;
+    local_178 = 0;
+    uStack_170 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_178,*(ID *)(param_1 + _itemsLayer),"bounds");
+  }
+  uVar5 = objc_msgSend(*(undefined8 *)(param_1 + _itemLayers),"count");
+  local_c8 = _rowHeight;
+  if (*(char *)(param_1 + _autoCalcSizes) != '\0') {
+    *(long *)(param_1 + (long)_rowHeight) =
+         (long)(int)(dStack_160 / (double)*(long *)(param_1 + _rows));
+    *(long *)(param_1 + _columnWidth) =
+         (long)(int)(local_168 / (double)*(long *)(param_1 + _columns));
+  }
+  local_f0 = dStack_160;
+  local_180 = *(long *)(param_1 + _rowSpacing) + *(long *)(param_1 + (long)local_c8);
+  local_b9 = objc_msgSend(param_1,"layoutRTL");
+  local_ba = ECDisableActionsBegin();
+  lVar10 = _itemLayers;
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar1 = *(ulong *)(param_1 + _numberOfItems);
+  lVar11 = uVar5 - uVar1;
+  local_d0 = param_1;
+  if (lVar11 != 0) {
+    if (uVar5 < uVar1) {
+      lVar10 = uVar1 - uVar5;
+      local_e8 = (char *)(_layerSource + param_1);
+      local_d8 = "makeLayerForLayer:";
+      local_110 = "addObject:";
+      local_108 = _columnWidth;
+      local_138 = "setBounds:";
+      local_100 = "insertSublayer:atIndex:";
+      do {
+        uVar6 = _objc_loadWeakRetained(local_e8);
+        uVar7 = (*(code *)puVar2)(uVar6,local_d8,param_1);
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        puVar3 = PTR__objc_release_1003f1188;
+        objc_release(uVar6);
+        (*(code *)puVar2)(*(undefined8 *)(param_1 + _itemLayers),local_110,uVar7);
+        auVar14._8_8_ = *(ulong *)(param_1 + (long)local_c8);
+        auVar14._0_8_ = *(ulong *)(param_1 + local_108);
+        local_158 = (undefined1  [16])0x0;
+        auVar14 = pblendw(auVar14,(undefined1  [16])0x0,0xcc);
+        local_148 = ((double)(*(ulong *)(param_1 + local_108) >> 0x20 | 0x4530000000000000) -
+                    1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,0);
+        dStack_140 = ((double)(*(ulong *)(param_1 + (long)local_c8) >> 0x20 | 0x4530000000000000) -
+                     1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,8);
+        (*(code *)puVar2)(uVar7,local_138);
+        (*(code *)puVar2)(*(undefined8 *)(param_1 + _itemsLayer),local_100,uVar7,0);
+        (*(code *)puVar3)(uVar7);
+        lVar10 = lVar10 + -1;
+      } while (lVar10 != 0);
+    }
+    else {
+      local_e8 = "removeFromSuperlayer";
+      local_d8 = "removeObject:";
+      do {
+        uVar6 = (*(code *)puVar2)(*(undefined8 *)(param_1 + lVar10),"lastObject");
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        (*(code *)puVar2)(uVar6,local_e8);
+        (*(code *)puVar2)(*(undefined8 *)(param_1 + lVar10),local_d8,uVar6);
+        objc_release(uVar6);
+        lVar11 = lVar11 + -1;
+      } while (lVar11 != 0);
+    }
+  }
+  lVar11 = _itemRange;
+  lVar10 = *(long *)(param_1 + _numberOfItems);
+  if ((*(long *)(param_1 + _itemRange) != 0) || (lVar10 != *(long *)(param_1 + 8 /* self->_layerSource (@"<ECLayerSource>") */ + _itemRange))) {
+    *(undefined8 *)(param_1 + _itemRange) = 0;
+    *(long *)(param_1 + 8 /* self->_layerSource (@"<ECLayerSource>") */ + lVar11) = lVar10;
+    lVar11 = _itemLayers;
+    uVar7 = objc_retain(*(undefined8 *)(param_1 + _itemLayers));
+    lVar8 = objc_msgSend(*(undefined8 *)(param_1 + lVar11),"count");
+    uVar6 = uVar7;
+    if (lVar10 != lVar8) {
+      uVar6 = objc_msgSend
+                        (*(undefined8 *)(param_1 + lVar11),"subarrayWithRange:",0,lVar10);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      objc_release(uVar7);
+      param_1 = local_d0;
+    }
+    uVar7 = _objc_loadWeakRetained(_layerSource + param_1);
+    objc_msgSend
+              (uVar7,"setContentInLayers:withDataRange:forLayer:usingScaleFactor:",uVar6,0,lVar10,
+               local_d0);
+    param_1 = local_d0;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar7);
+    (*(code *)puVar2)(uVar6);
+  }
+  dVar13 = local_c8;
+  lVar11 = _columnWidth;
+  lVar10 = _itemLayers;
+  auVar16._8_8_ = *(ulong *)(param_1 + (long)local_c8);
+  auVar16._0_8_ = *(ulong *)(param_1 + _columnWidth);
+  auVar14 = pblendw(auVar16,(undefined1  [16])0x0,0xcc);
+  local_e8 = (char *)(((double)(*(ulong *)(param_1 + _columnWidth) >> 0x20 | 0x4530000000000000) -
+                      1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,0));
+  dStack_130 = ((double)(*(ulong *)(param_1 + (long)local_c8) >> 0x20 | 0x4530000000000000) -
+               1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,8);
+  local_128 = (double)local_e8 * 0.5;
+  pcVar4 = local_e8;
+  dStack_120 = dStack_130;
+  dStack_e0 = dStack_130;
+  if (local_b9 != '\0') {
+    dVar12 = (double)_CGRectGetMaxX();
+    auVar17._8_8_ = *(ulong *)(param_1 + (long)dVar13);
+    auVar17._0_8_ = *(ulong *)(param_1 + lVar11);
+    auVar14 = pblendw(auVar17,(undefined1  [16])0x0,0xcc);
+    local_128 = dVar12 - local_128;
+    dStack_130 = ((double)(*(ulong *)(param_1 + (long)dVar13) >> 0x20 | 0x4530000000000000) -
+                 1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,8);
+    pcVar4 = (char *)(((double)(*(ulong *)(param_1 + lVar11) >> 0x20 | 0x4530000000000000) -
+                      1.9342813118337666e+25) + SUB168(auVar14 | _DAT_100356ed0,0));
+    dStack_120 = extraout_XMM0_Qb;
+  }
+  local_138 = pcVar4;
+  local_198 = (undefined1  [16])0x0;
+  local_1a8 = (undefined1  [16])0x0;
+  local_1b8 = (undefined1  [16])0x0;
+  local_1c8 = (undefined1  [16])0x0;
+  local_f8 = objc_retain(*(undefined8 *)(param_1 + lVar10));
+  local_d8 = (char *)objc_msgSend
+                               (local_f8,"countByEnumeratingWithState:objects:count:",local_1c8,
+                                local_b8,0x10);
+  if (local_d8 != (char *)0x0) {
+    local_c8 = (double)(long)local_f0 - dStack_e0 * 0.5;
+    local_f0 = (double)local_180;
+    local_100 = *(char **)local_1b8._0_8_;
+    iVar9 = 0;
+    local_e8 = (char *)local_128;
+    do {
+      local_110 = "setPosition:";
+      local_108 = _columns;
+      lVar10 = 0;
+      do {
+        if (*(char **)local_1b8._0_8_ != local_100) {
+          _objc_enumerationMutation(local_f8);
+        }
+        puVar2 = PTR__objc_msgSend_1003f1148;
+        uVar6 = *(undefined8 *)(local_1c8._8_8_ + lVar10 * 8);
+        objc_msgSend(local_e8,uVar6,local_110);
+        local_158 = ZEXT816(0);
+        local_148 = (double)local_138;
+        dStack_140 = dStack_130;
+        (*(code *)puVar2)(uVar6,"setBounds:");
+        iVar9 = iVar9 + 1;
+        if (*(long *)(local_d0 + local_108) == (long)iVar9) {
+          local_c8 = local_c8 - local_f0;
+          iVar9 = 0;
+          local_e8 = (char *)local_128;
+        }
+        else {
+          auVar15._0_8_ = (double)CONCAT44(0x43300000,(int)*(undefined8 *)(local_d0 + _columnWidth))
+          ;
+          auVar15._8_4_ = (int)((ulong)*(undefined8 *)(local_d0 + _columnWidth) >> 0x20);
+          auVar15._12_4_ = 0x45300000;
+          dVar13 = (auVar15._0_8_ - 4503599627370496.0) + (auVar15._8_8_ - 1.9342813113834067e+25);
+          if (local_b9 == '\0') {
+            local_e8 = (char *)((double)local_e8 + dVar13);
+          }
+          else {
+            local_e8 = (char *)((double)local_e8 - dVar13);
+          }
+        }
+        lVar10 = lVar10 + 1;
+      } while (local_d8 != (char *)lVar10);
+      local_d8 = (char *)objc_msgSend
+                                   (local_f8,"countByEnumeratingWithState:objects:count:",local_1c8,
+                                    local_b8,0x10);
+    } while (local_d8 != (char *)0x0);
+  }
+  objc_release(local_f8);
+  if (local_ba != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer rowHeight]  types=Q16@0:8  addr=0x1000d4ff9 ---
+// Address: 0x1000d4ff9
+// Namespace: ECGridLayer
+// Name: rowHeight
+// Signature: unsigned long long rowHeight(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECGridLayer::rowHeight(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _rowHeight);
+}
+
+
+
+
+// --- -[ECGridLayer setRowHeight:]  types=v24@0:8Q16  addr=0x1000d500a ---
+// Address: 0x1000d500a
+// Namespace: ECGridLayer
+// Name: setRowHeight:
+// Signature: void setRowHeight:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECGridLayer::setRowHeight_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + _rowHeight) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer columnWidth]  types=Q16@0:8  addr=0x1000d501b ---
+// Address: 0x1000d501b
+// Namespace: ECGridLayer
+// Name: columnWidth
+// Signature: unsigned long long columnWidth(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECGridLayer::columnWidth(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _columnWidth);
+}
+
+
+
+
+// --- -[ECGridLayer setColumnWidth:]  types=v24@0:8Q16  addr=0x1000d502c ---
+// Address: 0x1000d502c
+// Namespace: ECGridLayer
+// Name: setColumnWidth:
+// Signature: void setColumnWidth:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECGridLayer::setColumnWidth_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + _columnWidth) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer rowSpacing]  types=Q16@0:8  addr=0x1000d503d ---
+// Address: 0x1000d503d
+// Namespace: ECGridLayer
+// Name: rowSpacing
+// Signature: unsigned long long rowSpacing(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECGridLayer::rowSpacing(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _rowSpacing);
+}
+
+
+
+
+// --- -[ECGridLayer columnSpacing]  types=Q16@0:8  addr=0x1000d504e ---
+// Address: 0x1000d504e
+// Namespace: ECGridLayer
+// Name: columnSpacing
+// Signature: unsigned long long columnSpacing(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECGridLayer::columnSpacing(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _columnSpacing);
+}
+
+
+
+
+// --- -[ECGridLayer rows]  types=q16@0:8  addr=0x1000d505f ---
+// Address: 0x1000d505f
+// Namespace: ECGridLayer
+// Name: rows
+// Signature: long long rows(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECGridLayer::rows(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _rows);
+}
+
+
+
+
+// --- -[ECGridLayer setRows:]  types=v24@0:8q16  addr=0x1000d5070 ---
+// Address: 0x1000d5070
+// Namespace: ECGridLayer
+// Name: setRows:
+// Signature: void setRows:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECGridLayer::setRows_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  *(long_long *)(param_1 + _rows) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer numberOfItems]  types=Q16@0:8  addr=0x1000d5081 ---
+// Address: 0x1000d5081
+// Namespace: ECGridLayer
+// Name: numberOfItems
+// Signature: unsigned long long numberOfItems(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECGridLayer::numberOfItems(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + _numberOfItems);
+}
+
+
+
+
+// --- -[ECGridLayer columns]  types=q16@0:8  addr=0x1000d5092 ---
+// Address: 0x1000d5092
+// Namespace: ECGridLayer
+// Name: columns
+// Signature: long long columns(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECGridLayer::columns(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + _columns);
+}
+
+
+
+
+// --- -[ECGridLayer clipLayer]  types=@16@0:8  addr=0x1000d50a3 ---
+// Address: 0x1000d50a3
+// Namespace: ECGridLayer
+// Name: clipLayer
+// Signature: ID clipLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECGridLayer::clipLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _clipLayer);
+}
+
+
+
+
+// --- -[ECGridLayer itemsLayer]  types=@16@0:8  addr=0x1000d50b4 ---
+// Address: 0x1000d50b4
+// Namespace: ECGridLayer
+// Name: itemsLayer
+// Signature: ID itemsLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECGridLayer::itemsLayer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _itemsLayer);
+}
+
+
+
+
+// --- -[ECGridLayer itemLayers]  types=@16@0:8  addr=0x1000d50c5 ---
+// Address: 0x1000d50c5
+// Namespace: ECGridLayer
+// Name: itemLayers
+// Signature: ID itemLayers(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECGridLayer::itemLayers(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + _itemLayers);
+}
+
+
+
+
+// --- -[ECGridLayer scaleFactor]  types=f16@0:8  addr=0x1000d50d6 ---
+// Address: 0x1000d50d6
+// Namespace: ECGridLayer
+// Name: scaleFactor
+// Signature: float scaleFactor(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+float ECGridLayer::scaleFactor(ID param_1,SEL param_2)
+
+{
+  return *(float *)(param_1 + _scaleFactor);
+}
+
+
+
+
+// --- -[ECGridLayer setScaleFactor:]  types=v20@0:8f16  addr=0x1000d50e8 ---
+// Address: 0x1000d50e8
+// Namespace: ECGridLayer
+// Name: setScaleFactor:
+// Signature: void setScaleFactor:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECGridLayer::setScaleFactor_(ID param_1,SEL param_2,float param_3)
+
+{
+  *(float *)(param_1 + _scaleFactor) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer layoutRTL]  types=B16@0:8  addr=0x1000d50fa ---
+// Address: 0x1000d50fa
+// Namespace: ECGridLayer
+// Name: layoutRTL
+// Signature: bool layoutRTL(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECGridLayer::layoutRTL(ID param_1,SEL param_2)
+
+{
+  return (bool)CONCAT71((int7)((ulong)_layoutRTL >> 8),*(undefined1 *)(param_1 + _layoutRTL));
+}
+
+
+
+
+// --- -[ECGridLayer setLayoutRTL:]  types=v20@0:8B16  addr=0x1000d510a ---
+// Address: 0x1000d510a
+// Namespace: ECGridLayer
+// Name: setLayoutRTL:
+// Signature: void setLayoutRTL:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECGridLayer::setLayoutRTL_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + _layoutRTL) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[ECGridLayer .cxx_destruct]  types=v16@0:8  addr=0x100028b29 ---
+// Address: 0x100028b29
+// Namespace: ECGridLayer
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECGridLayer::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(_itemsLayer + param_1,0);
+  _objc_storeStrong(_clipLayer + param_1,0);
+  _objc_storeStrong(_itemLayers + param_1,0);
+  _objc_destroyWeak(param_1 + _layerSource);
+  return;
+}
+
+
+

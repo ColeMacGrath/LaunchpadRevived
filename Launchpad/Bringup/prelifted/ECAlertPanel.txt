@@ -1,0 +1,1575 @@
+// ============================================================================
+// CLASS: ECAlertPanel : NSObject (size=176)
+// ============================================================================
+// Ivars:
+//   +0x8: _delegate (@"<ECAlertPanelDelegate>", size=8)
+//   +0x10: _backgroundLayer (@"_ECAlertPanelBackgroundLayer", size=8)
+//   +0x18: _hostLayer (@"CALayerHost", size=8)
+//   +0x20: _windowID (I, size=4)
+//   +0x28: _globalHostFrame ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}, size=32)
+//   +0x48: _psn ({CPSProcessSerNum="hi"I"lo"I}, size=8)
+//   +0x50: _pid (i, size=4)
+//   +0x54: _connection_uuid ([16C], size=16)
+//   +0x68: _connection (@"NSObject<OS_xpc_object>", size=8)
+//   +0x70: _queuedEvents (@"NSMutableArray", size=8)
+//   +0x78: _scaleFactor (f, size=4)
+//   +0x7c: _mouseDownInHost (b1, size=1)
+//   +0x7c: _hasConnection (b1, size=1)
+//   +0x7c: _connectionInvalid (b1, size=1)
+//   +0x7c: _queueEvents (b1, size=1)
+//   +0x80: _icon (@, size=8)
+//   +0x88: _alertTitle (@"NSString", size=8)
+//   +0x90: _alertMessage (@"NSString", size=8)
+//   +0x98: _cancelButtonTitle (@"NSString", size=8)
+//   +0xa0: _actionButtonTitle (@"NSString", size=8)
+//   +0xa8: _containerWindow (@"WALayerKitWindow", size=8)
+
+// --- +[ECAlertPanel alertPanelForHelperPID:]  types=@20@0:8i16  addr=0x10007dcbd ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9b8 = (u64=0)
+// --------------------------------
+// Address: 0x10007dcbd
+// Namespace: ECAlertPanel
+// Name: alertPanelForHelperPID:
+// Signature: ID alertPanelForHelperPID:(ID param_1, SEL param_2, int param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+ID ECAlertPanel::alertPanelForHelperPID_(ID param_1,SEL param_2,int param_3)
+
+{
+  long lVar1;
+  char cVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  long lVar7;
+  undefined8 local_f8;
+  long lStack_f0;
+  long *local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  undefined8 uStack_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_f8 = 0;
+  lStack_f0 = 0;
+  local_e8 = (long *)0x0;
+  uStack_e0 = 0;
+  local_d8 = 0;
+  uStack_d0 = 0;
+  local_c8 = 0;
+  uStack_c0 = 0;
+  uVar3 = objc_retain(DAT_10048b9b8);
+  lVar4 = objc_msgSend
+                    (uVar3,"countByEnumeratingWithState:objects:count:",&local_f8,local_b8,0x10);
+  if (lVar4 != 0) {
+    lVar1 = *local_e8;
+    do {
+      lVar7 = 0;
+      do {
+        if (*local_e8 != lVar1) {
+          _objc_enumerationMutation(uVar3);
+        }
+        if (*(int *)(*(long *)(lStack_f0 + lVar7 * 8) + 0x50) == param_3) {
+          uVar5 = objc_retain();
+          objc_release(uVar3);
+          goto LAB_10007ddd7;
+        }
+        lVar7 = lVar7 + 1;
+      } while (lVar4 != lVar7);
+      lVar4 = objc_msgSend
+                        (uVar3,"countByEnumeratingWithState:objects:count:",&local_f8,local_b8,0x10)
+      ;
+    } while (lVar4 != 0);
+  }
+  objc_release(uVar3);
+  cVar2 = _os_log_type_enabled(PTR___os_log_default_1003f0330,0x10);
+  if (cVar2 != '\0') {
+    FUN_10034defd(param_3);
+  }
+  uVar5 = 0;
+LAB_10007ddd7:
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar6 = _objc_autoreleaseReturnValue(uVar5);
+    return IVar6;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- +[ECAlertPanel activeAlertPanel]  types=@16@0:8  addr=0x10007de0e ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9b0 = (u64=0)
+// --------------------------------
+// Address: 0x10007de0e
+// Namespace: ECAlertPanel
+// Name: activeAlertPanel
+// Signature: ID activeAlertPanel(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::activeAlertPanel(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+  IVar1 = _objc_retainAutoreleaseReturnValue(DAT_10048b9b0);
+  return IVar1;
+}
+
+
+
+
+// --- -[ECAlertPanel initWithTitle:message:icon:delegate:cancelButtonTitle:actionButtonTitle:scaleFactor:containerWindow:]  types=@76@0:8@16@24@32@40@48@56f64@68  addr=0x10007de1f ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9b8 = (u64=0)
+//   gEyeCandyShowBorders = (u64=0)
+// --------------------------------
+// Address: 0x10007de1f
+// Namespace: ECAlertPanel
+// Name: initWithTitle:message:icon:delegate:cancelButtonTitle:actionButtonTitle:scaleFactor:containerWindow:
+// Signature: ID initWithTitle:message:icon:delegate:cancelButtonTitle:actionButtonTitle:scaleFactor:containerWindow:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5, ID param_6, ID param_7, ID param_8, float param_9, ID param_10)
+
+
+/* Function Stack Size: 0x4c bytes */
+
+ID ECAlertPanel::
+   initWithTitle_message_icon_delegate_cancelButtonTitle_actionButtonTitle_scaleFactor_containerWindow_
+             (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5,ID param_6,ID param_7,
+             ID param_8,float param_9,ID param_10)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  long lVar8;
+  undefined8 uVar9;
+  undefined4 in_XMM0_Db;
+  objc_super local_70;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  ID local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_38 = param_1;
+  local_50 = objc_retain(CONCAT44(in_XMM0_Db,param_9),param_3);
+  local_48 = (*(code *)puVar1)(param_4);
+  local_40 = (*(code *)puVar1)(param_5);
+  IVar4 = (*(code *)puVar1)(param_6);
+  uVar5 = (*(code *)puVar1)(param_7);
+  uVar6 = (*(code *)puVar1)(param_8);
+  local_60 = (*(code *)puVar1)(param_10);
+  local_70.receiver = local_38;
+  local_70.super_class = &objc::class_t::ECAlertPanel;
+  IVar7 = _objc_msgSendSuper2(&local_70,"init");
+  if (IVar7 != 0) {
+    local_58 = uVar5;
+    local_38 = IVar4;
+    _objc_storeWeak(IVar7 + 8,IVar4);
+    if (DAT_10048b9b8 == 0) {
+      uVar5 = _objc_alloc(NSHashTable);
+      lVar8 = objc_msgSend(uVar5,"initWithOptions:capacity:",5,0);
+      lVar3 = DAT_10048b9b8;
+      DAT_10048b9b8 = lVar8;
+      objc_release(lVar3);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(DAT_10048b9b8,"addObject:",IVar7);
+    _uuid_generate((uchar *)(IVar7 + 0x54));
+    uVar9 = _objc_opt_new(CALayerHost);
+    uVar5 = *(undefined8 *)(IVar7 + 0x18);
+    *(undefined8 *)(IVar7 + 0x18) = uVar9;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar7 + 0x18),"setEventDelegate:",IVar7);
+    uVar9 = _objc_opt_new(&objc::class_t::_ECAlertPanelBackgroundLayer);
+    uVar5 = *(undefined8 *)(IVar7 + 0x10);
+    *(undefined8 *)(IVar7 + 0x10) = uVar9;
+    (*(code *)puVar2)(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar7 + 0x10),"setEventDelegate:",IVar7);
+    (*(code *)puVar1)(0x3f800000,*(undefined8 *)(IVar7 + 0x10),"setOpacity:");
+    uVar5 = local_58;
+    if (gEyeCandyShowBorders == '\x01') {
+      uVar9 = _CGColorCreateGenericRGB(0,0,0x3ff0000000000000,0);
+      uVar9 = _objc_autorelease(uVar9);
+      (*(code *)puVar1)(*(undefined8 *)(IVar7 + 0x18),"setBorderColor:",uVar9);
+      (*(code *)puVar1)(0x3ff0000000000000,*(undefined8 *)(IVar7 + 0x18),"setBorderWidth:");
+      uVar9 = _CGColorCreateGenericRGB(0x3ff0000000000000,0,0,0);
+      uVar9 = _objc_autorelease(uVar9);
+      (*(code *)puVar1)(*(undefined8 *)(IVar7 + 0x10),"setBorderColor:",uVar9);
+      (*(code *)puVar1)(0x3ff0000000000000,*(undefined8 *)(IVar7 + 0x10),"setBorderWidth:");
+    }
+    _objc_storeWeak(IVar7 + 0x80,local_40);
+    _objc_storeWeak(IVar7 + 0x88,local_50);
+    _objc_storeWeak(IVar7 + 0x90,local_48);
+    _objc_storeWeak(IVar7 + 0x98,uVar5);
+    _objc_storeWeak(IVar7 + 0xa0,uVar6);
+    _objc_storeStrong(IVar7 + 0xa8,param_10);
+    *(byte *)(IVar7 + 0x7c) = *(byte *)(IVar7 + 0x7c) | 8;
+    IVar4 = local_38;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_60);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(IVar4);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(local_48);
+  (*(code *)puVar1)(local_50);
+  return IVar7;
+}
+
+
+
+
+// --- -[ECAlertPanel dealloc]  types=v16@0:8  addr=0x10007e0f3 ---
+// Address: 0x10007e0f3
+// Namespace: ECAlertPanel
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  objc_super local_30;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(param_1,"_closeConnection");
+  cVar2 = ECDisableActionsBegin();
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"setContextId:",0);
+  (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"removeFromSuperlayer");
+  if (cVar2 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  local_30.super_class = &objc::class_t::ECAlertPanel;
+  local_30.receiver = param_1;
+  _objc_msgSendSuper2(&local_30,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel setScaleFactor:]  types=v20@0:8f16  addr=0x10007e17e ---
+// Address: 0x10007e17e
+// Namespace: ECAlertPanel
+// Name: setScaleFactor:
+// Signature: void setScaleFactor:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECAlertPanel::setScaleFactor_(ID param_1,SEL param_2,float param_3)
+
+{
+  if ((*(float *)(param_1 + 0x78 /* self->_scaleFactor (f) */) != param_3) || (NAN(*(float *)(param_1 + 0x78 /* self->_scaleFactor (f) */)) || NAN(param_3)))
+  {
+    *(float *)(param_1 + 0x78 /* self->_scaleFactor (f) */) = param_3;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel showRelativeToLayer:inRootLayer:]  types=v32@0:8@16@24  addr=0x10007e195 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9b0 = (u64=0)
+// --------------------------------
+// Address: 0x10007e195
+// Namespace: ECAlertPanel
+// Name: showRelativeToLayer:inRootLayer:
+// Signature: void showRelativeToLayer:inRootLayer:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECAlertPanel::showRelativeToLayer_inRootLayer_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  long lVar1;
+  undefined *puVar2;
+  char cVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  ID self;
+  long lVar6;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined8 local_a8;
+  undefined8 uStack_a0;
+  undefined8 local_98;
+  undefined8 uStack_90;
+  undefined8 local_88;
+  undefined8 uStack_80;
+  undefined8 local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  ID local_48;
+  ID local_40;
+  char local_31;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_40 = objc_retain(param_3);
+  IVar4 = (*(code *)puVar2)(param_4);
+  local_31 = ECDisableActionsBegin();
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(IVar4,"addSublayer:",*(undefined8 *)(param_1 + 0x10 /* self->_backgroundLayer (@"_ECAlertPanelBackgroundLayer") */));
+  (*(code *)puVar2)(IVar4,"addSublayer:",*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */));
+  local_48 = IVar4;
+  if (IVar4 == 0) {
+    local_98 = 0;
+    uStack_90 = 0;
+    local_a8 = 0;
+    uStack_a0 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_a8,IVar4,"bounds");
+  }
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x10 /* self->_backgroundLayer (@"_ECAlertPanelBackgroundLayer") */),"setFrame:");
+  IVar4 = local_40;
+  uVar5 = (*(code *)puVar2)(local_40,"superlayer");
+  self = _objc_retainAutoreleasedReturnValue(uVar5);
+  if (IVar4 == 0) {
+    local_58 = 0;
+    uStack_50 = 0;
+    local_68 = 0;
+    uStack_60 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_68,IVar4,"frame");
+  }
+  if (self == 0) {
+    local_78 = 0;
+    uStack_70 = 0;
+    local_88 = 0;
+    uStack_80 = 0;
+  }
+  else {
+    _objc_msgSend_stret((undefined *)&local_88,self,"convertRect:toLayer:",0,in_R8,in_R9,
+                        (undefined4)local_68,(undefined4)uStack_60,(undefined4)local_58,
+                        (undefined4)uStack_50);
+  }
+  objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"setFrame:");
+  objc_release(self);
+  if (local_31 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  _objc_storeStrong(&DAT_10048b9b0,param_1);
+  (*(code *)puVar2)(param_1,"_setupConnection");
+  (*(code *)puVar2)(param_1,"_synchronizeWindowLocation");
+  lVar1 = param_1 + 8 /* self->_delegate (@"<ECAlertPanelDelegate>") */;
+  lVar6 = _objc_loadWeakRetained(lVar1);
+  if (lVar6 != 0) {
+    uVar5 = _objc_loadWeakRetained(lVar1);
+    cVar3 = _objc_opt_respondsToSelector(uVar5,"willPresentAlertPanel:");
+    objc_release(uVar5);
+    objc_release(lVar6);
+    IVar4 = local_40;
+    if (cVar3 != '\0') {
+      uVar5 = _objc_loadWeakRetained(lVar1);
+      objc_msgSend(uVar5,"willPresentAlertPanel:",param_1);
+      objc_release(uVar5);
+    }
+  }
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_48);
+  (*(code *)puVar2)(IVar4);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel dismiss]  types=v16@0:8  addr=0x10007e3c7 ---
+// Address: 0x10007e3c7
+// Namespace: ECAlertPanel
+// Name: dismiss
+// Signature: void dismiss(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::dismiss(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010007e3d5. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"dismissWithClickedButtonIndex:",0);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel dismissWithClickedButtonIndex:]  types=v24@0:8q16  addr=0x10007e3db ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b9b0 = (u64=0)
+// --------------------------------
+// Address: 0x10007e3db
+// Namespace: ECAlertPanel
+// Name: dismissWithClickedButtonIndex:
+// Signature: void dismissWithClickedButtonIndex:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::dismissWithClickedButtonIndex_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  long lVar1;
+  char cVar2;
+  long lVar3;
+  undefined8 uVar4;
+  
+  lVar1 = param_1 + 8 /* self->_delegate (@"<ECAlertPanelDelegate>") */;
+  lVar3 = _objc_loadWeakRetained(lVar1);
+  if (lVar3 != 0) {
+    uVar4 = _objc_loadWeakRetained(lVar1);
+    cVar2 = _objc_opt_respondsToSelector(uVar4,"alertPanel:willDismissWithButtonIndex:");
+    objc_release(uVar4);
+    objc_release(lVar3);
+    if (cVar2 != '\0') {
+      uVar4 = _objc_loadWeakRetained(lVar1);
+      objc_msgSend
+                (uVar4,"alertPanel:willDismissWithButtonIndex:",param_1,param_3);
+      objc_release(uVar4);
+    }
+  }
+  objc_msgSend(param_1,"_sendClosePanelMessageWithButtonIndex:",param_3);
+  uVar4 = DAT_10048b9b0;
+  DAT_10048b9b0 = 0;
+  objc_release(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel registerContext:window:]  types=v24@0:8I16I20  addr=0x10007e4a0 ---
+// Address: 0x10007e4a0
+// Namespace: ECAlertPanel
+// Name: registerContext:window:
+// Signature: void registerContext:window:(ID param_1, SEL param_2, unsigned int param_3, unsigned int param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::registerContext_window_
+               (ID param_1,SEL param_2,unsigned_int param_3,unsigned_int param_4)
+
+{
+  *(unsigned_int *)(param_1 + 0x20 /* self->_windowID (I) */) = param_4;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"setContextId:");
+  if (param_3 != 0) {
+                    /* WARNING: Could not recover jumptable at 0x00010007e4d4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    objc_msgSend(param_1,"_synchronizeWindowLocation");
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _sendShowPanelMessage]  types=v16@0:8  addr=0x10007e4df ---
+// Address: 0x10007e4df
+// Namespace: ECAlertPanel
+// Name: _sendShowPanelMessage
+// Signature: void _sendShowPanelMessage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_sendShowPanelMessage(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _xpc_dictionary_create(0,0,0);
+  if (lVar1 != 0) {
+    _xpc_dictionary_set_string(lVar1,"request","showPanel");
+    _xpc_connection_send_message_with_reply
+              (*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),lVar1,PTR___dispatch_main_q_1003f02f0);
+  }
+  objc_release(lVar1);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _sendClosePanelMessageWithButtonIndex:]  types=v24@0:8Q16  addr=0x10007e64f ---
+// Address: 0x10007e64f
+// Namespace: ECAlertPanel
+// Name: _sendClosePanelMessageWithButtonIndex:
+// Signature: void _sendClosePanelMessageWithButtonIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::_sendClosePanelMessageWithButtonIndex_
+               (ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  long lVar1;
+  
+  lVar1 = _xpc_dictionary_create(0,0,0);
+  if (lVar1 != 0) {
+    _xpc_dictionary_set_string(lVar1,"request","closePanel");
+    _xpc_connection_send_message_with_reply
+              (*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),lVar1,PTR___dispatch_main_q_1003f02f0);
+  }
+  objc_release(lVar1);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _sendSetMiniViewMessage]  types=v16@0:8  addr=0x10007e819 ---
+// Address: 0x10007e819
+// Namespace: ECAlertPanel
+// Name: _sendSetMiniViewMessage
+// Signature: void _sendSetMiniViewMessage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_sendSetMiniViewMessage(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = _xpc_dictionary_create(0,0,0);
+  if (lVar1 != 0) {
+    _xpc_dictionary_set_string(lVar1,"request","setupMiniView");
+    _xpc_connection_send_message_with_reply
+              (*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),lVar1,PTR___dispatch_main_q_1003f02f0);
+  }
+  objc_release(lVar1);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _fetchPSN]  types={CPSProcessSerNum=II}16@0:8  addr=0x10007e8e5 ---
+// Address: 0x10007e8e5
+// Namespace: ECAlertPanel
+// Name: _fetchPSN
+// Signature: CPSProcessSerNum _fetchPSN(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CPSProcessSerNum ECAlertPanel::_fetchPSN(ID param_1,SEL param_2)
+
+{
+  char cVar1;
+  long lVar2;
+  long lVar3;
+  
+  if ((*(int *)(param_1 + 0x4c) == 0) && (*(int *)(param_1 + 0x50 /* self->_pid (i) */) != 0)) {
+    lVar2 = __LSASNCreateWithPid(0);
+    if (lVar2 != 0) {
+      lVar3 = __LSCopyApplicationInformationItem
+                        (0xfffffffe,lVar2,*(undefined8 *)PTR___kLSASNKey_1003ef408);
+      if (lVar3 == 0) {
+        cVar1 = _os_log_type_enabled(PTR___os_log_default_1003f0330,0x10);
+        if (cVar1 != '\0') {
+          FUN_10034df5e(param_1 + 0x50 /* self->_pid (i) */);
+        }
+      }
+      else {
+        __LSASNExtractHighAndLowParts(lVar3,(CPSProcessSerNum *)(param_1 + 0x48 /* self->_psn ({CPSProcessSerNum="hi"I"lo"I}) */),param_1 + 0x4c);
+        _CFRelease(lVar3);
+      }
+      _CFRelease(lVar2);
+    }
+  }
+  return *(CPSProcessSerNum *)(param_1 + 0x48 /* self->_psn ({CPSProcessSerNum="hi"I"lo"I}) */);
+}
+
+
+
+
+// --- -[ECAlertPanel _ensureConnection]  types=v16@0:8  addr=0x10007e987 ---
+// Address: 0x10007e987
+// Namespace: ECAlertPanel
+// Name: _ensureConnection
+// Signature: void _ensureConnection(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_ensureConnection(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  undefined8 uVar9;
+  char *pcVar10;
+  char *pcVar11;
+  
+  if ((*(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) & 6) != 0) {
+    return;
+  }
+  uVar4 = _xpc_dictionary_create(0,0,0);
+  lVar5 = _objc_loadWeakRetained(param_1 + 0x80 /* self->_icon (@) */);
+  objc_release(lVar5);
+  if (lVar5 != 0) {
+    uVar6 = _objc_loadWeakRetained(param_1 + 0x80 /* self->_icon (@) */);
+    lVar5 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (lVar5 == 0) {
+      lVar8 = 0;
+    }
+    else {
+      uVar6 = objc_msgSend
+                        (NSMutableData,"data");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      lVar8 = 0;
+      lVar7 = _CGImageDestinationCreateWithData(uVar6,&cf_public_png,1,0);
+      if (lVar7 != 0) {
+        lVar8 = 0;
+        _CGImageDestinationAddImage(lVar7,lVar5,0);
+        cVar3 = _CGImageDestinationFinalize(lVar7);
+        if (cVar3 != '\0') {
+          lVar8 = objc_retain(uVar6);
+        }
+      }
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(lVar7);
+      (*(code *)puVar1)(uVar6);
+    }
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(lVar5);
+    (*(code *)puVar1)(lVar5);
+    if (lVar8 != 0) {
+      uVar6 = _objc_retainAutorelease(lVar8);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar9 = objc_msgSend(uVar6,"bytes");
+      uVar6 = (*(code *)puVar1)(uVar6,"length");
+      _xpc_dictionary_set_data(uVar4,"icon",uVar9,uVar6);
+    }
+    objc_release(lVar8);
+  }
+  _xpc_dictionary_set_string(uVar4,"request","setup");
+  uVar6 = _objc_loadWeakRetained(param_1 + 0x88 /* self->_alertTitle (@"NSString") */);
+  uVar6 = _objc_retainAutorelease(uVar6);
+  pcVar10 = (char *)objc_msgSend(uVar6,"UTF8String");
+  if (pcVar10 == (char *)0x0) {
+    pcVar10 = "";
+  }
+  _xpc_dictionary_set_string(uVar4,"alertTitle",pcVar10);
+  objc_release(uVar6);
+  uVar6 = _objc_loadWeakRetained(param_1 + 0x90 /* self->_alertMessage (@"NSString") */);
+  uVar6 = _objc_retainAutorelease(uVar6);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  pcVar11 = (char *)objc_msgSend(uVar6,"UTF8String");
+  pcVar10 = "";
+  if (pcVar11 != (char *)0x0) {
+    pcVar10 = pcVar11;
+  }
+  _xpc_dictionary_set_string(uVar4,"alertMessage",pcVar10);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar6);
+  uVar6 = _objc_loadWeakRetained(param_1 + 0x98 /* self->_cancelButtonTitle (@"NSString") */);
+  uVar6 = _objc_retainAutorelease(uVar6);
+  pcVar11 = (char *)(*(code *)puVar1)(uVar6,"UTF8String");
+  pcVar10 = "Cancel";
+  if (pcVar11 != (char *)0x0) {
+    pcVar10 = pcVar11;
+  }
+  _xpc_dictionary_set_string(uVar4,"cancelButtonTitle",pcVar10);
+  (*(code *)puVar2)(uVar6);
+  uVar6 = _objc_loadWeakRetained(param_1 + 0xa0 /* self->_actionButtonTitle (@"NSString") */);
+  uVar6 = _objc_retainAutorelease(uVar6);
+  pcVar11 = (char *)objc_msgSend(uVar6,"UTF8String");
+  pcVar10 = "OK";
+  if (pcVar11 != (char *)0x0) {
+    pcVar10 = pcVar11;
+  }
+  _xpc_dictionary_set_string(uVar4,"actionButtonTitle",pcVar10);
+  (*(code *)puVar2)(uVar6);
+  _xpc_connection_send_message(*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),uVar4);
+  _xpc_connection_send_message_with_reply
+            (*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),uVar4,PTR___dispatch_main_q_1003f02f0);
+  (*(code *)puVar2)(uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _setupConnection]  types=v16@0:8  addr=0x10007edc6 ---
+// Address: 0x10007edc6
+// Namespace: ECAlertPanel
+// Name: _setupConnection
+// Signature: void _setupConnection(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_setupConnection(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar2 = _xpc_connection_create("com.apple.dock.ecap",PTR___dispatch_main_q_1003f02f0);
+  uVar1 = *(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */);
+  *(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */) = uVar2;
+  objc_release(uVar1);
+  _xpc_connection_set_instance(*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */),param_1 + 0x54 /* self->_connection_uuid ([16C]) */);
+  _xpc_connection_set_event_handler(*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */));
+  _xpc_connection_resume(*(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */));
+  objc_msgSend(param_1,"_ensureConnection");
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _closeConnection]  types=v16@0:8  addr=0x10007ef38 ---
+// Address: 0x10007ef38
+// Namespace: ECAlertPanel
+// Name: _closeConnection
+// Signature: void _closeConnection(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_closeConnection(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  char cVar3;
+  
+  cVar3 = ECDisableActionsBegin();
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(*(undefined8 *)(param_1 + 0x10 /* self->_backgroundLayer (@"_ECAlertPanelBackgroundLayer") */),"removeFromSuperlayer");
+  (*(code *)puVar2)(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"removeFromSuperlayer");
+  if (cVar3 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  if (*(long *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */) != 0) {
+    _xpc_connection_cancel();
+    _uuid_generate((uchar *)(param_1 + 0x54 /* self->_connection_uuid ([16C]) */));
+    uVar1 = *(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */);
+    *(undefined8 *)(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */) = 0;
+    objc_release(uVar1);
+    *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) = *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) & 0xf9;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel _synchronizeWindowLocation]  types=v16@0:8  addr=0x10007efc1 ---
+// --- Resolved Constants/Strings ---
+//   gDockGlobals = (u64=0)
+// --------------------------------
+// Address: 0x10007efc1
+// Namespace: ECAlertPanel
+// Name: _synchronizeWindowLocation
+// Signature: void _synchronizeWindowLocation(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_synchronizeWindowLocation(ID param_1,SEL param_2)
+
+{
+  double dVar1;
+  int iVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  ID self;
+  undefined8 in_R8;
+  undefined8 in_R9;
+  undefined1 local_98 [16];
+  undefined8 local_88;
+  undefined8 uStack_80;
+  double local_78;
+  undefined8 local_68;
+  undefined8 uStack_60;
+  undefined8 local_58;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  
+  if (((*(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) & 2) != 0) &&
+     (iVar2 = objc_msgSend(*(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"contextId"),
+     iVar2 != 0)) {
+    if (*(ID *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */) == 0) {
+      local_58 = 0;
+      uStack_50 = 0;
+      local_68 = 0;
+      uStack_60 = 0;
+      uVar4 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_68,*(ID *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */),"frame");
+      uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */);
+    }
+    uVar4 = objc_msgSend(uVar4,"superlayer");
+    self = _objc_retainAutoreleasedReturnValue(uVar4);
+    if (self == 0) {
+      local_38 = 0;
+      uStack_30 = 0;
+      local_48 = 0;
+      uStack_40 = 0;
+    }
+    else {
+      _objc_msgSend_stret((undefined *)&local_48,self,"convertRect:toLayer:",0,in_R8,in_R9,
+                          (undefined4)local_68,(undefined4)uStack_60,(undefined4)local_58,
+                          (undefined4)uStack_50);
+    }
+    objc_release(self);
+    if (*(ID *)(param_1 + 0xa8 /* self->_containerWindow (@"WALayerKitWindow") */) == 0) {
+      local_88 = 0;
+      uStack_80 = 0;
+      local_98 = ZEXT816(0);
+    }
+    else {
+      _objc_msgSend_stret(local_98,*(ID *)(param_1 + 0xa8 /* self->_containerWindow (@"WALayerKitWindow") */),"convertRectToGlobal:");
+    }
+    *(undefined8 *)(param_1 + 0x38) = local_88;
+    *(undefined8 *)(param_1 + 0x40) = uStack_80;
+    *(undefined8 *)(param_1 + 0x28 /* self->_globalHostFrame ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */) = local_98._0_8_;
+    *(undefined8 *)(param_1 + 0x30) = local_98._8_8_;
+    local_78 = (double)_CGRectGetMidX();
+    dVar1 = (double)_CGRectGetMidY();
+    local_98._8_4_ = SUB84(dVar1 + -8.0,0);
+    local_98._0_8_ = local_78 + -8.0;
+    local_98._12_4_ = (int)((ulong)(dVar1 + -8.0) >> 0x20);
+    uVar3 = objc_msgSend(gDockGlobals,"dockConnection");
+    _CGSMoveWindow(uVar3,*(undefined4 *)(param_1 + 0x20 /* self->_windowID (I) */),local_98);
+  }
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel keyDown:]  types=B24@0:8@16  addr=0x10007f155 ---
+// Address: 0x10007f155
+// Namespace: ECAlertPanel
+// Name: keyDown:
+// Signature: bool keyDown:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECAlertPanel::keyDown_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  short sVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  undefined8 uVar5;
+  
+  uVar3 = objc_retain(param_3);
+  sVar2 = objc_msgSend(uVar3,"keyData");
+  if (sVar2 == 3) {
+LAB_10007f191:
+    uVar5 = 1;
+  }
+  else if (sVar2 == 0x1b) {
+    uVar5 = 0;
+  }
+  else {
+    if (sVar2 == 0xd) goto LAB_10007f191;
+    sVar2 = objc_msgSend(uVar3,"charCode");
+    if (sVar2 != 0x2e) {
+      bVar4 = 0;
+      goto LAB_10007f1b2;
+    }
+    cVar1 = objc_msgSend(uVar3,"commandKeyDown");
+    uVar5 = 0;
+    bVar4 = 0;
+    if (cVar1 == '\0') goto LAB_10007f1b2;
+  }
+  objc_msgSend(param_1,"dismissWithClickedButtonIndex:",uVar5);
+  bVar4 = 1;
+LAB_10007f1b2:
+  objc_release(uVar3);
+  return bVar4;
+}
+
+
+
+
+// --- -[ECAlertPanel _processPendingEvents]  types=v16@0:8  addr=0x10007f1fd ---
+// Address: 0x10007f1fd
+// Namespace: ECAlertPanel
+// Name: _processPendingEvents
+// Signature: void _processPendingEvents(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_processPendingEvents(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  long lVar5;
+  long lVar6;
+  undefined8 local_108;
+  long lStack_100;
+  long *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  undefined8 uStack_e0;
+  undefined8 local_d8;
+  undefined8 uStack_d0;
+  ID local_c8;
+  undefined8 local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  puVar3 = PTR__objc_retain_1003f1190;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  if (*(long *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */) != 0) {
+    uVar4 = objc_retain();
+    uVar1 = *(undefined8 *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */);
+    *(undefined8 *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */) = 0;
+    local_c8 = param_1;
+    objc_release(uVar1);
+    local_d8 = 0;
+    uStack_d0 = 0;
+    local_e8 = 0;
+    uStack_e0 = 0;
+    local_f8 = (long *)0x0;
+    uStack_f0 = 0;
+    local_108 = 0;
+    lStack_100 = 0;
+    local_c0 = (*(code *)puVar3)(uVar4);
+    lVar5 = objc_msgSend
+                      (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8,
+                       0x10);
+    if (lVar5 != 0) {
+      lVar2 = *local_f8;
+      do {
+        lVar6 = 0;
+        do {
+          if (*local_f8 != lVar2) {
+            _objc_enumerationMutation(local_c0);
+          }
+          uVar1 = *(undefined8 *)(lStack_100 + lVar6 * 8);
+          uVar4 = _CGSCurrentEventTimestamp();
+          _CGEventSetTimestamp(uVar1,uVar4);
+          objc_msgSend(local_c8,"_forwardEvent:",uVar1);
+          lVar6 = lVar6 + 1;
+        } while (lVar5 != lVar6);
+        lVar5 = objc_msgSend
+                          (local_c0,"countByEnumeratingWithState:objects:count:",&local_108,local_b8
+                           ,0x10);
+      } while (lVar5 != 0);
+    }
+    uVar1 = local_c0;
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(local_c0);
+    (*(code *)puVar3)(uVar1);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECAlertPanel _forwardEvent:]  types=v24@0:8@16  addr=0x10007f381 ---
+// Address: 0x10007f381
+// Namespace: ECAlertPanel
+// Name: _forwardEvent:
+// Signature: void _forwardEvent:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::_forwardEvent_(ID param_1,SEL param_2,ID param_3)
+
+{
+  double dVar1;
+  double dVar2;
+  undefined *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  double dVar8;
+  double in_XMM1_Qa;
+  
+  uVar4 = objc_retain(param_3);
+  if ((*(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) & 8) == 0) {
+    uVar5 = _CGEventCreateCopy(uVar4);
+    dVar1 = *(double *)(param_1 + 0x28 /* self->_globalHostFrame ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */);
+    dVar2 = *(double *)(param_1 + 0x30);
+    dVar8 = (double)_CGEventGetLocation(uVar4);
+    _CGEventSetIntegerValueField(uVar5,0x33,*(undefined4 *)(param_1 + 0x20 /* self->_windowID (I) */));
+    _CGEventSetWindowLocation(dVar8 - dVar1,in_XMM1_Qa - dVar2,uVar5);
+    _CGEventPostToPSN(param_1 + 0x48 /* self->_psn ({CPSProcessSerNum="hi"I"lo"I}) */,uVar5);
+  }
+  else {
+    lVar7 = *(long *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */);
+    if (lVar7 == 0) {
+      uVar5 = _objc_alloc(NSMutableArray);
+      uVar6 = objc_msgSend(uVar5,"initWithCapacity:",0);
+      uVar5 = *(undefined8 *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */);
+      *(undefined8 *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */) = uVar6;
+      objc_release(uVar5);
+      lVar7 = *(long *)(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */);
+    }
+    uVar5 = _CGEventCreateCopy(uVar4);
+    objc_msgSend(lVar7,"addObject:",uVar5);
+  }
+  puVar3 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar3)(puVar3,uVar4);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel leftMouseDown:in:]  types=B32@0:8@16@24  addr=0x10007f48f ---
+// Address: 0x10007f48f
+// Namespace: ECAlertPanel
+// Name: leftMouseDown:in:
+// Signature: bool leftMouseDown:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECAlertPanel::leftMouseDown_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  ID IVar1;
+  undefined *puVar2;
+  undefined4 in_EAX;
+  undefined8 uVar3;
+  
+  IVar1 = *(ID *)(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */);
+  if (IVar1 == param_4) {
+    *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) = *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) | 1;
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(param_3,"event");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar2)(param_1,"_forwardEvent:",uVar3);
+    in_EAX = objc_release(uVar3);
+  }
+  return CONCAT31((int3)((uint)in_EAX >> 8),IVar1 == param_4);
+}
+
+
+
+
+// --- -[ECAlertPanel leftMouseDragged:in:]  types=B32@0:8@16@24  addr=0x10007f4fd ---
+// Address: 0x10007f4fd
+// Namespace: ECAlertPanel
+// Name: leftMouseDragged:in:
+// Signature: bool leftMouseDragged:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECAlertPanel::leftMouseDragged_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  byte bVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 unaff_RBX;
+  
+  bVar1 = *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */);
+  if ((bVar1 & 1) != 0) {
+    *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) = bVar1 & 0xfe;
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(param_3,"event");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar2)(param_1,"_forwardEvent:",uVar3);
+    objc_release(uVar3);
+  }
+  return (uint)CONCAT71((int7)((ulong)unaff_RBX >> 8),bVar1) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECAlertPanel leftMouseUp:in:]  types=B32@0:8@16@24  addr=0x10007f560 ---
+// Address: 0x10007f560
+// Namespace: ECAlertPanel
+// Name: leftMouseUp:in:
+// Signature: bool leftMouseUp:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECAlertPanel::leftMouseUp_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  byte bVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 unaff_RBX;
+  
+  bVar1 = *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */);
+  if ((bVar1 & 1) != 0) {
+    *(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) = bVar1 & 0xfe;
+    puVar2 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(param_3,"event");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar2)(param_1,"_forwardEvent:",uVar3);
+    objc_release(uVar3);
+  }
+  return (uint)CONCAT71((int7)((ulong)unaff_RBX >> 8),bVar1) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECAlertPanel mouseMoved:in:]  types=B32@0:8@16@24  addr=0x10007f5c3 ---
+// Address: 0x10007f5c3
+// Namespace: ECAlertPanel
+// Name: mouseMoved:in:
+// Signature: bool mouseMoved:in:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECAlertPanel::mouseMoved_in_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  if ((*(byte *)(param_1 + 0x7c /* self->_queueEvents (b1) */) & 1) != 0) {
+    uVar2 = objc_msgSend(param_3,"event");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    (*(code *)puVar1)(param_1,"_forwardEvent:",uVar2);
+    objc_release(uVar2);
+  }
+  return 0;
+}
+
+
+
+
+// --- -[ECAlertPanel scaleFactor]  types=f16@0:8  addr=0x10007f61b ---
+// Address: 0x10007f61b
+// Namespace: ECAlertPanel
+// Name: scaleFactor
+// Signature: float scaleFactor(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+float ECAlertPanel::scaleFactor(ID param_1,SEL param_2)
+
+{
+  return *(float *)(param_1 + 0x78 /* self->_scaleFactor (f) */);
+}
+
+
+
+
+// --- -[ECAlertPanel psn]  types={CPSProcessSerNum=II}16@0:8  addr=0x10007f626 ---
+// Address: 0x10007f626
+// Namespace: ECAlertPanel
+// Name: psn
+// Signature: CPSProcessSerNum psn(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+CPSProcessSerNum ECAlertPanel::psn(ID param_1,SEL param_2)
+
+{
+  return *(CPSProcessSerNum *)(param_1 + 0x48 /* self->_psn ({CPSProcessSerNum="hi"I"lo"I}) */);
+}
+
+
+
+
+// --- -[ECAlertPanel icon]  types=@16@0:8  addr=0x10007f630 ---
+// Address: 0x10007f630
+// Namespace: ECAlertPanel
+// Name: icon
+// Signature: ID icon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::icon(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x80 /* self->_icon (@) */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECAlertPanel setIcon:]  types=v24@0:8@16  addr=0x10007f646 ---
+// Address: 0x10007f646
+// Namespace: ECAlertPanel
+// Name: setIcon:
+// Signature: void setIcon:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setIcon_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x80 /* self->_icon (@) */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel alertTitle]  types=@16@0:8  addr=0x10007f657 ---
+// Address: 0x10007f657
+// Namespace: ECAlertPanel
+// Name: alertTitle
+// Signature: ID alertTitle(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::alertTitle(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x88 /* self->_alertTitle (@"NSString") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECAlertPanel setAlertTitle:]  types=v24@0:8@16  addr=0x10007f670 ---
+// Address: 0x10007f670
+// Namespace: ECAlertPanel
+// Name: setAlertTitle:
+// Signature: void setAlertTitle:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setAlertTitle_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x88 /* self->_alertTitle (@"NSString") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel alertMessage]  types=@16@0:8  addr=0x10007f684 ---
+// Address: 0x10007f684
+// Namespace: ECAlertPanel
+// Name: alertMessage
+// Signature: ID alertMessage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::alertMessage(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x90 /* self->_alertMessage (@"NSString") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECAlertPanel setAlertMessage:]  types=v24@0:8@16  addr=0x10007f69d ---
+// Address: 0x10007f69d
+// Namespace: ECAlertPanel
+// Name: setAlertMessage:
+// Signature: void setAlertMessage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setAlertMessage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x90 /* self->_alertMessage (@"NSString") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel cancelButtonTitle]  types=@16@0:8  addr=0x10007f6b1 ---
+// Address: 0x10007f6b1
+// Namespace: ECAlertPanel
+// Name: cancelButtonTitle
+// Signature: ID cancelButtonTitle(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::cancelButtonTitle(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x98 /* self->_cancelButtonTitle (@"NSString") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECAlertPanel setCancelButtonTitle:]  types=v24@0:8@16  addr=0x10007f6ca ---
+// Address: 0x10007f6ca
+// Namespace: ECAlertPanel
+// Name: setCancelButtonTitle:
+// Signature: void setCancelButtonTitle:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setCancelButtonTitle_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x98 /* self->_cancelButtonTitle (@"NSString") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel actionButtonTitle]  types=@16@0:8  addr=0x10007f6de ---
+// Address: 0x10007f6de
+// Namespace: ECAlertPanel
+// Name: actionButtonTitle
+// Signature: ID actionButtonTitle(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::actionButtonTitle(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0xa0 /* self->_actionButtonTitle (@"NSString") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECAlertPanel setActionButtonTitle:]  types=v24@0:8@16  addr=0x10007f6f7 ---
+// Address: 0x10007f6f7
+// Namespace: ECAlertPanel
+// Name: setActionButtonTitle:
+// Signature: void setActionButtonTitle:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setActionButtonTitle_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0xa0 /* self->_actionButtonTitle (@"NSString") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel containerWindow]  types=@16@0:8  addr=0x10007f70b ---
+// Address: 0x10007f70b
+// Namespace: ECAlertPanel
+// Name: containerWindow
+// Signature: ID containerWindow(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECAlertPanel::containerWindow(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0xa8 /* self->_containerWindow (@"WALayerKitWindow") */);
+}
+
+
+
+
+// --- -[ECAlertPanel setContainerWindow:]  types=v24@0:8@16  addr=0x10007f718 ---
+// Address: 0x10007f718
+// Namespace: ECAlertPanel
+// Name: setContainerWindow:
+// Signature: void setContainerWindow:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECAlertPanel::setContainerWindow_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0xa8 /* self->_containerWindow (@"WALayerKitWindow") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECAlertPanel .cxx_destruct]  types=v16@0:8  addr=0x10007f72c ---
+// Address: 0x10007f72c
+// Namespace: ECAlertPanel
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECAlertPanel::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0xa8 /* self->_containerWindow (@"WALayerKitWindow") */,0);
+  _objc_destroyWeak(param_1 + 0xa0 /* self->_actionButtonTitle (@"NSString") */);
+  _objc_destroyWeak(param_1 + 0x98 /* self->_cancelButtonTitle (@"NSString") */);
+  _objc_destroyWeak(param_1 + 0x90 /* self->_alertMessage (@"NSString") */);
+  _objc_destroyWeak(param_1 + 0x88 /* self->_alertTitle (@"NSString") */);
+  _objc_destroyWeak(param_1 + 0x80 /* self->_icon (@) */);
+  _objc_storeStrong(param_1 + 0x70 /* self->_queuedEvents (@"NSMutableArray") */,0);
+  _objc_storeStrong(param_1 + 0x68 /* self->_connection (@"NSObject<OS_xpc_object>") */,0);
+  _objc_storeStrong(param_1 + 0x18 /* self->_hostLayer (@"CALayerHost") */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_backgroundLayer (@"_ECAlertPanelBackgroundLayer") */,0);
+  _objc_destroyWeak(param_1 + 8 /* self->_delegate (@"<ECAlertPanelDelegate>") */);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034defd ===
+// Address: 0x10034defd
+// Namespace: Global
+// Name: FUN_10034defd
+// Signature: undefined FUN_10034defd(void)
+
+
+void FUN_10034defd(undefined4 param_1)
+
+{
+  undefined4 local_18;
+  undefined4 local_14;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_18 = 0x4000100;
+  local_14 = param_1;
+  __os_log_error_impl(0x100000000,PTR___os_log_default_1003f0330,0x10,
+                      "ECAP: alertPanelForHelperPID is returnin nil for pid %x",&local_18,8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034df5e ===
+// Address: 0x10034df5e
+// Namespace: Global
+// Name: FUN_10034df5e
+// Signature: undefined FUN_10034df5e(void)
+
+
+void FUN_10034df5e(undefined4 *param_1)
+
+{
+  undefined4 local_18;
+  undefined4 local_14;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_14 = *param_1;
+  local_18 = 0x4000100;
+  __os_log_error_impl(0x100000000,PTR___os_log_default_1003f0330,0x10,"ECAP: psn for pid %d failed",
+                      &local_18,8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+

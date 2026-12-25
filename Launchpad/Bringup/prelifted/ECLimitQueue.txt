@@ -1,0 +1,248 @@
+// ============================================================================
+// CLASS: ECLimitQueue : NSObject (size=36)
+// ============================================================================
+// Ivars:
+//   +0x8: _workQueue (@"NSObject<OS_dispatch_queue>", size=8)
+//   +0x10: _serialQueue (@"NSObject<OS_dispatch_queue>", size=8)
+//   +0x18: _waitingWork (@"NSMutableArray", size=8)
+//   +0x20: _activeWork (I, size=4)
+
+// --- +[ECLimitQueue initialize]  types=v16@0:8  addr=0x10010efb8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bc98 = (u64=0)
+// --------------------------------
+// Address: 0x10010efb8
+// Namespace: ECLimitQueue
+// Name: initialize
+// Signature: void initialize(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECLimitQueue::initialize(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  int iVar2;
+  size_t local_20;
+  undefined4 local_14;
+  
+  IVar1 = _objc_opt_class(&objc::class_t::ECLimitQueue);
+  if (IVar1 == param_1) {
+    local_14 = 1;
+    local_20 = 4;
+    iVar2 = _sysctlbyname("hw.logicalcpu_max",&local_14,&local_20,(void *)0x0,0);
+    DAT_10048bc98 = 4;
+    if (iVar2 == 0) {
+      DAT_10048bc98 = local_14;
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[ECLimitQueue initWithName:]  types=@24@0:8r*16  addr=0x10010f014 ---
+// Address: 0x10010f014
+// Namespace: ECLimitQueue
+// Name: initWithName:
+// Signature: ID initWithName:(ID param_1, SEL param_2, const char * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECLimitQueue::initWithName_(ID param_1,SEL param_2,const_char__ param_3)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  ID IVar3;
+  dispatch_queue_t pdVar4;
+  objc_super local_28;
+  
+  local_28.super_class = &objc::class_t::ECLimitQueue;
+  local_28.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_28,"init");
+  if (IVar3 != 0) {
+    pdVar4 = _dispatch_queue_create
+                       (param_3,(dispatch_queue_attr_t)
+                                PTR___dispatch_queue_attr_concurrent_1003f02f8);
+    *(dispatch_queue_t *)(IVar3 + 8) = pdVar4;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release();
+    pdVar4 = _dispatch_queue_create((char *)0x0,(dispatch_queue_attr_t)0x0);
+    uVar1 = *(undefined8 *)(IVar3 + 0x10);
+    *(dispatch_queue_t *)(IVar3 + 0x10) = pdVar4;
+    (*(code *)puVar2)(uVar1);
+  }
+  return IVar3;
+}
+
+
+
+
+// --- -[ECLimitQueue async:]  types=v24@0:8@?16  addr=0x10010f08c ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7040 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10010f08c
+// Namespace: ECLimitQueue
+// Name: async:
+// Signature: void async:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECLimitQueue::async_(ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  ID local_38;
+  undefined8 local_30;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  local_30 = objc_retain(param_3);
+  uVar1 = *(undefined8 *)(param_1 + 0x10 /* self->_serialQueue (@"NSObject<OS_dispatch_queue>") */);
+  local_58 = PTR___NSConcreteStackBlock_1003f0278;
+  local_50 = 0xc2000000;
+  local_48 = FUN_10010f11a;
+  local_40 = &DAT_1003f7040 /* d=0 */;
+  local_38 = param_1;
+  uVar3 = (*(code *)puVar2)(local_30);
+  _dispatch_sync(uVar1,&local_58);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(local_30);
+  (*(code *)puVar2)(puVar2,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECLimitQueue _async:]  types=v24@0:8@?16  addr=0x10010f137 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bc98 = (u64=0)
+//   DAT_1003f7040 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10010f137
+// Namespace: ECLimitQueue
+// Name: _async:
+// Signature: void _async:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECLimitQueue::_async_(ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  ID local_38;
+  undefined8 local_30;
+  
+  uVar2 = objc_retain(param_3);
+  if (*(uint *)(param_1 + 0x20 /* self->_activeWork (I) */) < DAT_10048bc98) {
+    *(uint *)(param_1 + 0x20 /* self->_activeWork (I) */) = *(uint *)(param_1 + 0x20 /* self->_activeWork (I) */) + 1;
+    uVar3 = *(undefined8 *)(param_1 + 8 /* self->_workQueue (@"NSObject<OS_dispatch_queue>") */);
+    local_58 = PTR___NSConcreteStackBlock_1003f0278;
+    local_50 = 0xc2000000;
+    local_48 = FUN_10010f240;
+    local_40 = &DAT_1003f7040 /* d=0 */;
+    local_30 = objc_retain(uVar2);
+    local_38 = param_1;
+    _dispatch_async(uVar3,&local_58);
+    uVar3 = local_30;
+  }
+  else {
+    lVar5 = *(long *)(param_1 + 0x18 /* self->_waitingWork (@"NSMutableArray") */);
+    if (lVar5 == 0) {
+      uVar3 = _objc_alloc(NSMutableArray);
+      uVar4 = objc_msgSend(uVar3,"initWithCapacity:",0);
+      uVar3 = *(undefined8 *)(param_1 + 0x18 /* self->_waitingWork (@"NSMutableArray") */);
+      *(undefined8 *)(param_1 + 0x18 /* self->_waitingWork (@"NSMutableArray") */) = uVar4;
+      objc_release(uVar3);
+      lVar5 = *(long *)(param_1 + 0x18 /* self->_waitingWork (@"NSMutableArray") */);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend(uVar2,"copy");
+    (*(code *)puVar1)(lVar5,"addObject:",uVar3);
+  }
+  objc_release(uVar3);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// --- -[ECLimitQueue .cxx_destruct]  types=v16@0:8  addr=0x10010f34e ---
+// Address: 0x10010f34e
+// Namespace: ECLimitQueue
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECLimitQueue::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x18 /* self->_waitingWork (@"NSMutableArray") */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_serialQueue (@"NSObject<OS_dispatch_queue>") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_workQueue (@"NSObject<OS_dispatch_queue>") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10010f11a ===
+// Address: 0x10010f11a
+// Namespace: Global
+// Name: FUN_10010f11a
+// Signature: undefined FUN_10010f11a(void)
+
+
+void FUN_10010f11a(long param_1)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010010f131. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x20),"_async:",*(undefined8 *)(param_1 + 0x28));
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10010f240 ===
+// Address: 0x10010f240
+// Namespace: Global
+// Name: FUN_10010f240
+// Signature: undefined FUN_10010f240(void)
+
+
+void FUN_10010f240(long param_1)
+
+{
+  (**(code **)(*(long *)(param_1 + 0x28) + 0x10))();
+  _dispatch_sync(*(undefined8 *)(*(long *)(param_1 + 0x20) + 0x10));
+  return;
+}
+
+

@@ -1,0 +1,63 @@
+// ============================================================================
+// CLASS: _ECAlertPanelBackgroundLayer : CALayer (size=8)
+// ============================================================================
+
+// --- -[_ECAlertPanelBackgroundLayer leftMouseDown:]  types=B24@0:8@16  addr=0x10007f7bd ---
+// Address: 0x10007f7bd
+// Namespace: _ECAlertPanelBackgroundLayer
+// Name: leftMouseDown:
+// Signature: bool leftMouseDown:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool _ECAlertPanelBackgroundLayer::leftMouseDown_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+
+
+// --- -[_ECAlertPanelBackgroundLayer leftMouseUp:]  types=B24@0:8@16  addr=0x10007f7c5 ---
+// Address: 0x10007f7c5
+// Namespace: _ECAlertPanelBackgroundLayer
+// Name: leftMouseUp:
+// Signature: bool leftMouseUp:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool _ECAlertPanelBackgroundLayer::leftMouseUp_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+
+
+// --- -[_ECAlertPanelBackgroundLayer leftMouseDragged:]  types=B24@0:8@16  addr=0x10007f7cd ---
+// Address: 0x10007f7cd
+// Namespace: _ECAlertPanelBackgroundLayer
+// Name: leftMouseDragged:
+// Signature: bool leftMouseDragged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool _ECAlertPanelBackgroundLayer::leftMouseDragged_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+

@@ -1,0 +1,3424 @@
+// ============================================================================
+// CLASS: LPAppSource : NSObject (size=224)
+// ============================================================================
+// Ivars:
+//   +0x8: _owningManager (@"LPAppManager", size=8)
+//   +0x10: _storage (@"LPStorage", size=8)
+//   +0x18: _path (@"NSString", size=8)
+//   +0x20: _devicePath (@"NSString", size=8)
+//   +0x28: _rawDevicePath (*, size=8)
+//   +0x30: _rawDevicePathLen (C, size=1)
+//   +0x38: _fsStream (^{__FSEventStream=}, size=8)
+//   +0x40: _fsStreamOffline (^{__FSEventStream=}, size=8)
+//   +0x48: _fsEventLastID (Q, size=8)
+//   +0x50: _fsEventPendingCount (q, size=8)
+//   +0x58: _fsEventMaxPendingID (Q, size=8)
+//   +0x60: _fsEventPendingID_timer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x68: _fsEventUUID (@"NSString", size=8)
+//   +0x70: _online_delay_timer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x78: _shallowPathDepth (Q, size=8)
+//   +0x80: _processQueue (@"NSOperationQueue", size=8)
+//   +0x88: _fsEventAppMap (^v, size=8)
+//   +0x90: _fsEventMovedPathSet (^v, size=8)
+//   +0x98: _lastMovedID (Q, size=8)
+//   +0xa0: _lastAliasSearchID (Q, size=8)
+//   +0xa8: _moved_folder_timer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0xb0: _moved_file_timer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0xb8: _localVolumeUUID (^{__CFUUID=}, size=8)
+//   +0xc0: _sourceFD (i, size=4)
+//   +0xc8: _flags (Q, size=8)
+//   +0xd0: _setup (b1, size=1)
+//   +0xd0: _online (b1, size=1)
+//   +0xd0: _initialBringupComplete (b1, size=1)
+//   +0xd8: _location (q, size=8)
+
+// --- +[LPAppSource diskarbitration_session]  types=^{__DASession=}16@0:8  addr=0x10000fa78 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b900 = (u64=0)
+//   DAT_10048b908 = (u64=0)
+// --------------------------------
+// Address: 0x10000fa78
+// Namespace: LPAppSource
+// Name: diskarbitration_session
+// Signature: __DASession * diskarbitration_session(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+__DASession * LPAppSource::diskarbitration_session(ID param_1,SEL param_2)
+
+{
+  if (DAT_10048b900 != -1) {
+    FUN_10034da06();
+  }
+  return DAT_10048b908;
+}
+
+
+
+
+// --- +[LPAppSource initialize]  types=v16@0:8  addr=0x10000906e ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b910 = (u64=0)
+//   DAT_10048b918 = (u64=0)
+//   DAT_10048b920 = (u64=0)
+//   DAT_1003f6150 /* d=0 */ = (u64=0)
+//   DAT_10048b928 = (u64=0)
+// --------------------------------
+// Address: 0x10000906e
+// Namespace: LPAppSource
+// Name: initialize
+// Signature: void initialize(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::initialize(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  dispatch_queue_t pdVar2;
+  dispatch_object_t dVar3;
+  ID IVar4;
+  dispatch_queue_t pdVar5;
+  ID IVar6;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  undefined *local_48;
+  undefined8 local_40;
+  code *local_38;
+  undefined *local_30;
+  ID local_28;
+  
+  IVar4 = _objc_opt_class(&objc::class_t::LPAppSource);
+  if (IVar4 == param_1) {
+    pdVar5 = _dispatch_queue_create("Launch Pad Source Event",(dispatch_queue_attr_t)0x0);
+    pdVar2 = DAT_10048b910;
+    puVar1 = PTR__objc_release_1003f1188;
+    DAT_10048b910 = pdVar5;
+    objc_release(pdVar2);
+    pdVar5 = _dispatch_queue_create("Launch Pad Source FSEvent",(dispatch_queue_attr_t)0x0);
+    pdVar2 = DAT_10048b918;
+    DAT_10048b918 = pdVar5;
+    (*(code *)puVar1)(pdVar2);
+    IVar4 = _objc_alloc(NSHashTable);
+    IVar6 = NSHashTable::initWithOptions_capacity_(IVar4,"initWithOptions:capacity:",5,0);
+    IVar4 = DAT_10048b920;
+    DAT_10048b920 = IVar6;
+    (*(code *)puVar1)(IVar4);
+    local_48 = PTR___NSConcreteStackBlock_1003f0278;
+    local_40 = 0xc0000000;
+    local_38 = FUN_100063b66;
+    local_30 = &DAT_1003f6150 /* d=0 */;
+    local_28 = param_1;
+    object._os_obj =
+         (_os_object_s *)
+         _dispatch_source_create
+                   ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                    DAT_10048b918);
+    _dispatch_source_set_event_handler(object._os_obj,&local_48);
+    start = _dispatch_time(0,3600000000000);
+    _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,3600000000000,0);
+    _dispatch_resume(object);
+    dVar3 = DAT_10048b928;
+    DAT_10048b928._os_obj = object._os_obj;
+    (*(code *)puVar1)(dVar3._os_obj);
+  }
+  return;
+}
+
+
+
+
+// --- +[LPAppSource updateLatestEventIDs:]  types=v24@0:8Q16  addr=0x100063be8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b918 = (u64=0)
+// --------------------------------
+// Address: 0x100063be8
+// Namespace: LPAppSource
+// Name: updateLatestEventIDs:
+// Signature: void updateLatestEventIDs:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::updateLatestEventIDs_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  _dispatch_async(DAT_10048b918);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource initWithSQLStatement:]  types=@24@0:8^{sqlite3_stmt=}16  addr=0x1000dfcf4 ---
+// Address: 0x1000dfcf4
+// Namespace: LPAppSource
+// Name: initWithSQLStatement:
+// Signature: ID initWithSQLStatement:(ID param_1, SEL param_2, sqlite3_stmt * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppSource::initWithSQLStatement_(ID param_1,SEL param_2,sqlite3_stmt *param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  int iVar3;
+  ID IVar4;
+  uchar *puVar5;
+  undefined8 uVar6;
+  sqlite3_int64 sVar7;
+  undefined8 uVar8;
+  ID IVar9;
+  undefined8 uVar10;
+  objc_super local_40;
+  
+  local_40.super_class = &objc::class_t::LPAppSource;
+  local_40.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_40,"init");
+  if (IVar4 != 0) {
+    puVar5 = _sqlite3_column_text((sqlite3_stmt *)param_3,0);
+    if (puVar5 == (uchar *)0x0) {
+      uVar10 = _objc_opt_class(IVar4);
+      uVar6 = 0;
+      _NSLog(0,&cf_ERROR__s___requiresauuid,"-[LPAppSource(LPStorage) initWithSQLStatement:]",uVar10
+            );
+LAB_1000dff09:
+      objc_release(uVar6);
+      IVar9 = 0;
+      goto LAB_1000dff15;
+    }
+    uVar6 = _objc_alloc(NSString);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar6 = objc_msgSend(uVar6,"initWithUTF8String:",puVar5);
+    cVar2 = (*(code *)puVar1)(uVar6,"isEqualTo:",@"system");
+    uVar10 = 2;
+    if (cVar2 == '\0') {
+      cVar2 = objc_msgSend(uVar6,"isEqualTo:",@"cryptexes");
+      uVar10 = 6;
+      if (cVar2 == '\0') {
+        cVar2 = objc_msgSend(uVar6,"isEqualTo:",@"read only system");
+        uVar10 = 1;
+        if (cVar2 == '\0') {
+          cVar2 = objc_msgSend(uVar6,"isEqualTo:",@"user");
+          uVar10 = 3;
+          if (cVar2 == '\0') {
+            cVar2 = objc_msgSend(uVar6,"isEqualTo:",@"shared user");
+            uVar10 = 4;
+            if (cVar2 == '\0') {
+              cVar2 = objc_msgSend(uVar6,"isEqualTo:",@"internal");
+              uVar10 = 5;
+              if (cVar2 == '\0') goto LAB_1000dff09;
+            }
+          }
+        }
+      }
+    }
+    objc_msgSend(IVar4,"setLocation:",uVar10);
+    iVar3 = _sqlite3_column_int((sqlite3_stmt *)param_3,1);
+    *(long *)(IVar4 + _flags) = (long)iVar3;
+    sVar7 = _sqlite3_column_int64((sqlite3_stmt *)param_3,2);
+    *(sqlite3_int64 *)(IVar4 + _fsEventLastID) = sVar7;
+    puVar5 = _sqlite3_column_text((sqlite3_stmt *)param_3,3);
+    if (puVar5 != (uchar *)0x0) {
+      uVar10 = _objc_alloc(NSString);
+      uVar8 = objc_msgSend(uVar10,"initWithUTF8String:",puVar5);
+      uVar10 = *(undefined8 *)(IVar4 + _fsEventUUID);
+      *(undefined8 *)(IVar4 + _fsEventUUID) = uVar8;
+      objc_release(uVar10);
+    }
+    objc_release(uVar6);
+  }
+  IVar9 = objc_retain(IVar4);
+LAB_1000dff15:
+  objc_release(IVar4);
+  return IVar9;
+}
+
+
+
+
+// --- -[LPAppSource storageCreationDictionary]  types=@16@0:8  addr=0x1000dff30 ---
+// Address: 0x1000dff30
+// Namespace: LPAppSource
+// Name: storageCreationDictionary
+// Signature: ID storageCreationDictionary(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::storageCreationDictionary(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  cfstringStruct *local_78;
+  cfstringStruct *local_70;
+  cfstringStruct *local_68;
+  cfstringStruct *local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_78 = @"uuid";
+  uVar2 = objc_msgSend(param_1,"uuid");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  local_70 = @"flags";
+  local_58 = uVar2;
+  uVar3 = (*(code *)puVar1)(NSNumber,"numberWithUnsignedInteger:",
+                            *(undefined8 *)(param_1 + _flags));
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  local_68 = @"fsevent_uuid";
+  local_50 = uVar3;
+  uVar4 = FUN_1000deff3(*(undefined8 *)(param_1 + _fsEventUUID));
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  local_60 = @"last_fsevent_id";
+  local_48 = uVar4;
+  uVar5 = objc_msgSend
+                    (NSNumber,"numberWithUnsignedLongLong:",
+                     *(undefined8 *)(param_1 + _fsEventLastID));
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  local_40 = uVar5;
+  uVar6 = objc_msgSend
+                    (NSDictionary,"dictionaryWithObjects:forKeys:count:"
+                     ,&local_58,&local_78,4);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    IVar7 = _objc_autoreleaseReturnValue(uVar6);
+    return IVar7;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource sourceTableName]  types=@16@0:8  addr=0x10000f83f ---
+// Address: 0x10000f83f
+// Namespace: LPAppSource
+// Name: sourceTableName
+// Signature: ID sourceTableName(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::sourceTableName(ID param_1,SEL param_2)
+
+{
+  return 0x100415720;
+}
+
+
+
+
+// --- -[LPAppSource updateFSEventSourceStorage]  types=v16@0:8  addr=0x1000e00a8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7270 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e00a8
+// Namespace: LPAppSource
+// Name: updateFSEventSourceStorage
+// Signature: void updateFSEventSourceStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::updateFSEventSourceStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined *local_b0;
+  undefined8 local_a8;
+  code *local_a0;
+  undefined *local_98;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 local_80;
+  undefined1 local_78 [8];
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined1 local_60 [8];
+  cfstringStruct *local_58;
+  cfstringStruct *local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_60,uVar2);
+  objc_release(uVar2);
+  lVar3 = _objc_loadWeakRetained(local_60);
+  objc_release(lVar3);
+  if (lVar3 != 0) {
+    uVar2 = objc_msgSend(param_1,"uuid");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    uVar4 = objc_msgSend(param_1,"sourceTableName");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    local_58 = @"last_fsevent_id";
+    uVar5 = objc_msgSend
+                      (NSNumber,"numberWithUnsignedLongLong:",
+                       *(undefined8 *)(param_1 + _fsEventLastID));
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    local_50 = @"fsevent_uuid";
+    local_48 = uVar5;
+    uVar6 = FUN_1000deff3(*(undefined8 *)(param_1 + _fsEventUUID));
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    local_40 = uVar6;
+    uVar7 = objc_msgSend
+                      (NSDictionary,
+                       "dictionaryWithObjects:forKeys:count:",&local_48,&local_58,2);
+    uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+    local_70 = uVar4;
+    objc_release(uVar6);
+    objc_release(uVar5);
+    uVar4 = _objc_loadWeakRetained(local_60);
+    local_b0 = PTR___NSConcreteStackBlock_1003f0278;
+    local_a8 = 0xc2000000;
+    local_a0 = FUN_1000e0331;
+    local_98 = &DAT_1003f7270 /* d=0 */;
+    _objc_copyWeak(local_78,local_60);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_90 = objc_retain(uVar2);
+    local_68 = local_90;
+    uVar2 = (*(code *)puVar1)(uVar7);
+    local_88 = uVar2;
+    uVar5 = (*(code *)puVar1)(local_70);
+    local_80 = uVar5;
+    objc_msgSend(uVar4,"addBlockToDatabaseQueue:",&local_b0);
+    objc_release(uVar4);
+    objc_release(local_80);
+    objc_release(local_88);
+    objc_release(local_90);
+    _objc_destroyWeak(local_78);
+    objc_release(uVar2);
+    objc_release(uVar5);
+    objc_release(local_68);
+  }
+  _objc_destroyWeak(local_60);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource updateFSEventIDStorage]  types=v16@0:8  addr=0x10001ef52 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7270 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x10001ef52
+// Namespace: LPAppSource
+// Name: updateFSEventIDStorage
+// Signature: void updateFSEventIDStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::updateFSEventIDStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined *local_98;
+  undefined8 local_90;
+  code *local_88;
+  undefined *local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined1 local_60 [8];
+  undefined8 local_58;
+  undefined1 local_50 [8];
+  cfstringStruct *local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  IVar2 = storage(param_1,"storage");
+  uVar3 = _objc_retainAutoreleasedReturnValue(IVar2);
+  _objc_initWeak(local_50,uVar3);
+  objc_release(uVar3);
+  lVar4 = _objc_loadWeakRetained(local_50);
+  objc_release(lVar4);
+  if (lVar4 != 0) {
+    IVar2 = uuid(param_1,"uuid");
+    uVar3 = _objc_retainAutoreleasedReturnValue(IVar2);
+    IVar2 = sourceTableName(param_1,"sourceTableName");
+    uVar5 = _objc_retainAutoreleasedReturnValue(IVar2);
+    local_48 = @"last_fsevent_id";
+    IVar2 = NSNumber::numberWithUnsignedLongLong_
+                      ((ID)NSNumber,"numberWithUnsignedLongLong:",
+                       *(undefined8 *)(param_1 + _fsEventLastID));
+    uVar6 = _objc_retainAutoreleasedReturnValue(IVar2);
+    local_40 = uVar6;
+    IVar2 = NSDictionary::dictionaryWithObjects_forKeys_count_
+                      ((ID)NSDictionary,
+                       "dictionaryWithObjects:forKeys:count:",&local_40,&local_48,1);
+    uVar7 = _objc_retainAutoreleasedReturnValue(IVar2);
+    objc_release(uVar6);
+    IVar2 = storage(param_1,"storage");
+    uVar6 = _objc_retainAutoreleasedReturnValue(IVar2);
+    local_98 = PTR___NSConcreteStackBlock_1003f0278;
+    local_90 = 0xc2000000;
+    local_88 = FUN_10001f1a6;
+    local_80 = &DAT_1003f7270 /* d=0 */;
+    _objc_copyWeak(local_60,local_50);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_78 = objc_retain(uVar3);
+    local_58 = local_78;
+    uVar3 = (*(code *)puVar1)(uVar7);
+    local_70 = uVar3;
+    uVar5 = (*(code *)puVar1)(uVar5);
+    local_68 = uVar5;
+    objc_msgSend(uVar6,"addBlockToDatabaseQueue:",&local_98);
+    objc_release(uVar6);
+    objc_release(local_68);
+    objc_release(local_70);
+    objc_release(local_78);
+    _objc_destroyWeak(local_60);
+    objc_release(uVar3);
+    objc_release(uVar5);
+    objc_release(local_58);
+  }
+  _objc_destroyWeak(local_50);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource updateFlagsStorage]  types=v16@0:8  addr=0x1000e03f1 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f7270 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e03f1
+// Namespace: LPAppSource
+// Name: updateFlagsStorage
+// Signature: void updateFlagsStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::updateFlagsStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined *local_98;
+  undefined8 local_90;
+  code *local_88;
+  undefined *local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined1 local_60 [8];
+  undefined8 local_58;
+  undefined1 local_50 [8];
+  cfstringStruct *local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_50,uVar2);
+  objc_release(uVar2);
+  lVar3 = _objc_loadWeakRetained(local_50);
+  objc_release(lVar3);
+  if (lVar3 != 0) {
+    uVar2 = objc_msgSend(param_1,"uuid");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+    uVar4 = objc_msgSend(param_1,"sourceTableName");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    local_48 = @"flags";
+    uVar5 = objc_msgSend
+                      (NSNumber,"numberWithUnsignedInteger:",
+                       *(undefined8 *)(param_1 + _flags));
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    local_40 = uVar5;
+    uVar6 = objc_msgSend
+                      (NSDictionary,
+                       "dictionaryWithObjects:forKeys:count:",&local_40,&local_48,1);
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    objc_release(uVar5);
+    uVar5 = objc_msgSend(param_1,"storage");
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    local_98 = PTR___NSConcreteStackBlock_1003f0278;
+    local_90 = 0xc2000000;
+    local_88 = FUN_1000e0645;
+    local_80 = &DAT_1003f7270 /* d=0 */;
+    _objc_copyWeak(local_60,local_50);
+    puVar1 = PTR__objc_retain_1003f1190;
+    local_78 = objc_retain(uVar2);
+    local_58 = local_78;
+    uVar2 = (*(code *)puVar1)(uVar6);
+    local_70 = uVar2;
+    uVar4 = (*(code *)puVar1)(uVar4);
+    local_68 = uVar4;
+    objc_msgSend(uVar5,"addBlockToDatabaseQueue:",&local_98);
+    objc_release(uVar5);
+    objc_release(local_68);
+    objc_release(local_70);
+    objc_release(local_78);
+    _objc_destroyWeak(local_60);
+    objc_release(uVar2);
+    objc_release(uVar4);
+    objc_release(local_58);
+  }
+  _objc_destroyWeak(local_50);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource initForLocation:]  types=@24@0:8q16  addr=0x100063e16 ---
+// Address: 0x100063e16
+// Namespace: LPAppSource
+// Name: initForLocation:
+// Signature: ID initForLocation:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPAppSource::initForLocation_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  ID IVar1;
+  objc_super local_20;
+  
+  local_20.super_class = &objc::class_t::LPAppSource;
+  local_20.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_20,"init");
+  if (IVar1 != 0) {
+    *(long_long *)(IVar1 + 0xd8) = param_3;
+    *(undefined8 *)(IVar1 + 0x48) = 0xffffffffffffffff;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[LPAppSource commonInit]  types=v16@0:8  addr=0x10000f3f2 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b918 = (u64=0)
+// --------------------------------
+// Address: 0x10000f3f2
+// Namespace: LPAppSource
+// Name: commonInit
+// Signature: void commonInit(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::commonInit(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  cfstringStruct *pcVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  switch(*(undefined8 *)(param_1 + 0xd8 /* self->_location (q) */)) {
+  case 0:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */) = 0;
+    goto LAB_10000f4b4;
+  case 1:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    pcVar2 = &cf__System_Applications;
+    break;
+  case 2:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    pcVar2 = &cf__Applications;
+    break;
+  case 3:
+    uVar4 = _NSHomeDirectory();
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar3 = objc_msgSend
+                      (uVar4,"stringByAppendingPathComponent:",@"Applications");
+    uVar1 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */) = uVar1;
+    objc_release(uVar3);
+    goto LAB_10000f4b4;
+  case 4:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    pcVar2 = &cf__Users_Shared;
+    break;
+  case 5:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    pcVar2 = &cf__AppleInternal_Applications;
+    break;
+  case 6:
+    uVar4 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+    pcVar2 = &cf__System_Volumes_Preboot_Cryptexes_App_System_Applications;
+    break;
+  default:
+    goto switchD_10000f41f_default;
+  }
+  *(cfstringStruct **)(param_1 + 0x18 /* self->_path (@"NSString") */) = pcVar2;
+LAB_10000f4b4:
+  objc_release(uVar4);
+switchD_10000f41f_default:
+  uVar3 = _objc_opt_new(NSOperationQueue);
+  uVar4 = *(undefined8 *)(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */);
+  *(undefined8 *)(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */) = uVar3;
+  objc_release(uVar4);
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */),"setMaxConcurrentOperationCount:",1);
+  uVar4 = FUN_10000f59c(0x3ff0000000000000,DAT_10048b918,param_1,FUN_100063e60);
+  *(undefined8 *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */) = uVar4;
+  uVar4 = FUN_10000f61c();
+  *(undefined8 *)(param_1 + 0x90 /* self->_fsEventMovedPathSet (^v) */) = uVar4;
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+  _bringOnlineIfPossible(param_1,"_bringOnlineIfPossible");
+  return;
+}
+
+
+
+
+// --- -[LPAppSource dealloc]  types=v16@0:8  addr=0x100063e87 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b930 = (u64=0)
+// --------------------------------
+// Address: 0x100063e87
+// Namespace: LPAppSource
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  long lVar3;
+  long lVar4;
+  objc_super local_28;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend
+            (NSObject,"cancelPreviousPerformRequestsWithTarget:",param_1
+            );
+  (*(code *)puVar2)(DAT_10048b930,"removeObject:",param_1);
+  if (DAT_10048b930 != 0) {
+    lVar4 = objc_msgSend(DAT_10048b930,"count");
+    lVar3 = DAT_10048b930;
+    if (lVar4 == 0) {
+      DAT_10048b930 = 0;
+      objc_release(lVar3);
+    }
+  }
+  if (*(dispatch_source_t *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */));
+  }
+  uVar1 = *(undefined8 *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */);
+  *(undefined8 *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */) = 0;
+  objc_release(uVar1);
+  if (*(void **)(param_1 + 0x28 /* self->_rawDevicePath (*) */) != (void *)0x0) {
+    _free(*(void **)(param_1 + 0x28 /* self->_rawDevicePath (*) */));
+    *(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */) = 0;
+  }
+  if (*(long *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) != 0) {
+    _CFRelease();
+  }
+  if (*(long *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */) != 0) {
+    FUN_1000eae96();
+    *(undefined8 *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */) = 0;
+  }
+  if (*(long *)(param_1 + 0x90 /* self->_fsEventMovedPathSet (^v) */) != 0) {
+    FUN_1000eadc3();
+    *(undefined8 *)(param_1 + 0x90 /* self->_fsEventMovedPathSet (^v) */) = 0;
+  }
+  local_28.super_class = &objc::class_t::LPAppSource;
+  local_28.receiver = param_1;
+  _objc_msgSendSuper2(&local_28,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPAppSource description]  types=@16@0:8  addr=0x100063fa0 ---
+// Address: 0x100063fa0
+// Namespace: LPAppSource
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::description(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  
+  puVar1 = NSString;
+  uVar3 = _objc_opt_class();
+  uVar3 = _NSStringFromClass(uVar3);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"uuid");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar2)(0,puVar1,"stringWithFormat:",&cf_<__:_puuid___path___>,uVar3,param_1,
+                            uVar4,*(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */));
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(uVar3);
+  IVar6 = _objc_autoreleaseReturnValue(uVar5);
+  return IVar6;
+}
+
+
+
+
+// --- -[LPAppSource uuid]  types=@16@0:8  addr=0x10000f672 ---
+// Address: 0x10000f672
+// Namespace: LPAppSource
+// Name: uuid
+// Signature: ID uuid(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::uuid(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  
+  if (*(ulong *)(param_1 + 0xd8 /* self->_location (q) */) < 7) {
+    puVar1 = (&PTR_cf_error_1003f5a58)[*(ulong *)(param_1 + 0xd8 /* self->_location (q) */)];
+  }
+  else {
+    puVar1 = (undefined *)0x0;
+  }
+  return (ID)puVar1;
+}
+
+
+
+
+// --- -[LPAppSource setOwningManager:]  types=v24@0:8@16  addr=0x10006404c ---
+// Address: 0x10006404c
+// Namespace: LPAppSource
+// Name: setOwningManager:
+// Signature: void setOwningManager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::setOwningManager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  
+  _objc_storeWeak(param_1 + 8 /* self->_owningManager (@"LPAppManager") */,param_3);
+  if ((*(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) & 1) == 0) {
+    lVar1 = _objc_loadWeakRetained(param_1 + 8 /* self->_owningManager (@"LPAppManager") */);
+    objc_release(lVar1);
+    if (lVar1 != 0) {
+      objc_msgSend(param_1,"commonInit");
+      *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) = *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) | 1;
+    }
+  }
+  return;
+}
+
+
+
+
+// --- -[LPAppSource isShallow]  types=B16@0:8  addr=0x10000f663 ---
+// Address: 0x10000f663
+// Namespace: LPAppSource
+// Name: isShallow
+// Signature: bool isShallow(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPAppSource::isShallow(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 200 /* self->_flags (Q) */)) & 0xffffff01;
+}
+
+
+
+
+// --- -[LPAppSource isNetworkSource]  types=B16@0:8  addr=0x100018d25 ---
+// Address: 0x100018d25
+// Namespace: LPAppSource
+// Name: isNetworkSource
+// Signature: bool isNetworkSource(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPAppSource::isNetworkSource(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 200 /* self->_flags (Q) */)) & 0xffffff02;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 1);
+}
+
+
+
+
+// --- -[LPAppSource rescan]  types=v16@0:8  addr=0x1000640a5 ---
+// Address: 0x1000640a5
+// Namespace: LPAppSource
+// Name: rescan
+// Signature: void rescan(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::rescan(ID param_1,SEL param_2)
+
+{
+  objc_msgSend(*(undefined8 *)(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */),"addOperationWithBlock:");
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _bringOnlineIfPossibleDelayed]  types=v16@0:8  addr=0x1000642da ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4ce0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000642da
+// Namespace: LPAppSource
+// Name: _bringOnlineIfPossibleDelayed
+// Signature: void _bringOnlineIfPossibleDelayed(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_bringOnlineIfPossibleDelayed(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  dispatch_object_t object;
+  dispatch_time_t start;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  ID local_30;
+  
+  if (*(dispatch_source_t *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */));
+  }
+  uVar1 = *(undefined8 *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */);
+  *(undefined8 *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */) = 0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  local_50 = PTR___NSConcreteStackBlock_1003f0278;
+  local_48 = 0xc2000000;
+  local_40 = FUN_1000643a6;
+  local_38 = &DAT_1003f4ce0 /* d=0 */;
+  local_30 = param_1;
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  (dispatch_queue_t)PTR___dispatch_main_q_1003f02f0);
+  _dispatch_source_set_event_handler(object._os_obj,&local_50);
+  start = _dispatch_time(0,1000000000);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,start,0xffffffffffffffff,0);
+  _dispatch_resume(object);
+  uVar1 = *(undefined8 *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */);
+  ((dispatch_object_t *)(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */))->_os_obj = (_os_object_s *)object;
+  (*(code *)puVar2)(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _bringOnlineIfPossible]  types=v16@0:8  addr=0x1000643ee ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b910 = (u64=0)
+//   DAT_1003f5430 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000643ee
+// Namespace: LPAppSource
+// Name: _bringOnlineIfPossible
+// Signature: void _bringOnlineIfPossible(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_bringOnlineIfPossible(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  ID local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend(param_1,"path");
+  lVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(param_1,"online");
+  if (cVar2 == '\0') {
+    if (lVar4 != 0) {
+      uVar3 = (*(code *)puVar1)(NSFileManager,"defaultManager");
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      cVar2 = (*(code *)puVar1)(uVar3,"fileExistsAtPath:",lVar4);
+      objc_release(uVar3);
+      if (cVar2 != '\0') {
+        cVar2 = objc_msgSend(param_1,"isShallow");
+        if (cVar2 != '\0') {
+          uVar3 = (*(code *)puVar1)(lVar4,"stringByStandardizingPath");
+          uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+          uVar5 = (*(code *)puVar1)(uVar3,"pathComponents");
+          uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+          uVar6 = (*(code *)puVar1)(uVar5,"count");
+          *(undefined8 *)(param_1 + 0x78 /* self->_shallowPathDepth (Q) */) = uVar6;
+          puVar1 = PTR__objc_release_1003f1188;
+          objc_release(uVar5);
+          (*(code *)puVar1)(uVar3);
+        }
+        uVar3 = DAT_10048b910;
+        local_60 = PTR___NSConcreteStackBlock_1003f0278;
+        local_58 = 0xc2000000;
+        local_50 = FUN_100064582;
+        local_48 = &DAT_1003f5430 /* d=0 */;
+        local_40 = param_1;
+        local_38 = objc_retain(lVar4);
+        _dispatch_async(uVar3,&local_60);
+        objc_release(local_38);
+        goto LAB_10006456a;
+      }
+    }
+    (*(code *)puVar1)(param_1,"_startWatchingOfflineFolder:",lVar4);
+    (*(code *)puVar1)(param_1,"setInitialBringupComplete:",1);
+  }
+LAB_10006456a:
+  objc_release(lVar4);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _bringOffline]  types=v16@0:8  addr=0x1000647aa ---
+// Address: 0x1000647aa
+// Namespace: LPAppSource
+// Name: _bringOffline
+// Signature: void _bringOffline(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_bringOffline(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined4 local_38;
+  undefined8 local_34;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  cVar2 = objc_msgSend(param_1,"online");
+  if (cVar2 != '\0') {
+    uVar3 = LPLogSpringboard();
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    cVar2 = _os_log_type_enabled(uVar3,0);
+    if (cVar2 != '\0') {
+      uVar4 = objc_msgSend(param_1,"path");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      local_38 = 0x8400102;
+      local_34 = uVar4;
+      __os_log_impl(0x100000000,uVar3,0,"Bringing %@ offline",&local_38,0xc);
+      objc_release(uVar4);
+    }
+    objc_release(uVar3);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(param_1,"setOnline:",0);
+    (*(code *)puVar1)(param_1,"_stopWatchingForChanges");
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _startWatchingOfflineFolder:]  types=v24@0:8@16  addr=0x100064898 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b918 = (u64=0)
+// --------------------------------
+// Address: 0x100064898
+// Namespace: LPAppSource
+// Name: _startWatchingOfflineFolder:
+// Signature: void _startWatchingOfflineFolder:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::_startWatchingOfflineFolder_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 local_58;
+  ID IStack_50;
+  undefined8 local_48;
+  undefined8 uStack_40;
+  undefined8 local_38;
+  undefined8 local_30;
+  long local_28;
+  
+  local_28 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar2 = objc_retain(param_3);
+  if (*(long *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */) == 0) {
+    local_58 = 0;
+    local_48 = 0;
+    uStack_40 = 0;
+    local_38 = 0;
+    IStack_50 = param_1;
+    local_30 = uVar2;
+    uVar3 = objc_msgSend
+                      (NSArray,"arrayWithObjects:count:",&local_30,1);
+    lVar4 = _FSEventStreamCreate(0,0,FUN_1000649b5,&local_58,uVar3,0xffffffffffffffff,4);
+    *(long *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */) = lVar4;
+    if (lVar4 == 0) {
+      uVar3 = LPLogSpringboard();
+      uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+      cVar1 = _os_log_type_enabled(uVar3,0x10);
+      if (cVar1 != '\0') {
+        FUN_10034da94(uVar2,uVar3);
+      }
+      objc_release(uVar3);
+    }
+    else {
+      _FSEventStreamSetDispatchQueue(lVar4,DAT_10048b918);
+      _FSEventStreamStart(*(undefined8 *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */));
+    }
+  }
+  objc_release(uVar2);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _stopWatchingOfflineFolder]  types=v16@0:8  addr=0x10000f695 ---
+// Address: 0x10000f695
+// Namespace: LPAppSource
+// Name: _stopWatchingOfflineFolder
+// Signature: void _stopWatchingOfflineFolder(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_stopWatchingOfflineFolder(ID param_1,SEL param_2)
+
+{
+  if (*(long *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */) != 0) {
+    _FSEventStreamStop();
+    _FSEventStreamInvalidate(*(undefined8 *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */));
+    _FSEventStreamRelease(*(undefined8 *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */));
+    *(undefined8 *)(param_1 + 0x40 /* self->_fsStreamOffline (^{__FSEventStream=}) */) = 0;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _startWatchingForChanges:]  types=B24@0:8^B16  addr=0x100064a15 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b918 = (u64=0)
+//   DAT_10048b920 = (u64=0)
+// --------------------------------
+// Address: 0x100064a15
+// Namespace: LPAppSource
+// Name: _startWatchingForChanges:
+// Signature: bool _startWatchingForChanges:(ID param_1, SEL param_2, bool * param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool LPAppSource::_startWatchingForChanges_(ID param_1,SEL param_2,bool *param_3)
+
+{
+  undefined8 *puVar1;
+  undefined8 uVar2;
+  undefined *puVar3;
+  uint uVar4;
+  char cVar5;
+  char cVar6;
+  bool bVar7;
+  int iVar8;
+  undefined8 uVar9;
+  long lVar10;
+  long lVar11;
+  undefined8 uVar12;
+  char *pcVar13;
+  char *pcVar14;
+  size_t sVar15;
+  undefined8 uVar16;
+  undefined8 uVar17;
+  long lVar18;
+  long lVar19;
+  byte bVar20;
+  code *pcVar21;
+  cfstringStruct *pcVar22;
+  undefined8 local_900;
+  undefined4 local_8e8;
+  undefined4 uStack_8e4;
+  undefined4 uStack_8e0;
+  undefined2 uStack_8dc;
+  undefined2 uStack_8da;
+  undefined6 uStack_8d8;
+  undefined2 uStack_8d2;
+  undefined8 uStack_8d0;
+  undefined8 local_8c8;
+  cfstringStruct *local_8b8;
+  undefined1 local_8b0 [48];
+  undefined4 local_880 [4];
+  uint local_870;
+  undefined1 local_858 [2080];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar9 = objc_msgSend(param_1,"path");
+  lVar10 = _objc_retainAutoreleasedReturnValue(uVar9);
+  if (*(long *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */) != 0) {
+    uVar9 = LPLogSpringboard();
+    uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+    cVar5 = _os_log_type_enabled(uVar9,0x10);
+    if (cVar5 != '\0') {
+      FUN_10034daee(uVar9);
+    }
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar9);
+    uVar9 = (*(code *)puVar3)(lVar10);
+LAB_100064a94:
+    bVar7 = (bool)CONCAT71((int7)((ulong)uVar9 >> 8),1);
+    goto LAB_100064b98;
+  }
+  if (lVar10 == 0) {
+    uVar9 = LPLogSpringboard();
+    uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+    cVar5 = _os_log_type_enabled(uVar9,0x10);
+    if (cVar5 != '\0') {
+      FUN_10034dd31(uVar9);
+    }
+LAB_100064b69:
+    pcVar21 = (code *)PTR__objc_release_1003f1188;
+    objc_release(uVar9);
+    lVar11 = lVar10;
+LAB_100064b79:
+    (*pcVar21)(lVar11);
+  }
+  else {
+    lVar11 = _objc_retainAutorelease(lVar10);
+    uVar9 = objc_msgSend(lVar11,"UTF8String");
+    iVar8 = _open(0,uVar9,0x8000);
+    *(int *)(param_1 + 0xc0 /* self->_sourceFD (i) */) = iVar8;
+    if (iVar8 == -1) {
+      uVar9 = LPLogSpringboard();
+      uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+      cVar5 = _os_log_type_enabled(uVar9,0x10);
+      if (cVar5 != '\0') {
+        FUN_10034dcb1(lVar11,uVar9);
+      }
+      goto LAB_100064b69;
+    }
+    iVar8 = _fstatfs_INODE64(iVar8,local_8b0);
+    uVar4 = local_870;
+    if (iVar8 != 0) {
+      uVar9 = LPLogSpringboard();
+      uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+      cVar5 = _os_log_type_enabled(uVar9,0x10);
+      if (cVar5 != '\0') {
+        FUN_10034db22(lVar11,uVar9);
+      }
+      goto LAB_100064b69;
+    }
+    uVar9 = _objc_alloc(NSString);
+    uVar12 = objc_msgSend(uVar9,"initWithUTF8String:",local_858);
+    puVar1 = (undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */);
+    uVar9 = *(undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */) = uVar12;
+    objc_release(uVar9);
+    if (*(void **)(param_1 + 0x28 /* self->_rawDevicePath (*) */) != (void *)0x0) {
+      _free(*(void **)(param_1 + 0x28 /* self->_rawDevicePath (*) */));
+      *(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */) = 0;
+    }
+    cVar5 = objc_msgSend(*puVar1,"hasSuffix:",&cf__);
+    if (cVar5 == '\0') {
+      uVar9 = objc_msgSend(*puVar1,"stringByAppendingString:",&cf__);
+      uVar9 = _objc_retainAutoreleasedReturnValue(uVar9);
+    }
+    else {
+      uVar9 = objc_retain();
+    }
+    puVar3 = PTR__objc_msgSend_1003f1148;
+    lVar10 = objc_msgSend(uVar9,"length");
+    pcVar13 = (char *)_malloc_type_malloc(lVar10 + 1,0x100004077774924);
+    *(char **)(param_1 + 0x28 /* self->_rawDevicePath (*) */) = pcVar13;
+    uVar9 = _objc_retainAutorelease(uVar9);
+    pcVar14 = (char *)(*(code *)puVar3)(uVar9,"UTF8String");
+    _strcpy(pcVar13,pcVar14);
+    sVar15 = _strlen(*(char **)(param_1 + 0x28 /* self->_rawDevicePath (*) */));
+    *(char *)(param_1 + 0x30 /* self->_rawDevicePathLen (C) */) = (char)sVar15;
+    cVar5 = (*(code *)puVar3)(*(undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */),"hasPrefix:",&cf__System_Volumes_Data)
+    ;
+    if ((cVar5 == '\0') &&
+       (cVar6 = objc_msgSend(lVar11,"hasPrefix:",*puVar1), cVar6 == '\0'))
+    {
+      uVar12 = LPLogSpringboard();
+      uVar12 = _objc_retainAutoreleasedReturnValue(uVar12);
+      cVar5 = _os_log_type_enabled(uVar12,0x10);
+      if (cVar5 != '\0') {
+        FUN_10034dc44(puVar1,lVar11,uVar12);
+      }
+      pcVar22 = (cfstringStruct *)0x0;
+LAB_100065155:
+      pcVar21 = (code *)PTR__objc_release_1003f1188;
+      objc_release(uVar12);
+      (*pcVar21)(uVar9);
+      (*pcVar21)(pcVar22);
+      goto LAB_100064b79;
+    }
+    cVar6 = objc_msgSend(lVar11,"isEqualToString:",*puVar1);
+    if (cVar6 == '\0') {
+      cVar6 = objc_msgSend(*puVar1,"isEqualToString:",&cf__);
+      puVar3 = PTR__objc_msgSend_1003f1148;
+      if (cVar6 == '\0') {
+        if (cVar5 != '\0') {
+          pcVar22 = (cfstringStruct *)objc_retain(lVar11);
+          goto LAB_100064de1;
+        }
+        lVar10 = objc_msgSend(*puVar1,"length");
+        lVar10 = lVar10 + 1;
+      }
+      else {
+        lVar10 = objc_msgSend(*puVar1,"length");
+      }
+      uVar12 = (*(code *)puVar3)(lVar11,"substringFromIndex:",lVar10);
+      pcVar22 = (cfstringStruct *)_objc_retainAutoreleasedReturnValue(uVar12);
+    }
+    else {
+      pcVar22 = &cf___;
+    }
+LAB_100064de1:
+    local_8b8 = pcVar22;
+    uVar12 = objc_msgSend
+                       (NSArray,"arrayWithObjects:count:",&local_8b8,1);
+    uVar12 = _objc_retainAutoreleasedReturnValue(uVar12);
+    if ((uVar4 >> 0xc & 1) == 0) {
+      local_900 = 0xffffffffffffffff;
+      cVar5 = '\x01';
+LAB_100064fa4:
+      local_8e8 = 0;
+      uStack_8e4 = 0;
+      uStack_8d8 = 0;
+      uStack_8d2 = 0;
+      uStack_8d0 = 0;
+      local_8c8 = 0;
+      uStack_8e0 = (undefined4)param_1;
+      uStack_8dc = (undefined2)(param_1 >> 0x20);
+      uStack_8da = (undefined2)(param_1 >> 0x30);
+      lVar10 = _FSEventStreamCreateRelativeToDevice
+                         (0,0,FUN_1000113d0,&local_8e8,local_880[0],uVar12,local_900,0x14);
+      *(long *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */) = lVar10;
+      if (lVar10 != 0) {
+        _FSEventStreamSetDispatchQueue(lVar10,DAT_10048b918);
+        _FSEventStreamStart(*(undefined8 *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */));
+        if (param_3 != (bool *)0x0) {
+          *(char *)param_3 = cVar5;
+        }
+        if (cVar5 != '\0') {
+          uVar17 = _FSEventsGetCurrentEventId();
+          *(undefined8 *)(param_1 + 0x48 /* self->_fsEventLastID (Q) */) = uVar17;
+          objc_msgSend(DAT_10048b920,"addObject:",param_1);
+          _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+        }
+        objc_release(uVar12);
+        puVar3 = PTR__objc_msgSend_1003f1148;
+        uVar12 = objc_msgSend
+                           (NSURL,"fileURLWithPath:",*puVar1);
+        uVar12 = _objc_retainAutoreleasedReturnValue(uVar12);
+        uVar17 = (*(code *)puVar3)(&objc::class_t::LPAppSource,"diskarbitration_session");
+        lVar10 = _DADiskCreateFromVolumePath(0,uVar17,uVar12);
+        if (lVar10 != 0) {
+          lVar18 = _DADiskCopyDescription(lVar10);
+          if (lVar18 != 0) {
+            uVar17 = _CFDictionaryGetValue
+                               (lVar18,*(undefined8 *)
+                                        PTR__kDADiskDescriptionVolumeNetworkKey_1003ef0e0);
+            cVar5 = _CFBooleanGetValue(uVar17);
+            if (cVar5 == '\0') {
+              lVar19 = _CFDictionaryGetValue
+                                 (lVar18,*(undefined8 *)
+                                          PTR__kDADiskDescriptionVolumeUUIDKey_1003ef0f0);
+              *(byte *)(param_1 + 200 /* self->_flags (Q) */) = *(byte *)(param_1 + 200 /* self->_flags (Q) */) & 0xfd;
+              if (*(long *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) != 0) {
+                _CFRelease();
+                *(undefined8 *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) = 0;
+              }
+              if (lVar19 != 0) {
+                uVar17 = _CFRetain(lVar19);
+                *(undefined8 *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) = uVar17;
+              }
+            }
+            else {
+              *(byte *)(param_1 + 200 /* self->_flags (Q) */) = *(byte *)(param_1 + 200 /* self->_flags (Q) */) | 2;
+            }
+            _CFRelease(lVar18);
+          }
+          _CFRelease(lVar10);
+        }
+        puVar3 = PTR__objc_release_1003f1188;
+        objc_release(uVar12);
+        (*(code *)puVar3)(uVar9);
+        (*(code *)puVar3)(pcVar22);
+        uVar9 = (*(code *)puVar3)(lVar11);
+        goto LAB_100064a94;
+      }
+      uVar17 = LPLogSpringboard();
+      uVar17 = _objc_retainAutoreleasedReturnValue(uVar17);
+      cVar5 = _os_log_type_enabled(uVar17,0x10);
+      if (cVar5 != '\0') {
+        FUN_10034dbd8(pcVar22,local_880,uVar17);
+      }
+      objc_release(uVar17);
+      goto LAB_100065155;
+    }
+    lVar10 = _FSEventsCopyUUIDForDevice(local_880[0]);
+    bVar20 = lVar10 == 0 & (byte)(local_870 >> 0x14);
+    if (bVar20 == 1) {
+      if (param_3 != (bool *)0x0) {
+        *(undefined1 *)param_3 = 1;
+      }
+    }
+    else {
+      if (lVar10 != 0) {
+        lVar18 = _CFUUIDCreateString(0,lVar10);
+        _CFRelease(lVar10);
+        if (((*(long *)(param_1 + 0x68 /* self->_fsEventUUID (@"NSString") */) == 0) || (lVar18 == 0)) ||
+           (cVar5 = objc_msgSend
+                              (*(long *)(param_1 + 0x68 /* self->_fsEventUUID (@"NSString") */),"isEqualToString:",lVar18), cVar5 == '\0'))
+        {
+          uVar16 = objc_retain(lVar18);
+          uVar17 = *(undefined8 *)(param_1 + 0x68 /* self->_fsEventUUID (@"NSString") */);
+          *(undefined8 *)(param_1 + 0x68 /* self->_fsEventUUID (@"NSString") */) = uVar16;
+          local_900 = 0xffffffffffffffff;
+          cVar5 = '\x01';
+        }
+        else {
+          local_900 = *(undefined8 *)(param_1 + 0x48 /* self->_fsEventLastID (Q) */);
+          uVar17 = LPLogSpringboard();
+          uVar17 = _objc_retainAutoreleasedReturnValue(uVar17);
+          cVar5 = _os_log_type_enabled(uVar17,0);
+          if (cVar5 != '\0') {
+            uVar16 = *(undefined8 *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+            uVar2 = *(undefined8 *)(param_1 + 0x48 /* self->_fsEventLastID (Q) */);
+            uStack_8d0 = _FSEventsGetCurrentEventId();
+            local_8e8 = 0x8400302;
+            uStack_8e4 = (undefined4)uVar16;
+            uStack_8e0 = (undefined4)((ulong)uVar16 >> 0x20);
+            uStack_8dc = 0x800;
+            uStack_8da = (undefined2)uVar2;
+            uStack_8d8 = (undefined6)((ulong)uVar2 >> 0x10);
+            uStack_8d2 = 0x800;
+            __os_log_impl(0x100000000,uVar17,0,"Source path %@  eventID %llu (current is %llu)",
+                          &local_8e8,0x20);
+          }
+          cVar5 = '\0';
+        }
+        puVar3 = PTR__objc_release_1003f1188;
+        objc_release(uVar17);
+        (*(code *)puVar3)(lVar18);
+        goto LAB_100064fa4;
+      }
+      uVar17 = LPLogSpringboard();
+      uVar17 = _objc_retainAutoreleasedReturnValue(uVar17);
+      cVar5 = _os_log_type_enabled(uVar17,0x10);
+      if (cVar5 != '\0') {
+        FUN_10034db7c(local_880,uVar17);
+      }
+      objc_release(uVar17);
+    }
+    puVar3 = PTR__objc_release_1003f1188;
+    objc_release(uVar12);
+    (*(code *)puVar3)(uVar9);
+    (*(code *)puVar3)(pcVar22);
+    uVar9 = (*(code *)puVar3)(lVar11);
+    bVar7 = (bool)CONCAT71((int7)((ulong)uVar9 >> 8),1);
+    if (bVar20 != 0) goto LAB_100064b98;
+  }
+  if (*(int *)(param_1 + 0xc0 /* self->_sourceFD (i) */) != -1) {
+    _close(*(int *)(param_1 + 0xc0 /* self->_sourceFD (i) */));
+    *(undefined4 *)(param_1 + 0xc0 /* self->_sourceFD (i) */) = 0xffffffff;
+  }
+  bVar7 = 0;
+LAB_100064b98:
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return bVar7;
+}
+
+
+
+
+// --- -[LPAppSource _stopWatchingForChanges]  types=v16@0:8  addr=0x100065309 ---
+// Address: 0x100065309
+// Namespace: LPAppSource
+// Name: _stopWatchingForChanges
+// Signature: void _stopWatchingForChanges(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_stopWatchingForChanges(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  
+  if (*(long *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */) != 0) {
+    _FSEventStreamStop();
+    _FSEventStreamInvalidate(*(undefined8 *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */));
+    _FSEventStreamRelease(*(undefined8 *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */));
+    *(undefined8 *)(param_1 + 0x38 /* self->_fsStream (^{__FSEventStream=}) */) = 0;
+    uVar1 = *(undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */);
+    *(undefined8 *)(param_1 + 0x20 /* self->_devicePath (@"NSString") */) = 0;
+    objc_release(uVar1);
+    if (*(long *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) != 0) {
+      _CFRelease();
+      *(undefined8 *)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */) = 0;
+    }
+    *(undefined8 *)(param_1 + 0x50 /* self->_fsEventPendingCount (q) */) = 0;
+    objc_msgSend(*(undefined8 *)(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */),"cancelAllOperations");
+    _close(*(int *)(param_1 + 0xc0 /* self->_sourceFD (i) */));
+    *(undefined4 *)(param_1 + 0xc0 /* self->_sourceFD (i) */) = 0xffffffff;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fsEventPendingEvent:]  types=v24@0:8Q16  addr=0x10006539a ---
+// Address: 0x10006539a
+// Namespace: LPAppSource
+// Name: _fsEventPendingEvent:
+// Signature: void _fsEventPendingEvent:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::_fsEventPendingEvent_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fsEventFinishedEvent:]  types=v24@0:8Q16  addr=0x100065423 ---
+// Address: 0x100065423
+// Namespace: LPAppSource
+// Name: _fsEventFinishedEvent:
+// Signature: void _fsEventFinishedEvent:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::_fsEventFinishedEvent_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fsEventRootRenamedWithEventID:]  types=v24@0:8Q16  addr=0x10006571a ---
+// Address: 0x10006571a
+// Namespace: LPAppSource
+// Name: _fsEventRootRenamedWithEventID:
+// Signature: void _fsEventRootRenamedWithEventID:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::_fsEventRootRenamedWithEventID_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fsEventRescanAtPath:eventID:]  types=v32@0:8r*16Q24  addr=0x1000659e6 ---
+// Address: 0x1000659e6
+// Namespace: LPAppSource
+// Name: _fsEventRescanAtPath:eventID:
+// Signature: void _fsEventRescanAtPath:eventID:(ID param_1, SEL param_2, const char * param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPAppSource::_fsEventRescanAtPath_eventID_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_long_long param_4)
+
+{
+  undefined1 local_438 [1032];
+  long local_30;
+  
+  local_30 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  ___strlcpy_chk(local_438,*(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */),0x400,0x400);
+  ___strlcat_chk(local_438,param_3,0x400,0x400);
+  objc_msgSend(param_1,"_markPathRenamedC:event:",local_438,param_4);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_30) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _markAppChangedC:event:]  types=v32@0:8r*16Q24  addr=0x100065a7c ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b910 = (u64=0)
+//   DAT_1003f5958 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100065a7c
+// Namespace: LPAppSource
+// Name: _markAppChangedC:event:
+// Signature: void _markAppChangedC:event:(ID param_1, SEL param_2, const char * param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPAppSource::_markAppChangedC_event_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_long_long param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  ID local_40;
+  unsigned_long_long local_38;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSString,"stringWithUTF8String:");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(uVar2,"stringByReplacingOccurrencesOfString:withString:",
+                            &cf__System_Volumes_Data_,&cf__);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  objc_release(uVar2);
+  (*(code *)puVar1)(param_1,"_fsEventPendingEvent:",param_4);
+  uVar2 = DAT_10048b910;
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_100065b70;
+  local_50 = &DAT_1003f5958 /* d=0 */;
+  local_48 = uVar3;
+  local_40 = param_1;
+  local_38 = param_4;
+  uVar3 = objc_retain(uVar3);
+  _dispatch_async(uVar2,&local_68);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_48);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _markPathRenamedC:event:]  types=v32@0:8r*16Q24  addr=0x100065cbe ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4ce0 /* d=0 */ = (u64=0)
+//   DAT_10048b918 = (u64=0)
+// --------------------------------
+// Address: 0x100065cbe
+// Namespace: LPAppSource
+// Name: _markPathRenamedC:event:
+// Signature: void _markPathRenamedC:event:(ID param_1, SEL param_2, const char * param_3, unsigned long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPAppSource::_markPathRenamedC_event_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_long_long param_4)
+
+{
+  undefined8 uVar1;
+  dispatch_source_t source;
+  dispatch_time_t dVar2;
+  dispatch_object_t object;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  ID local_30;
+  
+  FUN_1000eae2a(*(undefined8 *)(param_1 + 0x90 /* self->_fsEventMovedPathSet (^v) */));
+  *(unsigned_long_long *)(param_1 + 0x98 /* self->_lastMovedID (Q) */) = param_4;
+  if (*(long *)(param_1 + 0xa8 /* self->_moved_folder_timer (@"NSObject<OS_dispatch_source>") */) != 0) {
+    source = (dispatch_source_t)objc_retain();
+    dVar2 = _dispatch_time(0,5000000000);
+    _dispatch_source_set_timer(source,dVar2,0,0);
+    objc_release(source);
+    return;
+  }
+  local_50 = PTR___NSConcreteStackBlock_1003f0278;
+  local_48 = 0xc2000000;
+  local_40 = FUN_100065dd3;
+  local_38 = &DAT_1003f4ce0 /* d=0 */;
+  local_30 = param_1;
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  DAT_10048b918);
+  _dispatch_source_set_event_handler(object._os_obj,&local_50);
+  dVar2 = _dispatch_time(0,5000000000);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,dVar2,0xffffffffffffffff,0);
+  _dispatch_resume(object);
+  uVar1 = *(undefined8 *)(param_1 + 0xa8 /* self->_moved_folder_timer (@"NSObject<OS_dispatch_source>") */);
+  ((dispatch_object_t *)(param_1 + 0xa8 /* self->_moved_folder_timer (@"NSObject<OS_dispatch_source>") */))->_os_obj = (_os_object_s *)object;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fileNotFoundMayBeAlias:]  types=v24@0:8Q16  addr=0x100066933 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f4ce0 /* d=0 */ = (u64=0)
+//   DAT_10048b910 = (u64=0)
+// --------------------------------
+// Address: 0x100066933
+// Namespace: LPAppSource
+// Name: _fileNotFoundMayBeAlias:
+// Signature: void _fileNotFoundMayBeAlias:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::_fileNotFoundMayBeAlias_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  undefined8 uVar1;
+  dispatch_source_t source;
+  dispatch_time_t dVar2;
+  dispatch_object_t object;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  ID local_30;
+  
+  *(unsigned_long_long *)(param_1 + 0xa0 /* self->_lastAliasSearchID (Q) */) = param_3;
+  if (*(long *)(param_1 + 0xb0 /* self->_moved_file_timer (@"NSObject<OS_dispatch_source>") */) != 0) {
+    source = (dispatch_source_t)objc_retain();
+    dVar2 = _dispatch_time(0,5000000000);
+    _dispatch_source_set_timer(source,dVar2,0,0);
+    objc_release(source);
+    return;
+  }
+  local_50 = PTR___NSConcreteStackBlock_1003f0278;
+  local_48 = 0xc2000000;
+  local_40 = FUN_100066a36;
+  local_38 = &DAT_1003f4ce0 /* d=0 */;
+  local_30 = param_1;
+  object._os_obj =
+       (_os_object_s *)
+       _dispatch_source_create
+                 ((dispatch_source_type_t)PTR___dispatch_source_type_timer_1003f0310,0,0,
+                  DAT_10048b910);
+  _dispatch_source_set_event_handler(object._os_obj,&local_50);
+  dVar2 = _dispatch_time(0,5000000000);
+  _dispatch_source_set_timer((dispatch_source_t)object._os_obj,dVar2,0xffffffffffffffff,0);
+  _dispatch_resume(object);
+  uVar1 = *(undefined8 *)(param_1 + 0xb0 /* self->_moved_file_timer (@"NSObject<OS_dispatch_source>") */);
+  ((dispatch_object_t *)(param_1 + 0xb0 /* self->_moved_file_timer (@"NSObject<OS_dispatch_source>") */))->_os_obj = (_os_object_s *)object;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource _fsEventFileModified:flags:eventID:]  types=v36@0:8r*16I24Q28  addr=0x100066b29 ---
+// Address: 0x100066b29
+// Namespace: LPAppSource
+// Name: _fsEventFileModified:flags:eventID:
+// Signature: void _fsEventFileModified:flags:eventID:(ID param_1, SEL param_2, const char * param_3, unsigned int param_4, unsigned long long param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void LPAppSource::_fsEventFileModified_flags_eventID_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_int param_4,
+               unsigned_long_long param_5)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  byte bVar5;
+  undefined1 auVar6 [16];
+  byte local_439;
+  undefined1 local_438 [1024];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_439 = 0;
+  auVar6 = FUN_100066d42(param_3,&local_439);
+  bVar5 = auVar6._0_8_ != 0x7fffffffffffffff & local_439;
+  if (((param_4 >> 0x10 & 1) != 0) || (bVar5 != 0)) {
+    ___strlcpy_chk(local_438,*(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */),0x400,0x400);
+    ___strlcat_chk(local_438,param_3,0x400,0x400);
+    if (bVar5 == 0) {
+      cVar2 = LPPathIsFinderAlias(local_438);
+      if (cVar2 != '\0') {
+        uVar3 = _objc_alloc(NSString);
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        uVar3 = objc_msgSend
+                          (uVar3,"initWithCString:encoding:",local_438,4);
+        uVar4 = (*(code *)puVar1)(uVar3,"stringByReplacingOccurrencesOfString:withString:",
+                                  &cf__System_Volumes_Data_,&cf__);
+        uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+        objc_release(uVar3);
+        (*(code *)puVar1)(param_1,"_fsEventPendingEvent:",param_5);
+        uVar3 = _objc_loadWeakRetained(param_1 + 8 /* self->_owningManager (@"LPAppManager") */);
+        (*(code *)puVar1)(uVar3,"scanForApplicationsAtPath:fromSource:options:completion:",uVar4,
+                          param_1,2);
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(uVar3);
+        (*(code *)puVar1)(uVar4);
+      }
+    }
+    else {
+      local_438[auVar6._8_8_ + auVar6._0_8_ + (ulong)*(byte *)(param_1 + 0x30 /* self->_rawDevicePathLen (C) */)] = 0;
+      FUN_1000eaec2(0x4014000000000000,*(undefined8 *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */),local_438,param_5);
+    }
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _fsEventFileDeleted:flags:eventID:]  types=v36@0:8r*16I24Q28  addr=0x100066dab ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b910 = (u64=0)
+// --------------------------------
+// Address: 0x100066dab
+// Namespace: LPAppSource
+// Name: _fsEventFileDeleted:flags:eventID:
+// Signature: void _fsEventFileDeleted:flags:eventID:(ID param_1, SEL param_2, const char * param_3, unsigned int param_4, unsigned long long param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void LPAppSource::_fsEventFileDeleted_flags_eventID_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_int param_4,
+               unsigned_long_long param_5)
+
+{
+  undefined1 auVar1 [16];
+  byte local_439;
+  undefined1 local_438 [1024];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_439 = 0;
+  auVar1 = FUN_100066d42(param_3,&local_439);
+  if ((auVar1._0_8_ != 0x7fffffffffffffff & local_439) == 1) {
+    ___strlcpy_chk(local_438,*(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */),0x400,0x400);
+    ___strlcat_chk(local_438,param_3,0x400,0x400);
+    local_438[auVar1._8_8_ + auVar1._0_8_ + (ulong)*(byte *)(param_1 + 0x30 /* self->_rawDevicePathLen (C) */)] = 0;
+    FUN_1000eaec2(0x4014000000000000,*(undefined8 *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */),local_438,param_5);
+  }
+  else if ((param_4 >> 0x10 & 1) != 0) {
+    _dispatch_async(DAT_10048b910);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _fsEventFolderRenamed:flags:eventID:]  types=v36@0:8r*16I24Q28  addr=0x100066f11 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b910 = (u64=0)
+//   DAT_1003f5958 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100066f11
+// Namespace: LPAppSource
+// Name: _fsEventFolderRenamed:flags:eventID:
+// Signature: void _fsEventFolderRenamed:flags:eventID:(ID param_1, SEL param_2, const char * param_3, unsigned int param_4, unsigned long long param_5)
+
+
+/* Function Stack Size: 0x24 bytes */
+
+void LPAppSource::_fsEventFolderRenamed_flags_eventID_
+               (ID param_1,SEL param_2,const_char__ param_3,unsigned_int param_4,
+               unsigned_long_long param_5)
+
+{
+  undefined *puVar1;
+  unsigned_long_long uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  byte bVar5;
+  undefined1 auVar6 [16];
+  undefined *local_488;
+  undefined8 local_480;
+  code *local_478;
+  undefined *local_470;
+  undefined8 local_468;
+  ID local_460;
+  unsigned_long_long local_458;
+  long local_450;
+  unsigned_long_long local_448;
+  unsigned_int local_440;
+  byte local_439;
+  undefined1 local_438 [1024];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_439 = 0;
+  local_448 = param_5;
+  local_440 = param_4;
+  auVar6 = FUN_100066d42(param_3,&local_439);
+  local_450 = auVar6._0_8_;
+  bVar5 = local_450 != 0x7fffffffffffffff & local_439;
+  ___strlcpy_chk(local_438,*(undefined8 *)(param_1 + 0x28 /* self->_rawDevicePath (*) */),0x400,0x400);
+  ___strlcat_chk(local_438,param_3,0x400,0x400);
+  uVar2 = local_448;
+  if (bVar5 == 1) {
+    local_438[auVar6._8_8_ + local_450 + (ulong)*(byte *)(param_1 + 0x30 /* self->_rawDevicePathLen (C) */)] = 0;
+    FUN_1000eaec2(0x4014000000000000,*(undefined8 *)(param_1 + 0x88 /* self->_fsEventAppMap (^v) */),local_438,local_448);
+  }
+  else if ((local_440 >> 0x10 & 1) == 0) {
+    objc_msgSend(param_1,"_markPathRenamedC:event:",local_438,local_448);
+  }
+  else {
+    uVar3 = _objc_alloc(NSString);
+    local_468 = objc_msgSend(uVar3,"initWithUTF8String:",local_438);
+    uVar3 = DAT_10048b910;
+    local_488 = PTR___NSConcreteStackBlock_1003f0278;
+    local_480 = 0xc2000000;
+    local_478 = FUN_1000670d9;
+    local_470 = &DAT_1003f5958 /* d=0 */;
+    local_458 = uVar2;
+    local_460 = param_1;
+    uVar4 = objc_retain(local_468);
+    _dispatch_async(uVar3,&local_488);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(local_468);
+    (*(code *)puVar1)(uVar4);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[LPAppSource _fsEventHistoryDone]  types=v16@0:8  addr=0x100011a95 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048b920 = (u64=0)
+// --------------------------------
+// Address: 0x100011a95
+// Namespace: LPAppSource
+// Name: _fsEventHistoryDone
+// Signature: void _fsEventHistoryDone(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_fsEventHistoryDone(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  unsigned_long_long uVar2;
+  
+  uVar2 = _FSEventsGetCurrentEventId();
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend(DAT_10048b920,"addObject:",param_1);
+  _fsEventPendingEvent_(param_1,"_fsEventPendingEvent:",uVar2);
+  (*(code *)puVar1)(puVar1,param_1,"_fsEventFinishedEvent:",uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource owningManager]  types=@16@0:8  addr=0x100067231 ---
+// Address: 0x100067231
+// Namespace: LPAppSource
+// Name: owningManager
+// Signature: ID owningManager(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::owningManager(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 8 /* self->_owningManager (@"LPAppManager") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPAppSource path]  types=@16@0:8  addr=0x10000f647 ---
+// Address: 0x10000f647
+// Namespace: LPAppSource
+// Name: path
+// Signature: ID path(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::path(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x18 /* self->_path (@"NSString") */);
+}
+
+
+
+
+// --- -[LPAppSource online]  types=B16@0:8  addr=0x10000f651 ---
+// Address: 0x10000f651
+// Namespace: LPAppSource
+// Name: online
+// Signature: bool online(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPAppSource::online(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */)) & 0xffffff02;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 1);
+}
+
+
+
+
+// --- -[LPAppSource setOnline:]  types=v20@0:8B16  addr=0x100067249 ---
+// Address: 0x100067249
+// Namespace: LPAppSource
+// Name: setOnline:
+// Signature: void setOnline:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPAppSource::setOnline_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) = *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) & 0xfd | (char)param_3 * '\x02';
+  return;
+}
+
+
+
+
+// --- -[LPAppSource initialBringupComplete]  types=B16@0:8  addr=0x10000f9bd ---
+// Address: 0x10000f9bd
+// Namespace: LPAppSource
+// Name: initialBringupComplete
+// Signature: bool initialBringupComplete(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPAppSource::initialBringupComplete(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */)) & 0xffffff04;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 2);
+}
+
+
+
+
+// --- -[LPAppSource setInitialBringupComplete:]  types=v20@0:8B16  addr=0x100067262 ---
+// Address: 0x100067262
+// Namespace: LPAppSource
+// Name: setInitialBringupComplete:
+// Signature: void setInitialBringupComplete:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPAppSource::setInitialBringupComplete_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) = *(byte *)(param_1 + 0xd0 /* self->_initialBringupComplete (b1) */) & 0xfb | (char)param_3 << 2;
+  return;
+}
+
+
+
+
+// --- -[LPAppSource localVolumeUUID]  types=^{__CFUUID=}16@0:8  addr=0x10006727b ---
+// Address: 0x10006727b
+// Namespace: LPAppSource
+// Name: localVolumeUUID
+// Signature: __CFUUID * localVolumeUUID(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+__CFUUID * LPAppSource::localVolumeUUID(ID param_1,SEL param_2)
+
+{
+  return *(__CFUUID **)(param_1 + 0xb8 /* self->_localVolumeUUID (^{__CFUUID=}) */);
+}
+
+
+
+
+// --- -[LPAppSource storage]  types=@16@0:8  addr=0x10000f84c ---
+// Address: 0x10000f84c
+// Namespace: LPAppSource
+// Name: storage
+// Signature: ID storage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPAppSource::storage(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_storage (@"LPStorage") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPAppSource setStorage:]  types=v24@0:8@16  addr=0x10006728a ---
+// Address: 0x10006728a
+// Namespace: LPAppSource
+// Name: setStorage:
+// Signature: void setStorage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::setStorage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x10 /* self->_storage (@"LPStorage") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPAppSource location]  types=q16@0:8  addr=0x10006729b ---
+// Address: 0x10006729b
+// Namespace: LPAppSource
+// Name: location
+// Signature: long long location(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long LPAppSource::location(ID param_1,SEL param_2)
+
+{
+  return *(long_long *)(param_1 + 0xd8 /* self->_location (q) */);
+}
+
+
+
+
+// --- -[LPAppSource setLocation:]  types=v24@0:8q16  addr=0x1000672a8 ---
+// Address: 0x1000672a8
+// Namespace: LPAppSource
+// Name: setLocation:
+// Signature: void setLocation:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPAppSource::setLocation_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  *(long_long *)(param_1 + 0xd8 /* self->_location (q) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[LPAppSource .cxx_destruct]  types=v16@0:8  addr=0x1000672b5 ---
+// Address: 0x1000672b5
+// Namespace: LPAppSource
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPAppSource::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0xb0 /* self->_moved_file_timer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0xa8 /* self->_moved_folder_timer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0x80 /* self->_processQueue (@"NSOperationQueue") */,0);
+  _objc_storeStrong(param_1 + 0x70 /* self->_online_delay_timer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0x68 /* self->_fsEventUUID (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 0x60 /* self->_fsEventPendingID_timer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0x20 /* self->_devicePath (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 0x18 /* self->_path (@"NSString") */,0);
+  _objc_destroyWeak(param_1 + 0x10 /* self->_storage (@"LPStorage") */);
+  _objc_destroyWeak(param_1 + 8 /* self->_owningManager (@"LPAppManager") */);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034da06 ===
+// Address: 0x10034da06
+// Namespace: Global
+// Name: FUN_10034da06
+// Signature: undefined FUN_10034da06(void)
+
+
+void FUN_10034da06(void)
+
+{
+  _dispatch_once(&DAT_10048b900,&PTR___NSConcreteGlobalBlock_1003f5918);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100063b66 ===
+// Address: 0x100063b66
+// Namespace: Global
+// Name: FUN_100063b66
+// Signature: undefined FUN_100063b66(void)
+
+
+void FUN_100063b66(long param_1)
+
+{
+  undefined8 uVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined2 local_28 [8];
+  
+  uVar3 = LPLogSpringboard();
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = _os_log_type_enabled(uVar3,0);
+  if (cVar2 != '\0') {
+    local_28[0] = 0;
+    __os_log_impl(0x100000000,uVar3,0,"Timer fired to update FSEventIDs for all sources",local_28,2)
+    ;
+  }
+  objc_release(uVar3);
+  uVar3 = *(undefined8 *)(param_1 + 0x20);
+  uVar1 = _FSEventsGetCurrentEventId();
+  objc_msgSend(uVar3,"updateLatestEventIDs:",uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000deff3 ===
+// Address: 0x1000deff3
+// Namespace: Global
+// Name: FUN_1000deff3
+// Signature: undefined FUN_1000deff3(void)
+
+
+void FUN_1000deff3(void)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  
+  lVar1 = objc_retain();
+  if (lVar1 == 0) {
+    uVar2 = objc_msgSend(NSNull,"null");
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  }
+  else {
+    uVar2 = objc_retain(lVar1);
+  }
+  objc_release(lVar1);
+  _objc_autoreleaseReturnValue(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0331 ===
+// Address: 0x1000e0331
+// Namespace: Global
+// Name: FUN_1000e0331
+// Signature: undefined FUN_1000e0331(void)
+
+
+void FUN_1000e0331(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x38);
+  objc_msgSend
+            (uVar1,"_updateAppSource:properties:inTable:",*(undefined8 *)(param_1 + 0x20),
+             *(undefined8 *)(param_1 + 0x28),*(undefined8 *)(param_1 + 0x30));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10001f1a6 ===
+// Address: 0x10001f1a6
+// Namespace: Global
+// Name: FUN_10001f1a6
+// Signature: undefined FUN_10001f1a6(void)
+
+
+void FUN_10001f1a6(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x38);
+  objc_msgSend
+            (uVar1,"_updateAppSource:properties:inTable:",*(undefined8 *)(param_1 + 0x20),
+             *(undefined8 *)(param_1 + 0x28),*(undefined8 *)(param_1 + 0x30));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0645 ===
+// Address: 0x1000e0645
+// Namespace: Global
+// Name: FUN_1000e0645
+// Signature: undefined FUN_1000e0645(void)
+
+
+void FUN_1000e0645(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x38);
+  objc_msgSend
+            (uVar1,"_updateAppSource:properties:inTable:",*(undefined8 *)(param_1 + 0x20),
+             *(undefined8 *)(param_1 + 0x28),*(undefined8 *)(param_1 + 0x30));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10000f59c ===
+// Address: 0x10000f59c
+// Namespace: Global
+// Name: FUN_10000f59c
+// Signature: undefined FUN_10000f59c(void)
+
+
+void FUN_10000f59c(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  undefined8 *puVar2;
+  
+  uVar1 = objc_retain();
+  puVar2 = operator_new(0x50,0x10a0c40d39f2b05);
+  puVar2[2] = 0;
+  puVar2[3] = 0;
+  *puVar2 = 0;
+  puVar2[1] = 0;
+  *(undefined4 *)(puVar2 + 4) = 0x3f800000;
+  puVar2[6] = uVar1;
+  puVar2[7] = param_1;
+  puVar2[8] = param_4;
+  puVar2[9] = param_3;
+  puVar2[5] = 0;
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100063e60 ===
+// Address: 0x100063e60
+// Namespace: Global
+// Name: FUN_100063e60
+// Signature: undefined FUN_100063e60(void)
+
+
+void FUN_100063e60(undefined8 param_1,undefined8 param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100063e6f. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_2,"_markAppChangedC:event:");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10000f61c ===
+// Address: 0x10000f61c
+// Namespace: Global
+// Name: FUN_10000f61c
+// Signature: undefined FUN_10000f61c(void)
+
+
+void FUN_10000f61c(void)
+
+{
+  undefined8 *puVar1;
+  
+  puVar1 = operator_new(0x28,0x10a0c408ef24b1c);
+  *puVar1 = 0;
+  puVar1[1] = 0;
+  puVar1[2] = 0;
+  puVar1[3] = 0;
+  *(undefined4 *)(puVar1 + 4) = 0x3f800000;
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000eae96 ===
+// Address: 0x1000eae96
+// Namespace: Global
+// Name: FUN_1000eae96
+// Signature: undefined FUN_1000eae96(void)
+
+
+void FUN_1000eae96(long param_1)
+
+{
+  if (param_1 != 0) {
+    FUN_1000eaf6a();
+    operator_delete(param_1,0x10a0c40d39f2b05);
+    return;
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000eadc3 ===
+// Address: 0x1000eadc3
+// Namespace: Global
+// Name: FUN_1000eadc3
+// Signature: undefined FUN_1000eadc3(void)
+
+
+void FUN_1000eadc3(long param_1)
+
+{
+  FUN_1000eadfd();
+  if (param_1 != 0) {
+    FUN_1000bb0e4(param_1);
+    operator_delete(param_1,0x10a0c408ef24b1c);
+    return;
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000643a6 ===
+// Address: 0x1000643a6
+// Namespace: Global
+// Name: FUN_1000643a6
+// Signature: undefined FUN_1000643a6(void)
+
+
+void FUN_1000643a6(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined8 uVar1;
+  
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + 0x70);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar1 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x70);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x70) = 0;
+  objc_release(uVar1);
+                    /* WARNING: Could not recover jumptable at 0x0001000643e8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(*(undefined8 *)(param_1 + 0x20),"_bringOnlineIfPossible");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100064582 ===
+// Address: 0x100064582
+// Namespace: Global
+// Name: FUN_100064582
+// Signature: undefined FUN_100064582(void)
+
+
+void FUN_100064582(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  char local_49;
+  undefined4 local_48;
+  undefined8 local_44;
+  undefined2 local_3c;
+  cfstringStruct *local_3a;
+  long local_28;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  local_28 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_49 = '\0';
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x20),"_stopWatchingOfflineFolder");
+  cVar2 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x20),"_startWatchingForChanges:",&local_49);
+  if (cVar2 == '\0') {
+    uVar3 = LPLogSpringboard();
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    cVar2 = _os_log_type_enabled(uVar3,0x10);
+    if (cVar2 != '\0') {
+      FUN_10034da36(param_1,uVar3);
+    }
+    objc_release(uVar3);
+    _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+  }
+  else {
+    _dispatch_async(PTR___dispatch_main_q_1003f02f0);
+    uVar3 = LPLogSpringboard();
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    cVar2 = _os_log_type_enabled(uVar3,0);
+    if (cVar2 != '\0') {
+      local_44 = *(undefined8 *)(param_1 + 0x28);
+      local_3a = &cf___;
+      if (local_49 != '\0') {
+        local_3a = &cf__newvolume_requiresfullscan_;
+      }
+      local_48 = 0x8400202;
+      local_3c = 0x842;
+      __os_log_impl(0x100000000,uVar3,0,"Bringing %@ online%{public}@.",&local_48,0x16);
+    }
+    objc_release(uVar3);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_28) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000649b5 ===
+// Address: 0x1000649b5
+// Namespace: Global
+// Name: FUN_1000649b5
+// Signature: undefined FUN_1000649b5(void)
+
+
+void FUN_1000649b5(undefined8 param_1,undefined8 param_2,long param_3,undefined8 param_4,
+                  long param_5)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  uVar1 = objc_retain(param_2);
+  if (param_3 != 0) {
+    lVar2 = 0;
+    do {
+      if ((*(uint *)(param_5 + lVar2 * 4) & 0x10020) == 0x20) {
+        objc_msgSend(uVar1,"_bringOnlineIfPossibleDelayed");
+        break;
+      }
+      lVar2 = lVar2 + 1;
+    } while (param_3 != lVar2);
+  }
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034da94 ===
+// Address: 0x10034da94
+// Namespace: Global
+// Name: FUN_10034da94
+// Signature: undefined FUN_10034da94(void)
+
+
+void FUN_10034da94(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined4 local_28;
+  undefined8 local_24;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_28 = 0x8400102;
+  local_24 = param_1;
+  __os_log_error_impl(0x100000000,param_2,0x10,"Couldn\'t watch offline path %@",&local_28,0xc);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034daee ===
+// Address: 0x10034daee
+// Namespace: Global
+// Name: FUN_10034daee
+// Signature: undefined FUN_10034daee(void)
+
+
+void FUN_10034daee(undefined8 param_1)
+
+{
+  undefined2 local_18 [8];
+  
+  local_18[0] = 0;
+  __os_log_error_impl(0x100000000,param_1,0x10,
+                      "Trying to start a new LPAppSource stream when previous one not closed.",
+                      local_18,2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034dd31 ===
+// Address: 0x10034dd31
+// Namespace: Global
+// Name: FUN_10034dd31
+// Signature: undefined FUN_10034dd31(void)
+
+
+void FUN_10034dd31(undefined8 param_1)
+
+{
+  undefined2 local_18 [8];
+  
+  local_18[0] = 0;
+  __os_log_error_impl(0x100000000,param_1,0x10,
+                      "Trying to watch for changes when we don\'t have a valid path.",local_18,2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034dcb1 ===
+// Address: 0x10034dcb1
+// Namespace: Global
+// Name: FUN_10034dcb1
+// Signature: undefined FUN_10034dcb1(void)
+
+
+void FUN_10034dcb1(undefined8 param_1,undefined8 param_2)
+
+{
+  int *piVar1;
+  undefined4 local_38;
+  undefined8 local_34;
+  undefined2 local_2c;
+  char *local_2a;
+  long local_20;
+  
+  local_20 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  piVar1 = ___error();
+  local_2a = _strerror(*piVar1);
+  local_38 = 0x8400202;
+  local_2c = 0x822;
+  local_34 = param_1;
+  __os_log_error_impl(0x100000000,param_2,0x10,"Failed to open fd for %@. %{public}s.",&local_38,
+                      0x16);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_20) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034db22 ===
+// Address: 0x10034db22
+// Namespace: Global
+// Name: FUN_10034db22
+// Signature: undefined FUN_10034db22(void)
+
+
+void FUN_10034db22(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined4 local_28;
+  undefined8 local_24;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_28 = 0x8400102;
+  local_24 = param_1;
+  __os_log_error_impl(0x100000000,param_2,0x10,"Failed to fsstatfs %@",&local_28,0xc);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034dc44 ===
+// Address: 0x10034dc44
+// Namespace: Global
+// Name: FUN_10034dc44
+// Signature: undefined FUN_10034dc44(void)
+
+
+void FUN_10034dc44(undefined8 *param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined4 local_28;
+  undefined8 local_24;
+  undefined2 local_1c;
+  undefined8 local_1a;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_24 = *param_1;
+  local_28 = 0x8400202;
+  local_1c = 0x840;
+  local_1a = param_2;
+  __os_log_error_impl(0x100000000,param_3,0x10,"Device path %@ not a prefix of watch path %@",
+                      &local_28,0x16);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000113d0 ===
+// Address: 0x1000113d0
+// Namespace: Global
+// Name: FUN_1000113d0
+// Signature: undefined FUN_1000113d0(void)
+
+
+void FUN_1000113d0(undefined8 param_1,undefined8 param_2,long param_3,long param_4,long param_5,
+                  long param_6)
+
+{
+  uint uVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined *puVar4;
+  char cVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined8 uVar8;
+  ID IVar9;
+  undefined8 uVar10;
+  long lVar11;
+  char *pcVar12;
+  char *local_80;
+  undefined4 local_48;
+  undefined8 local_44;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  uVar6 = objc_retain(param_2);
+  uVar7 = _objc_autoreleasePoolPush();
+  if (param_3 != 0) {
+    local_80 = "_fsEventFileModified:flags:eventID:";
+    lVar11 = 0;
+    do {
+      uVar1 = *(uint *)(param_5 + lVar11 * 4);
+      uVar2 = *(undefined8 *)(param_6 + lVar11 * 8);
+      lVar3 = *(long *)(param_4 + lVar11 * 8);
+      uVar8 = LPLogSpringboard();
+      uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+      cVar5 = _os_log_type_enabled(uVar8,2);
+      objc_release(uVar8);
+      puVar4 = PTR__objc_msgSend_1003f1148;
+      if (cVar5 != '\0') {
+        IVar9 = NSMutableString::string((ID)NSMutableString,"string");
+        uVar8 = _objc_retainAutoreleasedReturnValue(IVar9);
+        (*(code *)puVar4)(0,uVar8,"appendFormat:",&cf__llu_x_s_,uVar2,uVar1,lVar3);
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 & 0x20) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagRootChanged");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 & 0x10) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagHistoryDone");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((char)uVar1 < '\0') {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagUnmount");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 9 & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemRemoved");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 0xb & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemRenamed");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 8 & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemCreated");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 10 & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemInodeMetaMod");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 0xc & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemModified");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 0xd & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemFinderInfoMod");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 >> 0xe & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemChangeOwner");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((short)uVar1 < 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagItemXattrMod");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        puVar4 = PTR__objc_msgSend_1003f1148;
+        if ((uVar1 & 1) != 0) {
+          uVar10 = objc_msgSend
+                             (0,NSString,"stringWithFormat:",&cf__s,
+                              "kFSEventStreamEventFlagMustScanSubDirs");
+          uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+          (*(code *)puVar4)(uVar8,"appendString:",uVar10);
+          objc_release(uVar10);
+        }
+        objc_msgSend(uVar8,"appendString:",&cf__);
+        uVar10 = LPLogSpringboard();
+        uVar10 = _objc_retainAutoreleasedReturnValue(uVar10);
+        cVar5 = _os_log_type_enabled(uVar10,2);
+        if (cVar5 != '\0') {
+          local_48 = 0x8400102;
+          local_44 = uVar8;
+          __os_log_debug_impl(0x100000000,uVar10,2,"FSEvent: %@",&local_48,0xc);
+        }
+        puVar4 = PTR__objc_release_1003f1188;
+        objc_release(uVar10);
+        (*(code *)puVar4)(uVar8);
+      }
+      if ((uVar1 & 0x20) == 0) {
+        if (lVar3 != 0) {
+          if ((uVar1 & 1) == 0) {
+            if ((uVar1 & 0x200) == 0) {
+              if ((uVar1 & 0x800) == 0) {
+                pcVar12 = local_80;
+                if ((uVar1 & 0x9500) == 0) goto LAB_100011a24;
+              }
+              else {
+                pcVar12 = "_fsEventFolderRenamed:flags:eventID:";
+              }
+            }
+            else {
+              pcVar12 = "_fsEventFileDeleted:flags:eventID:";
+            }
+            objc_msgSend(uVar6,pcVar12,lVar3,uVar1,uVar2);
+          }
+          else {
+            objc_msgSend
+                      (uVar6,"_fsEventRescanAtPath:eventID:",lVar3,uVar2);
+          }
+        }
+LAB_100011a24:
+        if ((uVar1 & 0x10) != 0) {
+          objc_msgSend(uVar6,"_fsEventHistoryDone");
+        }
+      }
+      else {
+        objc_msgSend(uVar6,"_fsEventRootRenamedWithEventID:",uVar2);
+      }
+      lVar11 = lVar11 + 1;
+    } while (param_3 != lVar11);
+  }
+  _objc_autoreleasePoolPop(uVar7);
+  objc_release(uVar6);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034dbd8 ===
+// Address: 0x10034dbd8
+// Namespace: Global
+// Name: FUN_10034dbd8
+// Signature: undefined FUN_10034dbd8(void)
+
+
+void FUN_10034dbd8(undefined8 param_1,undefined4 *param_2,undefined8 param_3)
+
+{
+  undefined4 local_28;
+  undefined8 local_24;
+  undefined2 local_1c;
+  undefined4 local_1a;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_1a = *param_2;
+  local_28 = 0x8400202;
+  local_1c = 0x400;
+  local_24 = param_1;
+  __os_log_error_impl(0x100000000,param_3,0x10,
+                      "Failed to create an FSEventStream at %@ relative to %d",&local_28,0x12);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034db7c ===
+// Address: 0x10034db7c
+// Namespace: Global
+// Name: FUN_10034db7c
+// Signature: undefined FUN_10034db7c(void)
+
+
+void FUN_10034db7c(undefined4 *param_1,undefined8 param_2)
+
+{
+  undefined4 local_18;
+  undefined4 local_14;
+  long local_10;
+  
+  local_10 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_14 = *param_1;
+  local_18 = 0x4000100;
+  __os_log_error_impl(0x100000000,param_2,0x10,"Failed to get a valid FSEventUUID for Device %d",
+                      &local_18,8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_10) {
+    return;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100065b70 ===
+// Address: 0x100065b70
+// Namespace: Global
+// Name: FUN_100065b70
+// Signature: undefined FUN_100065b70(void)
+
+
+void FUN_100065b70(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend
+                    (NSFileManager,"defaultManager");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(uVar3,"fileExistsAtPath:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar3);
+  uVar3 = _objc_loadWeakRetained(*(long *)(param_1 + 0x28) + 8);
+  if (cVar2 == '\0') {
+    objc_msgSend
+              (uVar3,"notePathMissing:fromSource:completion:",*(undefined8 *)(param_1 + 0x20));
+  }
+  else {
+    objc_msgSend
+              (uVar3,"scanForApplicationsAtPath:fromSource:options:completion:",
+               *(undefined8 *)(param_1 + 0x20),*(undefined8 *)(param_1 + 0x28),2);
+  }
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000eae2a ===
+// Address: 0x1000eae2a
+// Namespace: Global
+// Name: FUN_1000eae2a
+// Signature: undefined FUN_1000eae2a(void)
+
+
+void FUN_1000eae2a(undefined8 param_1,char *param_2)
+
+{
+  long lVar1;
+  char *local_20;
+  char *local_18;
+  
+  local_18 = param_2;
+  lVar1 = FUN_1000ebd7a(param_1,&local_18);
+  if (lVar1 == 0) {
+    local_20 = _strdup(local_18);
+    FUN_1000ebeb8(param_1,&local_20);
+  }
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100065dd3 ===
+// Address: 0x100065dd3
+// Namespace: Global
+// Name: FUN_100065dd3
+// Signature: undefined FUN_100065dd3(void)
+
+
+void FUN_100065dd3(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_98;
+  undefined8 local_90;
+  code *local_88;
+  undefined *local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + 0xa8);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar2 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xa8);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xa8) = 0;
+  objc_release(uVar2);
+  uVar2 = objc_msgSend(NSMutableSet,"set");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar2 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x90);
+  local_38 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0x98);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_100065f2f;
+  local_48 = &DAT_1003f5988 /* d=0 */;
+  uVar3 = objc_retain(uVar3);
+  local_40 = uVar3;
+  FUN_1000eae6c(uVar2,&local_60);
+  FUN_1000eadfd(*(undefined8 *)(*(long *)(param_1 + 0x20) + 0x90));
+  uVar2 = DAT_10048b910;
+  local_98 = PTR___NSConcreteStackBlock_1003f0278;
+  local_90 = 0xc2000000;
+  local_88 = FUN_100065f86;
+  local_80 = &DAT_1003f5958 /* d=0 */;
+  local_78 = *(undefined8 *)(param_1 + 0x20);
+  local_68 = local_38;
+  local_70 = uVar3;
+  uVar3 = objc_retain(uVar3);
+  _dispatch_async(uVar2,&local_98);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_70);
+  (*(code *)puVar1)(local_40);
+  (*(code *)puVar1)(uVar3);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100066a36 ===
+// Address: 0x100066a36
+// Namespace: Global
+// Name: FUN_100066a36
+// Signature: undefined FUN_100066a36(void)
+
+
+void FUN_100066a36(long param_1)
+
+{
+  dispatch_source_t source;
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  
+  source = *(dispatch_source_t *)(*(long *)(param_1 + 0x20) + 0xb0);
+  if (source != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(source);
+  }
+  uVar3 = *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xb0);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xb0) = 0;
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  objc_msgSend
+            (*(long *)(param_1 + 0x20),"_fsEventPendingEvent:",
+             *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xa0));
+  uVar3 = _objc_loadWeakRetained(*(long *)(param_1 + 0x20) + 8);
+  (*(code *)puVar1)(uVar3,"checkMissingAliasesFromSource:completion:");
+  (*(code *)puVar2)(uVar3);
+  *(undefined8 *)(*(long *)(param_1 + 0x20) + 0xa0) = 0;
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100066d42 ===
+// Address: 0x100066d42
+// Namespace: Global
+// Name: FUN_100066d42
+// Signature: undefined FUN_100066d42(void)
+
+
+undefined1  [16] FUN_100066d42(char *param_1,undefined1 *param_2)
+
+{
+  char *pcVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined1 auVar4 [16];
+  
+  pcVar1 = _strcasestr(param_1,".app");
+  if (pcVar1 == (char *)0x0) {
+    lVar2 = 0x7fffffffffffffff;
+    uVar3 = 0;
+  }
+  else {
+    lVar2 = (long)pcVar1 - (long)param_1;
+    uVar3 = 4;
+    if ((pcVar1[4] == '/') || (pcVar1[4] == '\0')) {
+      *param_2 = 1;
+    }
+  }
+  auVar4._8_8_ = uVar3;
+  auVar4._0_8_ = lVar2;
+  return auVar4;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000eaec2 ===
+// Address: 0x1000eaec2
+// Namespace: Global
+// Name: FUN_1000eaec2
+// Signature: undefined FUN_1000eaec2(void)
+
+
+void FUN_1000eaec2(void)
+
+{
+  FUN_1000eaecc();
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000670d9 ===
+// Address: 0x1000670d9
+// Namespace: Global
+// Name: FUN_1000670d9
+// Signature: undefined FUN_1000670d9(void)
+
+
+void FUN_1000670d9(long param_1)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined *local_58;
+  undefined8 local_50;
+  code *local_48;
+  undefined *local_40;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend
+                    (NSFileManager,"defaultManager");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  cVar2 = (*(code *)puVar1)(uVar3,"fileExistsAtPath:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar3);
+  if (cVar2 != '\0') {
+    uVar3 = _objc_retainAutorelease(*(undefined8 *)(param_1 + 0x20));
+    uVar3 = objc_msgSend(uVar3,"UTF8String");
+    cVar2 = LPPathIsFinderAlias(uVar3);
+    uVar3 = DAT_10048b918;
+    if (cVar2 != '\0') {
+      local_58 = PTR___NSConcreteStackBlock_1003f0278;
+      local_50 = 0xc2000000;
+      local_48 = FUN_1000671e8;
+      local_40 = &DAT_1003f5958 /* d=0 */;
+      local_38 = *(undefined8 *)(param_1 + 0x28);
+      local_30 = objc_retain(*(undefined8 *)(param_1 + 0x20));
+      local_28 = *(undefined8 *)(param_1 + 0x30);
+      _dispatch_async(uVar3,&local_58);
+      objc_release(local_30);
+    }
+    return;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0001000671e2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend
+            (*(undefined8 *)(param_1 + 0x28),"_fileNotFoundMayBeAlias:",
+             *(undefined8 *)(param_1 + 0x30));
+  return;
+}
+
+

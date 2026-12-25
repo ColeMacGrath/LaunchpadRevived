@@ -1,0 +1,146 @@
+// ============================================================================
+// CLASS: LPPage : LPGroup (size=168)
+// ============================================================================
+
+// --- -[LPPage storageType]  types=q16@0:8  addr=0x1000e3014 ---
+// Address: 0x1000e3014
+// Namespace: LPPage
+// Name: storageType
+// Signature: long long storageType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long LPPage::storageType(ID param_1,SEL param_2)
+
+{
+  return 3;
+}
+
+
+
+
+// --- -[LPPage updateTitleStorage]  types=v16@0:8  addr=0x1000e301f ---
+// Address: 0x1000e301f
+// Namespace: LPPage
+// Name: updateTitleStorage
+// Signature: void updateTitleStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPPage::updateTitleStorage(ID param_1,SEL param_2)
+
+{
+  return;
+}
+
+
+
+
+// --- -[LPPage initWithItems:]  types=@24@0:8@16  addr=0x1001457d2 ---
+// Address: 0x1001457d2
+// Namespace: LPPage
+// Name: initWithItems:
+// Signature: ID initWithItems:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPPage::initWithItems_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  objc_super local_18;
+  
+  local_18.super_class = &objc::class_t::LPPage;
+  local_18.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_18,"initGroupWithTitle:andChildren:",0,param_3);
+  return IVar1;
+}
+
+
+
+
+// --- -[LPPage pagesOnly]  types=B16@0:8  addr=0x100145806 ---
+// Address: 0x100145806
+// Namespace: LPPage
+// Name: pagesOnly
+// Signature: bool pagesOnly(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPPage::pagesOnly(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPPage isEmpty]  types=B16@0:8  addr=0x10014580e ---
+// Address: 0x10014580e
+// Namespace: LPPage
+// Name: isEmpty
+// Signature: bool isEmpty(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPPage::isEmpty(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"children");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  lVar3 = (*(code *)puVar1)(uVar2,"count");
+  objc_release(uVar2);
+  return (bool)CONCAT71((int7)((ulong)puVar1 >> 8),lVar3 == 0);
+}
+
+
+
+
+// --- -[LPPage isGroup]  types=B16@0:8  addr=0x100145856 ---
+// Address: 0x100145856
+// Namespace: LPPage
+// Name: isGroup
+// Signature: bool isGroup(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPPage::isGroup(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPPage isPage]  types=B16@0:8  addr=0x10014585e ---
+// Address: 0x10014585e
+// Namespace: LPPage
+// Name: isPage
+// Signature: bool isPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPPage::isPage(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),1);
+}
+
+
+

@@ -1,0 +1,348 @@
+// ============================================================================
+// CLASS: ECSBGroupPager : ECSBPager (size=80)
+// ============================================================================
+// Ivars:
+//   +0x48: _group (@"ECSBGroup", size=8)
+
+// --- -[ECSBGroupPager initWithGroup:layoutRTL:]  types=@28@0:8@16B24  addr=0x100068f30 ---
+// Address: 0x100068f30
+// Namespace: ECSBGroupPager
+// Name: initWithGroup:layoutRTL:
+// Signature: ID initWithGroup:layoutRTL:(ID param_1, SEL param_2, ID param_3, bool param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+ID ECSBGroupPager::initWithGroup_layoutRTL_(ID param_1,SEL param_2,ID param_3,bool param_4)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined4 uVar7;
+  objc_super local_38;
+  
+  uVar3 = objc_retain(param_3);
+  local_38.super_class = &objc::class_t::ECSBGroupPager;
+  local_38.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_38,"init");
+  if (IVar4 != 0) {
+    _objc_storeWeak(_group + IVar4,uVar3);
+    *(char *)(IVar4 + ECPager::_layoutRTL) = (char)param_4;
+    _objc_storeWeak(IVar4 + ECPager::_pagerSource,uVar3);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar7 = objc_msgSend(uVar3,"scaleFactor");
+    *(undefined4 *)(IVar4 + ECSBPager::_scaleFactor) = uVar7;
+    uVar5 = _objc_alloc(&objc::class_t::ECSBGroupLayer);
+    uVar6 = (*(code *)puVar1)(uVar5,"initWithGroup:groupPager:layoutRTL:",uVar3,IVar4,param_4 & 0xff
+                             );
+    uVar5 = *(undefined8 *)(IVar4 + ECPager::_layer);
+    *(undefined8 *)(IVar4 + ECPager::_layer) = uVar6;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = _objc_alloc(NSMutableArray);
+    uVar6 = (*(code *)puVar1)(uVar5,"initWithCapacity:",0);
+    uVar5 = *(undefined8 *)(IVar4 + ECPager::_pages);
+    *(undefined8 *)(IVar4 + ECPager::_pages) = uVar6;
+    (*(code *)puVar2)(uVar5);
+  }
+  objc_release(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[ECSBGroupPager addClientPage]  types=@16@0:8  addr=0x10006905c ---
+// Address: 0x10006905c
+// Namespace: ECSBGroupPager
+// Name: addClientPage
+// Signature: ID addClientPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBGroupPager::addClientPage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  
+  uVar2 = _objc_loadWeakRetained(ECSBPager::_handler + param_1);
+  uVar3 = _objc_loadWeakRetained(param_1 + _group);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(uVar3,"item");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar1)(uVar4,"clientItem");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(uVar2,"addPageToGroup:",uVar5);
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  IVar7 = _objc_autoreleaseReturnValue(uVar6);
+  return IVar7;
+}
+
+
+
+
+// --- -[ECSBGroupPager removeClientPage:]  types=v24@0:8@16  addr=0x10006911c ---
+// Address: 0x10006911c
+// Namespace: ECSBGroupPager
+// Name: removeClientPage:
+// Signature: void removeClientPage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBGroupPager::removeClientPage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  long lVar7;
+  
+  lVar7 = ECSBPager::_handler + param_1;
+  uVar2 = objc_retain(param_3);
+  uVar3 = _objc_loadWeakRetained(lVar7);
+  uVar4 = _objc_loadWeakRetained(param_1 + _group);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar5 = objc_msgSend(uVar4,"item");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  uVar6 = (*(code *)puVar1)(uVar5,"clientItem");
+  uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+  (*(code *)puVar1)(uVar3,"removePage:fromGroup:",uVar2,uVar6);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[ECSBGroupPager keyDown:]  types=B24@0:8@16  addr=0x1000691ea ---
+// Address: 0x1000691ea
+// Namespace: ECSBGroupPager
+// Name: keyDown:
+// Signature: bool keyDown:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBGroupPager::keyDown_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  short sVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  
+  uVar4 = objc_retain(param_3);
+  sVar3 = objc_msgSend(uVar4,"keyData");
+  lVar2 = ECSBPager::_selectedItem;
+  if ((sVar3 == 0xd) || (sVar3 == 3)) {
+    if (*(long *)(param_1 + ECSBPager::_selectedItem) != 0) {
+      uVar5 = _objc_loadWeakRetained(ECSBPager::_handler + param_1);
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar6 = objc_msgSend(*(undefined8 *)(param_1 + lVar2),"clientItem");
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      (*(code *)puVar1)(uVar5,"performActionForItem:withEvent:sender:",uVar6,uVar4,param_1);
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(uVar6);
+      (*(code *)puVar1)(uVar5);
+    }
+  }
+  objc_release(uVar4);
+  return 0;
+}
+
+
+
+
+// --- -[ECSBGroupPager navigate:withEvent:]  types=B32@0:8q16@24  addr=0x1000692ae ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000692ae
+// Namespace: ECSBGroupPager
+// Name: navigate:withEvent:
+// Signature: bool navigate:withEvent:(ID param_1, SEL param_2, long long param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+bool ECSBGroupPager::navigate_withEvent_(ID param_1,SEL param_2,long_long param_3,ID param_4)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  char cVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ID IVar8;
+  long lVar9;
+  bool bVar10;
+  undefined *local_80;
+  undefined8 local_78;
+  code *local_70;
+  undefined *local_68;
+  undefined8 local_60;
+  undefined1 local_58 [8];
+  objc_super local_50;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  
+  local_40 = objc_retain(param_4);
+  lVar9 = ECSBPager::_eventHandler + param_1;
+  uVar4 = _objc_loadWeakRetained(lVar9);
+  cVar3 = objc_msgSend(uVar4,"dragging");
+  objc_release(uVar4);
+  lVar2 = ECSBPager::_selectedItem;
+  if (((param_3 == 0) && (cVar3 == '\0')) && (*(long *)(param_1 + ECSBPager::_selectedItem) != 0)) {
+    cVar3 = objc_msgSend(local_40,"commandKeyDown");
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar3 != '\0') {
+      uVar4 = objc_msgSend(*(undefined8 *)(param_1 + lVar2),"parent");
+      uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+      uVar5 = (*(code *)puVar1)(uVar4,"parent");
+      uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+      objc_release(uVar4);
+      uVar4 = _objc_opt_class(&objc::class_t::ECSBGroupItem);
+      cVar3 = _objc_opt_isKindOfClass(uVar5,uVar4);
+      if (cVar3 != '\0') {
+        uVar4 = _objc_loadWeakRetained(lVar9);
+        puVar1 = PTR__objc_msgSend_1003f1148;
+        uVar6 = objc_msgSend(uVar4,"springboard");
+        uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+        uVar7 = (*(code *)puVar1)(uVar6,"pager");
+        uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+        _objc_initWeak(local_38,uVar7);
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(uVar7);
+        (*(code *)puVar1)(uVar6);
+        (*(code *)puVar1)(uVar4);
+        objc_msgSend(CATransaction,"begin");
+        puVar1 = CATransaction;
+        local_80 = PTR___NSConcreteStackBlock_1003f0278;
+        local_78 = 0xc2000000;
+        local_70 = FUN_10006955b;
+        local_68 = &DAT_1003f5b30 /* d=0 */;
+        _objc_copyWeak(local_58,local_38);
+        uVar4 = objc_retain(uVar5);
+        local_60 = uVar4;
+        objc_msgSend(puVar1,"setCompletionBlock:",&local_80);
+        uVar5 = _objc_loadWeakRetained(local_38);
+        objc_msgSend(uVar5,"hideGroup");
+        objc_release(uVar5);
+        objc_msgSend(CATransaction,"commit");
+        puVar1 = PTR__objc_release_1003f1188;
+        objc_release(local_60);
+        _objc_destroyWeak(local_58);
+        _objc_destroyWeak(local_38);
+        (*(code *)puVar1)(uVar4);
+        bVar10 = (bool)CONCAT71((int7)((ulong)local_58 >> 8),1);
+        uVar4 = local_40;
+        goto LAB_10006951d;
+      }
+      objc_release(uVar5);
+    }
+  }
+  uVar4 = local_40;
+  local_50.super_class = &objc::class_t::ECSBGroupPager;
+  local_50.receiver = param_1;
+  IVar8 = _objc_msgSendSuper2(&local_50,"navigate:withEvent:",param_3,local_40);
+  bVar10 = (bool)IVar8;
+LAB_10006951d:
+  objc_release(uVar4);
+  return bVar10;
+}
+
+
+
+
+// --- -[ECSBGroupPager group]  types=@16@0:8  addr=0x100069592 ---
+// Address: 0x100069592
+// Namespace: ECSBGroupPager
+// Name: group
+// Signature: ID group(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBGroupPager::group(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + _group);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBGroupPager .cxx_destruct]  types=v16@0:8  addr=0x1000695ab ---
+// Address: 0x1000695ab
+// Namespace: ECSBGroupPager
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBGroupPager::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + _group);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10006955b ===
+// Address: 0x10006955b
+// Namespace: Global
+// Name: FUN_10006955b
+// Signature: undefined FUN_10006955b(void)
+
+
+void FUN_10006955b(long param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = *(undefined8 *)(param_1 + 0x20);
+  uVar2 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend(uVar2,"setSelectedItem:",uVar1);
+  objc_release(uVar2);
+  return;
+}
+
+

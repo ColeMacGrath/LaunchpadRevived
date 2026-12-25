@@ -1,0 +1,357 @@
+// ============================================================================
+// CLASS: ECSizedIconImageCache : NSObject (size=8)
+// ============================================================================
+
+// --- +[ECSizedIconImageCache entryWithIcon:forSize:andScaleFactor:]  types=@32@0:8@16i24f28  addr=0x1000c4374 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bb08 = (u64=0)
+//   DAT_10048bb10 = (u64=0)
+// --------------------------------
+// Address: 0x1000c4374
+// Namespace: ECSizedIconImageCache
+// Name: entryWithIcon:forSize:andScaleFactor:
+// Signature: ID entryWithIcon:forSize:andScaleFactor:(ID param_1, SEL param_2, ID param_3, int param_4, float param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID ECSizedIconImageCache::entryWithIcon_forSize_andScaleFactor_
+             (ID param_1,SEL param_2,ID param_3,int param_4,float param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  long lVar7;
+  ID IVar8;
+  undefined8 local_40;
+  int local_38;
+  int local_34;
+  float local_2c;
+  
+  local_2c = param_5;
+  lVar2 = objc_retain(param_3);
+  if (DAT_10048bb08 == 0) {
+    uVar3 = _objc_alloc(NSMapTable);
+    lVar4 = objc_msgSend
+                      (uVar3,"initWithKeyOptions:valueOptions:capacity:",0,5,0);
+    lVar6 = DAT_10048bb08;
+    DAT_10048bb08 = lVar4;
+    objc_release(lVar6);
+  }
+  local_40 = 0;
+  local_34 = (int)local_2c;
+  local_38 = param_4;
+  if (lVar2 != 0) {
+    local_40 = __LSBindingGetIconRef(lVar2);
+  }
+  uVar3 = objc_msgSend
+                    (NSData,"dataWithBytes:length:",&local_40,0x10);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  uVar5 = FUN_100010a84(uVar3);
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  if (lVar2 == 0 && lVar6 == 0) {
+    if (DAT_10048bb10 == 0) {
+      lVar6 = 0;
+      lVar7 = __LSBindingCreateWithTypeInfo(0,0,0x6e6c6464,0,0);
+      lVar4 = DAT_10048bb10;
+      DAT_10048bb10 = lVar7;
+      objc_release(lVar4);
+      if (DAT_10048bb10 == 0) goto LAB_1000c44fc;
+    }
+    uVar5 = _objc_alloc(&objc::class_t::ECSizedIconImageCacheRenderObject);
+    lVar4 = objc_msgSend
+                      (local_2c,uVar5,"initWithIcon:andSize:usingScaleFactor:",DAT_10048bb10,param_4
+                      );
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (lVar4 == 0) {
+      lVar6 = 0;
+    }
+    else {
+      objc_msgSend(DAT_10048bb08,"setObject:forKey:",lVar4,uVar3);
+      uVar5 = (*(code *)puVar1)(lVar4,"entry");
+      lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+    }
+    objc_release(lVar4);
+  }
+LAB_1000c44fc:
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(lVar2);
+  IVar8 = _objc_autoreleaseReturnValue(lVar6);
+  return IVar8;
+}
+
+
+
+
+// --- +[ECSizedIconImageCache entryWithIcon:forSize:andScaleFactor:queue:completion:]  types=@48@0:8@16i24f28@32@?40  addr=0x1000c4523 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bb08 = (u64=0)
+//   DAT_10048bb18 = (u64=0)
+//   DAT_1003f5958 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000c4523
+// Namespace: ECSizedIconImageCache
+// Name: entryWithIcon:forSize:andScaleFactor:queue:completion:
+// Signature: ID entryWithIcon:forSize:andScaleFactor:queue:completion:(ID param_1, SEL param_2, ID param_3, int param_4, float param_5, ID param_6, ID param_7, undefined4 param_8)
+
+
+/* Function Stack Size: 0x30 bytes */
+
+ID ECSizedIconImageCache::entryWithIcon_forSize_andScaleFactor_queue_completion_
+             (ID param_1,SEL param_2,ID param_3,int param_4,float param_5,ID param_6,ID param_7,
+             undefined4 param_8)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  long lVar8;
+  ID IVar9;
+  undefined *local_98;
+  undefined8 local_90;
+  code *local_88;
+  undefined *local_80;
+  undefined8 local_78;
+  undefined8 local_70;
+  int local_68;
+  float local_64;
+  undefined8 local_60;
+  int local_58;
+  int local_54;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  int local_38;
+  float local_34;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_34 = param_5;
+  lVar2 = objc_retain(param_3);
+  uVar3 = (*(code *)puVar1)(param_6);
+  uVar4 = (*(code *)puVar1)(param_7);
+  if (lVar2 == 0) {
+    lVar7 = 0;
+  }
+  else {
+    local_48 = uVar4;
+    if (DAT_10048bb08 == 0) {
+      uVar4 = _objc_alloc(NSMapTable);
+      lVar5 = objc_msgSend
+                        (uVar4,"initWithKeyOptions:valueOptions:capacity:",0,5,0);
+      lVar7 = DAT_10048bb08;
+      DAT_10048bb08 = lVar5;
+      objc_release(lVar7);
+    }
+    local_54 = (int)local_34;
+    local_58 = param_4;
+    local_60 = __LSBindingGetIconRef(lVar2);
+    uVar4 = objc_msgSend
+                      (NSData,"dataWithBytes:length:",&local_60,0x10);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar6 = FUN_100010a84(uVar4);
+    lVar7 = _objc_retainAutoreleasedReturnValue(uVar6);
+    if (lVar7 == 0) {
+      local_40 = uVar3;
+      local_38 = param_4;
+      if (DAT_10048bb18 == 0) {
+        uVar3 = _objc_alloc(NSMutableDictionary);
+        lVar8 = objc_msgSend(uVar3,"initWithCapacity:",0);
+        lVar5 = DAT_10048bb18;
+        DAT_10048bb18 = lVar8;
+        objc_release(lVar5);
+      }
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      uVar3 = objc_msgSend(DAT_10048bb18,"objectForKeyedSubscript:",uVar4)
+      ;
+      lVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+      local_50 = (*(code *)puVar1)(local_48,"copy");
+      puVar1 = PTR__objc_msgSend_1003f1148;
+      if (lVar5 == 0) {
+        uVar3 = objc_msgSend
+                          (NSMutableArray,"arrayWithObject:",local_50);
+        lVar5 = _objc_retainAutoreleasedReturnValue(uVar3);
+        (*(code *)puVar1)(DAT_10048bb18,"setObject:forKeyedSubscript:",lVar5,uVar4);
+        local_98 = PTR___NSConcreteStackBlock_1003f0278;
+        local_90 = 0xc2000000;
+        local_88 = FUN_1000c47d8;
+        local_80 = &DAT_1003f5958 /* d=0 */;
+        local_78 = objc_retain(lVar2);
+        local_68 = local_38;
+        local_64 = local_34;
+        local_70 = objc_retain(uVar4);
+        objc_msgSend(local_40,"async:",&local_98);
+        objc_release(local_70);
+        objc_release(local_78);
+      }
+      else {
+        objc_msgSend(lVar5,"addObject:",local_50);
+      }
+      puVar1 = PTR__objc_release_1003f1188;
+      objc_release(local_50);
+      (*(code *)puVar1)(lVar5);
+      uVar3 = local_40;
+    }
+    objc_release(uVar4);
+    uVar4 = local_48;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar4);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(lVar2);
+  IVar9 = _objc_autoreleaseReturnValue(lVar7);
+  return IVar9;
+}
+
+
+
+
+// --- +[ECSizedIconImageCache removeEntryForIcon:withSize:andScaleFactor:]  types=v32@0:8@16i24f28  addr=0x1000c4a3a ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bb08 = (u64=0)
+// --------------------------------
+// Address: 0x1000c4a3a
+// Namespace: ECSizedIconImageCache
+// Name: removeEntryForIcon:withSize:andScaleFactor:
+// Signature: void removeEntryForIcon:withSize:andScaleFactor:(ID param_1, SEL param_2, ID param_3, int param_4, float param_5)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSizedIconImageCache::removeEntryForIcon_withSize_andScaleFactor_
+               (ID param_1,SEL param_2,ID param_3,int param_4,float param_5)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  undefined8 uVar3;
+  undefined8 local_38;
+  int local_30;
+  int local_2c;
+  float local_24;
+  
+  local_24 = param_5;
+  lVar2 = objc_retain(param_3);
+  if (DAT_10048bb08 != 0) {
+    local_38 = 0;
+    local_2c = (int)local_24;
+    local_30 = param_4;
+    if (lVar2 != 0) {
+      local_38 = __LSBindingGetIconRef(lVar2);
+    }
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    uVar3 = objc_msgSend
+                      (NSData,"dataWithBytes:length:",&local_38,0x10);
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    (*(code *)puVar1)(DAT_10048bb08,"removeObjectForKey:",uVar3);
+    objc_release(uVar3);
+  }
+  objc_release(lVar2);
+  return;
+}
+
+
+
+
+// --- +[ECSizedIconImageCache removeAllCacheItems]  types=v16@0:8  addr=0x1000c4ae7 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bb08 = (u64=0)
+// --------------------------------
+// Address: 0x1000c4ae7
+// Namespace: ECSizedIconImageCache
+// Name: removeAllCacheItems
+// Signature: void removeAllCacheItems(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSizedIconImageCache::removeAllCacheItems(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x0001000c4afa. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(DAT_10048bb08,"removeAllObjects");
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100010a84 ===
+// Address: 0x100010a84
+// Namespace: Global
+// Name: FUN_100010a84
+// Signature: undefined FUN_100010a84(void)
+
+
+void FUN_100010a84(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  uVar1 = objc_msgSend(DAT_10048bb08,"objectForKey:",param_1);
+  lVar2 = _objc_retainAutoreleasedReturnValue(uVar1);
+  if (lVar2 == 0) {
+    uVar1 = 0;
+  }
+  else {
+    uVar1 = objc_msgSend(lVar2,"entry");
+    uVar1 = _objc_retainAutoreleasedReturnValue(uVar1);
+  }
+  objc_release(lVar2);
+  _objc_autoreleaseReturnValue(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000c47d8 ===
+// Address: 0x1000c47d8
+// Namespace: Global
+// Name: FUN_1000c47d8
+// Signature: undefined FUN_1000c47d8(void)
+
+
+void FUN_1000c47d8(long param_1)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined *local_50;
+  undefined8 local_48;
+  code *local_40;
+  undefined *local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+  
+  uVar2 = _objc_alloc(&objc::class_t::ECSizedIconImageCacheRenderObject);
+  uVar2 = objc_msgSend
+                    (*(undefined4 *)(param_1 + 0x34),uVar2,"initWithIcon:andSize:usingScaleFactor:",
+                     *(undefined8 *)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x30));
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_50 = PTR___NSConcreteStackBlock_1003f0278;
+  local_48 = 0xc2000000;
+  local_40 = FUN_1000c4896;
+  local_38 = &DAT_1003f5430 /* d=0 */;
+  local_30 = uVar2;
+  local_28 = objc_retain(*(undefined8 *)(param_1 + 0x28));
+  uVar2 = (*(code *)puVar1)(uVar2);
+  _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_50);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(local_28);
+  (*(code *)puVar1)(local_30);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+

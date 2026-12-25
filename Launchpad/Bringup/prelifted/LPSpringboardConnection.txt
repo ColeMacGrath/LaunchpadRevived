@@ -1,0 +1,428 @@
+// ============================================================================
+// CLASS: LPSpringboardConnection : NSObject (size=24)
+// ============================================================================
+// Ivars:
+//   +0x8: _connection (@"NSObject<OS_xpc_object>", size=8)
+//   +0x10: _springboard (@"LPSpringboard", size=8)
+
+// --- -[LPSpringboardConnection initWithSpringboard:]  types=@24@0:8@16  addr=0x100060940 ---
+// Address: 0x100060940
+// Namespace: LPSpringboardConnection
+// Name: initWithSpringboard:
+// Signature: ID initWithSpringboard:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPSpringboardConnection::initWithSpringboard_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  objc_super local_28;
+  
+  uVar2 = objc_retain(param_3);
+  local_28.super_class = &objc::class_t::LPSpringboardConnection;
+  local_28.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_28,"init");
+  if (IVar3 != 0) {
+    uVar1 = *(undefined8 *)(IVar3 + 8);
+    *(undefined8 *)(IVar3 + 8) = 0;
+    objc_release(uVar1);
+    _objc_storeWeak(IVar3 + 0x10,uVar2);
+  }
+  objc_release(uVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPSpringboardConnection dealloc]  types=v16@0:8  addr=0x1000609b6 ---
+// Address: 0x1000609b6
+// Namespace: LPSpringboardConnection
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboardConnection::dealloc(ID param_1,SEL param_2)
+
+{
+  objc_super local_20;
+  
+  if (*(long *)(param_1 + 8 /* self->_connection (@"NSObject<OS_xpc_object>") */) != 0) {
+    _xpc_connection_cancel();
+  }
+  local_20.super_class = &objc::class_t::LPSpringboardConnection;
+  local_20.receiver = param_1;
+  _objc_msgSendSuper2(&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboardConnection activate]  types=v16@0:8  addr=0x1000609f5 ---
+// Address: 0x1000609f5
+// Namespace: LPSpringboardConnection
+// Name: activate
+// Signature: void activate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboardConnection::activate(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x000100060a01. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"_setupListener");
+  return;
+}
+
+
+
+
+// --- -[LPSpringboardConnection _setupListener]  types=v16@0:8  addr=0x10000a130 ---
+// Address: 0x10000a130
+// Namespace: LPSpringboardConnection
+// Name: _setupListener
+// Signature: void _setupListener(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboardConnection::_setupListener(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  lVar2 = _xpc_connection_create_mach_service
+                    ("com.apple.dock.launchpad",PTR___dispatch_main_q_1003f02f0,1);
+  if (lVar2 == 0) {
+    _fprintf(*(FILE **)PTR____stderrp_1003f02d0,"Failed to set up %s service.\n",0,
+             "com.apple.dock.launchpad");
+  }
+  else {
+    _xpc_connection_set_event_handler(lVar2);
+    _xpc_connection_resume(lVar2);
+  }
+  uVar1 = *(undefined8 *)(param_1 + 8 /* self->_connection (@"NSObject<OS_xpc_object>") */);
+  *(long *)(param_1 + 8 /* self->_connection (@"NSObject<OS_xpc_object>") */) = lVar2;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboardConnection _acceptConnection:]  types=v24@0:8@16  addr=0x100060acd ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5850 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x100060acd
+// Namespace: LPSpringboardConnection
+// Name: _acceptConnection:
+// Signature: void _acceptConnection:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboardConnection::_acceptConnection_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined *local_40;
+  undefined8 local_38;
+  code *local_30;
+  undefined *local_28;
+  ID local_20;
+  
+  local_40 = PTR___NSConcreteStackBlock_1003f0278;
+  local_38 = 0xc2000000;
+  local_30 = FUN_100060b3a;
+  local_28 = &DAT_1003f5850 /* d=0 */;
+  local_20 = param_1;
+  uVar1 = objc_retain(param_3);
+  _xpc_connection_set_event_handler(uVar1,&local_40);
+  _xpc_connection_resume(uVar1);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[LPSpringboardConnection _getApplicationList:]  types=v24@0:8@16  addr=0x100060be1 ---
+// Address: 0x100060be1
+// Namespace: LPSpringboardConnection
+// Name: _getApplicationList:
+// Signature: void _getApplicationList:(ID param_1, SEL param_2, ID param_3)
+
+
+/* WARNING: Removing unreachable block (ram,0x0001000610cc) */
+/* Function Stack Size: 0x18 bytes */
+
+void LPSpringboardConnection::_getApplicationList_(ID param_1,SEL param_2,ID param_3)
+
+{
+  bool bVar1;
+  char cVar2;
+  undefined1 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  long lVar8;
+  long lVar9;
+  undefined8 local_188;
+  long lStack_180;
+  long *local_178;
+  undefined8 uStack_170;
+  undefined8 local_168;
+  undefined8 uStack_160;
+  undefined8 local_158;
+  undefined8 uStack_150;
+  long local_140;
+  long local_138;
+  char *local_130;
+  char *local_128;
+  char *local_120;
+  char *local_118;
+  char *local_110;
+  char *local_108;
+  char *local_100;
+  char *local_f8;
+  char *local_f0;
+  long local_e8;
+  long local_e0;
+  undefined8 local_d8;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  long local_c0;
+  undefined1 local_b8 [128];
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_d8 = objc_retain(param_3);
+  uVar4 = _xpc_dictionary_get_remote_connection(local_d8);
+  local_c8 = _objc_retainAutoreleasedReturnValue(uVar4);
+  local_e8 = _xpc_connection_copy_entitlement_value(local_c8,"com.apple.private.launchpad.list");
+  if (local_e8 == 0) {
+    bVar1 = false;
+    local_c0 = _xpc_array_create(0,0);
+  }
+  else {
+    cVar2 = _xpc_bool_get_value(local_e8);
+    bVar1 = false;
+    local_c0 = _xpc_array_create(0,0);
+    if (cVar2 != '\0') {
+      uVar4 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_springboard (@"LPSpringboard") */);
+      uVar5 = objc_msgSend(uVar4,"allApps");
+      lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+      objc_release(uVar4);
+      if (local_c0 != 0 && lVar6 != 0) {
+        local_158 = 0;
+        uStack_150 = 0;
+        local_168 = 0;
+        uStack_160 = 0;
+        local_178 = (long *)0x0;
+        uStack_170 = 0;
+        local_188 = 0;
+        lStack_180 = 0;
+        local_e0 = lVar6;
+        local_d0 = objc_retain(lVar6);
+        lVar6 = objc_msgSend
+                          (local_d0,"countByEnumeratingWithState:objects:count:",&local_188,local_b8
+                           ,0x10);
+        if (lVar6 != 0) {
+          local_138 = *local_178;
+          do {
+            local_130 = "title";
+            local_128 = "bundleIdentifier";
+            local_120 = "lastURL";
+            local_118 = "path";
+            local_110 = "addedByUser";
+            local_108 = "isStoreApp";
+            local_100 = "bookmarkData";
+            local_f8 = "bytes";
+            local_f0 = "length";
+            lVar9 = 0;
+            local_140 = lVar6;
+            do {
+              if (*local_178 != local_138) {
+                _objc_enumerationMutation(local_d0);
+              }
+              uVar4 = *(undefined8 *)(lStack_180 + lVar9 * 8);
+              lVar6 = _xpc_dictionary_create(0,0,0);
+              if (lVar6 != 0) {
+                uVar5 = objc_msgSend(uVar4,local_130);
+                uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+                FUN_10006116c(lVar6,"title",uVar5);
+                objc_release(uVar5);
+                uVar5 = objc_msgSend(uVar4,local_128);
+                uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+                FUN_10006116c(lVar6,"bundleID",uVar5);
+                objc_release(uVar5);
+                uVar5 = objc_msgSend(uVar4,local_120);
+                uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+                uVar7 = objc_msgSend(uVar5,local_118);
+                uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+                FUN_10006116c(lVar6,"lastKnownPath",uVar7);
+                objc_release(uVar7);
+                objc_release(uVar5);
+                uVar3 = objc_msgSend(uVar4,local_110);
+                _xpc_dictionary_set_bool(lVar6,"addedByUser",uVar3);
+                uVar3 = objc_msgSend(uVar4,local_108);
+                _xpc_dictionary_set_bool(lVar6,"storeApp",uVar3);
+                uVar4 = objc_msgSend(uVar4,local_100);
+                lVar8 = _objc_retainAutoreleasedReturnValue(uVar4);
+                if (lVar8 != 0) {
+                  uVar4 = _objc_retainAutorelease(lVar8);
+                  uVar5 = objc_msgSend(uVar4,local_f8);
+                  uVar4 = objc_msgSend(uVar4,local_f0);
+                  _xpc_dictionary_set_data(lVar6,"bookmarkData",uVar5,uVar4);
+                }
+                _xpc_array_append_value(local_c0);
+                objc_release(lVar8);
+              }
+              objc_release();
+              lVar9 = lVar9 + 1;
+            } while (local_140 != lVar9);
+            lVar6 = objc_msgSend
+                              (local_d0,"countByEnumeratingWithState:objects:count:",&local_188,
+                               local_b8,0x10);
+          } while (lVar6 != 0);
+        }
+        objc_release(local_d0);
+        lVar6 = local_e0;
+      }
+      objc_release(lVar6);
+      bVar1 = true;
+    }
+  }
+  lVar6 = _xpc_dictionary_create_reply(local_d8);
+  if (lVar6 != 0) {
+    if (local_c0 != 0) {
+      _xpc_dictionary_set_value(lVar6,"applications",local_c0);
+    }
+    if (!bVar1) {
+      _xpc_dictionary_set_string(lVar6,"error","not entitled");
+    }
+    _xpc_connection_send_message(local_c8,lVar6);
+  }
+  objc_release(lVar6);
+  objc_release(local_c0);
+  objc_release(local_e8);
+  objc_release(local_c8);
+  objc_release(local_d8);
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 != local_38) {
+                    /* WARNING: Subroutine does not return */
+    ___stack_chk_fail();
+  }
+  return;
+}
+
+
+
+
+// --- -[LPSpringboardConnection .cxx_destruct]  types=v16@0:8  addr=0x1000611e0 ---
+// Address: 0x1000611e0
+// Namespace: LPSpringboardConnection
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPSpringboardConnection::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + 0x10 /* self->_springboard (@"LPSpringboard") */);
+  _objc_storeStrong(param_1 + 8 /* self->_connection (@"NSObject<OS_xpc_object>") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100060b3a ===
+// Address: 0x100060b3a
+// Namespace: Global
+// Name: FUN_100060b3a
+// Signature: undefined FUN_100060b3a(void)
+
+
+void FUN_100060b3a(undefined8 param_1,long param_2,undefined8 param_3,undefined8 param_4,
+                  undefined8 param_5,undefined8 param_6,undefined8 param_7)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  void *pvVar3;
+  long lVar4;
+  
+  uVar1 = objc_retain(param_3);
+  puVar2 = (undefined *)_xpc_get_type(uVar1);
+  if (puVar2 != PTR___xpc_type_error_1003f0388) {
+    if (puVar2 == PTR___xpc_type_dictionary_1003f0380) {
+      lVar4 = _xpc_dictionary_get_uint64(uVar1,"message");
+      if (lVar4 == 1) {
+        objc_msgSend
+                  (*(undefined8 *)(param_2 + 0x20),"_getApplicationList:",uVar1);
+      }
+    }
+    else {
+      pvVar3 = (void *)_xpc_copy_description(uVar1);
+      if (pvVar3 != (void *)0x0) {
+        _NSLog(0,&cf__s_unknownlaunchpadconnectionXPCmessagetype_pforevent__s,
+               "-[LPSpringboardConnection _acceptConnection:]_block_invoke",puVar2,pvVar3,param_6,
+               param_7,param_1);
+        _free(pvVar3);
+      }
+    }
+  }
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10006116c ===
+// Address: 0x10006116c
+// Namespace: Global
+// Name: FUN_10006116c
+// Signature: undefined FUN_10006116c(void)
+
+
+void FUN_10006116c(undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  undefined8 uVar4;
+  long lVar5;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  uVar2 = objc_retain();
+  lVar3 = (*(code *)puVar1)(param_3);
+  if (lVar3 != 0) {
+    uVar4 = _objc_retainAutorelease(lVar3);
+    lVar5 = objc_msgSend(uVar4,"UTF8String");
+    if (lVar5 != 0) {
+      _xpc_dictionary_set_string(uVar2,param_2,lVar5);
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar3);
+  (*(code *)puVar1)(puVar1,uVar2);
+  return;
+}
+
+

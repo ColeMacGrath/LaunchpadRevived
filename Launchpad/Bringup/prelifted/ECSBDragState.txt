@@ -1,0 +1,894 @@
+// ============================================================================
+// CLASS: ECSBDragState : NSObject (size=89)
+// ============================================================================
+// Ivars:
+//   +0x8: _pager (@"ECSBPager", size=8)
+//   +0x10: _page (@"ECSBPage", size=8)
+//   +0x18: _groupPage (@"ECSBPage", size=8)
+//   +0x20: _group (@"ECSBGroup", size=8)
+//   +0x28: _item (@"ECSBItem", size=8)
+//   +0x30: _rootLayer (@"CALayer", size=8)
+//   +0x38: _dragCapture (@"ECSBDragCapture", size=8)
+//   +0x40: _finishedBlock (@?, size=8)
+//   +0x48: _timer (@"NSObject<OS_dispatch_source>", size=8)
+//   +0x50: _itemIndex (Q, size=8)
+//   +0x58: _hasTransitioned (b1, size=1)
+//   +0x58: _transitioning (b1, size=1)
+
+// --- -[ECSBDragState initWithDragCapture:pager:page:group:item:rootLayer:]  types=@64@0:8@16@24@32@40@48@56  addr=0x10006c1cf ---
+// Address: 0x10006c1cf
+// Namespace: ECSBDragState
+// Name: initWithDragCapture:pager:page:group:item:rootLayer:
+// Signature: ID initWithDragCapture:pager:page:group:item:rootLayer:(ID param_1, SEL param_2, ID param_3, ID param_4, ID param_5, ID param_6, ID param_7, ID param_8)
+
+
+/* Function Stack Size: 0x40 bytes */
+
+ID ECSBDragState::initWithDragCapture_pager_page_group_item_rootLayer_
+             (ID param_1,SEL param_2,ID param_3,ID param_4,ID param_5,ID param_6,ID param_7,
+             ID param_8)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  objc_super local_50;
+  undefined8 local_40;
+  undefined8 local_38;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  local_40 = objc_retain(param_3);
+  local_38 = (*(code *)puVar1)(param_4);
+  uVar2 = (*(code *)puVar1)(param_5);
+  uVar3 = (*(code *)puVar1)(param_6);
+  uVar4 = (*(code *)puVar1)(param_7);
+  uVar5 = (*(code *)puVar1)(param_8);
+  local_50.super_class = &objc::class_t::ECSBDragState;
+  local_50.receiver = param_1;
+  IVar6 = _objc_msgSendSuper2(&local_50,"init");
+  if (IVar6 != 0) {
+    _objc_storeWeak(IVar6 + 0x38,local_40);
+    _objc_storeWeak(IVar6 + 8,local_38);
+    _objc_storeWeak(IVar6 + 0x10,uVar2);
+    _objc_storeWeak(IVar6 + 0x20,uVar3);
+    _objc_storeWeak(IVar6 + 0x28,uVar4);
+    _objc_storeWeak(IVar6 + 0x30,uVar5);
+    *(undefined8 *)(IVar6 + 0x50) = 0x7fffffffffffffff;
+    *(byte *)(IVar6 + 0x58) = *(byte *)(IVar6 + 0x58) & 0xfc;
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar3);
+  (*(code *)puVar1)(uVar2);
+  (*(code *)puVar1)(local_38);
+  (*(code *)puVar1)(local_40);
+  return IVar6;
+}
+
+
+
+
+// --- -[ECSBDragState dealloc]  types=v16@0:8  addr=0x10006c2f5 ---
+// Address: 0x10006c2f5
+// Namespace: ECSBDragState
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::dealloc(ID param_1,SEL param_2)
+
+{
+  objc_super local_20;
+  
+  if (*(dispatch_source_t *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */));
+  }
+  local_20.super_class = &objc::class_t::ECSBDragState;
+  local_20.receiver = param_1;
+  _objc_msgSendSuper2(&local_20,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState type]  types=q16@0:8  addr=0x10006c334 ---
+// Address: 0x10006c334
+// Namespace: ECSBDragState
+// Name: type
+// Signature: long long type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long ECSBDragState::type(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[ECSBDragState isSimilarToState:]  types=B24@0:8@16  addr=0x10006c33c ---
+// Address: 0x10006c33c
+// Namespace: ECSBDragState
+// Name: isSimilarToState:
+// Signature: bool isSimilarToState:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECSBDragState::isSimilarToState_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  long lVar3;
+  long lVar4;
+  undefined8 uVar5;
+  bool bVar6;
+  
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  lVar3 = objc_msgSend(param_1,"type");
+  lVar4 = (*(code *)puVar1)(uVar2,"type");
+  if (lVar3 == lVar4) {
+    lVar3 = _objc_loadWeakRetained(param_1 + 8 /* self->_pager (@"ECSBPager") */);
+    uVar5 = objc_msgSend(uVar2,"pager");
+    lVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(lVar4);
+    (*(code *)puVar1)(lVar3);
+    if (lVar3 == lVar4) {
+      lVar3 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_page (@"ECSBPage") */);
+      uVar5 = objc_msgSend(uVar2,"page");
+      lVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+      (*(code *)puVar1)(lVar4);
+      (*(code *)puVar1)(lVar3);
+      if (lVar3 == lVar4) {
+        lVar3 = _objc_loadWeakRetained(param_1 + 0x20 /* self->_group (@"ECSBGroup") */);
+        uVar5 = objc_msgSend(uVar2,"group");
+        lVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+        (*(code *)puVar1)(lVar4);
+        (*(code *)puVar1)(lVar3);
+        if (lVar3 == lVar4) {
+          lVar3 = _objc_loadWeakRetained(param_1 + 0x28 /* self->_item (@"ECSBItem") */);
+          uVar5 = objc_msgSend(uVar2,"item");
+          lVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+          bVar6 = (bool)CONCAT71((int7)(param_1 + 0x28 /* self->_item (@"ECSBItem") */ >> 8),lVar3 == lVar4);
+          (*(code *)puVar1)(lVar4);
+          (*(code *)puVar1)(lVar3);
+          goto LAB_10006c437;
+        }
+      }
+    }
+  }
+  bVar6 = 0;
+LAB_10006c437:
+  objc_release(uVar2);
+  return bVar6;
+}
+
+
+
+
+// --- -[ECSBDragState beginTransition]  types=v16@0:8  addr=0x10006c48e ---
+// Address: 0x10006c48e
+// Namespace: ECSBDragState
+// Name: beginTransition
+// Signature: void beginTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::beginTransition(ID param_1,SEL param_2)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState endTransition]  types=v16@0:8  addr=0x10006c494 ---
+// Address: 0x10006c494
+// Namespace: ECSBDragState
+// Name: endTransition
+// Signature: void endTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::endTransition(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010006c4a0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"cancelTimer");
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState cancelTransition]  types=v16@0:8  addr=0x10006c4a6 ---
+// Address: 0x10006c4a6
+// Namespace: ECSBDragState
+// Name: cancelTransition
+// Signature: void cancelTransition(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::cancelTransition(ID param_1,SEL param_2)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010006c4b2. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"cancelTimer");
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState transitionFinished]  types=v16@0:8  addr=0x10006c4b8 ---
+// Address: 0x10006c4b8
+// Namespace: ECSBDragState
+// Name: transitionFinished
+// Signature: void transitionFinished(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::transitionFinished(ID param_1,SEL param_2)
+
+{
+  long lVar1;
+  
+  lVar1 = *(long *)(param_1 + 0x40 /* self->_finishedBlock (@?) */);
+  if (lVar1 != 0) {
+                    /* WARNING: Could not recover jumptable at 0x00010006c4cd. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)(lVar1 + 0x10))(*(code **)(lVar1 + 0x10),lVar1,param_1);
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState updateDataSource:]  types=v24@0:8@16  addr=0x10006c4d1 ---
+// Address: 0x10006c4d1
+// Namespace: ECSBDragState
+// Name: updateDataSource:
+// Signature: void updateDataSource:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::updateDataSource_(ID param_1,SEL param_2,ID param_3)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState endDrag:withEvent:]  types=v32@0:8@16@24  addr=0x10006c4d7 ---
+// Address: 0x10006c4d7
+// Namespace: ECSBDragState
+// Name: endDrag:withEvent:
+// Signature: void endDrag:withEvent:(ID param_1, SEL param_2, ID param_3, ID param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void ECSBDragState::endDrag_withEvent_(ID param_1,SEL param_2,ID param_3,ID param_4)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010006c4e3. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"cancelTimer");
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState cancelDrag:animateSlideBack:]  types=v28@0:8@16B24  addr=0x10006c4e9 ---
+// Address: 0x10006c4e9
+// Namespace: ECSBDragState
+// Name: cancelDrag:animateSlideBack:
+// Signature: void cancelDrag:animateSlideBack:(ID param_1, SEL param_2, ID param_3, bool param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+void ECSBDragState::cancelDrag_animateSlideBack_(ID param_1,SEL param_2,ID param_3,bool param_4)
+
+{
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState cancelTimer]  types=v16@0:8  addr=0x10006c4ef ---
+// Address: 0x10006c4ef
+// Namespace: ECSBDragState
+// Name: cancelTimer
+// Signature: void cancelTimer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::cancelTimer(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  
+  if (*(dispatch_source_t *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */) != (dispatch_source_t)0x0) {
+    _dispatch_source_cancel(*(dispatch_source_t *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */));
+  }
+  uVar1 = *(undefined8 *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */);
+  *(undefined8 *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */) = 0;
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState description]  types=@16@0:8  addr=0x10006c51e ---
+// Address: 0x10006c51e
+// Namespace: ECSBDragState
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::description(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  ID IVar8;
+  
+  puVar1 = NSString;
+  uVar2 = _objc_opt_class();
+  uVar2 = _NSStringFromClass(uVar2);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = objc_msgSend(param_1,"type");
+  uVar4 = _objc_loadWeakRetained(param_1 + 8 /* self->_pager (@"ECSBPager") */);
+  uVar5 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_page (@"ECSBPage") */);
+  uVar6 = _objc_loadWeakRetained(param_1 + 0x20 /* self->_group (@"ECSBGroup") */);
+  uVar7 = _objc_loadWeakRetained(param_1 + 0x28 /* self->_item (@"ECSBItem") */);
+  uVar3 = objc_msgSend
+                    (0,puVar1,"stringWithFormat:",
+                     &
+                     cf____type__ld__pager_____page_____group_____item_____itemIndex__lu__transitioning__d__hasTransitioned__d__timer___
+                     ,uVar2,uVar3,uVar4,uVar5,uVar6,uVar7,*(undefined8 *)(param_1 + 0x50 /* self->_itemIndex (Q) */),
+                     *(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) >> 1 & 1,*(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) & 1,
+                     *(undefined8 *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */));
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar7);
+  (*(code *)puVar1)(uVar6);
+  (*(code *)puVar1)(uVar5);
+  (*(code *)puVar1)(uVar4);
+  (*(code *)puVar1)(uVar2);
+  IVar8 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar8;
+}
+
+
+
+
+// --- -[ECSBDragState dragCapture]  types=@16@0:8  addr=0x10006c642 ---
+// Address: 0x10006c642
+// Namespace: ECSBDragState
+// Name: dragCapture
+// Signature: ID dragCapture(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::dragCapture(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x38 /* self->_dragCapture (@"ECSBDragCapture") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setDragCapture:]  types=v24@0:8@16  addr=0x10006c658 ---
+// Address: 0x10006c658
+// Namespace: ECSBDragState
+// Name: setDragCapture:
+// Signature: void setDragCapture:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setDragCapture_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x38 /* self->_dragCapture (@"ECSBDragCapture") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState pager]  types=@16@0:8  addr=0x10006c669 ---
+// Address: 0x10006c669
+// Namespace: ECSBDragState
+// Name: pager
+// Signature: ID pager(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::pager(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 8 /* self->_pager (@"ECSBPager") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setPager:]  types=v24@0:8@16  addr=0x10006c67f ---
+// Address: 0x10006c67f
+// Namespace: ECSBDragState
+// Name: setPager:
+// Signature: void setPager:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setPager_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 8 /* self->_pager (@"ECSBPager") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState page]  types=@16@0:8  addr=0x10006c690 ---
+// Address: 0x10006c690
+// Namespace: ECSBDragState
+// Name: page
+// Signature: ID page(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::page(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x10 /* self->_page (@"ECSBPage") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setPage:]  types=v24@0:8@16  addr=0x10006c6a6 ---
+// Address: 0x10006c6a6
+// Namespace: ECSBDragState
+// Name: setPage:
+// Signature: void setPage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setPage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x10 /* self->_page (@"ECSBPage") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState groupPage]  types=@16@0:8  addr=0x10006c6b7 ---
+// Address: 0x10006c6b7
+// Namespace: ECSBDragState
+// Name: groupPage
+// Signature: ID groupPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::groupPage(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x18 /* self->_groupPage (@"ECSBPage") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setGroupPage:]  types=v24@0:8@16  addr=0x10006c6cd ---
+// Address: 0x10006c6cd
+// Namespace: ECSBDragState
+// Name: setGroupPage:
+// Signature: void setGroupPage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setGroupPage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x18 /* self->_groupPage (@"ECSBPage") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState group]  types=@16@0:8  addr=0x10006c6de ---
+// Address: 0x10006c6de
+// Namespace: ECSBDragState
+// Name: group
+// Signature: ID group(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::group(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x20 /* self->_group (@"ECSBGroup") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setGroup:]  types=v24@0:8@16  addr=0x10006c6f4 ---
+// Address: 0x10006c6f4
+// Namespace: ECSBDragState
+// Name: setGroup:
+// Signature: void setGroup:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setGroup_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x20 /* self->_group (@"ECSBGroup") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState item]  types=@16@0:8  addr=0x10006c705 ---
+// Address: 0x10006c705
+// Namespace: ECSBDragState
+// Name: item
+// Signature: ID item(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::item(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28 /* self->_item (@"ECSBItem") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setItem:]  types=v24@0:8@16  addr=0x10006c71b ---
+// Address: 0x10006c71b
+// Namespace: ECSBDragState
+// Name: setItem:
+// Signature: void setItem:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setItem_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x28 /* self->_item (@"ECSBItem") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState rootLayer]  types=@16@0:8  addr=0x10006c72c ---
+// Address: 0x10006c72c
+// Namespace: ECSBDragState
+// Name: rootLayer
+// Signature: ID rootLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::rootLayer(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x30 /* self->_rootLayer (@"CALayer") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBDragState setRootLayer:]  types=v24@0:8@16  addr=0x10006c742 ---
+// Address: 0x10006c742
+// Namespace: ECSBDragState
+// Name: setRootLayer:
+// Signature: void setRootLayer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setRootLayer_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x30 /* self->_rootLayer (@"CALayer") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState itemIndex]  types=Q16@0:8  addr=0x10006c753 ---
+// Address: 0x10006c753
+// Namespace: ECSBDragState
+// Name: itemIndex
+// Signature: unsigned long long itemIndex(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long ECSBDragState::itemIndex(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x50 /* self->_itemIndex (Q) */);
+}
+
+
+
+
+// --- -[ECSBDragState setItemIndex:]  types=v24@0:8Q16  addr=0x10006c75d ---
+// Address: 0x10006c75d
+// Namespace: ECSBDragState
+// Name: setItemIndex:
+// Signature: void setItemIndex:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setItemIndex_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  *(unsigned_long_long *)(param_1 + 0x50 /* self->_itemIndex (Q) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState hasTransitioned]  types=B16@0:8  addr=0x10006c767 ---
+// Address: 0x10006c767
+// Namespace: ECSBDragState
+// Name: hasTransitioned
+// Signature: bool hasTransitioned(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragState::hasTransitioned(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x58 /* self->_transitioning (b1) */)) & 0xffffff01;
+}
+
+
+
+
+// --- -[ECSBDragState setHasTransitioned:]  types=v20@0:8B16  addr=0x10006c772 ---
+// Address: 0x10006c772
+// Namespace: ECSBDragState
+// Name: setHasTransitioned:
+// Signature: void setHasTransitioned:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragState::setHasTransitioned_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) = *(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) & 0xfe | (byte)param_3;
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState transitioning]  types=B16@0:8  addr=0x10006c782 ---
+// Address: 0x10006c782
+// Namespace: ECSBDragState
+// Name: transitioning
+// Signature: bool transitioning(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool ECSBDragState::transitioning(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  uint uVar1;
+  
+  uVar1 = CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x58 /* self->_transitioning (b1) */)) & 0xffffff02;
+  return CONCAT31((int3)(uVar1 >> 8),(byte)uVar1 >> 1);
+}
+
+
+
+
+// --- -[ECSBDragState setTransitioning:]  types=v20@0:8B16  addr=0x10006c78f ---
+// Address: 0x10006c78f
+// Namespace: ECSBDragState
+// Name: setTransitioning:
+// Signature: void setTransitioning:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECSBDragState::setTransitioning_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) = *(byte *)(param_1 + 0x58 /* self->_transitioning (b1) */) & 0xfd | (char)param_3 * '\x02';
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState timer]  types=@16@0:8  addr=0x10006c7a1 ---
+// Address: 0x10006c7a1
+// Namespace: ECSBDragState
+// Name: timer
+// Signature: ID timer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::timer(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */);
+}
+
+
+
+
+// --- -[ECSBDragState finishedBlock]  types=@?16@0:8  addr=0x10006c7ab ---
+// Address: 0x10006c7ab
+// Namespace: ECSBDragState
+// Name: finishedBlock
+// Signature: ID finishedBlock(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBDragState::finishedBlock(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x40 /* self->_finishedBlock (@?) */);
+}
+
+
+
+
+// --- -[ECSBDragState setFinishedBlock:]  types=v24@0:8@?16  addr=0x10006c7b5 ---
+// Address: 0x10006c7b5
+// Namespace: ECSBDragState
+// Name: setFinishedBlock:
+// Signature: void setFinishedBlock:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBDragState::setFinishedBlock_(ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  _objc_setProperty_nonatomic_copy();
+  return;
+}
+
+
+
+
+// --- -[ECSBDragState .cxx_destruct]  types=v16@0:8  addr=0x10006c7c4 ---
+// Address: 0x10006c7c4
+// Namespace: ECSBDragState
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBDragState::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x48 /* self->_timer (@"NSObject<OS_dispatch_source>") */,0);
+  _objc_storeStrong(param_1 + 0x40 /* self->_finishedBlock (@?) */,0);
+  _objc_destroyWeak(param_1 + 0x38 /* self->_dragCapture (@"ECSBDragCapture") */);
+  _objc_destroyWeak(param_1 + 0x30 /* self->_rootLayer (@"CALayer") */);
+  _objc_destroyWeak(param_1 + 0x28 /* self->_item (@"ECSBItem") */);
+  _objc_destroyWeak(param_1 + 0x20 /* self->_group (@"ECSBGroup") */);
+  _objc_destroyWeak(param_1 + 0x18 /* self->_groupPage (@"ECSBPage") */);
+  _objc_destroyWeak(param_1 + 0x10 /* self->_page (@"ECSBPage") */);
+  _objc_destroyWeak(param_1 + 8 /* self->_pager (@"ECSBPager") */);
+  return;
+}
+
+
+

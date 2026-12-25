@@ -1,0 +1,149 @@
+// ============================================================================
+// CLASS: LPStorageTransaction : NSObject (size=28)
+// ============================================================================
+// Ivars:
+//   +0x8: _blocks (@"NSMutableArray", size=8)
+//   +0x10: _uuid (@"NSString", size=8)
+//   +0x18: _dbref (i, size=4)
+
+// --- -[LPStorageTransaction initWithDatabaseReference:]  types=@20@0:8i16  addr=0x10007c8d8 ---
+// Address: 0x10007c8d8
+// Namespace: LPStorageTransaction
+// Name: initWithDatabaseReference:
+// Signature: ID initWithDatabaseReference:(ID param_1, SEL param_2, int param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+ID LPStorageTransaction::initWithDatabaseReference_(ID param_1,SEL param_2,int param_3)
+
+{
+  undefined *puVar1;
+  ID IVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  objc_super local_30;
+  
+  local_30.super_class = &objc::class_t::LPStorageTransaction;
+  local_30.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_30,"init");
+  if (IVar2 != 0) {
+    uVar3 = _objc_alloc(NSMutableArray);
+    uVar4 = objc_msgSend(uVar3,"initWithCapacity:",0);
+    uVar3 = *(undefined8 *)(IVar2 + 8);
+    *(undefined8 *)(IVar2 + 8) = uVar4;
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar3);
+    uVar3 = LPCreateUUIDString();
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar3 = *(undefined8 *)(IVar2 + 0x10);
+    *(undefined8 *)(IVar2 + 0x10) = uVar4;
+    (*(code *)puVar1)(uVar3);
+    *(int *)(IVar2 + 0x18) = param_3;
+  }
+  return IVar2;
+}
+
+
+
+
+// --- -[LPStorageTransaction addBlock:]  types=v24@0:8@?16  addr=0x10007c96a ---
+// Address: 0x10007c96a
+// Namespace: LPStorageTransaction
+// Name: addBlock:
+// Signature: void addBlock:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPStorageTransaction::addBlock_(ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  
+  puVar2 = PTR__objc_msgSend_1003f1148;
+  uVar1 = *(undefined8 *)(param_1 + 8 /* self->_blocks (@"NSMutableArray") */);
+  uVar3 = objc_msgSend(param_3,"copy");
+  (*(code *)puVar2)(uVar1,"addObject:",uVar3);
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPStorageTransaction dbref]  types=i16@0:8  addr=0x100013908 ---
+// Address: 0x100013908
+// Namespace: LPStorageTransaction
+// Name: dbref
+// Signature: int dbref(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+int LPStorageTransaction::dbref(ID param_1,SEL param_2)
+
+{
+  return *(int *)(param_1 + 0x18 /* self->_dbref (i) */);
+}
+
+
+
+
+// --- -[LPStorageTransaction blocks]  types=@16@0:8  addr=0x100013911 ---
+// Address: 0x100013911
+// Namespace: LPStorageTransaction
+// Name: blocks
+// Signature: ID blocks(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPStorageTransaction::blocks(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_blocks (@"NSMutableArray") */);
+}
+
+
+
+
+// --- -[LPStorageTransaction uuid]  types=@16@0:8  addr=0x1000138fe ---
+// Address: 0x1000138fe
+// Namespace: LPStorageTransaction
+// Name: uuid
+// Signature: ID uuid(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPStorageTransaction::uuid(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_uuid (@"NSString") */);
+}
+
+
+
+
+// --- -[LPStorageTransaction .cxx_destruct]  types=v16@0:8  addr=0x100013aaf ---
+// Address: 0x100013aaf
+// Namespace: LPStorageTransaction
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPStorageTransaction::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_uuid (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_blocks (@"NSMutableArray") */,0);
+  return;
+}
+
+
+

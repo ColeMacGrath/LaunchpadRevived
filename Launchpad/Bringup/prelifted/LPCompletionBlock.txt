@@ -1,0 +1,232 @@
+// ============================================================================
+// CLASS: LPCompletionBlock : NSObject (size=28)
+// ============================================================================
+// Ivars:
+//   +0x8: _block (@?, size=8)
+//   +0x10: _userinfo (@"NSDictionary", size=8)
+//   +0x18: _identifier (I, size=4)
+
+// --- -[LPCompletionBlock initCompletionBlock:]  types=@24@0:8@?16  addr=0x1000c6352 ---
+// Address: 0x1000c6352
+// Namespace: LPCompletionBlock
+// Name: initCompletionBlock:
+// Signature: ID initCompletionBlock:(ID param_1, SEL param_2, ID param_3, undefined4 param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPCompletionBlock::initCompletionBlock_(ID param_1,SEL param_2,ID param_3,undefined4 param_4)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  objc_super local_28;
+  
+  lVar2 = objc_retain(param_3);
+  local_28.super_class = &objc::class_t::LPCompletionBlock;
+  local_28.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_28,"init");
+  if (lVar2 != 0 && IVar3 != 0) {
+    uVar4 = _objc_retainBlock(lVar2);
+    uVar1 = *(undefined8 *)(IVar3 + 8);
+    *(undefined8 *)(IVar3 + 8) = uVar4;
+    objc_release(uVar1);
+  }
+  objc_release(lVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPCompletionBlock dealloc]  types=v16@0:8  addr=0x1000c63c8 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f6e28 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000c63c8
+// Namespace: LPCompletionBlock
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPCompletionBlock::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined4 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined4 local_38;
+  objc_super local_30;
+  
+  if (*(long *)(param_1 + 8 /* self->_block (@?) */) != 0) {
+    uVar1 = *(undefined4 *)(param_1 + 0x18 /* self->_identifier (I) */);
+    local_40 = _objc_retainBlock();
+    local_60 = PTR___NSConcreteStackBlock_1003f0278;
+    local_58 = 0xc2000000;
+    local_50 = FUN_1000c6487;
+    local_48 = &DAT_1003f6e28 /* d=0 */;
+    local_38 = uVar1;
+    uVar3 = objc_retain(local_40);
+    _dispatch_async(PTR___dispatch_main_q_1003f02f0,&local_60);
+    objc_msgSend(param_1,"invalidate");
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(local_40);
+    (*(code *)puVar2)(uVar3);
+  }
+  local_30.super_class = &objc::class_t::LPCompletionBlock;
+  local_30.receiver = param_1;
+  _objc_msgSendSuper2(&local_30,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPCompletionBlock invalidate]  types=v16@0:8  addr=0x1000c649c ---
+// Address: 0x1000c649c
+// Namespace: LPCompletionBlock
+// Name: invalidate
+// Signature: void invalidate(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPCompletionBlock::invalidate(ID param_1,SEL param_2)
+
+{
+  if (*(long *)(param_1 + 8 /* self->_block (@?) */) != 0) {
+    *(undefined8 *)(param_1 + 8 /* self->_block (@?) */) = 0;
+    objc_release();
+    return;
+  }
+  return;
+}
+
+
+
+
+// --- -[LPCompletionBlock identifier]  types=I16@0:8  addr=0x1000c64bd ---
+// Address: 0x1000c64bd
+// Namespace: LPCompletionBlock
+// Name: identifier
+// Signature: unsigned int identifier(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_int LPCompletionBlock::identifier(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_int *)(param_1 + 0x18 /* self->_identifier (I) */);
+}
+
+
+
+
+// --- -[LPCompletionBlock setIdentifier:]  types=v20@0:8I16  addr=0x1000c64c6 ---
+// Address: 0x1000c64c6
+// Namespace: LPCompletionBlock
+// Name: setIdentifier:
+// Signature: void setIdentifier:(ID param_1, SEL param_2, unsigned int param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPCompletionBlock::setIdentifier_(ID param_1,SEL param_2,unsigned_int param_3)
+
+{
+  *(unsigned_int *)(param_1 + 0x18 /* self->_identifier (I) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[LPCompletionBlock userinfo]  types=@16@0:8  addr=0x1000c64cf ---
+// Address: 0x1000c64cf
+// Namespace: LPCompletionBlock
+// Name: userinfo
+// Signature: ID userinfo(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPCompletionBlock::userinfo(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_userinfo (@"NSDictionary") */);
+}
+
+
+
+
+// --- -[LPCompletionBlock setUserinfo:]  types=v24@0:8@16  addr=0x1000c64d9 ---
+// Address: 0x1000c64d9
+// Namespace: LPCompletionBlock
+// Name: setUserinfo:
+// Signature: void setUserinfo:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPCompletionBlock::setUserinfo_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_userinfo (@"NSDictionary") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPCompletionBlock .cxx_destruct]  types=v16@0:8  addr=0x1000c64ea ---
+// Address: 0x1000c64ea
+// Namespace: LPCompletionBlock
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPCompletionBlock::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_userinfo (@"NSDictionary") */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_block (@?) */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000c6487 ===
+// Address: 0x1000c6487
+// Namespace: Global
+// Name: FUN_1000c6487
+// Signature: undefined FUN_1000c6487(void)
+
+
+void FUN_1000c6487(long param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  code *UNRECOVERED_JUMPTABLE;
+  
+  UNRECOVERED_JUMPTABLE = *(code **)(*(long *)(param_1 + 0x20) + 0x10);
+                    /* WARNING: Could not recover jumptable at 0x0001000c649a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)
+            (*(long *)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x28),param_3,UNRECOVERED_JUMPTABLE
+            );
+  return;
+}
+
+

@@ -1,0 +1,375 @@
+// ============================================================================
+// CLASS: ECStatusLabelDescription : NSObject (size=73)
+// ============================================================================
+// Ivars:
+//   +0x8: _positioning (C, size=1)
+//   +0x10: _string (@"NSString", size=8)
+//   +0x18: _normalizedBounds ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}, size=32)
+//   +0x38: _normalizedCenter ({CGPoint="x"d"y"d}, size=16)
+//   +0x48: _type (C, size=1)
+
+// --- +[ECStatusLabelDescription statusLabelsEnabledForIdentifier:]  types=B24@0:8@16  addr=0x10007c3ac ---
+// --- Resolved Constants/Strings ---
+//   gNotificationCenterBadges = (u64=0)
+// --------------------------------
+// Address: 0x10007c3ac
+// Namespace: ECStatusLabelDescription
+// Name: statusLabelsEnabledForIdentifier:
+// Signature: bool statusLabelsEnabledForIdentifier:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECStatusLabelDescription::statusLabelsEnabledForIdentifier_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = objc_msgSend(gNotificationCenterBadges,"badgesDisabledForIdentifier:");
+  return (bool)CONCAT71((int7)((ulong)uVar1 >> 8),(char)uVar1 != '\0');
+}
+
+
+
+
+// --- -[ECStatusLabelDescription initWithDefaultPositioningAndString:]  types=@24@0:8@16  addr=0x10007c3ce ---
+// Address: 0x10007c3ce
+// Namespace: ECStatusLabelDescription
+// Name: initWithDefaultPositioningAndString:
+// Signature: ID initWithDefaultPositioningAndString:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECStatusLabelDescription::initWithDefaultPositioningAndString_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  
+  IVar1 = objc_msgSend
+                    (0,0,param_1,"initWithString:normalizedBounds:normalizedCenter:");
+  if (IVar1 != 0) {
+    *(undefined1 *)(IVar1 + 8) = 1;
+    *(undefined1 *)(IVar1 + 0x48) = 0;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription initWithDebugPositioningAndString:]  types=@24@0:8@16  addr=0x10007c424 ---
+// Address: 0x10007c424
+// Namespace: ECStatusLabelDescription
+// Name: initWithDebugPositioningAndString:
+// Signature: ID initWithDebugPositioningAndString:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID ECStatusLabelDescription::initWithDebugPositioningAndString_(ID param_1,SEL param_2,ID param_3)
+
+{
+  ID IVar1;
+  
+  IVar1 = objc_msgSend
+                    (0,0,param_1,"initWithString:normalizedBounds:normalizedCenter:");
+  if (IVar1 != 0) {
+    *(undefined1 *)(IVar1 + 8) = 2;
+    *(undefined1 *)(IVar1 + 0x48) = 0;
+  }
+  return IVar1;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription initWithString:normalizedBounds:normalizedCenter:]  types=@72@0:8@16{CGRect={CGPoint=dd}{CGSize=dd}}24{CGPoint=dd}56  addr=0x10007c47a ---
+// Address: 0x10007c47a
+// Namespace: ECStatusLabelDescription
+// Name: initWithString:normalizedBounds:normalizedCenter:
+// Signature: ID initWithString:normalizedBounds:normalizedCenter:(ID param_1, SEL param_2, ID param_3, CGRect param_4, CGPoint param_5)
+
+
+/* Function Stack Size: 0x48 bytes */
+
+ID ECStatusLabelDescription::initWithString_normalizedBounds_normalizedCenter_
+             (ID param_1,SEL param_2,ID param_3,CGRect param_4,CGPoint param_5)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  long lVar5;
+  undefined8 uVar6;
+  ID IVar7;
+  undefined4 in_XMM0_Da;
+  undefined4 in_XMM0_Db;
+  undefined4 in_XMM1_Da;
+  undefined4 in_XMM1_Db;
+  undefined8 in_stack_00000020;
+  objc_super local_48;
+  undefined8 local_38;
+  undefined8 local_30;
+  
+  local_38 = CONCAT44(in_XMM1_Db,in_XMM1_Da);
+  local_30 = CONCAT44(in_XMM0_Db,in_XMM0_Da);
+  uVar3 = objc_retain
+                    (param_3,param_2,param_3,param_4.field0_0x0.field0_0x0,
+                     param_4.field0_0x0.field1_0x8,param_4.field1_0x10.field0_0x0);
+  local_48.super_class = &objc::class_t::ECStatusLabelDescription;
+  local_48.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_48,"init");
+  if (IVar4 != 0) {
+    lVar5 = objc_msgSend(uVar3,"length");
+    if (lVar5 == 0) {
+      IVar7 = 0;
+      goto LAB_10007c543;
+    }
+    uVar6 = objc_msgSend(uVar3,"copy");
+    uVar1 = *(undefined8 *)(IVar4 + 0x10);
+    *(undefined8 *)(IVar4 + 0x10) = uVar6;
+    objc_release(uVar1);
+    *(undefined1 *)(IVar4 + 8) = 3;
+    *(undefined1 *)(IVar4 + 0x48) = 0;
+    *(double *)(IVar4 + 0x18) = param_4.field1_0x10.field1_0x8;
+    *(double *)(IVar4 + 0x20) = param_5.field0_0x0;
+    *(double *)(IVar4 + 0x28) = param_5.field1_0x8;
+    *(undefined8 *)(IVar4 + 0x30) = in_stack_00000020;
+    *(undefined8 *)(IVar4 + 0x38) = local_30;
+    *(undefined8 *)(IVar4 + 0x40) = local_38;
+  }
+  IVar7 = objc_retain(IVar4);
+LAB_10007c543:
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar2)(IVar4);
+  return IVar7;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription isEqual:]  types=B24@0:8@16  addr=0x10007c566 ---
+// Address: 0x10007c566
+// Namespace: ECStatusLabelDescription
+// Name: isEqual:
+// Signature: bool isEqual:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool ECStatusLabelDescription::isEqual_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined1 auVar1 [16];
+  char cVar2;
+  char cVar3;
+  undefined4 uVar4;
+  int iVar5;
+  long lVar6;
+  undefined8 uVar7;
+  bool bVar8;
+  long lVar9;
+  
+  lVar6 = objc_retain(param_3);
+  if (lVar6 != 0) {
+    uVar7 = _objc_opt_class(&objc::class_t::ECStatusLabelDescription);
+    cVar2 = _objc_opt_isKindOfClass(lVar6,uVar7);
+    if (cVar2 != '\0') {
+      cVar2 = objc_msgSend
+                        (*(undefined8 *)(param_1 + 0x10 /* self->_string (@"NSString") */),"isEqualToString:",
+                         *(undefined8 *)(lVar6 + 0x10));
+      if (cVar2 != '\0') {
+        cVar2 = *(char *)(param_1 + 0x48 /* self->_type (C) */);
+        cVar3 = objc_msgSend(lVar6,"type");
+        if (cVar2 == cVar3) {
+          if (*(char *)(param_1 + 8 /* self->_positioning (C) */) == *(char *)(lVar6 + 8)) {
+LAB_10007c5e5:
+            bVar8 = (bool)CONCAT71((int7)(param_1 >> 8),1);
+            goto LAB_10007c638;
+          }
+          uVar4 = _CGRectEqualToRect();
+          if ((char)uVar4 != '\0') {
+            lVar9 = -(ulong)(*(double *)(lVar6 + 0x40) == *(double *)(param_1 + 0x40));
+            auVar1._8_4_ = (int)lVar9;
+            auVar1._0_8_ = -(ulong)(*(double *)(lVar6 + 0x38) == *(double *)(param_1 + 0x38 /* self->_normalizedCenter ({CGPoint="x"d"y"d}) */));
+            auVar1._12_4_ = (int)((ulong)lVar9 >> 0x20);
+            iVar5 = movmskpd(uVar4,auVar1);
+            if (iVar5 == 3) goto LAB_10007c5e5;
+          }
+        }
+      }
+    }
+  }
+  bVar8 = 0;
+LAB_10007c638:
+  objc_release(lVar6);
+  return bVar8;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription normalizedBounds:normalizedCenter:]  types={CGRect={CGPoint=dd}{CGSize=dd}}28@0:8B16^{CGPoint=dd}20  addr=0x10007c64f ---
+// Address: 0x10007c64f
+// Namespace: ECStatusLabelDescription
+// Name: normalizedBounds:normalizedCenter:
+// Signature: CGRect normalizedBounds:normalizedCenter:(ID param_1, SEL param_2, bool param_3, CGPoint * param_4)
+
+
+/* Function Stack Size: 0x1c bytes */
+
+CGRect ECStatusLabelDescription::normalizedBounds_normalizedCenter_
+                 (ID param_1,SEL param_2,bool param_3,CGPoint *param_4)
+
+{
+  char cVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  double *in_R8;
+  double in_XMM0_Qa;
+  double in_XMM0_Qb;
+  undefined4 in_XMM1_Da;
+  undefined4 in_XMM1_Db;
+  double in_XMM2_Qa;
+  double in_XMM3_Qa;
+  CGRect CVar6;
+  
+  cVar1 = param_2[8];
+  if (cVar1 == '\x03') {
+    uVar4 = *(undefined8 *)(param_2 + 0x18);
+    uVar5 = *(undefined8 *)(param_2 + 0x20);
+    in_XMM1_Da = *(undefined4 *)(param_2 + 0x28);
+    in_XMM1_Db = *(undefined4 *)(param_2 + 0x2c);
+    uVar2 = *(undefined4 *)(param_2 + 0x30);
+    uVar3 = *(undefined4 *)(param_2 + 0x34);
+    *(undefined4 *)(param_1 + 0x10 /* self->_string (@"NSString") */) = in_XMM1_Da;
+    *(undefined4 *)(param_1 + 0x14) = in_XMM1_Db;
+    *(undefined4 *)(param_1 + 0x18 /* self->_normalizedBounds ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */) = uVar2;
+    *(undefined4 *)(param_1 + 0x1c) = uVar3;
+    *(undefined8 *)param_1 = uVar4;
+    *(undefined8 *)(param_1 + 8 /* self->_positioning (C) */) = uVar5;
+    in_XMM0_Qa = *(double *)(param_2 + 0x38);
+    in_XMM0_Qb = *(double *)(param_2 + 0x40);
+  }
+  else if (cVar1 == '\x02') {
+    *(undefined8 *)param_1 = 0x3fa999999999999a;
+    *(undefined8 *)(param_1 + 8 /* self->_positioning (C) */) = 0;
+    *(undefined8 *)(param_1 + 0x10 /* self->_string (@"NSString") */) = 0x3ff0000000000000;
+    *(undefined8 *)(param_1 + 0x18 /* self->_normalizedBounds ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */) = 0x3ff147ae147ae148;
+    if ((char)param_4 == '\0') {
+      in_XMM0_Qa = 0.0;
+    }
+    else {
+      in_XMM0_Qa = 1.0;
+    }
+    in_XMM0_Qb = 0.0;
+  }
+  else if (cVar1 == '\x01') {
+    if ((char)param_4 == '\0') {
+      *(undefined8 *)param_1 = 0;
+      *(undefined8 *)(param_1 + 8 /* self->_positioning (C) */) = 0;
+      *(undefined8 *)(param_1 + 0x10 /* self->_string (@"NSString") */) = 0x3ff028f5c28f5c29;
+      *(undefined8 *)(param_1 + 0x18 /* self->_normalizedBounds ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */) = 0x3ff051eb851eb852;
+      in_XMM0_Qa = 1.0;
+      in_XMM0_Qb = 1.0;
+    }
+    else {
+      *(undefined8 *)param_1 = 0xbf847ae147ae147b;
+      *(undefined8 *)(param_1 + 8 /* self->_positioning (C) */) = 0;
+      *(undefined8 *)(param_1 + 0x10 /* self->_string (@"NSString") */) = 0x3ff028f5c28f5c29;
+      *(undefined8 *)(param_1 + 0x18 /* self->_normalizedBounds ({CGRect="origin"{CGPoint="x"d"y"d}"size"{CGSize="width"d"height"d}}) */) = 0x3ff051eb851eb852;
+      in_XMM0_Qa = 0.0;
+      in_XMM0_Qb = 1.0;
+    }
+  }
+  *in_R8 = in_XMM0_Qa;
+  in_R8[1] = in_XMM0_Qb;
+  CVar6.field0_0x0.field1_0x8._4_4_ = in_XMM1_Db;
+  CVar6.field0_0x0.field1_0x8._0_4_ = in_XMM1_Da;
+  CVar6.field0_0x0.field0_0x0 = in_XMM0_Qa;
+  CVar6.field1_0x10.field1_0x8 = in_XMM3_Qa;
+  CVar6.field1_0x10.field0_0x0 = in_XMM2_Qa;
+  return CVar6;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription string]  types=@16@0:8  addr=0x100019ce6 ---
+// Address: 0x100019ce6
+// Namespace: ECStatusLabelDescription
+// Name: string
+// Signature: ID string(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECStatusLabelDescription::string(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_string (@"NSString") */);
+}
+
+
+
+
+// --- -[ECStatusLabelDescription type]  types=C16@0:8  addr=0x10007c6f7 ---
+// Address: 0x10007c6f7
+// Namespace: ECStatusLabelDescription
+// Name: type
+// Signature: unsigned char type(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_char ECStatusLabelDescription::type(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_char *)(param_1 + 0x48 /* self->_type (C) */);
+}
+
+
+
+
+// --- -[ECStatusLabelDescription setType:]  types=v20@0:8C16  addr=0x10007c701 ---
+// Address: 0x10007c701
+// Namespace: ECStatusLabelDescription
+// Name: setType:
+// Signature: void setType:(ID param_1, SEL param_2, unsigned char param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECStatusLabelDescription::setType_(ID param_1,SEL param_2,unsigned_char param_3)
+
+{
+  *(unsigned_char *)(param_1 + 0x48 /* self->_type (C) */) = param_3;
+  return;
+}
+
+
+
+
+// --- -[ECStatusLabelDescription .cxx_destruct]  types=v16@0:8  addr=0x100019efd ---
+// Address: 0x100019efd
+// Namespace: ECStatusLabelDescription
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECStatusLabelDescription::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + 0x10 /* self->_string (@"NSString") */,0);
+  return;
+}
+
+
+

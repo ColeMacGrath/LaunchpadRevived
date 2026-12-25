@@ -1,0 +1,2104 @@
+// ============================================================================
+// CLASS: LPItem : NSObject (size=113)
+// ============================================================================
+// Ivars:
+//   +0x8: _title (@"NSString", size=8)
+//   +0x10: _icon (@, size=8)
+//   +0x18: _miniIcon (@, size=8)
+//   +0x20: _shouldCacheIcons (B, size=1)
+//   +0x28: _uuid (@"NSString", size=8)
+//   +0x30: _flags (Q, size=8)
+//   +0x38: _isSparseCopy (B, size=1)
+//   +0x39: _isSnapshot (B, size=1)
+//   +0x40: _labelsByType ([3@"ECStatusLabelDescription"], size=24)
+//   +0x58: _labelDisabled (B, size=1)
+//   +0x60: _storage (@"LPStorage", size=8)
+//   +0x68: _parentContainer (@, size=8)
+//   +0x70: _isGame (B, size=1)
+
+// --- -[LPItem initWithSQLStatement:withColumn:]  types=@32@0:8^{sqlite3_stmt=}16^i24  addr=0x1000e0684 ---
+// Address: 0x1000e0684
+// Namespace: LPItem
+// Name: initWithSQLStatement:withColumn:
+// Signature: ID initWithSQLStatement:withColumn:(ID param_1, SEL param_2, sqlite3_stmt * param_3, int * param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+ID LPItem::initWithSQLStatement_withColumn_
+             (ID param_1,SEL param_2,sqlite3_stmt *param_3,int *param_4)
+
+{
+  int iVar1;
+  ID IVar2;
+  uchar *puVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  sqlite3_int64 sVar6;
+  ID IVar7;
+  objc_super local_38;
+  
+  local_38.super_class = &objc::class_t::LPItem;
+  local_38.receiver = param_1;
+  IVar2 = _objc_msgSendSuper2(&local_38,"init");
+  if (IVar2 != 0) {
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    puVar3 = _sqlite3_column_text((sqlite3_stmt *)param_3,iVar1);
+    if (puVar3 == (uchar *)0x0) {
+      uVar4 = _objc_opt_class(IVar2);
+      IVar7 = 0;
+      _NSLog(0,&cf_ERROR__s___requiresauuid,"-[LPItem(LPStorage) initWithSQLStatement:withColumn:]",
+             uVar4);
+      goto LAB_1000e0762;
+    }
+    uVar4 = _objc_alloc(NSString);
+    uVar5 = objc_msgSend(uVar4,"initWithUTF8String:",puVar3);
+    uVar4 = *(undefined8 *)(IVar2 + _uuid);
+    *(undefined8 *)(IVar2 + _uuid) = uVar5;
+    objc_release(uVar4);
+    iVar1 = *param_4;
+    *param_4 = iVar1 + 1;
+    sVar6 = _sqlite3_column_int64((sqlite3_stmt *)param_3,iVar1);
+    *(sqlite3_int64 *)(IVar2 + _flags) = sVar6;
+  }
+  IVar7 = objc_retain(IVar2);
+LAB_1000e0762:
+  objc_release(IVar2);
+  return IVar7;
+}
+
+
+
+
+// --- -[LPItem storageType]  types=q16@0:8  addr=0x1000e077b ---
+// Address: 0x1000e077b
+// Namespace: LPItem
+// Name: storageType
+// Signature: long long storageType(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+long_long LPItem::storageType(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem storageColumnForProperty:]  types=@24@0:8@16  addr=0x1000e0783 ---
+// --- Resolved Constants/Strings ---
+//   DAT_10048bba8 = (u64=0)
+//   DAT_10048bbb0 = (u64=0)
+// --------------------------------
+// Address: 0x1000e0783
+// Namespace: LPItem
+// Name: storageColumnForProperty:
+// Signature: ID storageColumnForProperty:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPItem::storageColumnForProperty_(ID param_1,SEL param_2,ID param_3)
+
+{
+  long lVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  
+  lVar1 = DAT_10048bba8;
+  uVar2 = objc_retain(param_3);
+  if (lVar1 != -1) {
+    FUN_100350b04();
+  }
+  uVar3 = objc_msgSend(DAT_10048bbb0,"objectForKeyedSubscript:",uVar2);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  objc_release(uVar2);
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPItem storageCreationProperties]  types=@16@0:8  addr=0x1000e085d ---
+// Address: 0x1000e085d
+// Namespace: LPItem
+// Name: storageCreationProperties
+// Signature: ID storageCreationProperties(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::storageCreationProperties(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem storageTable]  types=@16@0:8  addr=0x1000e0865 ---
+// Address: 0x1000e0865
+// Namespace: LPItem
+// Name: storageTable
+// Signature: ID storageTable(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::storageTable(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem updateFlagsStorage]  types=v16@0:8  addr=0x1000e086d ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e086d
+// Namespace: LPItem
+// Name: updateFlagsStorage
+// Signature: void updateFlagsStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPItem::updateFlagsStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e0994;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPItem insertIntoStorage:parent:withOrder:]  types=v40@0:8@16@24q32  addr=0x1000e09cb ---
+// Address: 0x1000e09cb
+// Namespace: LPItem
+// Name: insertIntoStorage:parent:withOrder:
+// Signature: void insertIntoStorage:parent:withOrder:(ID param_1, SEL param_2, ID param_3, ID param_4, long long param_5)
+
+
+/* Function Stack Size: 0x28 bytes */
+
+void LPItem::insertIntoStorage_parent_withOrder_
+               (ID param_1,SEL param_2,ID param_3,ID param_4,long_long param_5)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  
+  uVar2 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar3 = objc_msgSend
+                    (uVar2,"_insertItem:intoParent:withOrder:",param_1,param_4,param_5);
+  uVar4 = (*(code *)puVar1)(param_1,"storageCreationProperties");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  (*(code *)puVar1)(uVar2,"_insertItem:properties:itemID:",param_1,uVar4,uVar3);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar2);
+  (*(code *)puVar1)(puVar1,uVar4);
+  return;
+}
+
+
+
+
+// --- -[LPItem updateTitleStorage]  types=v16@0:8  addr=0x1000e0a5f ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e0a5f
+// Namespace: LPItem
+// Name: updateTitleStorage
+// Signature: void updateTitleStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPItem::updateTitleStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  undefined1 local_40 [8];
+  undefined1 local_38 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = (*(code *)puVar1)(param_1,"storage");
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+  _objc_initWeak(local_38,uVar3);
+  objc_release(uVar3);
+  uVar3 = _objc_loadWeakRetained(local_38);
+  local_68 = PTR___NSConcreteStackBlock_1003f0278;
+  local_60 = 0xc2000000;
+  local_58 = FUN_1000e0b81;
+  local_50 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_40,local_38);
+  uVar2 = objc_retain(uVar2);
+  local_48 = uVar2;
+  (*(code *)puVar1)(uVar3,"addBlockToDatabaseQueue:",&local_68);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_48);
+  _objc_destroyWeak(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  return;
+}
+
+
+
+
+// --- -[LPItem updateImageStorage]  types=v16@0:8  addr=0x1000e0bbf ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e0bbf
+// Namespace: LPItem
+// Name: updateImageStorage
+// Signature: void updateImageStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPItem::updateImageStorage(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  undefined *local_60;
+  undefined8 local_58;
+  code *local_50;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  undefined1 local_30 [8];
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend(param_1,"storage");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  _objc_initWeak(local_30,uVar2);
+  objc_release(uVar2);
+  uVar2 = (*(code *)puVar1)(param_1,"snapshotForStorage:deepCopy:",1,0);
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  uVar3 = _objc_loadWeakRetained(local_30);
+  local_60 = PTR___NSConcreteStackBlock_1003f0278;
+  local_58 = 0xc2000000;
+  local_50 = FUN_1000e0ce6;
+  local_48 = &DAT_1003f5b30 /* d=0 */;
+  _objc_copyWeak(local_38,local_30);
+  uVar2 = objc_retain(uVar2);
+  local_40 = uVar2;
+  objc_msgSend(uVar3,"addBlockToDatabaseQueue:",&local_60);
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(uVar3);
+  (*(code *)puVar1)(local_40);
+  _objc_destroyWeak(local_38);
+  (*(code *)puVar1)(uVar2);
+  _objc_destroyWeak(local_30);
+  return;
+}
+
+
+
+
+// --- -[LPItem insertNewChild:intoStorageWithOrder:]  types=v32@0:8@16q24  addr=0x1000e0d36 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f72c0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e0d36
+// Namespace: LPItem
+// Name: insertNewChild:intoStorageWithOrder:
+// Signature: void insertNewChild:intoStorageWithOrder:(ID param_1, SEL param_2, ID param_3, long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPItem::insertNewChild_intoStorageWithOrder_
+               (ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined *local_90;
+  undefined8 local_88;
+  code *local_80;
+  undefined *local_78;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined1 local_60 [8];
+  long_long local_58;
+  long_long local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  
+  local_50 = param_4;
+  local_40 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"storage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  _objc_initWeak(local_38,uVar4);
+  objc_release(uVar4);
+  cVar3 = (*(code *)puVar1)(param_1,"conformsToProtocol:",&objc::protocol_t::LPItemContainer);
+  if (cVar3 == '\0') {
+    uVar4 = objc_msgSend
+                      (NSAssertionHandler,"currentHandler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_msgSend
+              (0,uVar4,"handleFailureInMethod:object:file:lineNumber:description:",param_2,param_1,
+               &cf_LPStorage_m,0xc58,&cf__s_isillegalforitemswhicharenotLPItemContainer,
+               "-[LPItem(LPStorage) insertNewChild:intoStorageWithOrder:]");
+    objc_release(uVar4);
+  }
+  lVar5 = _objc_loadWeakRetained(local_38);
+  if (lVar5 != 0) {
+    uVar4 = _objc_loadWeakRetained(local_38);
+    cVar3 = objc_msgSend(uVar4,"loadingChildren");
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar4);
+    (*(code *)puVar1)(lVar5);
+    uVar4 = local_40;
+    if (cVar3 == '\0') {
+      uVar6 = objc_msgSend(local_40,"snapshotForStorage:deepCopy:",1,1);
+      uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+      uVar7 = objc_msgSend(param_1,"uuid");
+      local_48 = _objc_retainAutoreleasedReturnValue(uVar7);
+      uVar7 = _objc_loadWeakRetained(local_38);
+      objc_msgSend(uVar4,"setStorage:",uVar7);
+      objc_release(uVar7);
+      uVar4 = _objc_loadWeakRetained(local_38);
+      puVar2 = PTR__objc_retain_1003f1190;
+      local_90 = PTR___NSConcreteStackBlock_1003f0278;
+      local_88 = 0xc2000000;
+      local_80 = FUN_1000e0fc1;
+      local_78 = &DAT_1003f72c0 /* d=0 */;
+      uVar6 = objc_retain(uVar6);
+      local_70 = uVar6;
+      _objc_copyWeak(local_60,local_38);
+      uVar7 = (*(code *)puVar2)(local_48);
+      local_58 = local_50;
+      local_68 = uVar7;
+      objc_msgSend(uVar4,"addBlockToDatabaseQueue:",&local_90);
+      (*(code *)puVar1)(uVar4);
+      (*(code *)puVar1)(local_68);
+      _objc_destroyWeak(local_60);
+      (*(code *)puVar1)(local_70);
+      (*(code *)puVar1)(uVar7);
+      (*(code *)puVar1)(uVar6);
+    }
+  }
+  _objc_destroyWeak(local_38);
+  objc_release(local_40);
+  return;
+}
+
+
+
+
+// --- -[LPItem reorderChild:inStorageOrder:]  types=v32@0:8@16q24  addr=0x1000e100c ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f72f0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e100c
+// Namespace: LPItem
+// Name: reorderChild:inStorageOrder:
+// Signature: void reorderChild:inStorageOrder:(ID param_1, SEL param_2, ID param_3, long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPItem::reorderChild_inStorageOrder_(ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined *local_78;
+  undefined8 local_70;
+  code *local_68;
+  undefined *local_60;
+  undefined8 local_58;
+  undefined1 local_50 [8];
+  long_long local_48;
+  long_long local_40;
+  undefined1 local_38 [8];
+  
+  local_40 = param_4;
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"storage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  _objc_initWeak(local_38,uVar4);
+  objc_release(uVar4);
+  cVar2 = (*(code *)puVar1)(param_1,"conformsToProtocol:",&objc::protocol_t::LPItemContainer);
+  if (cVar2 == '\0') {
+    uVar4 = objc_msgSend
+                      (NSAssertionHandler,"currentHandler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_msgSend
+              (0,uVar4,"handleFailureInMethod:object:file:lineNumber:description:",param_2,param_1,
+               &cf_LPStorage_m,0xc6d,&cf__s_isillegalforitemswhicharenotLPItemContainer,
+               "-[LPItem(LPStorage) reorderChild:inStorageOrder:]");
+    objc_release(uVar4);
+  }
+  lVar5 = _objc_loadWeakRetained(local_38);
+  objc_release(lVar5);
+  if (lVar5 != 0) {
+    uVar4 = objc_msgSend(uVar3,"snapshotForStorage:deepCopy:",1,0);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar6 = _objc_loadWeakRetained(local_38);
+    local_78 = PTR___NSConcreteStackBlock_1003f0278;
+    local_70 = 0xc2000000;
+    local_68 = FUN_1000e1206;
+    local_60 = &DAT_1003f72f0 /* d=0 */;
+    _objc_copyWeak(local_50,local_38);
+    uVar4 = objc_retain(uVar4);
+    local_48 = local_40;
+    local_58 = uVar4;
+    objc_msgSend(uVar6,"addBlockToDatabaseQueue:",&local_78);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    (*(code *)puVar1)(local_58);
+    _objc_destroyWeak(local_50);
+    (*(code *)puVar1)(uVar4);
+  }
+  _objc_destroyWeak(local_38);
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem reparentChild:inStorageOrder:]  types=v32@0:8@16q24  addr=0x1000e1241 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f72c0 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e1241
+// Namespace: LPItem
+// Name: reparentChild:inStorageOrder:
+// Signature: void reparentChild:inStorageOrder:(ID param_1, SEL param_2, ID param_3, long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPItem::reparentChild_inStorageOrder_(ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined *local_88;
+  undefined8 local_80;
+  code *local_78;
+  undefined *local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined1 local_58 [8];
+  long_long local_50;
+  long_long local_48;
+  undefined8 local_40;
+  undefined1 local_38 [8];
+  
+  local_48 = param_4;
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"storage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  _objc_initWeak(local_38,uVar4);
+  objc_release(uVar4);
+  cVar2 = (*(code *)puVar1)(param_1,"conformsToProtocol:",&objc::protocol_t::LPItemContainer);
+  if (cVar2 == '\0') {
+    uVar4 = objc_msgSend
+                      (NSAssertionHandler,"currentHandler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_msgSend
+              (0,uVar4,"handleFailureInMethod:object:file:lineNumber:description:",param_2,param_1,
+               &cf_LPStorage_m,0xc7f,&cf__s_isillegalforitemswhicharenotLPItemContainer,
+               "-[LPItem(LPStorage) reparentChild:inStorageOrder:]");
+    objc_release(uVar4);
+  }
+  lVar5 = _objc_loadWeakRetained(local_38);
+  objc_release(lVar5);
+  if (lVar5 != 0) {
+    uVar4 = objc_msgSend(uVar3,"snapshotForStorage:deepCopy:",1,0);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    local_40 = uVar3;
+    uVar3 = objc_msgSend(param_1,"uuid");
+    uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+    uVar6 = _objc_loadWeakRetained(local_38);
+    local_88 = PTR___NSConcreteStackBlock_1003f0278;
+    local_80 = 0xc2000000;
+    local_78 = FUN_1000e1475;
+    local_70 = &DAT_1003f72c0 /* d=0 */;
+    _objc_copyWeak(local_58,local_38);
+    puVar1 = PTR__objc_retain_1003f1190;
+    uVar4 = objc_retain(uVar4);
+    local_68 = uVar4;
+    uVar3 = (*(code *)puVar1)(uVar3);
+    local_50 = local_48;
+    local_60 = uVar3;
+    objc_msgSend(uVar6,"addBlockToDatabaseQueue:",&local_88);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    (*(code *)puVar1)(local_60);
+    (*(code *)puVar1)(local_68);
+    _objc_destroyWeak(local_58);
+    (*(code *)puVar1)(uVar3);
+    (*(code *)puVar1)(uVar4);
+    uVar3 = local_40;
+  }
+  _objc_destroyWeak(local_38);
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem deleteChildFromStorage:]  types=v24@0:8@16  addr=0x1000e14b4 ---
+// --- Resolved Constants/Strings ---
+//   DAT_1003f5b30 /* d=0 */ = (u64=0)
+// --------------------------------
+// Address: 0x1000e14b4
+// Namespace: LPItem
+// Name: deleteChildFromStorage:
+// Signature: void deleteChildFromStorage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::deleteChildFromStorage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  long lVar5;
+  undefined8 uVar6;
+  undefined *local_68;
+  undefined8 local_60;
+  code *local_58;
+  undefined *local_50;
+  undefined8 local_48;
+  undefined1 local_40 [8];
+  undefined1 local_38 [8];
+  
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"storage");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  _objc_initWeak(local_38,uVar4);
+  objc_release(uVar4);
+  cVar2 = (*(code *)puVar1)(param_1,"conformsToProtocol:",&objc::protocol_t::LPItemContainer);
+  if (cVar2 == '\0') {
+    uVar4 = objc_msgSend
+                      (NSAssertionHandler,"currentHandler");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    objc_msgSend
+              (0,uVar4,"handleFailureInMethod:object:file:lineNumber:description:",param_2,param_1,
+               &cf_LPStorage_m,0xc92,&cf__s_isillegalforitemswhicharenotLPItemContainer,
+               "-[LPItem(LPStorage) deleteChildFromStorage:]");
+    objc_release(uVar4);
+  }
+  lVar5 = _objc_loadWeakRetained(local_38);
+  objc_release(lVar5);
+  if (lVar5 != 0) {
+    objc_msgSend(uVar3,"setStorage:",0);
+    uVar4 = objc_msgSend(uVar3,"snapshotForStorage:deepCopy:",1,0);
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    uVar6 = _objc_loadWeakRetained(local_38);
+    local_68 = PTR___NSConcreteStackBlock_1003f0278;
+    local_60 = 0xc2000000;
+    local_58 = FUN_1000e16b4;
+    local_50 = &DAT_1003f5b30 /* d=0 */;
+    _objc_copyWeak(local_40,local_38);
+    uVar4 = objc_retain(uVar4);
+    local_48 = uVar4;
+    objc_msgSend(uVar6,"addBlockToDatabaseQueue:",&local_68);
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    (*(code *)puVar1)(local_48);
+    _objc_destroyWeak(local_40);
+    (*(code *)puVar1)(uVar4);
+  }
+  _objc_destroyWeak(local_38);
+  objc_release(uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem initWithTitle:]  types=@24@0:8@16  addr=0x10004efff ---
+// Address: 0x10004efff
+// Namespace: LPItem
+// Name: initWithTitle:
+// Signature: ID initWithTitle:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPItem::initWithTitle_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  objc_super local_30;
+  
+  uVar2 = objc_retain(param_3);
+  local_30.super_class = &objc::class_t::LPItem;
+  local_30.receiver = param_1;
+  IVar3 = _objc_msgSendSuper2(&local_30,"init");
+  if (IVar3 != 0) {
+    uVar4 = objc_msgSend(uVar2,"copy");
+    uVar5 = *(undefined8 *)(IVar3 + 8);
+    *(undefined8 *)(IVar3 + 8) = uVar4;
+    puVar1 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    uVar5 = LPCreateUUIDString();
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar5);
+    uVar5 = *(undefined8 *)(IVar3 + 0x28);
+    *(undefined8 *)(IVar3 + 0x28) = uVar4;
+    (*(code *)puVar1)(uVar5);
+  }
+  objc_release(uVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPItem init]  types=@16@0:8  addr=0x10004f092 ---
+// Address: 0x10004f092
+// Namespace: LPItem
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::init(ID param_1,SEL param_2)
+
+{
+  _NSLog(0,&cf__sunimplemented,"-[LPItem init]");
+  objc_release(param_1);
+  return 0;
+}
+
+
+
+
+// --- -[LPItem _initForCopy]  types=@16@0:8  addr=0x10004f0c2 ---
+// Address: 0x10004f0c2
+// Namespace: LPItem
+// Name: _initForCopy
+// Signature: ID _initForCopy(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::_initForCopy(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  objc_super local_18;
+  
+  local_18.super_class = &objc::class_t::LPItem;
+  local_18.receiver = param_1;
+  IVar1 = _objc_msgSendSuper2(&local_18,"init");
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem snapshotForStorage:deepCopy:]  types=@24@0:8B16B20  addr=0x10004f0f1 ---
+// Address: 0x10004f0f1
+// Namespace: LPItem
+// Name: snapshotForStorage:deepCopy:
+// Signature: ID snapshotForStorage:deepCopy:(ID param_1, SEL param_2, bool param_3, bool param_4)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPItem::snapshotForStorage_deepCopy_(ID param_1,SEL param_2,bool param_3,bool param_4)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  long lVar3;
+  ID IVar4;
+  
+  uVar2 = _objc_opt_class();
+  uVar2 = _objc_alloc(uVar2);
+  lVar3 = objc_msgSend(uVar2,"_initForCopy");
+  _objc_storeStrong(lVar3 + 8,*(undefined8 *)(param_1 + 8 /* self->_title (@"NSString") */));
+  *(undefined8 *)(lVar3 + 0x30) = *(undefined8 *)(param_1 + 0x30 /* self->_flags (Q) */);
+  if (param_3 == 0) {
+    uVar2 = LPCreateUUIDString();
+    uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  }
+  else {
+    _objc_storeStrong(lVar3 + 0x10,*(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */));
+    _objc_storeStrong(lVar3 + 0x18,*(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */));
+    uVar2 = objc_retain(*(undefined8 *)(param_1 + 0x28 /* self->_uuid (@"NSString") */));
+  }
+  uVar1 = *(undefined8 *)(lVar3 + 0x28);
+  *(undefined8 *)(lVar3 + 0x28) = uVar2;
+  objc_release(uVar1);
+  if ((char)param_4 == '\0') {
+    *(undefined1 *)(lVar3 + 0x38) = 1;
+  }
+  *(undefined1 *)(lVar3 + 0x39) = 1;
+  IVar4 = _objc_autoreleaseReturnValue(lVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPItem dealloc]  types=v16@0:8  addr=0x10004f1a0 ---
+// Address: 0x10004f1a0
+// Namespace: LPItem
+// Name: dealloc
+// Signature: void dealloc(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPItem::dealloc(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  objc_super local_30;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSNotificationCenter,"defaultCenter");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  (*(code *)puVar1)(uVar2,"removeObserver:",param_1);
+  objc_release(uVar2);
+  local_30.super_class = &objc::class_t::LPItem;
+  local_30.receiver = param_1;
+  _objc_msgSendSuper2(&local_30,"dealloc");
+  return;
+}
+
+
+
+
+// --- -[LPItem isGroup]  types=B16@0:8  addr=0x10004f215 ---
+// Address: 0x10004f215
+// Namespace: LPItem
+// Name: isGroup
+// Signature: bool isGroup(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isGroup(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem isApp]  types=B16@0:8  addr=0x10004f21d ---
+// Address: 0x10004f21d
+// Namespace: LPItem
+// Name: isApp
+// Signature: bool isApp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isApp(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem isDownloadingApp]  types=B16@0:8  addr=0x10004f225 ---
+// Address: 0x10004f225
+// Namespace: LPItem
+// Name: isDownloadingApp
+// Signature: bool isDownloadingApp(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isDownloadingApp(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem isRoot]  types=B16@0:8  addr=0x10004f22d ---
+// Address: 0x10004f22d
+// Namespace: LPItem
+// Name: isRoot
+// Signature: bool isRoot(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isRoot(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem isPage]  types=B16@0:8  addr=0x10004f235 ---
+// Address: 0x10004f235
+// Namespace: LPItem
+// Name: isPage
+// Signature: bool isPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isPage(ID param_1,SEL param_2)
+
+{
+  return 0;
+}
+
+
+
+
+// --- -[LPItem parentGroup]  types=@16@0:8  addr=0x10004f23d ---
+// Address: 0x10004f23d
+// Namespace: LPItem
+// Name: parentGroup
+// Signature: ID parentGroup(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::parentGroup(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  undefined *puVar3;
+  char cVar4;
+  long lVar5;
+  undefined8 uVar6;
+  long lVar7;
+  undefined8 uVar8;
+  
+  lVar7 = param_1 + 0x68 /* self->_parentContainer (@) */;
+  lVar5 = _objc_loadWeakRetained(lVar7);
+  if (lVar5 != 0) {
+    uVar8 = _objc_loadWeakRetained(lVar7);
+    uVar6 = _objc_opt_class(&objc::class_t::LPGroup);
+    cVar4 = _objc_opt_isKindOfClass(uVar8,uVar6);
+    puVar3 = PTR__objc_release_1003f1188;
+    if (cVar4 == '\0') {
+      objc_release(uVar8);
+      (*(code *)puVar3)(lVar5);
+    }
+    else {
+      uVar6 = _objc_loadWeakRetained(lVar7);
+      uVar1 = _objc_opt_class(&objc::class_t::LPPage);
+      cVar4 = _objc_opt_isKindOfClass(uVar6,uVar1);
+      puVar3 = PTR__objc_release_1003f1188;
+      objc_release(uVar6);
+      (*(code *)puVar3)(uVar8);
+      (*(code *)puVar3)(lVar5);
+      if (cVar4 == '\0') {
+        uVar8 = _objc_loadWeakRetained(lVar7);
+        goto LAB_10004f31f;
+      }
+    }
+  }
+  uVar6 = _objc_loadWeakRetained(lVar7);
+  uVar8 = objc_msgSend(uVar6,"parentGroup");
+  uVar8 = _objc_retainAutoreleasedReturnValue(uVar8);
+  objc_release(uVar6);
+LAB_10004f31f:
+  IVar2 = _objc_autoreleaseReturnValue(uVar8);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPItem parentPage]  types=@16@0:8  addr=0x10004f335 ---
+// Address: 0x10004f335
+// Namespace: LPItem
+// Name: parentPage
+// Signature: ID parentPage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::parentPage(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  undefined *puVar2;
+  char cVar3;
+  long lVar4;
+  undefined8 uVar5;
+  long lVar6;
+  undefined8 uVar7;
+  
+  lVar6 = param_1 + 0x68 /* self->_parentContainer (@) */;
+  lVar4 = _objc_loadWeakRetained(lVar6);
+  if (lVar4 != 0) {
+    uVar7 = _objc_loadWeakRetained(lVar6);
+    uVar5 = _objc_opt_class(&objc::class_t::LPPage);
+    cVar3 = _objc_opt_isKindOfClass(uVar7,uVar5);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar7);
+    (*(code *)puVar2)(lVar4);
+    if (cVar3 != '\0') {
+      uVar7 = _objc_loadWeakRetained(lVar6);
+      goto LAB_10004f3d3;
+    }
+  }
+  uVar5 = _objc_loadWeakRetained(lVar6);
+  uVar7 = objc_msgSend(uVar5,"parentPage");
+  uVar7 = _objc_retainAutoreleasedReturnValue(uVar7);
+  objc_release(uVar5);
+LAB_10004f3d3:
+  IVar1 = _objc_autoreleaseReturnValue(uVar7);
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem root]  types=@16@0:8  addr=0x10004f3e9 ---
+// Address: 0x10004f3e9
+// Namespace: LPItem
+// Name: root
+// Signature: ID root(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::root(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  long lVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  ID IVar6;
+  
+  lVar3 = objc_retain();
+  puVar1 = PTR__objc_release_1003f1188;
+  uVar5 = 0;
+  do {
+    uVar4 = objc_retain(lVar3);
+    (*(code *)puVar1)(uVar5);
+    uVar5 = objc_msgSend(uVar4,"parentContainer");
+    lVar3 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(uVar4);
+    uVar5 = uVar4;
+  } while (lVar3 != 0);
+  uVar5 = _objc_opt_class(&objc::class_t::LPRoot);
+  cVar2 = _objc_opt_isKindOfClass(uVar4,uVar5);
+  uVar5 = uVar4;
+  if (cVar2 == '\0') {
+    uVar5 = 0;
+  }
+  IVar6 = _objc_retainAutoreleaseReturnValue(uVar5);
+  objc_release(uVar4);
+  return IVar6;
+}
+
+
+
+
+// --- -[LPItem setTitle:]  types=v24@0:8@16  addr=0x10004f48c ---
+// Address: 0x10004f48c
+// Namespace: LPItem
+// Name: setTitle:
+// Signature: void setTitle:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setTitle_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined *puVar3;
+  char cVar4;
+  undefined8 uVar5;
+  
+  uVar5 = objc_retain(param_3);
+  cVar4 = objc_msgSend
+                    (*(undefined8 *)(param_1 + 8 /* self->_title (@"NSString") */),"isEqualToString:",uVar5);
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  if (cVar4 == '\0') {
+    uVar2 = objc_msgSend(uVar5,"copy");
+    uVar1 = *(undefined8 *)(param_1 + 8 /* self->_title (@"NSString") */);
+    *(undefined8 *)(param_1 + 8 /* self->_title (@"NSString") */) = uVar2;
+    objc_release(uVar1);
+    (*(code *)puVar3)(param_1,"updateTitleStorage");
+  }
+  objc_release(uVar5);
+  return;
+}
+
+
+
+
+// --- -[LPItem setIcon:]  types=v24@0:8@16  addr=0x10004f4ff ---
+// Address: 0x10004f4ff
+// Namespace: LPItem
+// Name: setIcon:
+// Signature: void setIcon:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setIcon_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  objc_msgSend(param_1,"willChangeValueForKey:",@"icon");
+  uVar1 = *(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */);
+  *(undefined8 *)(param_1 + 0x10 /* self->_icon (@) */) = uVar3;
+  uVar3 = (*(code *)puVar2)(uVar3);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  objc_msgSend(param_1,"didChangeValueForKey:",@"icon");
+  (*(code *)puVar2)(puVar2,uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem setMiniIcon:]  types=v24@0:8@16  addr=0x10004f581 ---
+// Address: 0x10004f581
+// Namespace: LPItem
+// Name: setMiniIcon:
+// Signature: void setMiniIcon:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setMiniIcon_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined8 uVar1;
+  undefined *puVar2;
+  undefined8 uVar3;
+  
+  puVar2 = PTR__objc_retain_1003f1190;
+  uVar3 = objc_retain(param_3);
+  objc_msgSend(param_1,"willChangeValueForKey:",@"miniIcon");
+  uVar1 = *(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */);
+  *(undefined8 *)(param_1 + 0x18 /* self->_miniIcon (@) */) = uVar3;
+  uVar3 = (*(code *)puVar2)(uVar3);
+  puVar2 = PTR__objc_release_1003f1188;
+  objc_release(uVar1);
+  objc_msgSend(param_1,"willChangeValueForKey:",@"miniIcon");
+  (*(code *)puVar2)(puVar2,uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem valueForUndefinedKey:]  types=@24@0:8@16  addr=0x10004f603 ---
+// Address: 0x10004f603
+// Namespace: LPItem
+// Name: valueForUndefinedKey:
+// Signature: ID valueForUndefinedKey:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPItem::valueForUndefinedKey_(ID param_1,SEL param_2,ID param_3)
+
+{
+  char cVar1;
+  undefined8 uVar2;
+  undefined8 uVar3;
+  ID IVar4;
+  char *pcVar5;
+  objc_super local_30;
+  
+  uVar2 = objc_retain(param_3);
+  cVar1 = objc_msgSend(uVar2,"isEqualToString:",@"icon");
+  if (cVar1 == '\0') {
+    cVar1 = objc_msgSend(uVar2,"isEqualToString:",@"miniIcon");
+    if (cVar1 == '\0') {
+      local_30.super_class = &objc::class_t::LPItem;
+      local_30.receiver = param_1;
+      IVar4 = _objc_msgSendSuper2(&local_30,"valueForUndefinedKey:",uVar2);
+      uVar3 = _objc_retainAutoreleasedReturnValue(IVar4);
+      goto LAB_10004f675;
+    }
+    pcVar5 = "miniIcon";
+  }
+  else {
+    pcVar5 = "icon";
+  }
+  uVar3 = objc_msgSend(param_1,pcVar5);
+  uVar3 = _objc_retainAutoreleasedReturnValue(uVar3);
+LAB_10004f675:
+  objc_release(uVar2);
+  IVar4 = _objc_autoreleaseReturnValue(uVar3);
+  return IVar4;
+}
+
+
+
+
+// --- -[LPItem setFlags:]  types=v24@0:8Q16  addr=0x10004f6be ---
+// Address: 0x10004f6be
+// Namespace: LPItem
+// Name: setFlags:
+// Signature: void setFlags:(ID param_1, SEL param_2, unsigned long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setFlags_(ID param_1,SEL param_2,unsigned_long_long param_3)
+
+{
+  if (*(unsigned_long_long *)(param_1 + 0x30 /* self->_flags (Q) */) == param_3) {
+    return;
+  }
+  *(unsigned_long_long *)(param_1 + 0x30 /* self->_flags (Q) */) = param_3;
+                    /* WARNING: Could not recover jumptable at 0x00010004f6d6. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"updateFlagsStorage");
+  return;
+}
+
+
+
+
+// --- -[LPItem iconForStorage]  types=@16@0:8  addr=0x10004f6dc ---
+// Address: 0x10004f6dc
+// Namespace: LPItem
+// Name: iconForStorage
+// Signature: ID iconForStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::iconForStorage(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010004f6e8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(param_1,"icon");
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem miniIconForStorage]  types=@16@0:8  addr=0x10004f6ee ---
+// Address: 0x10004f6ee
+// Namespace: LPItem
+// Name: miniIconForStorage
+// Signature: ID miniIconForStorage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::miniIconForStorage(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010004f6fa. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(param_1,"miniIcon");
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem description]  types=@16@0:8  addr=0x10004f700 ---
+// Address: 0x10004f700
+// Namespace: LPItem
+// Name: description
+// Signature: ID description(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::description(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  ID IVar3;
+  
+  puVar1 = NSString;
+  uVar2 = _objc_opt_class();
+                    /* WARNING: Could not recover jumptable at 0x00010004f733. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar3 = objc_msgSend
+                    (0,puVar1,"stringWithFormat:",&cf_<__:_p>,uVar2,param_1);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPItem debugDescription]  types=@16@0:8  addr=0x10004f739 ---
+// Address: 0x10004f739
+// Namespace: LPItem
+// Name: debugDescription
+// Signature: ID debugDescription(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::debugDescription(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010004f745. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(param_1,"description");
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem _statusLabelEnableChanged:]  types=v24@0:8@16  addr=0x10004f74b ---
+// Address: 0x10004f74b
+// Namespace: LPItem
+// Name: _statusLabelEnableChanged:
+// Signature: void _statusLabelEnableChanged:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::_statusLabelEnableChanged_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined *puVar1;
+  char cVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  long lVar6;
+  
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"statusLabelIdentifier");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar1)(uVar4,"lowercaseString");
+  lVar6 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(uVar4);
+  if (lVar6 != 0) {
+    uVar4 = (*(code *)puVar1)(uVar3,"object");
+    uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+    cVar2 = (*(code *)puVar1)(uVar4,"isEqualToString:",lVar6);
+    objc_release(uVar4);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    if (cVar2 != '\0') {
+      cVar2 = objc_msgSend
+                        (&objc::class_t::ECStatusLabelDescription,
+                         "statusLabelsEnabledForIdentifier:",lVar6);
+      if (*(char *)(param_1 + 0x58 /* self->_labelDisabled (B) */) != cVar2) {
+        (*(code *)puVar1)(param_1,"willChangeValueForKey:",@"statusLabel");
+        *(char *)(param_1 + 0x58 /* self->_labelDisabled (B) */) = cVar2;
+        (*(code *)puVar1)(param_1,"didChangeValueForKey:",@"statusLabel");
+      }
+    }
+  }
+  puVar1 = PTR__objc_release_1003f1188;
+  objc_release(lVar6);
+  (*(code *)puVar1)(puVar1,uVar3);
+  return;
+}
+
+
+
+
+// --- -[LPItem setStatusLabel:forType:]  types=v32@0:8@16q24  addr=0x10004f860 ---
+// Address: 0x10004f860
+// Namespace: LPItem
+// Name: setStatusLabel:forType:
+// Signature: void setStatusLabel:forType:(ID param_1, SEL param_2, ID param_3, long long param_4)
+
+
+/* Function Stack Size: 0x20 bytes */
+
+void LPItem::setStatusLabel_forType_(ID param_1,SEL param_2,ID param_3,long_long param_4)
+
+{
+  undefined *puVar1;
+  undefined1 uVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  
+  uVar3 = objc_retain(param_3);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar4 = objc_msgSend(param_1,"statusLabelIdentifier");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  uVar5 = (*(code *)puVar1)(uVar4,"lowercaseString");
+  uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+  objc_release(uVar4);
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (&objc::class_t::ECStatusLabelDescription,"statusLabelsEnabledForIdentifier:",
+                     uVar5);
+  *(undefined1 *)(param_1 + 0x58 /* self->_labelDisabled (B) */) = uVar2;
+  (*(code *)puVar1)(param_1,"willChangeValueForKey:",@"statusLabel");
+  uVar4 = *(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_4 * 8);
+  *(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_4 * 8) = uVar3;
+  uVar3 = objc_retain(uVar3);
+  objc_release(uVar4);
+  (*(code *)puVar1)(param_1,"didChangeValueForKey:",@"statusLabel");
+  uVar4 = (*(code *)puVar1)(NSNotificationCenter,"defaultCenter");
+  uVar4 = _objc_retainAutoreleasedReturnValue(uVar4);
+  (*(code *)puVar1)(uVar4,"addObserver:selector:name:object:",param_1,"_statusLabelEnableChanged:",
+                    @"ECStatusLabelEnabledChangeNotification",0);
+  objc_release(uVar3);
+  objc_release(uVar4);
+  objc_release(PTR__objc_release_1003f1188,uVar5);
+  return;
+}
+
+
+
+
+// --- -[LPItem statusLabelForType:]  types=@24@0:8q16  addr=0x10004f996 ---
+// Address: 0x10004f996
+// Namespace: LPItem
+// Name: statusLabelForType:
+// Signature: ID statusLabelForType:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+ID LPItem::statusLabelForType_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  ID IVar1;
+  
+  if (3 < (long)param_3) {
+    FUN_10034d7d7(param_2,param_1,param_3);
+  }
+  IVar1 = _objc_retainAutoreleaseReturnValue(*(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_3 * 8));
+  return IVar1;
+}
+
+
+
+
+// --- -[LPItem removeStatusLabelForType:]  types=v24@0:8q16  addr=0x10004f9c7 ---
+// Address: 0x10004f9c7
+// Namespace: LPItem
+// Name: removeStatusLabelForType:
+// Signature: void removeStatusLabelForType:(ID param_1, SEL param_2, long long param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::removeStatusLabelForType_(ID param_1,SEL param_2,long_long param_3)
+
+{
+  undefined8 uVar1;
+  long lVar2;
+  
+  objc_msgSend(param_1,"willChangeValueForKey:",@"statusLabel");
+  lVar2 = objc_retain(*(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_3 * 8));
+  if (lVar2 != 0) {
+    uVar1 = *(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_3 * 8);
+    *(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + param_3 * 8) = 0;
+    objc_release(uVar1);
+  }
+  objc_msgSend(param_1,"didChangeValueForKey:",@"statusLabel");
+  objc_release(lVar2);
+  return;
+}
+
+
+
+
+// --- -[LPItem statusLabel]  types=@16@0:8  addr=0x10000bbd5 ---
+// Address: 0x10000bbd5
+// Namespace: LPItem
+// Name: statusLabel
+// Signature: ID statusLabel(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::statusLabel(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  long lVar2;
+  ID IVar3;
+  long lVar4;
+  bool bVar5;
+  
+  puVar1 = PTR__objc_retain_1003f1190;
+  if (*(char *)(param_1 + 0x58 /* self->_labelDisabled (B) */) == '\0') {
+    lVar4 = 0;
+    do {
+      lVar2 = (*(code *)puVar1)(*(undefined8 *)(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */ + lVar4 * 8));
+      if (lVar2 != 0) break;
+      bVar5 = lVar4 != 2;
+      lVar4 = lVar4 + 1;
+    } while (bVar5);
+  }
+  else {
+    lVar2 = 0;
+  }
+  IVar3 = _objc_autoreleaseReturnValue(lVar2);
+  return IVar3;
+}
+
+
+
+
+// --- -[LPItem statusLabelIdentifier]  types=@16@0:8  addr=0x10004fa3c ---
+// Address: 0x10004fa3c
+// Namespace: LPItem
+// Name: statusLabelIdentifier
+// Signature: ID statusLabelIdentifier(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::statusLabelIdentifier(ID param_1,SEL param_2)
+
+{
+  return 0x100411be0;
+}
+
+
+
+
+// --- -[LPItem uuid]  types=@16@0:8  addr=0x10000a1d7 ---
+// Address: 0x10000a1d7
+// Namespace: LPItem
+// Name: uuid
+// Signature: ID uuid(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::uuid(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x28 /* self->_uuid (@"NSString") */);
+}
+
+
+
+
+// --- -[LPItem setUuid:]  types=v24@0:8@16  addr=0x10004fa49 ---
+// Address: 0x10004fa49
+// Namespace: LPItem
+// Name: setUuid:
+// Signature: void setUuid:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setUuid_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeStrong(param_1 + 0x28 /* self->_uuid (@"NSString") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPItem flags]  types=Q16@0:8  addr=0x10001563c ---
+// Address: 0x10001563c
+// Namespace: LPItem
+// Name: flags
+// Signature: unsigned long long flags(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+unsigned_long_long LPItem::flags(ID param_1,SEL param_2)
+
+{
+  return *(unsigned_long_long *)(param_1 + 0x30 /* self->_flags (Q) */);
+}
+
+
+
+
+// --- -[LPItem isGame]  types=B16@0:8  addr=0x10004fa5a ---
+// Address: 0x10004fa5a
+// Namespace: LPItem
+// Name: isGame
+// Signature: bool isGame(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isGame(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x70 /* self->_isGame (B) */));
+}
+
+
+
+
+// --- -[LPItem isSparseCopy]  types=B16@0:8  addr=0x10004fa63 ---
+// Address: 0x10004fa63
+// Namespace: LPItem
+// Name: isSparseCopy
+// Signature: bool isSparseCopy(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isSparseCopy(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x38 /* self->_isSparseCopy (B) */));
+}
+
+
+
+
+// --- -[LPItem isSnapshot]  types=B16@0:8  addr=0x10001fef0 ---
+// Address: 0x10001fef0
+// Namespace: LPItem
+// Name: isSnapshot
+// Signature: bool isSnapshot(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::isSnapshot(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x39 /* self->_isSnapshot (B) */));
+}
+
+
+
+
+// --- -[LPItem title]  types=@16@0:8  addr=0x1000179cf ---
+// Address: 0x1000179cf
+// Namespace: LPItem
+// Name: title
+// Signature: ID title(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::title(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 8 /* self->_title (@"NSString") */);
+}
+
+
+
+
+// --- -[LPItem icon]  types=@16@0:8  addr=0x10004fa6c ---
+// Address: 0x10004fa6c
+// Namespace: LPItem
+// Name: icon
+// Signature: ID icon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::icon(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x10 /* self->_icon (@) */);
+}
+
+
+
+
+// --- -[LPItem miniIcon]  types=@16@0:8  addr=0x10004fa76 ---
+// Address: 0x10004fa76
+// Namespace: LPItem
+// Name: miniIcon
+// Signature: ID miniIcon(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::miniIcon(ID param_1,SEL param_2)
+
+{
+  return *(ID *)(param_1 + 0x18 /* self->_miniIcon (@) */);
+}
+
+
+
+
+// --- -[LPItem parentContainer]  types=@16@0:8  addr=0x10000b7a4 ---
+// Address: 0x10000b7a4
+// Namespace: LPItem
+// Name: parentContainer
+// Signature: ID parentContainer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::parentContainer(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x68 /* self->_parentContainer (@) */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPItem setParentContainer:]  types=v24@0:8@16  addr=0x10004fa80 ---
+// Address: 0x10004fa80
+// Namespace: LPItem
+// Name: setParentContainer:
+// Signature: void setParentContainer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setParentContainer_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x68 /* self->_parentContainer (@) */,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPItem storage]  types=@16@0:8  addr=0x10000b7ba ---
+// Address: 0x10000b7ba
+// Namespace: LPItem
+// Name: storage
+// Signature: ID storage(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID LPItem::storage(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x60 /* self->_storage (@"LPStorage") */);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[LPItem setStorage:]  types=v24@0:8@16  addr=0x10004fa91 ---
+// Address: 0x10004fa91
+// Namespace: LPItem
+// Name: setStorage:
+// Signature: void setStorage:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void LPItem::setStorage_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + 0x60 /* self->_storage (@"LPStorage") */,param_3);
+  return;
+}
+
+
+
+
+// --- -[LPItem shouldCacheIcons]  types=B16@0:8  addr=0x10004faa2 ---
+// Address: 0x10004faa2
+// Namespace: LPItem
+// Name: shouldCacheIcons
+// Signature: bool shouldCacheIcons(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+bool LPItem::shouldCacheIcons(ID param_1,SEL param_2)
+
+{
+  undefined4 in_EAX;
+  
+  return CONCAT31((int3)((uint)in_EAX >> 8),*(undefined1 *)(param_1 + 0x20 /* self->_shouldCacheIcons (B) */));
+}
+
+
+
+
+// --- -[LPItem setShouldCacheIcons:]  types=v20@0:8B16  addr=0x10004faab ---
+// Address: 0x10004faab
+// Namespace: LPItem
+// Name: setShouldCacheIcons:
+// Signature: void setShouldCacheIcons:(ID param_1, SEL param_2, bool param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void LPItem::setShouldCacheIcons_(ID param_1,SEL param_2,bool param_3)
+
+{
+  *(char *)(param_1 + 0x20 /* self->_shouldCacheIcons (B) */) = (char)param_3;
+  return;
+}
+
+
+
+
+// --- -[LPItem .cxx_destruct]  types=v16@0:8  addr=0x10004fab4 ---
+// Address: 0x10004fab4
+// Namespace: LPItem
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void LPItem::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + 0x68 /* self->_parentContainer (@) */);
+  _objc_destroyWeak(param_1 + 0x60 /* self->_storage (@"LPStorage") */);
+  _objc_storeStrong(param_1 + 0x50,0);
+  _objc_storeStrong(param_1 + 0x48,0);
+  _objc_storeStrong(param_1 + 0x40 /* self->_labelsByType ([3@"ECStatusLabelDescription"]) */,0);
+  _objc_storeStrong(param_1 + 0x28 /* self->_uuid (@"NSString") */,0);
+  _objc_storeStrong(param_1 + 0x18 /* self->_miniIcon (@) */,0);
+  _objc_storeStrong(param_1 + 0x10 /* self->_icon (@) */,0);
+  _objc_storeStrong(param_1 + 8 /* self->_title (@"NSString") */,0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_100350b04 ===
+// Address: 0x100350b04
+// Namespace: Global
+// Name: FUN_100350b04
+// Signature: undefined FUN_100350b04(void)
+
+
+void FUN_100350b04(void)
+
+{
+  _dispatch_once(&DAT_10048bba8,&PTR___NSConcreteGlobalBlock_1003f72a0);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0994 ===
+// Address: 0x1000e0994
+// Namespace: Global
+// Name: FUN_1000e0994
+// Signature: undefined FUN_1000e0994(void)
+
+
+void FUN_1000e0994(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateFlagsForItem:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0b81 ===
+// Address: 0x1000e0b81
+// Namespace: Global
+// Name: FUN_1000e0b81
+// Signature: undefined FUN_1000e0b81(void)
+
+
+void FUN_1000e0b81(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:withItemProperties:",*(undefined8 *)(param_1 + 0x20),
+             &NSConstantArray);
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0ce6 ===
+// Address: 0x1000e0ce6
+// Namespace: Global
+// Name: FUN_1000e0ce6
+// Signature: undefined FUN_1000e0ce6(void)
+
+
+void FUN_1000e0ce6(long param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  
+  uVar1 = _objc_autoreleasePoolPush();
+  uVar2 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar2,"_updateImageStorageForItem:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar2);
+  _objc_autoreleasePoolPop(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e0fc1 ===
+// Address: 0x1000e0fc1
+// Namespace: Global
+// Name: FUN_1000e0fc1
+// Signature: undefined FUN_1000e0fc1(void)
+
+
+void FUN_1000e0fc1(undefined8 param_1,long param_2)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 in_R9;
+  
+  uVar1 = *(undefined8 *)(param_2 + 0x20);
+  uVar2 = _objc_loadWeakRetained(param_2 + 0x30);
+  objc_msgSend
+            (uVar1,"insertIntoStorage:parent:withOrder:",uVar2,*(undefined8 *)(param_2 + 0x28),
+             *(undefined8 *)(param_2 + 0x38),in_R9,param_1);
+  objc_release(uVar2);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1206 ===
+// Address: 0x1000e1206
+// Namespace: Global
+// Name: FUN_1000e1206
+// Signature: undefined FUN_1000e1206(void)
+
+
+void FUN_1000e1206(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend
+            (uVar1,"_updateItem:order:",*(undefined8 *)(param_1 + 0x20),
+             *(undefined8 *)(param_1 + 0x30));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e1475 ===
+// Address: 0x1000e1475
+// Namespace: Global
+// Name: FUN_1000e1475
+// Signature: undefined FUN_1000e1475(void)
+
+
+void FUN_1000e1475(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x30);
+  objc_msgSend
+            (uVar1,"_updateItem:parent:order:",*(undefined8 *)(param_1 + 0x20),
+             *(undefined8 *)(param_1 + 0x28),*(undefined8 *)(param_1 + 0x38));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_1000e16b4 ===
+// Address: 0x1000e16b4
+// Namespace: Global
+// Name: FUN_1000e16b4
+// Signature: undefined FUN_1000e16b4(void)
+
+
+void FUN_1000e16b4(long param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + 0x28);
+  objc_msgSend(uVar1,"_removeItem:",*(undefined8 *)(param_1 + 0x20));
+  objc_release(uVar1);
+  return;
+}
+
+
+
+
+// === INLINE BLOCK / LOCAL HELPER FUN_10034d7d7 ===
+// Address: 0x10034d7d7
+// Namespace: Global
+// Name: FUN_10034d7d7
+// Signature: undefined FUN_10034d7d7(void)
+
+
+void FUN_10034d7d7(undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined *puVar1;
+  undefined8 uVar2;
+  cfstringStruct *pcVar3;
+  
+  puVar1 = PTR__objc_msgSend_1003f1148;
+  uVar2 = objc_msgSend
+                    (NSAssertionHandler,"currentHandler");
+  uVar2 = _objc_retainAutoreleasedReturnValue(uVar2);
+  pcVar3 = &cf_Illegalstatuslabelset__ld;
+  (*(code *)puVar1)(0,uVar2,"handleFailureInMethod:object:file:lineNumber:description:",param_2,
+                    param_3,&cf_LPItem_m,0x115,&cf_Illegalstatuslabelset__ld,param_4,param_1);
+  objc_release(pcVar3,uVar2);
+  return;
+}
+
+

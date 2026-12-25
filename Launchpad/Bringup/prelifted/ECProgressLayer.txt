@@ -1,0 +1,237 @@
+// ============================================================================
+// CLASS: ECProgressLayer : CAGradientLayer (size=24)
+// ============================================================================
+// Ivars:
+//   +0x8: _progress (f, size=4)
+//   +0x10: _progressContentLayer (@"CAGradientLayer", size=8)
+
+// --- -[ECProgressLayer init]  types=@16@0:8  addr=0x1000e8a3e ---
+// Address: 0x1000e8a3e
+// Namespace: ECProgressLayer
+// Name: init
+// Signature: ID init(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECProgressLayer::init(ID param_1,SEL param_2)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  long lVar3;
+  ID IVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  objc_super local_80;
+  undefined8 local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  long local_38;
+  
+  local_38 = *(long *)PTR____stack_chk_guard_1003f02c8;
+  local_80.super_class = &objc::class_t::ECProgressLayer;
+  local_80.receiver = param_1;
+  IVar4 = _objc_msgSendSuper2(&local_80,"init");
+  if (IVar4 != 0) {
+    uVar5 = _objc_opt_new(CAGradientLayer);
+    lVar3 = _progressContentLayer;
+    uVar6 = *(undefined8 *)(IVar4 + _progressContentLayer);
+    *(undefined8 *)(IVar4 + _progressContentLayer) = uVar5;
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar6);
+    puVar1 = PTR__objc_msgSend_1003f1148;
+    objc_msgSend(*(undefined8 *)(IVar4 + lVar3),"setAllowsHitTesting:",0);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + lVar3),"setName:",@"thumb");
+    local_40 = *(undefined8 *)(IVar4 + lVar3);
+    uVar6 = (*(code *)puVar1)(NSArray,"arrayWithObjects:count:",
+                              &local_40,1);
+    uVar6 = _objc_retainAutoreleasedReturnValue(uVar6);
+    (*(code *)puVar1)(IVar4,"setSublayers:",uVar6);
+    (*(code *)puVar2)(uVar6);
+    (*(code *)puVar1)(IVar4,"setName:",@"progress");
+    (*(code *)puVar1)(IVar4,"setAllowsHitTesting:",0);
+    uVar6 = _CGColorCreateGenericRGB(0x3fc9191919191919,0x19191919,0x19191919,0x3fe0000000000000);
+    uVar5 = _CGColorCreateGenericRGB(0,0,0,0x3fe0000000000000);
+    local_68 = uVar5;
+    uVar7 = _CGColorCreateGenericRGB(0,0,0,0x3fd3333333333333);
+    uVar7 = _objc_autorelease(uVar7);
+    (*(code *)puVar1)(IVar4,"setBorderColor:",uVar7);
+    (*(code *)puVar1)(0x3ff0000000000000,IVar4,"setBorderWidth:");
+    local_50 = uVar6;
+    local_48 = uVar5;
+    uVar5 = (*(code *)puVar1)(NSArray,"arrayWithObjects:count:",
+                              &local_50,2);
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    (*(code *)puVar1)(IVar4,"setColors:",uVar5);
+    (*(code *)puVar2)(uVar5);
+    uVar5 = _CGColorCreateGenericRGB(0x3ff0000000000000,0,0,0x3ff0000000000000);
+    local_70 = uVar5;
+    (*(code *)puVar2)(uVar6);
+    uVar6 = _CGColorCreateGenericRGB(0x3fed7d7d7d7d7d7d,0x7d7d7d7d,0x7d7d7d7d,0x3fe999999999999a);
+    (*(code *)puVar2)(local_68);
+    uVar7 = _CGColorCreateGenericRGB(0,0,0,0x3ff0000000000000);
+    local_68 = _objc_autorelease(uVar7);
+    local_60 = uVar6;
+    local_58 = uVar5;
+    uVar5 = (*(code *)puVar1)(NSArray,"arrayWithObjects:count:",
+                              &local_60,2);
+    uVar5 = _objc_retainAutoreleasedReturnValue(uVar5);
+    lVar3 = _progressContentLayer;
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + _progressContentLayer),"setColors:",uVar5);
+    puVar2 = PTR__objc_release_1003f1188;
+    objc_release(uVar5);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + lVar3),"setLocations:",0);
+    (*(code *)puVar1)(*(undefined8 *)(IVar4 + lVar3),"setShadowColor:",local_68);
+    (*(code *)puVar1)(0x4000000000000000,*(undefined8 *)(IVar4 + lVar3),"setShadowRadius:");
+    (*(code *)puVar2)(uVar6);
+    (*(code *)puVar2)(local_70);
+  }
+  if (*(long *)PTR____stack_chk_guard_1003f02c8 == local_38) {
+    return IVar4;
+  }
+                    /* WARNING: Subroutine does not return */
+  ___stack_chk_fail();
+}
+
+
+
+
+// --- -[ECProgressLayer setProgress:]  types=v20@0:8f16  addr=0x1000e8d32 ---
+// Address: 0x1000e8d32
+// Namespace: ECProgressLayer
+// Name: setProgress:
+// Signature: void setProgress:(ID param_1, SEL param_2, float param_3)
+
+
+/* Function Stack Size: 0x14 bytes */
+
+void ECProgressLayer::setProgress_(ID param_1,SEL param_2,float param_3)
+
+{
+  *(float *)(param_1 + _progress) = param_3;
+                    /* WARNING: Could not recover jumptable at 0x0001000e8d4a. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"setNeedsLayout");
+  return;
+}
+
+
+
+
+// --- -[ECProgressLayer layoutSublayers]  types=v16@0:8  addr=0x1000e8d50 ---
+// --- Resolved Constants/Strings ---
+//   gRightToLeft = (u64=0)
+// --------------------------------
+// Address: 0x1000e8d50
+// Namespace: ECProgressLayer
+// Name: layoutSublayers
+// Signature: void layoutSublayers(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECProgressLayer::layoutSublayers(ID param_1,SEL param_2)
+
+{
+  float fVar1;
+  bool bVar2;
+  undefined *puVar3;
+  long lVar4;
+  char cVar5;
+  double dVar6;
+  undefined1 auVar7 [16];
+  float fVar8;
+  undefined local_80 [16];
+  double local_70;
+  double local_68;
+  double local_60;
+  undefined8 uStack_58;
+  double local_50;
+  double dStack_48;
+  double local_40;
+  double local_38;
+  
+  fVar1 = *(float *)(param_1 + _progress);
+  fVar8 = 1.0;
+  if (((fVar1 <= 1.0) && (fVar8 = fVar1, fVar1 == -2.0)) && (!NAN(fVar1))) {
+    fVar8 = 0.0;
+  }
+  local_38 = (double)CONCAT44(local_38._4_4_,fVar8);
+  _objc_msgSend_stret(local_80,param_1,"bounds");
+  dVar6 = (double)local_38._0_4_ * local_70;
+  local_40 = local_68 + -4.0;
+  auVar7 = ZEXT416((uint)(float)(double)(~-(ulong)(4.0 <= dVar6) & (ulong)dVar6 |
+                                        (ulong)(dVar6 + -4.0) & -(ulong)(4.0 <= dVar6)));
+  auVar7 = roundss(auVar7,auVar7,0xc);
+  dVar6 = (double)auVar7._0_4_;
+  bVar2 = 0.0 < local_38._0_4_;
+  local_38 = dVar6;
+  if ((bVar2) && (dVar6 < local_40 + -1.0)) {
+    local_38 = local_40 + -1.0;
+  }
+  cVar5 = ECDisableActionsBegin();
+  lVar4 = _progressContentLayer;
+  puVar3 = PTR__objc_msgSend_1003f1148;
+  local_60 = 2.0;
+  if (gRightToLeft != '\0') {
+    local_60 = local_70 - (local_38 + 2.0);
+  }
+  uStack_58 = 0x4000000000000000;
+  local_50 = local_38;
+  dStack_48 = local_40;
+  objc_msgSend
+            (*(undefined8 *)(param_1 + _progressContentLayer),"setFrame:");
+  (*(code *)puVar3)(local_68 * 0.5,param_1,"setCornerRadius:");
+  (*(code *)puVar3)(local_40 * 0.5,*(undefined8 *)(param_1 + lVar4),"setCornerRadius:");
+  if (cVar5 != '\0') {
+    objc_msgSend
+              (CATransaction,"setDisableActions:",0);
+  }
+  return;
+}
+
+
+
+
+// --- -[ECProgressLayer progress]  types=f16@0:8  addr=0x1000e8f14 ---
+// Address: 0x1000e8f14
+// Namespace: ECProgressLayer
+// Name: progress
+// Signature: float progress(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+float ECProgressLayer::progress(ID param_1,SEL param_2)
+
+{
+  return *(float *)(param_1 + _progress);
+}
+
+
+
+
+// --- -[ECProgressLayer .cxx_destruct]  types=v16@0:8  addr=0x1000e8f26 ---
+// Address: 0x1000e8f26
+// Namespace: ECProgressLayer
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+void ECProgressLayer::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_storeStrong(param_1 + _progressContentLayer,0);
+  return;
+}
+
+
+

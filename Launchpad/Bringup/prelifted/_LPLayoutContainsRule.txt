@@ -1,0 +1,25 @@
+// ============================================================================
+// CLASS: _LPLayoutContainsRule : _LPLayoutRule (size=17)
+// ============================================================================
+
+// --- -[_LPLayoutContainsRule match:]  types=B24@0:8@16  addr=0x1000d4195 ---
+// Address: 0x1000d4195
+// Namespace: _LPLayoutContainsRule
+// Name: match:
+// Signature: bool match:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+bool _LPLayoutContainsRule::match_(ID param_1,SEL param_2,ID param_3)
+
+{
+  undefined1 auVar1 [16];
+  
+  auVar1 = objc_msgSend
+                     (param_3,"rangeOfString:options:",*(undefined8 *)(param_1 + 8 /* self->_stringToMatch (@"NSString") */),1);
+  return (bool)CONCAT71(auVar1._1_7_,auVar1._8_8_ != 0);
+}
+
+
+

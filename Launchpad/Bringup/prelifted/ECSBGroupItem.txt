@@ -1,0 +1,113 @@
+// ============================================================================
+// CLASS: ECSBGroupItem : ECSBContainerItem (size=16)
+// ============================================================================
+// Ivars:
+//   +0x8: _group (@"ECSBGroup", size=8)
+
+// --- -[ECSBGroupItem groupItemLayer]  types=@16@0:8  addr=0x10004c551 ---
+// Address: 0x10004c551
+// Namespace: ECSBGroupItem
+// Name: groupItemLayer
+// Signature: ID groupItemLayer(ID param_1, SEL param_2)
+
+
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBGroupItem::groupItemLayer(ID param_1,SEL param_2)
+
+{
+  ID IVar1;
+  
+                    /* WARNING: Could not recover jumptable at 0x00010004c55d. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  IVar1 = objc_msgSend(param_1,"itemLayer");
+  return IVar1;
+}
+
+
+
+
+// --- -[ECSBGroupItem setGroupItemLayer:]  types=v24@0:8@16  addr=0x10004c563 ---
+// Address: 0x10004c563
+// Namespace: ECSBGroupItem
+// Name: setGroupItemLayer:
+// Signature: void setGroupItemLayer:(ID param_1, SEL param_2, ID param_3)
+
+
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBGroupItem::setGroupItemLayer_(ID param_1,SEL param_2,ID param_3)
+
+{
+                    /* WARNING: Could not recover jumptable at 0x00010004c56f. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  objc_msgSend(param_1,"setItemLayer:");
+  return;
+}
+
+
+
+
+// --- -[ECSBGroupItem group]  types=@16@0:8  addr=0x10004c575 ---
+// Address: 0x10004c575
+// Namespace: ECSBGroupItem
+// Name: group
+// Signature: ID group(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+ID ECSBGroupItem::group(ID param_1,SEL param_2)
+
+{
+  undefined8 uVar1;
+  ID IVar2;
+  
+  uVar1 = _objc_loadWeakRetained(param_1 + __group);
+  IVar2 = _objc_autoreleaseReturnValue(uVar1);
+  return IVar2;
+}
+
+
+
+
+// --- -[ECSBGroupItem setGroup:]  types=v24@0:8@16  addr=0x10004c58e ---
+// Address: 0x10004c58e
+// Namespace: ECSBGroupItem
+// Name: setGroup:
+// Signature: void setGroup:(ID param_1, SEL param_2, ID param_3)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x18 bytes */
+
+void ECSBGroupItem::setGroup_(ID param_1,SEL param_2,ID param_3)
+
+{
+  _objc_storeWeak(param_1 + __group,param_3);
+  return;
+}
+
+
+
+
+// --- -[ECSBGroupItem .cxx_destruct]  types=v16@0:8  addr=0x10004c5a2 ---
+// Address: 0x10004c5a2
+// Namespace: ECSBGroupItem
+// Name: .cxx_destruct
+// Signature: void .cxx_destruct(ID param_1, SEL param_2)
+
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Function Stack Size: 0x10 bytes */
+
+void ECSBGroupItem::_cxx_destruct(ID param_1,SEL param_2)
+
+{
+  _objc_destroyWeak(param_1 + __group);
+  return;
+}
+
+
+
