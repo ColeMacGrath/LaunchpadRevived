@@ -350,6 +350,53 @@ static NSString * const kLPPrefHotCornersMask = @"LPRevivedCustomHotCornersMask"
 }
 - (BOOL)_handleSystemMagnifyCGEvent:(CGEventRef)cgEvent nsEvent:(NSEvent *)nsEvent;
 - (void)_handleCustomGestureNSEvent:(NSEvent *)nsEvent;
+- (void)_hotCornerEntered:(int)corner event:(NSEvent *)event windowFrame:(NSRect)windowFrame;
+- (void)_hotCornerExited:(int)corner;
+@end
+
+@interface LPHotCornerWindow : NSWindow
+@end
+
+@implementation LPHotCornerWindow
+- (BOOL)canBecomeKeyWindow { return NO; }
+- (BOOL)canBecomeMainWindow { return NO; }
+@end
+
+@interface LPHotCornerView : NSView
+@property (nonatomic, assign) int corner;
+@property (nonatomic, weak) LPSystemTriggers *triggers;
+@end
+
+@implementation LPHotCornerView
+
+- (instancetype)initWithFrame:(NSRect)frameRect corner:(int)corner triggers:(LPSystemTriggers *)triggers {
+    if ((self = [super initWithFrame:frameRect])) {
+        _corner = corner;
+        _triggers = triggers;
+        self.wantsLayer = YES;
+        CGColorRef hitColor = CGColorCreateGenericGray(0.0, 0.01);
+        self.layer.backgroundColor = hitColor;
+        CGColorRelease(hitColor);
+        NSTrackingArea *area = [[NSTrackingArea alloc] initWithRect:self.bounds
+                                                            options:(NSTrackingMouseEnteredAndExited |
+                                                                     NSTrackingActiveAlways |
+                                                                     NSTrackingInVisibleRect)
+                                                              owner:self
+                                                           userInfo:nil];
+        [self addTrackingArea:area];
+    }
+    return self;
+}
+
+- (void)mouseEntered:(NSEvent *)event {
+    [self.triggers _hotCornerEntered:_corner event:event windowFrame:self.window.frame];
+}
+
+- (void)mouseExited:(NSEvent *)event {
+    (void)event;
+    [self.triggers _hotCornerExited:_corner];
+}
+
 @end
 
 static CGEventRef LPGestureListenTapCallback(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *refcon) {
@@ -462,12 +509,12 @@ static UInt32 LPCarbonModifiersFromCocoa(NSEventModifierFlags flags) {
     double _customSmoothedVelocity;
     BOOL _customShowDesktopFired;
 
-    // Hot corners state
+    // Hot corners state (zero-CPU WindowServer tracking regions via tiny 6x6 click-through corner windows)
     uint32_t _cornerActions[4];
     uint32_t _cornerModifiers[4];
-    id _globalMouseMonitor;
-    id _localMouseMonitor;
+    NSMutableArray<NSWindow *> *_hotCornerWindows;
     NSArray<NSValue *> *_cachedScreenFrames;
+    NSUInteger _builtCornersMask;
     BOOL _mouseInCorner;
     int _activeCorner;
     dispatch_source_t _cornerDwellTimer;
@@ -1121,35 +1168,42 @@ static UInt32 LPCarbonModifiersFromCocoa(NSEventModifierFlags flags) {
 
 #pragma mark - Hot Corners (reads macOS com.apple.dock wvous-*-corner + custom settings)
 
-- (void)_refreshCachedScreenFrames {
+- (BOOL)_refreshCachedScreenFrames {
     NSMutableArray<NSValue *> *frames = [NSMutableArray array];
     for (NSScreen *screen in [NSScreen screens]) {
         [frames addObject:[NSValue valueWithRect:screen.frame]];
     }
+    BOOL changed = !(_cachedScreenFrames && [_cachedScreenFrames isEqualToArray:frames]);
     _cachedScreenFrames = [frames copy];
+    return changed;
 }
 
 - (void)_screenParamsChanged:(NSNotification *)note {
     (void)note;
-    [self _refreshCachedScreenFrames];
+    if ([self _refreshCachedScreenFrames]) {
+        [self _rebuildHotCornerWindows];
+    }
 }
 
-- (BOOL)_hasAnyConfiguredHotCorner {
-    if (!_hotCornersEnabled) return NO;
-    if (_customHotCornersMask != 0) return YES;
+- (NSUInteger)_effectiveHotCornersMask {
+    if (!_hotCornersEnabled) return 0;
+    NSUInteger mask = (_customHotCornersMask & 0xFU);
     for (int i = 0; i < 4; i++) {
-        if (_cornerActions[i] == 11) return YES;
+        if (_cornerActions[i] == 11) {
+            mask |= (1UL << i);
+        }
     }
-    return NO;
+    return mask;
 }
 
 - (void)_syncHotCornerMonitors {
-    if ([self _hasAnyConfiguredHotCorner]) {
-        if (!_globalMouseMonitor && !_localMouseMonitor) {
-            [self _startHotCorners];
-        }
-    } else {
+    NSUInteger mask = [self _effectiveHotCornersMask];
+    if (mask == 0) {
         [self _stopHotCorners];
+        return;
+    }
+    if (_hotCornerWindows.count == 0 || _builtCornersMask != mask) {
+        [self _rebuildHotCornerWindows];
     }
 }
 
@@ -1181,59 +1235,39 @@ static UInt32 LPCarbonModifiersFromCocoa(NSEventModifierFlags flags) {
     return NO;
 }
 
-- (int)_hitTestCornerAtScreenPoint:(NSPoint)pt {
-    const CGFloat kCornerSize = 6.0;
-    NSArray<NSValue *> *frames = _cachedScreenFrames;
-    if (frames.count == 0) {
-        [self _refreshCachedScreenFrames];
-        frames = _cachedScreenFrames;
+- (void)_hotCornerEntered:(int)corner event:(NSEvent *)event windowFrame:(NSRect)windowFrame {
+    if (!_hotCornersEnabled) return;
+    NSEventModifierFlags mods = event ? event.modifierFlags : [NSEvent modifierFlags];
+    if (![self _isCornerConfiguredForLaunchpad:corner modifiers:mods]) return;
+
+    if (!_mouseInCorner || _activeCorner != corner) {
+        _mouseInCorner = YES;
+        _activeCorner = corner;
+        [self _cancelCornerTimer];
+        uint64_t delayNs = (uint64_t)(MAX(0.02, (double)_cornerDelay) * (double)NSEC_PER_SEC);
+        dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+        dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, (int64_t)delayNs), DISPATCH_TIME_FOREVER, 5000000ULL);
+        __weak typeof(self) weakSelf = self;
+        dispatch_source_set_event_handler(timer, ^{
+            LPSystemTriggers *strongSelf = weakSelf;
+            if (!strongSelf) return;
+            [strongSelf _cancelCornerTimer];
+            if (!strongSelf->_mouseInCorner || strongSelf->_activeCorner != corner) return;
+            NSPoint curLoc = [NSEvent mouseLocation];
+            if (NSPointInRect(curLoc, NSInsetRect(windowFrame, -2.0, -2.0))) {
+                [strongSelf.springboard toggleForReason:1];
+            }
+        });
+        dispatch_resume(timer);
+        _cornerDwellTimer = timer;
     }
-    for (NSValue *val in frames) {
-        NSRect f = val.rectValue;
-        if (!NSPointInRect(pt, NSInsetRect(f, -2.0, -2.0))) continue;
-        BOOL left = (pt.x <= NSMinX(f) + kCornerSize);
-        BOOL right = (pt.x >= NSMaxX(f) - kCornerSize);
-        BOOL bottom = (pt.y <= NSMinY(f) + kCornerSize);
-        BOOL top = (pt.y >= NSMaxY(f) - kCornerSize);
-        if (top && left) return LPCornerTL;
-        if (top && right) return LPCornerTR;
-        if (bottom && left) return LPCornerBL;
-        if (bottom && right) return LPCornerBR;
-    }
-    return -1;
 }
 
-- (void)_handleMouseMovedEvent:(NSEvent *)event {
-    if (!_hotCornersEnabled) return;
-    NSPoint loc = [NSEvent mouseLocation];
-    int corner = [self _hitTestCornerAtScreenPoint:loc];
-    if (corner >= 0 && [self _isCornerConfiguredForLaunchpad:corner modifiers:event.modifierFlags]) {
-        if (!_mouseInCorner || _activeCorner != corner) {
-            _mouseInCorner = YES;
-            _activeCorner = corner;
-            [self _cancelCornerTimer];
-            uint64_t delayNs = (uint64_t)(MAX(0.02, (double)_cornerDelay) * (double)NSEC_PER_SEC);
-            dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
-            dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, (int64_t)delayNs), DISPATCH_TIME_FOREVER, 5000000ULL);
-            __weak typeof(self) weakSelf = self;
-            dispatch_source_set_event_handler(timer, ^{
-                LPSystemTriggers *strongSelf = weakSelf;
-                if (!strongSelf) return;
-                [strongSelf _cancelCornerTimer];
-                NSPoint curLoc = [NSEvent mouseLocation];
-                if ([strongSelf _hitTestCornerAtScreenPoint:curLoc] == corner) {
-                    [strongSelf.springboard toggleForReason:1];
-                }
-            });
-            dispatch_resume(timer);
-            _cornerDwellTimer = timer;
-        }
-    } else {
-        if (_mouseInCorner) {
-            _mouseInCorner = NO;
-            _activeCorner = -1;
-            [self _cancelCornerTimer];
-        }
+- (void)_hotCornerExited:(int)corner {
+    if (_mouseInCorner && _activeCorner == corner) {
+        _mouseInCorner = NO;
+        _activeCorner = -1;
+        [self _cancelCornerTimer];
     }
 }
 
@@ -1244,26 +1278,71 @@ static UInt32 LPCarbonModifiersFromCocoa(NSEventModifierFlags flags) {
     }
 }
 
-- (void)_startHotCorners {
-    __weak typeof(self) weakSelf = self;
-    _globalMouseMonitor = [NSEvent addGlobalMonitorForEventsMatchingMask:NSEventMaskMouseMoved handler:^(NSEvent *ev) {
-        [weakSelf _handleMouseMovedEvent:ev];
-    }];
-    _localMouseMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskMouseMoved handler:^NSEvent *(NSEvent *ev) {
-        [weakSelf _handleMouseMovedEvent:ev];
-        return ev;
-    }];
+- (void)_rebuildHotCornerWindows {
+    [self _stopHotCorners];
+    NSUInteger mask = [self _effectiveHotCornersMask];
+    if (mask == 0) return;
+
+    NSArray<NSValue *> *frames = _cachedScreenFrames;
+    if (frames.count == 0) {
+        [self _refreshCachedScreenFrames];
+        frames = _cachedScreenFrames;
+    }
+    if (frames.count == 0) return;
+
+    const CGFloat kCornerSize = 6.0;
+    NSWindowLevel cornerLevel = (NSWindowLevel)(CGWindowLevelForKey(kCGStatusWindowLevelKey) + 1);
+    _hotCornerWindows = [NSMutableArray array];
+    _builtCornersMask = mask;
+
+    for (NSValue *val in frames) {
+        NSRect f = val.rectValue;
+        for (int corner = 0; corner < 4; corner++) {
+            if ((mask & (1UL << corner)) == 0) continue;
+            NSRect rect;
+            switch (corner) {
+                case LPCornerTL: rect = NSMakeRect(NSMinX(f), NSMaxY(f) - kCornerSize, kCornerSize, kCornerSize); break;
+                case LPCornerTR: rect = NSMakeRect(NSMaxX(f) - kCornerSize, NSMaxY(f) - kCornerSize, kCornerSize, kCornerSize); break;
+                case LPCornerBL: rect = NSMakeRect(NSMinX(f), NSMinY(f), kCornerSize, kCornerSize); break;
+                case LPCornerBR:
+                default:         rect = NSMakeRect(NSMaxX(f) - kCornerSize, NSMinY(f), kCornerSize, kCornerSize); break;
+            }
+            LPHotCornerWindow *win = [[LPHotCornerWindow alloc] initWithContentRect:rect
+                                                                          styleMask:NSWindowStyleMaskBorderless
+                                                                            backing:NSBackingStoreBuffered
+                                                                              defer:NO];
+            win.opaque = NO;
+            win.backgroundColor = [NSColor clearColor];
+            win.hasShadow = NO;
+            win.ignoresMouseEvents = YES;
+            win.releasedWhenClosed = NO;
+            win.sharingType = NSWindowSharingNone;
+            win.level = cornerLevel;
+            win.collectionBehavior = (NSWindowCollectionBehaviorCanJoinAllSpaces |
+                                      NSWindowCollectionBehaviorFullScreenAuxiliary |
+                                      NSWindowCollectionBehaviorStationary |
+                                      NSWindowCollectionBehaviorIgnoresCycle);
+            LPHotCornerView *view = [[LPHotCornerView alloc] initWithFrame:NSMakeRect(0.0, 0.0, kCornerSize, kCornerSize)
+                                                                    corner:corner
+                                                                  triggers:self];
+            win.contentView = view;
+            [win orderFrontRegardless];
+            [_hotCornerWindows addObject:win];
+        }
+    }
 }
 
 - (void)_stopHotCorners {
     [self _cancelCornerTimer];
-    if (_globalMouseMonitor) {
-        [NSEvent removeMonitor:_globalMouseMonitor];
-        _globalMouseMonitor = nil;
-    }
-    if (_localMouseMonitor) {
-        [NSEvent removeMonitor:_localMouseMonitor];
-        _localMouseMonitor = nil;
+    _mouseInCorner = NO;
+    _activeCorner = -1;
+    _builtCornersMask = 0;
+    if (_hotCornerWindows.count > 0) {
+        for (NSWindow *win in _hotCornerWindows) {
+            [win orderOut:nil];
+            [win close];
+        }
+        [_hotCornerWindows removeAllObjects];
     }
 }
 
