@@ -10,7 +10,7 @@ Bring back the familiar Launchpad experience in a standalone Mac app, built with
 
 Launchpad Revived preserves authentic animations, folders, instant search, drag and drop, app uninstallation, five-finger trackpad pinch, the F4 key, and Hot Corners without disabling System Integrity Protection or modifying the system Dock.
 
-Launchpad Revived is a community project and not affiliated with Apple. Contributions are welcome!
+Launchpad Revived is a community project and not affiliated with Apple. Contributions are welcome! [Join our Discord server for discussions](https://discord.gg/sSZjc9rWem).
 
 ## Frequently Asked Questions
 
