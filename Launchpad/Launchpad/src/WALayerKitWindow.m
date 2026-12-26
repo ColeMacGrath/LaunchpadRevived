@@ -682,6 +682,14 @@ static CGRect CGSGlobalToAppKitRect(CGRect cgRect) {
             if (scrollEv) {
                 CGEventSetLocation(scrollEv, globalPt);
                 CGEventSetFlags(scrollEv, (CGEventFlags)nsEvent.modifierFlags);
+                if (nsEvent.hasPreciseScrollingDeltas) {
+                    // Populate exact 16.16 fixed-point deltas so ECEvent::deltaX * 2.0 matches
+                    // scrollingDeltaX 1:1 without integer quantization or 1/10th pixel scaling.
+                    CGEventSetIntegerValueField(scrollEv, kCGScrollWheelEventFixedPtDeltaAxis1,
+                                                (int64_t)llround(nsEvent.scrollingDeltaY * 0.5 * 65536.0));
+                    CGEventSetIntegerValueField(scrollEv, kCGScrollWheelEventFixedPtDeltaAxis2,
+                                                (int64_t)llround(nsEvent.scrollingDeltaX * 0.5 * 65536.0));
+                }
                 CGEventSetIntegerValueField(scrollEv, kCGScrollWheelEventScrollPhase, (int64_t)nsEvent.phase);
                 CGEventSetIntegerValueField(scrollEv, kCGScrollWheelEventMomentumPhase, (int64_t)nsEvent.momentumPhase);
                 if (nsEvent.timestamp > 0.0) {

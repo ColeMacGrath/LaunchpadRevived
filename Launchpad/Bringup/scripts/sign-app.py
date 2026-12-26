@@ -87,7 +87,7 @@ def build_and_sign_uninstall_helper(app: Path, sha1: str, kc_path: str | None) -
             run(
                 "xcrun", "clang",
                 "-arch", arch,
-                "-mmacosx-version-min=14.0",
+                "-mmacosx-version-min=15.0",
                 "-O2", "-fobjc-arc", "-Wall", "-Wextra",
                 f"-I{work}",
                 f"-I{SRC_DIR}",

@@ -601,73 +601,147 @@
 }
 
 - (BOOL)scrollWheel:(id)event {
-    double dx = [event deltaX];
-    double dy = [event deltaY];
-    if (![event isMomentum]) {
-        double absX = fabs(dx);
-        double absY = fabs(dy);
-        double primary = (absY < absX) ? (dx * 2.0) : (dy * 2.0);
-        double secondary = (absY < absX) ? (dy * 2.0) : (dx * 2.0);
-        if (primary != 0.0 || secondary != 0.0) {
-            ECSBPager *pager = (ECSBPager *)_pager;
-            if ([pager canScroll]) {
-                BOOL rtl = [self layoutRTL];
-                if (!_isGestureScrolling) {
-                    if (!_scrollWheelTimer) {
-                        _startScrollValue = [self scrollValue];
-                        _startLocation = [(ECEvent *)event location];
-                        _lastLocation = _startLocation;
-                        _lastTime = [event time];
-                        _cummulativeDelta = 0.0;
-                    }
-                    BOOL disable = ECDisableActionsBegin();
-                    double delta = gSpringboardReverseScrollGesture ? -primary : primary;
-                    _cummulativeDelta += delta;
-                    [self setScrollValue:_startScrollValue + _cummulativeDelta];
-                    ECDisableActionsEnd(disable);
+    ECSBPager *pager = (ECSBPager *)_pager;
+    if ([pager groupShown] || ![pager canScroll]) {
+        return YES;
+    }
 
-                    if (_scrollWheelTimer) {
-                        dispatch_source_cancel(_scrollWheelTimer);
-                    }
-                    _scrollWheelTimer = nil;
+    // Trackpad / Magic Mouse continuous scroll delivers scrollWheelPhase (1=Began, 2=Changed, 4=Ended, 8=Cancelled, 0x10=MayBegin)
+    // directly on kCGEventScrollWheel in standalone AppKit windows (without a separate CGEventType 29 gestureType==6 wrapper).
+    // Drive _isGestureScrolling directly from scrollWheelPhase so two-finger page swiping tracks 1:1 with zero 75ms timer stutter
+    // and settles immediately on finger lift with velocity-based easing, matching real Launchpad.
+    unsigned long long phase = [event scrollWheelPhase];
+    BOOL rtl = [self layoutRTL];
 
-                    BOOL slow = [ECModalEventController shiftKeyDown];
-                    dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
-                    dispatch_source_set_event_handler(timer, ^{
-                        if (_scrollWheelTimer) {
-                            dispatch_source_cancel(_scrollWheelTimer);
-                        }
-                        _scrollWheelTimer = nil;
-                        double curScroll = [self scrollValue];
-                        ECPager *p = _pager;
-                        NSUInteger pageCount = [[p pages] count];
-                        if (curScroll < 0.0) {
-                            [self setCurrentPageIndex:rtl ? (pageCount - 1) : 0];
-                        } else if (curScroll > 0.0 && pageCount != 0) {
-                            NSUInteger curIdx = [self currentPageIndex];
-                            NSUInteger targetIdx;
-                            if (rtl) {
-                                NSInteger nextIdx = (NSInteger)(curIdx + ((curScroll <= _startScrollValue) ? 2 : 0)) - 1;
-                                targetIdx = (nextIdx > 0) ? (NSUInteger)nextIdx : 0;
-                            } else {
-                                NSUInteger nextIdx = (curIdx + ((_startScrollValue < curScroll) ? 2 : 0)) - 1;
-                                targetIdx = (nextIdx < pageCount) ? nextIdx : (pageCount - 1);
-                            }
-                            [self setCurrentPageIndex:targetIdx];
-                        }
-                    });
-                    int64_t delay = slow ? 375000000LL : 75000000LL;
-                    dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, delay), DISPATCH_TIME_FOREVER, 0);
-                    dispatch_resume(timer);
-                    _scrollWheelTimer = timer;
-                } else {
-                    BOOL disable = ECDisableActionsBegin();
-                    double delta = gSpringboardReverseScrollGesture ? -primary : primary;
-                    _cummulativeDelta += delta;
-                    [self setScrollValue:_startScrollValue + _cummulativeDelta];
-                    ECDisableActionsEnd(disable);
+    if (phase == 0x10 /* MayBegin */) {
+        return YES;
+    }
+
+    if (phase == 4 /* Ended */ || phase == 8 /* Cancelled */) {
+        if (_scrollWheelTimer) {
+            dispatch_source_cancel(_scrollWheelTimer);
+            _scrollWheelTimer = nil;
+        }
+        if (_isGestureScrolling) {
+            _isGestureScrolling = NO;
+            double curScroll = [self scrollValue];
+            double diff = curScroll - _startScrollValue;
+            unsigned long long nowTime = [event time];
+            unsigned long long dt = (nowTime > _lastTime) ? (nowTime - _lastTime) : 0;
+            double velocity = (dt > 0) ? ((fabs(diff) / (double)dt) * 10000000.0) : 0.0;
+            double width = [self bounds].size.width;
+            BOOL enoughMove = (phase != 8) && (velocity > 2.0 || (width > 1.0 && fabs(diff) >= width * 0.35));
+            if (!enoughMove || fabs(diff) < 1.0) {
+                [self scrollToPageIndex:[self currentPageIndex]];
+            } else {
+                NSUInteger pageCount = [[pager pages] count];
+                if (curScroll < 0.0) {
+                    [self setCurrentPageIndex:rtl ? (pageCount - 1) : 0];
+                } else if (pageCount != 0) {
+                    NSUInteger curIdx = [self currentPageIndex];
+                    NSUInteger targetIdx;
+                    if (!rtl) {
+                        NSInteger nextIdx = (NSInteger)curIdx + ((_startScrollValue < curScroll) ? 1 : -1);
+                        if (nextIdx < 0) nextIdx = 0;
+                        targetIdx = ((NSUInteger)nextIdx < pageCount) ? (NSUInteger)nextIdx : (pageCount - 1);
+                    } else {
+                        NSInteger nextIdx = (NSInteger)curIdx + ((curScroll <= _startScrollValue) ? 1 : -1);
+                        if (nextIdx < 0) nextIdx = 0;
+                        targetIdx = ((NSUInteger)nextIdx < pageCount) ? (NSUInteger)nextIdx : (pageCount - 1);
+                    }
+                    [self setCurrentPageIndex:targetIdx];
                 }
             }
+        }
+        return YES;
+    }
+
+    if ([event isMomentum]) {
+        return YES;
+    }
+
+    if (phase == 1 /* Began */ || (phase == 2 /* Changed */ && !_isGestureScrolling)) {
+        if (_scrollWheelTimer) {
+            dispatch_source_cancel(_scrollWheelTimer);
+            _scrollWheelTimer = nil;
+        }
+        if ([[_scrollLayer animationKeys] count] > 0) {
+            CALayer *pres = [_scrollLayer presentationLayer];
+            double presX = pres ? pres.bounds.origin.x : [self scrollValue];
+            BOOL disable = ECDisableActionsBegin();
+            [_scrollLayer removeAllAnimations];
+            [_scrollLayer scrollToPoint:CGPointMake(presX, 0.0)];
+            ECDisableActionsEnd(disable);
+        }
+        _isGestureScrolling = YES;
+        _startScrollValue = [self scrollValue];
+        _startLocation = [(ECEvent *)event location];
+        _lastLocation = _startLocation;
+        _lastTime = [event time];
+        _cummulativeDelta = 0.0;
+    }
+
+    double dx = [event deltaX];
+    double dy = [event deltaY];
+    double absX = fabs(dx);
+    double absY = fabs(dy);
+    double primary = (absY < absX) ? (dx * 2.0) : (dy * 2.0);
+    double secondary = (absY < absX) ? (dy * 2.0) : (dx * 2.0);
+    if (primary != 0.0 || secondary != 0.0) {
+        if (!_isGestureScrolling) {
+            if (!_scrollWheelTimer) {
+                _startScrollValue = [self scrollValue];
+                _startLocation = [(ECEvent *)event location];
+                _lastLocation = _startLocation;
+                _lastTime = [event time];
+                _cummulativeDelta = 0.0;
+            }
+            BOOL disable = ECDisableActionsBegin();
+            double delta = gSpringboardReverseScrollGesture ? -primary : primary;
+            _cummulativeDelta += delta;
+            [self setScrollValue:_startScrollValue + _cummulativeDelta];
+            ECDisableActionsEnd(disable);
+
+            if (_scrollWheelTimer) {
+                dispatch_source_cancel(_scrollWheelTimer);
+            }
+            _scrollWheelTimer = nil;
+
+            BOOL slow = [ECModalEventController shiftKeyDown];
+            dispatch_source_t timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, dispatch_get_main_queue());
+            dispatch_source_set_event_handler(timer, ^{
+                if (_scrollWheelTimer) {
+                    dispatch_source_cancel(_scrollWheelTimer);
+                }
+                _scrollWheelTimer = nil;
+                double curScroll = [self scrollValue];
+                ECPager *p = _pager;
+                NSUInteger pageCount = [[p pages] count];
+                if (curScroll < 0.0) {
+                    [self setCurrentPageIndex:rtl ? (pageCount - 1) : 0];
+                } else if (curScroll > 0.0 && pageCount != 0) {
+                    NSUInteger curIdx = [self currentPageIndex];
+                    NSUInteger targetIdx;
+                    if (rtl) {
+                        NSInteger nextIdx = (NSInteger)(curIdx + ((curScroll <= _startScrollValue) ? 2 : 0)) - 1;
+                        targetIdx = (nextIdx > 0) ? (NSUInteger)nextIdx : 0;
+                    } else {
+                        NSUInteger nextIdx = (curIdx + ((_startScrollValue < curScroll) ? 2 : 0)) - 1;
+                        targetIdx = (nextIdx < pageCount) ? nextIdx : (pageCount - 1);
+                    }
+                    [self setCurrentPageIndex:targetIdx];
+                }
+            });
+            int64_t delay = slow ? 375000000LL : 75000000LL;
+            dispatch_source_set_timer(timer, dispatch_time(DISPATCH_TIME_NOW, delay), DISPATCH_TIME_FOREVER, 0);
+            dispatch_resume(timer);
+            _scrollWheelTimer = timer;
+        } else {
+            BOOL disable = ECDisableActionsBegin();
+            double delta = gSpringboardReverseScrollGesture ? -primary : primary;
+            _cummulativeDelta += delta;
+            [self setScrollValue:_startScrollValue + _cummulativeDelta];
+            ECDisableActionsEnd(disable);
         }
     }
     return YES;

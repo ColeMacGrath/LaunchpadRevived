@@ -252,9 +252,15 @@
         }
     }
 
-    double y = (double)(int)(((sbBounds.size.height - h) - notchHeight) * 0.5) + sbFrame.origin.y;
-    if (y < 10.0) {
-        y = 10.0;
+    double baseHeight = h - 30.0;
+    double y = (double)(int)(((sbBounds.size.height - baseHeight) - notchHeight) * 0.5) + sbFrame.origin.y;
+    if (y > 30.0) {
+        y -= 30.0;
+    } else {
+        h = baseHeight;
+        if (y < 10.0) {
+            y = 10.0;
+        }
     }
 
     ECSBGroupItemLayer *shownItemLayer = _shownGroupItemLayer;

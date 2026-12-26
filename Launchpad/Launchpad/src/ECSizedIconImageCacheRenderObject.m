@@ -93,8 +93,21 @@ static CGImageRef ECRenderIconToCGImage(id icon, BOOL unmitigated, NSUInteger si
             }
 
             if (isIcon != nil) {
-                ((void (*)(id, SEL, id))objc_msgSend)(isIcon, NSSelectorFromString(@"prepareImagesForImageDescriptors:"), @[desc]);
-                id isImg = ((id (*)(id, SEL, id))objc_msgSend)(isIcon, NSSelectorFromString(@"imageForImageDescriptor:"), desc);
+                SEL prepMultiSel = NSSelectorFromString(@"prepareImagesForImageDescriptors:");
+                SEL prepSingleSel = NSSelectorFromString(@"prepareImageForDescriptor:");
+                SEL imgForImageDescSel = NSSelectorFromString(@"imageForImageDescriptor:");
+                SEL imgForDescSel = NSSelectorFromString(@"imageForDescriptor:");
+                if ([isIcon respondsToSelector:prepMultiSel]) {
+                    ((void (*)(id, SEL, id))objc_msgSend)(isIcon, prepMultiSel, @[desc]);
+                } else if ([isIcon respondsToSelector:prepSingleSel]) {
+                    ((void (*)(id, SEL, id))objc_msgSend)(isIcon, prepSingleSel, desc);
+                }
+                id isImg = nil;
+                if ([isIcon respondsToSelector:imgForImageDescSel]) {
+                    isImg = ((id (*)(id, SEL, id))objc_msgSend)(isIcon, imgForImageDescSel, desc);
+                } else if ([isIcon respondsToSelector:imgForDescSel]) {
+                    isImg = ((id (*)(id, SEL, id))objc_msgSend)(isIcon, imgForDescSel, desc);
+                }
                 if (isImg != nil) {
                     if ([isImg respondsToSelector:NSSelectorFromString(@"placeholder")]) {
                         BOOL isPlaceholder = ((BOOL (*)(id, SEL))objc_msgSend)(isImg, NSSelectorFromString(@"placeholder"));

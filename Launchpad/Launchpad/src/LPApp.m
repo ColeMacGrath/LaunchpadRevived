@@ -117,7 +117,9 @@ static id LPAppCreateLiveCalendarCGImage(size_t size) {
 
     SEL initIconSel = sel_registerName("initWithDate:calendar:format:");
     SEL initDescSel = sel_registerName("initWithSize:scale:");
-    SEL imgForDescSel = sel_registerName("imageForImageDescriptor:");
+    SEL prepImgSel = sel_registerName("prepareImageForDescriptor:");
+    SEL imgForImageDescSel = sel_registerName("imageForImageDescriptor:");
+    SEL imgForDescSel = sel_registerName("imageForDescriptor:");
     SEL cgImgSel = sel_registerName("CGImage");
     if (![sCUIKIconClass instancesRespondToSelector:initIconSel] ||
         ![sISImageDescriptorClass instancesRespondToSelector:initDescSel]) {
@@ -126,6 +128,7 @@ static id LPAppCreateLiveCalendarCGImage(size_t size) {
 
     typedef id (*InitCUIKIconFn)(id, SEL, NSDate *, NSCalendar *, NSInteger);
     typedef id (*InitISDescFn)(id, SEL, CGSize, CGFloat);
+    typedef void (*PrepForDescFn)(id, SEL, id);
     typedef id (*ImgForDescFn)(id, SEL, id);
     typedef CGImageRef (*CGImageGetterFn)(id, SEL);
 
@@ -140,7 +143,15 @@ static id LPAppCreateLiveCalendarCGImage(size_t size) {
     id desc = ((InitISDescFn)objc_msgSend)(rawDesc, initDescSel, CGSizeMake(logicalSize, logicalSize), scale);
     if (!desc) return nil;
 
-    id isImg = ((ImgForDescFn)objc_msgSend)(icon, imgForDescSel, desc);
+    id isImg = nil;
+    if ([icon respondsToSelector:imgForImageDescSel]) {
+        isImg = ((ImgForDescFn)objc_msgSend)(icon, imgForImageDescSel, desc);
+    } else if ([icon respondsToSelector:imgForDescSel]) {
+        if ([icon respondsToSelector:prepImgSel]) {
+            ((PrepForDescFn)objc_msgSend)(icon, prepImgSel, desc);
+        }
+        isImg = ((ImgForDescFn)objc_msgSend)(icon, imgForDescSel, desc);
+    }
     if (!isImg || ![isImg respondsToSelector:cgImgSel]) return nil;
 
     CGImageRef cgImg = ((CGImageGetterFn)objc_msgSend)(isImg, cgImgSel);
