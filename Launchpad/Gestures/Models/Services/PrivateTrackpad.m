@@ -18,33 +18,41 @@ static void (*removeCallback)(const void *, FrameFn);
 static OSStatus (*stopDevice)(const void *);
 static const void *pad;
 static CFArrayRef devices;
-static _Atomic bool activeFrames, ready;
+typedef enum { Idle, Tracking, WaitingForLift } ContactPhase;
+static _Atomic ContactPhase contactPhase;
+static _Atomic bool ready;
 static _Atomic unsigned generation;
 static void (^acceptFrame)(NSInteger, double, double, double, double);
 static int readContacts(const void *device, const Contact *points, size_t count, double stamp, int frame) {
     unsigned token = atomic_load(&generation);
     if (!atomic_load(&ready))
         return 0;
+    ContactPhase phase = atomic_load(&contactPhase);
+    if (phase == Idle && (count < 4 || count > 5))
+        return 0;
     double x = 0, y = 0, r = 0;
     size_t n = 0;
-    bool corrupt = !points && count != 0;
-    if (points && count >= 4 && count <= 5) {
+    bool corrupt = count > 5 || (!points && count != 0);
+    if (!corrupt) {
         for (size_t i = 0; i < count; i++) {
             if (points[i].state != 3 && points[i].state != 4)
+                continue;
+            if (phase == WaitingForLift)
+                return 0;
+            n++;
+            if (count < 4)
                 continue;
             if (!isfinite(points[i].x) || !isfinite(points[i].y) || points[i].x < -.1 || points[i].x > 1.1 ||
                 points[i].y < -.1 || points[i].y > 1.1) {
                 corrupt = true;
-                n = 0;
                 break;
             }
             x += points[i].x;
             y += points[i].y;
-            n++;
         }
     }
-    if (n == 4 || n == 5) {
-        atomic_store(&activeFrames, true);
+    if (!corrupt && (n == 4 || n == 5)) {
+        atomic_store(&contactPhase, Tracking);
 
         x /= n;
         y /= n;
@@ -53,9 +61,14 @@ static int readContacts(const void *device, const Contact *points, size_t count,
                 r += hypot(points[i].x - x, points[i].y - y);
         r /= n;
     } else {
-        if (!atomic_exchange(&activeFrames, false))
+        // End once when a finger lifts. Replacing it must not turn the same
+        // grid dismissal into a new Show Desktop gesture.
+        if (phase == Idle)
             return 0;
-        n = (corrupt || count > 5) ? 6 : 0;
+        atomic_store(&contactPhase, (corrupt || n) ? WaitingForLift : Idle);
+        if (phase != Tracking)
+            return 0;
+        n = corrupt ? 6 : 0;
         x = y = r = 0;
     }
     double t = CACurrentMediaTime();
@@ -77,7 +90,7 @@ static void disconnectPad(void) {
         CFRelease(devices);
         devices = NULL;
     }
-    atomic_store(&activeFrames, false);
+    atomic_store(&contactPhase, Idle);
 }
 static BOOL connectPad(void) {
     disconnectPad();

@@ -23,10 +23,6 @@
 - (void)setContextId:(unsigned int)cid;
 @end
 
-@interface WALayerKitWindow (ECAlertPanelHostWindow)
-- (NSWindow *)nsWindow;
-@end
-
 // Exact native macOS NSPopover recreating Apple's com.apple.dock.ecap.xpc:
 //   Popover content size: 400 x 84 (expands vertically if message wraps)
 //   Icon:                 {{10, 10}, {64, 64}}

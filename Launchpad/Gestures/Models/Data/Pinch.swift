@@ -11,5 +11,6 @@ nonisolated struct Pinch: Sendable, Equatable {
     enum Phase: UInt32, Sendable { case began, changed, ended, cancelled }
     let phase: Phase
     let closing: Bool
+    /// Smoothed animation progress during a gesture, or the desktop action limit on release.
     let progress: Double
 }

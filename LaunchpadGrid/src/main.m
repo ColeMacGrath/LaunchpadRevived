@@ -101,11 +101,12 @@
         return;
     timeout.fireDate = [NSDate dateWithTimeIntervalSinceNow:3];
     if (desktop) {
-        if (phase == 1) [desktop updateProgress:mag / 100000.0];
+        if (phase == 1 || phase == 2) [desktop updateProgress:mag / 100000.0 atRelease:phase == 2];
         if (phase >= 2) [self end:phase == 3];
         return;
     }
-    if (mag || phase == 1) {
+    // Release includes the desktop displacement check. Keep the grid on its last animated sample.
+    if (phase == 1) {
         double p = fmin(1.0, base + mag / 100000.0), dt = t - lastTime;
         if (dt > .001)
             speed = .65 * speed + .35 * (p - previous) / dt;
@@ -182,9 +183,11 @@
                  selector:@selector(_workspaceWillLaunchApplication:)
                      name:NSWorkspaceWillLaunchApplicationNotification
                    object:nil];
-        NSWindow *overlayWin = [[self.springboard containerWindow] respondsToSelector:@selector(nsWindow)]
-                                   ? [(id)[self.springboard containerWindow] performSelector:@selector(nsWindow)]
-                                   : nil;
+        [wsNC addObserver:self
+                 selector:@selector(_activeSpaceDidChange:)
+                     name:NSWorkspaceActiveSpaceDidChangeNotification
+                   object:nil];
+        NSWindow *overlayWin = [[self.springboard containerWindow] nsWindow];
         if (overlayWin) {
             [[NSNotificationCenter defaultCenter] addObserver:self
                                                      selector:@selector(_overlayWindowDidResignKey:)
@@ -218,8 +221,17 @@
         return;
     if ([self.springboard dragging])
         return;
+    // A late release must not settle an interrupted pinch back to visible.
+    [self end:YES];
     _lastCmdQTime = 0.0;
     [self.springboard dismissForReason:1];
+}
+
+- (void)_activeSpaceDidChange:(NSNotification *)note {
+    // Another display may have switched independently.
+    NSWindow *overlay = [[self.springboard containerWindow] nsWindow];
+    if ([self.springboard visible] && !overlay.isOnActiveSpace)
+        [self _dismissLaunchpadIfExternal];
 }
 
 - (void)_workspaceDidActivateApplication:(NSNotification *)note {

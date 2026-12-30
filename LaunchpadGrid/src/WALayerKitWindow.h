@@ -16,6 +16,8 @@
     id scaleFactor; // +0xc0 ()
     id context; // +0xc8 ()
 }
+/// AppKit host for window-specific notifications and Space membership.
+@property (nonatomic, readonly) NSWindow *nsWindow;
 - (id)layer;
 - (id)initWithFrame:(CGRect)arg1 connection:(unsigned int)arg2 display:(unsigned int)arg3 scaleFactor:(float)arg4 tags:(unsigned long long)arg5 level:(int)arg6;
 - (id)initWithFrame:(CGRect)arg1 connection:(unsigned int)arg2 display:(unsigned int)arg3 tags:(unsigned long long)arg4 level:(int)arg5;

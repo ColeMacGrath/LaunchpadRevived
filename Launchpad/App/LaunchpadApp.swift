@@ -22,6 +22,21 @@ import SwiftUI
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let event = NSAppleEventManager.shared().currentAppleEvent
+        let loginItem = event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+            || event?.paramDescriptor(forKeyword: keyAELaunchedAsLogInItem) != nil
+        if anotherCopyIsRunning {
+            if !loginItem && event != nil {
+                let alert = NSAlert()
+                alert.messageText = String(localized: "Launchpad is already running")
+                alert.informativeText = String(localized: "Quit the other copy of Launchpad before opening this one.")
+                alert.addButton(withTitle: String(localized: "Close"))
+                NSApp.activate()
+                alert.runModal()
+            }
+            NSApp.terminate(nil)
+            return
+        }
         let center = NSWorkspace.shared.notificationCenter
         for name in [
             NSWorkspace.willSleepNotification, NSWorkspace.sessionDidResignActiveNotification,
@@ -46,9 +61,6 @@ import SwiftUI
             self.settings.problem = String(localized: "The grid closed. Turn pinch back on to restart it.")
         }
         let defaults = UserDefaults.standard
-        let event = NSAppleEventManager.shared().currentAppleEvent
-        let loginItem = event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
-            || event?.paramDescriptor(forKeyword: keyAELaunchedAsLogInItem) != nil
         let presentation = settings.initialPresentation(
             completed: defaults.bool(forKey: "SetupCompleted"),
             hasPreferences: defaults.object(forKey: "PinchEnabled") != nil || defaults.object(forKey: "HotCorner") != nil,
@@ -60,6 +72,17 @@ import SwiftUI
             settings.showGuide()
             manage()
         case .settings: manage()
+        }
+    }
+
+    // Check before installing corners or opening the trackpad. Debug has its own bundle identifier.
+    private var anotherCopyIsRunning: Bool {
+        guard let identifier = Bundle.main.bundleIdentifier else { return false }
+        let current = NSRunningApplication.current
+        return NSRunningApplication.runningApplications(withBundleIdentifier: identifier).contains { other in
+            guard !other.isTerminated, other.processIdentifier != current.processIdentifier else { return false }
+            // Prefer an established instance. Break simultaneous starts consistently.
+            return other.isFinishedLaunching || other.processIdentifier < current.processIdentifier
         }
     }
 

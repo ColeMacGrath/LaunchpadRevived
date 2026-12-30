@@ -56,8 +56,8 @@ static void toggleDesktop(void) {
     if (state == (spread ? LPDesktopCovered : LPDesktopRevealed)) _initial = state;
     return YES;
 }
-- (void)updateProgress:(double)progress {
-    _progress = progress;
+- (void)updateProgress:(double)progress atRelease:(BOOL)release {
+    _progress = release ? MIN(_progress, progress) : progress;
 }
 - (void)finishCancelled:(BOOL)cancelled {
     LPDesktopState initial = _initial;

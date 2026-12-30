@@ -99,7 +99,7 @@ DEVELOPMENT_TEAM = YOURTEAMID
 LAUNCHPAD_BUNDLE_ID = com.example.mylaunchpad
 ```
 
-Debug uses a separate name and preferences. **Enable pinch in only one running copy.** Disable the old copy’s login item before switching to a build with a different bundle identifier.
+Quit the current copy before testing a new build. A second copy with the same bundle identifier exits before starting another reader. Debug uses a separate name and preferences. **Enable pinch in only one running copy.** Disable the old copy’s login item before switching to a build with a different bundle identifier.
 
 <details>
 <summary><b>Test, analyze and archive</b></summary>
@@ -125,6 +125,13 @@ AgentTools/launchpad distribution-check "/path/to/Launchpad.app"
 </details>
 
 ## Troubleshooting
+
+<details>
+<summary><b>Pinching shows all windows for one app</b></summary>
+
+macOS can recognize a downward four-finger swipe as App Exposé while you pinch. In **System Settings → Trackpad → More Gestures**, change **App Exposé** to a three-finger swipe if available, or turn that swipe off. Launchpad leaves these settings alone.
+
+</details>
 
 <details>
 <summary><b>Pinching also opens Apps, or closing the grid moves my windows</b></summary>

@@ -4,6 +4,7 @@
 @interface LPDesktopGesture : NSObject
 /// Returns YES when the desktop owns the gesture, including an ignored outward spread.
 - (BOOL)beginSpread:(BOOL)spread;
-- (void)updateProgress:(double)progress;
+/// A release can veto the last progress sample, but cannot commit a gesture on its own.
+- (void)updateProgress:(double)progress atRelease:(BOOL)release;
 - (void)finishCancelled:(BOOL)cancelled;
 @end

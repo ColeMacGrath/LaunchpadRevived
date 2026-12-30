@@ -303,10 +303,17 @@ static CGRect CGSGlobalToAppKitRect(CGRect cgRect) {
         // The high-level drag window (_dragWindow, level 500) floats ABOVE the Dock while
         // ignoring mouse events so CoreDrag/AppKit delivers drag events straight to the Dock!
         _nsWindow.level = _isDragOverlay ? (NSWindowLevel)arg6 : (NSWindowLevel)(kCGDockWindowLevel - 1);
-        _nsWindow.collectionBehavior = (NSWindowCollectionBehaviorCanJoinAllSpaces |
-                                        NSWindowCollectionBehaviorFullScreenAuxiliary |
-                                        NSWindowCollectionBehaviorStationary |
-                                        NSWindowCollectionBehaviorIgnoresCycle);
+        // Let Mission Control hide the grid and leave it on its original Space during a swipe.
+        // Only an icon being dragged should follow the pointer across Spaces.
+        NSWindowCollectionBehavior behavior = NSWindowCollectionBehaviorFullScreenAuxiliary |
+                                              NSWindowCollectionBehaviorIgnoresCycle;
+        if (_isDragOverlay) {
+            behavior |= NSWindowCollectionBehaviorCanJoinAllSpaces | NSWindowCollectionBehaviorStationary;
+        } else {
+            behavior |= NSWindowCollectionBehaviorMoveToActiveSpace | NSWindowCollectionBehaviorTransient |
+                        NSWindowCollectionBehaviorCanJoinAllApplications;
+        }
+        _nsWindow.collectionBehavior = behavior;
 
         _hostView = [[LPFullscreenOverlayView alloc] initWithFrame:NSMakeRect(0, 0, arg1.size.width, arg1.size.height)];
         _hostView.waWindow = self;

@@ -4,6 +4,8 @@ The App layer joins two independent flows and owns the grid process.
 
 LaunchpadApp runs as an accessory. AppKit handles application lifetime and the Finder reopen event. SwiftUI draws the settings window. The window is created on demand. The system login item starts the same app.
 
+Before installing corners or starting the trackpad, the controller checks for another running copy with the same bundle identifier. The second copy exits without changing the first copy’s preferences. Debug and Release still have distinct identities. Enable pinch in only one of them.
+
 Gestures reduces built-in trackpad frames to direction and progress. Settings observes login state, presents the setup guide and checks for gesture conflicts while its window is open. Neither flow imports the other.
 
 Grid validates the enclosing signature, opens the bundled Launchpad Grid executable and owns its input pipe. Each record contains an unsigned 32-bit phase and direction tag, an unsigned 32-bit progress value scaled to 100000, and an unsigned 64-bit monotonic timestamp in microseconds. The controller and renderer share a native little-endian clock. A separate tag requests manual display. Closing the stream ends the renderer.

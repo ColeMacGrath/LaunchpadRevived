@@ -7,6 +7,7 @@ import Observation
     private var ignored = false
     private var closing: Bool?
     private var previous = 0.0
+    @ObservationIgnored private var releaseProgress = 0.0
     private var lastTime = 0.0
 
     /// Ends the current gesture when the pad goes away or a stale frame arrives.
@@ -16,10 +17,11 @@ import Observation
             closing = nil
             ignored = false
             previous = 0
+            releaseProgress = 0
             lastTime = 0
         }
         guard let closing else { return nil }
-        return Pinch(phase: cancelled ? .cancelled : .ended, closing: closing, progress: 0)
+        return Pinch(phase: cancelled ? .cancelled : .ended, closing: closing, progress: cancelled ? 0 : releaseProgress)
     }
 
     /// Rejects swipes and jitter before beginning. A reversal follows the fingers back to zero.
@@ -53,9 +55,10 @@ import Observation
             return nil
         }
         let delta = frame.radius - start.radius
+        let drift = hypot(frame.x - start.x, frame.y - start.y)
+        let swiping = drift > 0.035 && drift > abs(delta) * 2.2
         guard let closing else {
-            let drift = hypot(frame.x - start.x, frame.y - start.y)
-            if drift > 0.035 && drift > abs(delta) * 2.2 {
+            if swiping {
                 ignored = true
                 return nil
             }
@@ -67,6 +70,8 @@ import Observation
         let target = max(0, min(1, (closing ? delta : -delta) / 0.16))
         let step = min(0.25, max(0.05, elapsed * 6))
         previous += min(step, max(-step, target - previous))
+        // Desktop actions require real displacement at lift, even if the animation is still catching up.
+        releaseProgress = swiping ? 0 : min(target, previous)
         return Pinch(phase: .changed, closing: closing, progress: previous)
     }
 }

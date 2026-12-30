@@ -18,6 +18,9 @@ case "${1:-help}" in
         security find-identity -v -p codesigning | grep -c '"Developer ID Application:' || true
         ;;
     check)
+        xcrun clang -fobjc-arc -framework Foundation -framework QuartzCore -ILaunchpad/Gestures/Models/Services \
+            AgentTools/TrackpadTests.m -o "$build/TrackpadTests"
+        "$build/TrackpadTests"
         xcodebuild "${project[@]}" -configuration Debug -destination 'platform=macOS,arch=arm64' test
         xcodebuild "${project[@]}" -configuration Release -destination 'generic/platform=macOS' build
         verify_launchpad_bundle "$build/DerivedData/Build/Products/Release/Launchpad.app"

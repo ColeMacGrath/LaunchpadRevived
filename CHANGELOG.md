@@ -4,6 +4,12 @@
 
 First public version of this fork for Apple silicon Macs running macOS 27 or later. Launchpad appears in the Utilities category.
 
+### Gesture and window fixes
+
+- A second copy with the same bundle identifier exits before it can respond to the same pinch or Hot Corner.
+- After closing Launchpad, lift all fingers before spreading again to show the desktop. Reversing a spread or sliding the whole hand at release is less likely to move windows by mistake.
+- Mission Control and App Exposé can now hide the grid while arranging windows. Switching to another desktop closes the grid instead of carrying it across Spaces.
+
 ### Open and close the grid
 
 - Pinch with four or five fingers on the built-in trackpad. The grid follows your fingers over a blurred view of your windows. Reverse the gesture to cancel.
