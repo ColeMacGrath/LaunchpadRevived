@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="570" viewBox="0 0 1280 570" role="img" aria-label="Launchpad Revived. Your apps, one pinch away.">
+<title>Launchpad Revived. Your apps, one pinch away.</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#0c1635"/><stop offset="0.333" stop-color="#23397e"/><stop offset="0.667" stop-color="#744c9a"/><stop offset="1.000" stop-color="#f5997f"/></linearGradient>
+<linearGradient id="tile" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#333a4b"/><stop offset="1.000" stop-color="#141622"/></linearGradient>
+<filter id="shadow" x="-45%" y="-45%" width="190%" height="205%"><feDropShadow dx="0" dy="22" stdDeviation="21" flood-color="#071e61" flood-opacity=".27"/></filter><linearGradient id="c0" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#70ef66"/><stop offset="1.000" stop-color="#12b845"/></linearGradient>
+<linearGradient id="c1" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#ffeb60"/><stop offset="1.000" stop-color="#ffb600"/></linearGradient>
+<linearGradient id="c2" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#ffbd49"/><stop offset="1.000" stop-color="#ff7100"/></linearGradient>
+<linearGradient id="c3" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#ff8152"/><stop offset="1.000" stop-color="#f32f2a"/></linearGradient>
+<linearGradient id="c4" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#e6f0ef"/><stop offset="1.000" stop-color="#95a6ad"/></linearGradient>
+<linearGradient id="c5" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#ff4177"/><stop offset="1.000" stop-color="#ff7380"/></linearGradient>
+<linearGradient id="c6" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#e5a0ff"/><stop offset="1.000" stop-color="#ab4ad7"/></linearGradient>
+<linearGradient id="c7" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#5bdcff"/><stop offset="1.000" stop-color="#0986f6"/></linearGradient>
+<linearGradient id="c8" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#77f5db"/><stop offset="1.000" stop-color="#10b99c"/></linearGradient>
+<clipPath id="mask"><rect width="1280" height="570" rx="40"/></clipPath></defs>
+<g clip-path="url(#mask)"><rect x="0" y="0" width="1280" height="570" rx="0" fill="url(#sky)" />
+<circle cx="87" cy="15" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="260" cy="34" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="433" cy="91" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="606" cy="186" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="779" cy="9" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="952" cy="180" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="1125" cy="79" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="18" cy="16" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="191" cy="301" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="364" cy="4" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="537" cy="55" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="710" cy="144" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="883" cy="271" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="1056" cy="126" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="1229" cy="19" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="122" cy="260" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="295" cy="229" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="468" cy="236" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="641" cy="281" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="814" cy="54" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="987" cy="175" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="1160" cy="24" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="53" cy="221" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="226" cy="146" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="399" cy="109" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="572" cy="110" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="745" cy="149" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="918" cy="226" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="1091" cy="31" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="1264" cy="184" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="157" cy="65" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="330" cy="294" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="503" cy="251" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="676" cy="246" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="849" cy="279" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="1022" cy="40" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="1195" cy="149" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="88" cy="296" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="261" cy="171" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="434" cy="84" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="607" cy="35" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="780" cy="24" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="953" cy="51" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="1126" cy="116" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="19" cy="219" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="192" cy="50" r="1.0" fill="#effaff" opacity=".45"/>
+<circle cx="365" cy="229" r="1.47" fill="#effaff" opacity=".45"/>
+<circle cx="538" cy="136" r="1.94" fill="#effaff" opacity=".45"/>
+<circle cx="1195" cy="290" r="61" fill="#ffecbd" opacity=".83"/>
+<path fill="#9b6689" d="M0 384Q214 464 430 440T833 379Q961 396 1059 368T1280 255V580H0Z"/>
+<path fill="#653d88" d="M0 432Q152 396 331 449T688 427Q900 338 1010 406Q1151 424 1280 313V580H0Z"/>
+<path fill="#373d83" d="M0 406C233 493 397 531 716 448S1050 527 1280 346V580H0Z"/>
+<path fill="#193175" d="M0 494C149 461 230 417 445 489S975 570 1280 393V580H0Z"/>
+<path fill="#0e1e51" d="M0 471C414 586 596 550 917 474S1181 511 1280 469V580H0Z"/>
+</g><text x="82" y="110" font-size="20" text-anchor="start" font-weight="650" letter-spacing="3.2" fill="#c0d4f7">MAC  ·  APPLE SILICON</text>
+<text x="74" y="227" font-size="105" text-anchor="start" font-weight="700" letter-spacing="-2.5" fill="#f5f8ff">Launchpad</text>
+<text x="74" y="327" font-size="105" text-anchor="start" font-weight="700" letter-spacing="-2.5" fill="#f5f8ff">Revived</text>
+<text x="83" y="390" font-size="33" text-anchor="start" font-weight="500" letter-spacing="-0.7" fill="#f6eaff">Your apps, one pinch away.</text>
+<g transform="translate(925 257)"><ellipse rx="305" ry="115" transform="rotate(-21)" stroke="#c0d4f7" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="2.4" fill="none" opacity=".52"/><ellipse rx="305" ry="115" transform="rotate(21)" stroke="#c0d4f7" stroke-dasharray="2 10" stroke-linecap="round" stroke-width="2.4" fill="none" opacity=".52"/><circle cx="-273" cy="-105" r="16" fill="white" opacity=".35"/>
+<circle cx="-273" cy="-105" r="9" fill="white" />
+<circle cx="-206" cy="139" r="16" fill="white" opacity=".35"/>
+<circle cx="-206" cy="139" r="9" fill="white" />
+<circle cx="218" cy="-141" r="16" fill="white" opacity=".35"/>
+<circle cx="218" cy="-141" r="9" fill="white" />
+<circle cx="282" cy="73" r="16" fill="white" opacity=".35"/>
+<circle cx="282" cy="73" r="9" fill="white" />
+<g id="tile" transform="rotate(9)"><rect x="-144" y="-144" width="288" height="288" rx="70" fill="url(#tile)" filter="url(#shadow)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<rect x="-94" y="-90" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-94" y="-94" width="54" height="54" rx="15" fill="url(#c0)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="-27" y="-90" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-27" y="-94" width="54" height="54" rx="15" fill="url(#c1)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="40" y="-90" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="40" y="-94" width="54" height="54" rx="15" fill="url(#c2)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="-94" y="-23" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-94" y="-27" width="54" height="54" rx="15" fill="url(#c3)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="-27" y="-23" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-27" y="-27" width="54" height="54" rx="15" fill="url(#c4)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="40" y="-23" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="40" y="-27" width="54" height="54" rx="15" fill="url(#c5)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="-94" y="44" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-94" y="40" width="54" height="54" rx="15" fill="url(#c6)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="-27" y="44" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="-27" y="40" width="54" height="54" rx="15" fill="url(#c7)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+<rect x="40" y="44" width="54" height="54" rx="15" fill="#071134" opacity=".10"/>
+<rect x="40" y="40" width="54" height="54" rx="15" fill="url(#c8)" stroke="#fff" stroke-opacity=".26" stroke-width="1.5"/>
+</g></g>
+</svg>

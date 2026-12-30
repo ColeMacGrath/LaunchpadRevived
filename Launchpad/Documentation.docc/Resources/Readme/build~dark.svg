@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="364" height="84" viewBox="0 0 364 84" role="img" aria-label="Build with Xcode">
+<title>Build with Xcode</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs></defs>
+<rect x="1" y="1" width="362" height="82" rx="41" fill="#368eff" />
+<path d="M51 30 37 42l14 12m21-24 14 12-14 12m-7-31L56 61" stroke="#fff" stroke-width="4" stroke-linejoin="round" fill="none" stroke-linecap="round"/><text x="108" y="51" font-size="27" text-anchor="start" font-weight="600" letter-spacing="-0.5" fill="#ffffff">Build with Xcode</text>
+
+</svg>

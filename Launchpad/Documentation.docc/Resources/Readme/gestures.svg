@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="410" viewBox="0 0 1280 410" role="img" aria-label="Pinch to open. Spread to close. Or use a Hot Corner.">
+<title>Pinch to open. Spread to close. Or use a Hot Corner.</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}@keyframes tap00{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(46px,8px)}}.finger00{animation:tap00 4s ease-in-out}@keyframes tap01{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(11px,33px)}}.finger01{animation:tap01 4s ease-in-out}@keyframes tap02{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(-37px,21px)}}.finger02{animation:tap02 4s ease-in-out}@keyframes tap03{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(-14px,-30px)}}.finger03{animation:tap03 4s ease-in-out}@keyframes tap10{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(-47px,-7px)}}.finger10{animation:tap10 4s ease-in-out}@keyframes tap11{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(-11px,-33px)}}.finger11{animation:tap11 4s ease-in-out}@keyframes tap12{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(37px,-20px)}}.finger12{animation:tap12 4s ease-in-out}@keyframes tap13{15%,90%{transform:translate(0,0)}45%,60%{transform:translate(13px,30px)}}.finger13{animation:tap13 4s ease-in-out}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<defs><linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#eff6ff"/><stop offset="1.000" stop-color="#dbeaff"/></linearGradient>
+<linearGradient id="pad" x1="0" x2="0" y1="0" y2="1"><stop offset="0.000" stop-color="#ffffff"/><stop offset="1.000" stop-color="#edf0f7"/></linearGradient>
+<filter id="shadow" x="-45%" y="-45%" width="190%" height="205%"><feDropShadow dx="0" dy="22" stdDeviation="21" flood-color="#071e61" flood-opacity=".27"/></filter></defs>
+<rect x="0" y="0" width="1280" height="410" rx="36" fill="url(#bg)" />
+<rect x="88" y="65" width="268" height="176" rx="19" fill="url(#pad)" filter="url(#shadow)" stroke="#92a7c1" stroke-width="2"/>
+<path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M147 139 L193 147"/><g class="finger00"><circle cx="147" cy="139" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="147" cy="139" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M205 97 L216 130"/><g class="finger01"><circle cx="205" cy="97" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="205" cy="97" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M282 118 L245 139"/><g class="finger02"><circle cx="282" cy="118" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="282" cy="118" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M244 200 L230 170"/><g class="finger03"><circle cx="244" cy="200" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="244" cy="200" r="13" fill="#0563d9" />
+</g><text x="222" y="316" font-size="32" text-anchor="middle" font-weight="650" letter-spacing="-0.7" fill="#102448">Pinch to open</text>
+<text x="222" y="356" font-size="23" text-anchor="middle" font-weight="450" letter-spacing="-0.4" fill="#344e76">Four or five fingers</text>
+<rect x="506" y="65" width="268" height="176" rx="19" fill="url(#pad)" filter="url(#shadow)" stroke="#92a7c1" stroke-width="2"/>
+<path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M603 145 L556 138"/><g class="finger10"><circle cx="603" cy="145" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="603" cy="145" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M632 124 L621 91"/><g class="finger11"><circle cx="632" cy="124" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="632" cy="124" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M670 135 L707 115"/><g class="finger12"><circle cx="670" cy="135" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="670" cy="135" r="13" fill="#0563d9" />
+</g><path stroke="#0563d9" opacity=".5" fill="none" stroke-linecap="round" stroke-dasharray="2 6" stroke-width="3" d="M651 175 L664 205"/><g class="finger13"><circle cx="651" cy="175" r="20" fill="#0563d9" opacity=".18"/>
+<circle cx="651" cy="175" r="13" fill="#0563d9" />
+</g><text x="640" y="316" font-size="32" text-anchor="middle" font-weight="650" letter-spacing="-0.7" fill="#102448">Spread to close</text>
+<text x="640" y="356" font-size="23" text-anchor="middle" font-weight="450" letter-spacing="-0.4" fill="#344e76">Spread again for the desktop</text>
+<rect x="928" y="70" width="260" height="165" rx="16" fill="#172236" filter="url(#shadow)"/>
+<rect x="935" y="77" width="246" height="150" rx="10" fill="#89caf9" />
+<path fill="#5967cf" d="M935 112q90 80 246 6v98q0 11 -11 11h-224q-11 0 -11 -11Z"/><path fill="#2944b1" d="M935 180q105 61 246 -37v73q0 11 -11 11h-224q-11 0 -11 -11Z"/><rect x="914" y="234" width="288" height="8" rx="4" fill="#a3b1c7" />
+<circle cx="943" cy="84" r="30" fill="white" opacity=".34"/>
+<circle cx="943" cy="84" r="15" fill="white" />
+<path fill="#172236" stroke="white" stroke-linejoin="round" stroke-width="4" d="M948 90l47 34 -21 3 13 24 -13 7 -13 -24 -13 15Z"/><text x="1058" y="316" font-size="32" text-anchor="middle" font-weight="650" letter-spacing="-0.7" fill="#102448">Pause in a corner</text>
+<text x="1058" y="356" font-size="23" text-anchor="middle" font-weight="450" letter-spacing="-0.4" fill="#344e76">Leave and return to close</text>
+
+</svg>

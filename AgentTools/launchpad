@@ -1,0 +1,56 @@
+#!/bin/zsh
+# Local build and verification only. Does not install, upload or change account settings.
+set -euo pipefail
+cd "${0:A:h:h}"
+build="$PWD/.build"
+mkdir -p "$build"
+typeset -a project
+project=(-project Launchpad.xcodeproj -scheme Launchpad -derivedDataPath "$build/DerivedData")
+function verify_launchpad_bundle() {
+    local app="$1"
+    codesign --verify --deep --strict --all-architectures --verbose=2 "$app"
+    /usr/bin/python3 -I AgentTools/verify.py "$app"
+}
+case "${1:-help}" in
+    status)
+        xcodebuild -version
+        git status --short
+        security find-identity -v -p codesigning | grep -c '"Developer ID Application:' || true
+        ;;
+    check)
+        xcodebuild "${project[@]}" -configuration Debug -destination 'platform=macOS,arch=arm64' test
+        xcodebuild "${project[@]}" -configuration Release -destination 'generic/platform=macOS' build
+        verify_launchpad_bundle "$build/DerivedData/Build/Products/Release/Launchpad.app"
+        ;;
+    icons)
+        xcrun clang -fobjc-arc -framework AppKit -ILaunchpadGrid/src AgentTools/IconAppearanceTests.m \
+            LaunchpadGrid/src/LPIconAppearance.m -o "$build/IconAppearanceTests"
+        "$build/IconAppearanceTests"
+        ;;
+    analyze)
+        xcodebuild "${project[@]}" -configuration Debug -destination 'platform=macOS,arch=arm64' analyze
+        ;;
+    docs)
+        xcodebuild "${project[@]}" -configuration Debug -destination 'platform=macOS,arch=arm64' docbuild
+        ;;
+    archive)
+        folder=$(mktemp -d "$build/archive-XXXXXX")
+        xcodebuild "${project[@]}" -configuration Release -destination 'generic/platform=macOS' -archivePath "$folder/Launchpad.xcarchive" archive
+        verify_launchpad_bundle "$folder/Launchpad.xcarchive/Products/Applications/Launchpad.app"
+        print -r -- "$folder/Launchpad.xcarchive"
+        ;;
+    verify)
+        verify_launchpad_bundle "${2:?Supply a path to Launchpad.app}"
+        ;;
+    distribution-check)
+        app="${2:?Supply an exported app}"
+        verify_launchpad_bundle "$app"
+        for bundle in "$app" "$app/Contents/Helpers/Launchpad Grid.app"; do
+            details=$(codesign -dvv "$bundle" 2>&1)
+            [[ "$details" == *"Authority=Developer ID Application:"* ]] || { print -u2 'Needs Developer ID Application signing.'; exit 1; }
+        done
+        xcrun stapler validate "$app"
+        spctl --assess --type execute --verbose=4 "$app"
+        ;;
+    *) print 'AgentTools/launchpad status | check | icons | analyze | docs | archive | verify APP | distribution-check APP' ;;
+esac
